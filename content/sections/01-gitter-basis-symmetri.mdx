@@ -1,457 +1,620 @@
 ---
 order: 1
-title: "Krystallgitter, basis og symmetri"
-summary: "Hva som skiller gitteret fra basisen, hvordan du avgjør om et punktmønster er et Bravais-gitter, og hvorfor det finnes 5 gittertyper i planet, 14 i rommet og bare fem tillatte rotasjonsakser."
+title: "Krystallstruktur"
+summary: "Hvordan et gitter og en basis sier hvor hvert atom i en krystall ligger, hvilke gittertyper symmetrien tillater, de kubiske gitrene og tettpakking, og hvordan Miller-indekser navngir plan og retninger."
 importance: core
-tag: "Uke 34"
+tag: "Uke 34 · Kittel kap. 1"
 part: "Del I: Krystallstruktur"
-updated: 2026-08-24
+updated: 2026-11-29
 ---
 
 <LearningGoals>
 
-- Skille <Term name="Bravais-gitter">gitteret</Term> fra <Term name="Basis">basisen</Term>, og se hvorfor et <Term name="Gitterpunkt">gitterpunkt</Term> ikke er et atom.
-- Kjøre Bravais-testen, orienteringskravet inkludert.
-- Velge mellom <Term name="Primitiv enhetscelle">primitiv</Term> og <Term name="Konvensjonell enhetscelle">konvensjonell</Term> celle.
-- Telle atomer per celle og regne <Term name="Pakningsgrad">pakningsgrad</Term>.
-- Gjengi de 5 gittertypene og de 7 <Term name="Krystallsystem">krystallsystemene</Term>.
-- Utlede hvorfor bare $n = 1, 2, 3, 4$ og $6$ er mulig.
+- Finne <Term name="Bravais-gitter">gitteret</Term> og <Term name="Basis">basisen</Term> i et krystallmønster, og forklare hvorfor et <Term name="Gitterpunkt">gitterpunkt</Term> ikke trenger å være et atom.
+- Velge en <Term name="Primitiv celle">primitiv celle</Term>, konstruere <Term name="Wigner-Seitz-celle">Wigner-Seitz-cellen</Term> og telle gitterpunkter i en celle.
+- Kjenne de fire symmetrioperasjonene, og vite hvilke rotasjonsakser et gitter kan ha.
+- Kjenne igjen de fem gittertypene i planet, og vite at det finnes 14 i rommet.
+- Regne med sc, bcc og fcc: gitterpunkter i kuben, nærmeste naboer, <Term name="Pakningsgrad">pakningsgrad</Term> og volumet av den primitive cellen.
+- Bygge fcc og hcp ved å stable tettpakkede lag.
+- Beskrive Na, CsCl, NaCl og diamant som gitter pluss basis.
+- Finne <Term name="Miller-indekser">Miller-indeksene</Term> til et plan, og regne ut planavstanden i et kubisk gitter.
 
 </LearningGoals>
 
+<ExamText>
+
+En krystallstruktur er et gitter pluss en basis. Gitteret er alle stedene krystallen ser helt lik ut fra, og basisen er atomene som hører til hvert gitterpunkt. Fra gitterkonstanten og basisen kan du blant annet regne ut tettheten.
+
+</ExamText>
+
+Et saltkorn er en liten kube med rette kanter. Inni kornet ligger natrium og klor annenhver, i samme
+mønster fra den ene flaten til den andre. Selv et lite korn har rundt $10^{18}$ ioner. Likevel trenger
+du bare to opplysninger for å vite hvor hvert av dem ligger: hvordan mønsteret gjentar seg, og hva som
+gjentar seg. Fra de samme to opplysningene kan du regne ut tettheten til salt. Du får 2,16 g/cm³, og målt
+tetthet er 2,17 g/cm³.
+
 ## Gitter og basis
 
-En <Term name="Krystallstruktur">krystallstruktur</Term> beskrives i to steg som
-holdes fra hverandre.
+<ExamText>
 
-<Statement kind="definition" name="Krystallstruktur = gitter + basis">
+En forskyvning som fører hvert atom over på et atom av samme slag, er en gittervektor $\vec R = n_1\vec a_1 + n_2\vec a_2 + n_3\vec a_3$ med heltallige $n_i$. Endepunktene er gitterpunktene, og mengden av dem er Bravais-gitteret. Atomer av samme grunnstoff er ikke alltid likeverdige: i grafen ser annethvert karbonatom naboene sine i speilvendte retninger, så bare halvparten er gitterpunkter. Basisen er atomene som hører til ett gitterpunkt.
 
-Gitteret er et sett matematiske punkter, ren geometri uten atomer. Basisen er
-atomgruppen som festes på hvert gitterpunkt, identisk overalt i sammensetning,
-avstander og orientering.
+</ExamText>
 
-</Statement>
-
-Gitteret bestemmer hvordan mønsteret gjentas, og basisen bestemmer hva som gjentas.
-Kravet om lik orientering avgjør Bravais-testen under.
-
-<Term name="Primitive gittervektorer">De primitive gittervektorene</Term>
-genererer punktene (<FormulaRef id="gittervektor" />), og basisatomene oppgis
-relativt til gitterpunktet (<FormulaRef id="basis-posisjon" />).
-
-<Formula tex={"\\vec{R} = n_1\\vec{a}_1 + n_2\\vec{a}_2 + n_3\\vec{a}_3"} caption={"Gittervektoren, der $n_i$ er heltall. Mengden av alle slike $\\vec R$ <em>er</em> Bravais-gitteret."} />
+Se på oversiden av saltkornet. Ionene ligger i et kvadratisk mønster, med natrium og klor annenhver.
+Mønsteret gjentar seg hvis du kan flytte hele laget slik at hvert ion havner på et ion av samme slag.
+Simuleringen lar deg prøve det på tre lag: et lag kobberatomer, oversiden av saltkornet og grafen, som er
+ett lag karbonatomer.
 
 <Simulation
-  src={"/sims/gitterpunkt.js"}
-  host={"dom"}
-  title={"Gitterets origo"}
-  caption={"Honeycomb-nettet i grafén, med gitterpunktene tegnet som krysshår oppå de faste atomene."}
-  height={340}
+  src="/sims/flytt-krystallen.js"
+  host="dom"
+  height={330}
+  title="Flytt krystallen"
+  caption={"Ett av tre lag atomer, sett ovenfra. I saltflaten er natrium fiolett og klor gult. Kopien av laget er tegnet som ringer, grønne der et atom havner på et atom av samme slag og røde der det havner på et annet slag eller i et tomrom. Prikkene er gitterpunkter. Atomene er tegnet mindre enn de er."}
 />
 
-I grafén lander gitterpunktet på et karbonatom, midt på en binding eller i et
-tomrom, alt etter hvor du legger origo. Alle tre beskriver samme krystall, og
-bare basiskoordinatene endrer seg.
+Velg «Kobberlag» og trykk på et atom. Kopien glir langs pilen fra O, og alle ringene blir grønne, uansett
+hvilket atom du trykker på. Velg så «Saltflaten». O sitter på et natriumion. Trykk på et av kloridionene rett ved siden av O. Nå
+blir alle ringene røde, fordi natrium havner på klor og klor på natrium. Trykk på et natriumion på skrå
+fra O i stedet, og ringene blir grønne igjen.
 
-<Callout title="Gitterpunkt og atom">
+En forskyvning som fører krystallen over i seg selv, er en <Term name="Translasjonssymmetri">translasjon</Term>,
+og pilen er en gittervektor. Hver gang alle ringene blir grønne, setter simuleringen en prikk der pilen
+ender. Prikkene er gitterpunktene, og sammen danner de gitteret. I saltflaten er bare annethvert ion et
+gitterpunkt.
 
-Et gitterpunkt er et matematisk punkt, ikke et atom. Hvor du legger origo,
-endrer bare basiskoordinatene, og krystallen er den samme.
+Velg «Grafen». Alle atomene er karbon, men trykker du på et av de tre atomene nærmest O, blir halvparten
+av ringene røde. De havner midt i sekskantene. Atomet i O har to naboer på skrå over seg og én rett under,
+mens hver av naboene har én rett over seg og to på skrå under. To atomer som ser omgivelsene i speilvendte
+retninger, er ikke likeverdige, selv om de er samme grunnstoff. Bare annethvert karbonatom er et
+gitterpunkt.
 
-</Callout>
+Trykk på «Vis gitteret». Simuleringen tegner alle gitterpunktene og to piler, $\vec a_1$ og $\vec a_2$.
+Enhver forskyvning som gjør alle ringene grønne, er en sum av hele multipler av de to, og summen står ved
+pilen, for eksempel $2\vec a_1 - \vec a_2$. I rommet trengs tre slike vektorer:
 
-## Bravais-testen
+<Formula tex={"\\vec R = n_1\\vec a_1 + n_2\\vec a_2 + n_3\\vec a_3"} caption={"Gittervektoren. $n_1$, $n_2$ og $n_3$ er heltall, og $\\vec a_1$, $\\vec a_2$ og $\\vec a_3$ er de primitive gittervektorene."} />
 
-<Statement kind="definition" name="Bravais-gitter">
+Vektorene $\vec a_1$, $\vec a_2$ og $\vec a_3$ er <Term name="Primitive gittervektorer">primitive</Term> når
+hver gittervektor kan skrives slik med heltallige $n_i$. Mengden av alle gitterpunktene er et
+<Term name="Bravais-gitter">Bravais-gitter</Term>. Fra hvert av punktene ser gitteret helt likt ut, i både
+avstander og retninger. Karbonatomene i grafen danner derfor ikke et Bravais-gitter: avstandene til naboene
+er de samme fra hvert atom, men retningene er det ikke.
 
-Et punktmønster som ser identisk ut, med samme omgivelser i samme orientering,
-sett fra ethvert punkt i det.
+Gitteret sier hvor mønsteret gjentar seg, men ikke hva som gjentar seg. Det gjør
+<Term name="Basis">basisen</Term>, atomene som hører til ett gitterpunkt, med posisjonene sine målt fra
+punktet. I kobberlaget er basisen ett kobberatom. I saltflaten er den ett natriumion og ett av kloridionene
+ved siden av, og i grafen er den to karbonatomer.
 
-</Statement>
+<Statement kind="definition" name="Krystallstruktur">
 
-<Steps>
-
-<Step title="Skriv ned omgivelseslista">
-
-Retning og avstand til hver nærmeste nabo. Antallet naboer er ikke nok, for to punkter kan ha like mange
-naboer i ulike retninger.
-
-</Step>
-
-<Step title="Flytt deg uten å snu deg">
-
-Gå til en av de nærmeste naboene og skriv ned lista på nytt derfra.
-
-</Step>
-
-<Step title="Sammenlign">
-
-Er de to listene ulike, er mønsteret ikke et Bravais-gitter. Er de like, gjentar du
-steg 2 og 3 fra de andre punktene. Mønsteret er et Bravais-gitter nøyaktig når
-alle punktene har den samme lista.
-
-</Step>
-
-<Step title="Bygg gitter og basis">
-
-Feiler testen, deler du punktene i klasser med like omgivelser. Én klasse er
-gitteret, ett punkt fra hver klasse er basisen.
-
-</Step>
-
-</Steps>
-
-Kjør den på honeycomb-nettet i grafén. Fra et A-atom ligger tre naboer i
-retningene $90^\circ$, $210^\circ$ og $330^\circ$. Fra et B-atom, uten at du snur
-deg, ligger de i $270^\circ$, $30^\circ$ og $150^\circ$. Testen feiler på steg 3.
-
-<Callout type="warning" title="Du får ikke snu hodet">
-
-Honeycomb-nettet faller på seg selv under gittervektorene til det heksagonale
-gitteret, så invarians under translasjon utelukker det ikke. De to
-omgivelseslistene er dreid $180^\circ$, og roterer du hodet like mye, ser de like
-ut. Orienteringskravet er det som avgjør.
-
-</Callout>
-
-<Statement kind="principle" name="Honeycomb-nettet er ikke et Bravais-gitter">
-
-Grafénets struktur er et heksagonalt Bravais-gitter med en
-basis på to karbonatomer.
+En krystallstruktur er et gitter pluss en basis. Hvert gitterpunkt får en kopi av basisen, og kopiene
+utgjør hele krystallen.
 
 </Statement>
+
+Gitterpunktene trenger ikke ligge på atomene. Flytter du alle prikkene like langt i samme retning, gir de
+de samme forskyvningene, og gitteret er det samme. I saltflaten kunne prikkene like gjerne sittet på
+kloridionene, og i grafen midt i sekskantene.
+
+<Callout title="Et gitterpunkt trenger ikke være et atom">
+Et gitterpunkt er et sted krystallen ser helt lik ut fra, i både avstander og retninger. Det kan ligge på et atom, men det trenger ikke.
+</Callout>
+
+## Den primitive cellen
+
+<ExamText>
+
+Et område som dekker planet eller rommet uten hull og overlapp når det kopieres med alle gittervektorene, er en celle. Et punkt i et hjørne av en celle deles av alle cellene som møtes der, og volumet av den primitive cellen er $|\vec a_1 \cdot (\vec a_2 \times \vec a_3)|$. Wigner-Seitz-cellen rundt et gitterpunkt er alle punktene som ligger nærmere det enn noe annet gitterpunkt. Tegn linjer fra gitterpunktet til naboene og en midtnormal på hver; det minste området midtnormalene stenger inne, er cellen. Den er primitiv og har hele symmetrien til gitteret.
+
+</ExamText>
+
+Parallellogrammet som $\vec a_1$ og $\vec a_2$ spenner ut, er en celle: kopier av det, flyttet med alle
+gittervektorene, dekker planet uten hull og uten overlapp. Simuleringen tegner én celle, og kopiene som et
+rutenett.
 
 <Simulation
-  src={"/sims/gitter-basis.js"}
-  host={"dom"}
-  title={"Gitter + basis"}
-  caption={"Det heksagonale gitteret, basisen og krystallen de gir sammen. Krysshåret markerer et gitterpunkt, og forskyvningen er avstanden mellom de to basisatomene, regnet som en andel av honeycomb-forskyvningen $(\\vec a_1 + \\vec a_2)/3$."}
+  src="/sims/velg-celle.js"
+  host="dom"
+  height={320}
+  title="Velg en celle"
+  caption={"Et skjevt gitter i planet. Cellen utspent av $\\vec a_1$ og $\\vec a_2$ er oransje, og kopiene av den er et rutenett. Gitterpunktene i cellen og på kantene er tegnet større. Wigner-Seitz-cellene er fiolette. Linjene fra O går til naboene, og midtnormalene på dem er stiplet."}
+/>
+
+Cellen du starter med, har ett gitterpunkt. Hvert av de fire hjørnene deles av de fire cellene som møtes
+der, og $4 \cdot \tfrac14 = 1$. Dra spissen av $\vec a_2$ til et punkt lenger ut, slik at et gitterpunkt
+havner inni cellen. Nå har cellen to gitterpunkter, og den har dobbelt så stort areal. Den dekker fortsatt
+planet, men den er ikke den minste cellen gitteret har. Dra spissen til et punkt der cellen ikke har noe
+gitterpunkt inni seg eller på kantene. Formen er en annen, men cellen har ett gitterpunkt igjen.
+
+En celle med nøyaktig ett gitterpunkt er en <Term name="Primitiv celle">primitiv celle</Term>. Alle
+primitive celler i et gitter har samme areal, fordi hver av dem har ett gitterpunkt og kopiene dekker
+planet: arealet er arealet av planet delt på antall gitterpunkter. En primitiv celle trenger ikke engang
+være et parallellogram. Enhver form med ett gitterpunkt som dekker planet med kopier av seg selv, er en
+primitiv celle. I rommet er cellen utspent av $\vec a_1$, $\vec a_2$ og $\vec a_3$ et parallellepiped, og
+volumet er
+
+<Formula tex={"V_c = \\left|\\vec a_1 \\cdot (\\vec a_2 \\times \\vec a_3)\\right|"} caption={"Volumet av den primitive cellen. Alle valg av primitive gittervektorer gir samme volum."} />
+
+For en kube med kant $a$ gir formelen $a^3$.
+
+<Term name="Wigner-Seitz-celle">Wigner-Seitz-cellen</Term> er en primitiv celle som ikke avhenger av noe
+valg av vektorer. Cellen rundt et gitterpunkt er alle punktene som ligger nærmere dette gitterpunktet enn
+noe annet. Trykk på «Wigner-Seitz». Cellen rundt O er tegnet slik: linjer
+fra O til naboene, og en midtnormal på hver linje. Det minste området midtnormalene stenger inne, er
+cellen. Den har ett gitterpunkt, så den er primitiv. Den er bygd bare av avstander, så den har alle
+symmetriene til gitteret. I dette gitteret er den en sekskant.
+
+<Callout title="Ett gitterpunkt per primitiv celle">
+En primitiv celle har nøyaktig ett gitterpunkt. Derfor har alle primitive celler i et gitter samme volum, uansett form.
+</Callout>
+
+## Symmetri
+
+<ExamText>
+
+En symmetrioperasjon fører krystallen over i seg selv. Gitteret har fire slag: translasjon, rotasjon med $360^\circ/n$ om en $n$-tallig akse, speiling og inversjon $\vec r \to -\vec r$ gjennom et punkt. Hvert gitter har inversjon gjennom hvert gitterpunkt, fordi $-\vec R$ er en gittervektor når $\vec R$ er det, og i planet er inversjon en rotasjon på $180^\circ$. Like fliser rundt et hjørne må gå opp i $360^\circ$: femkantens $108^\circ$ gir $324^\circ$ med tre fliser, og fra sjukanten og oppover er vinkelen mellom $120^\circ$ og $180^\circ$, så to fliser dekker for lite og tre overlapper.
+
+</ExamText>
+
+Et snøfnugg har seks armer, og roterer du det $60^\circ$ om midten, ser det likt ut. Snøfnugg vokser
+fra iskrystaller, og isen har et heksagonalt gitter, som har den samme symmetrien.
+
+En <Term name="Symmetrioperasjon">symmetrioperasjon</Term> er en flytting som fører krystallen over i seg
+selv. Forskyvningene i «Flytt krystallen» er translasjoner. Gitteret har tre slag til:
+
+- Rotasjon med $360^\circ/n$ om en akse. Aksen er <Term name="Rotasjonssymmetri">$n$-tallig</Term>, og
+  snøfnugget har en sekstallig akse gjennom midten.
+- Speiling i en linje i planet, eller i et plan i rommet.
+- Inversjon gjennom et punkt, som flytter hvert punkt $\vec r$ til $-\vec r$. I planet er inversjon det
+  samme som en rotasjon på $180^\circ$. I rommet er inversjon en rotasjon på $180^\circ$ fulgt av en speiling
+  i planet normalt på aksen.
+
+Hvert gitter har inversjon gjennom hvert gitterpunkt, fordi $-\vec R$ er en gittervektor når $\vec R$ er
+det.
+
+Et molekyl kan ha en akse av hvilken som helst orden, og et femkantet molekyl har en femtallig akse. Et
+gitter kan ikke ha det. En femtallig akse lar seg ikke forene med translasjonene, og femkanter viser
+hvorfor: de kan ikke legges kant mot kant uten å etterlate hull.
+
+<Simulation
+  src="/sims/fliser.js"
+  host="dom"
   height={300}
+  title="Fliser rundt et punkt"
+  caption={"Like regulære mangekanter lagt kant mot kant rundt ett hjørne, så mange som får plass. Det røde området er hullet som blir igjen, og den stiplede flisen viser hvor den neste ville overlappet den første. Det svake mønsteret bak viser flisene som dekker hele planet."}
 />
 
-La $\vec d$ være forskyvningen mellom to like atomer i basisen. Fra atom 1 ligger
-atom 2 i $+\vec d$, og fra atom 2 ligger atom 1 i $-\vec d$. Omgivelseslistene
-er like bare når $+\vec d$ og $-\vec d$ skiller seg med en gittervektor, altså
-når $2\vec d$ er en gittervektor. Med $60^\circ$
-mellom $\vec a_1$ og $\vec a_2$ er honeycomb-forskyvningen
-$(\vec a_1 + \vec a_2)/3$, og på veien dit fra null er $2\vec d$ en gittervektor
-bare ved $\vec d = 0$. Atomene flytter seg jevnt, men strukturen er et
-Bravais-gitter bare der.
+Velg «Femkant». Hver vinkel i en femkant er $108^\circ$. Tre femkanter får plass rundt hjørnet, men de
+dekker bare $324^\circ$, og en fjerde ville overlappet den første. Velg «Sjukant» og «Åttekant»: de
+etterlater også hull. Fra sjukanten og oppover er hver vinkel mellom $120^\circ$ og $180^\circ$, så to fliser
+dekker for lite og tre overlapper. Trekanter, kvadrater og sekskanter går opp, med $6 \cdot 60^\circ$,
+$4 \cdot 90^\circ$ og $3 \cdot 120^\circ$, og dekker hele planet. Sammen med de totallige aksene, som hvert
+gitter har fordi inversjon i planet er en rotasjon på $180^\circ$, er det alle aksene et gitter kan ha.
 
-<Example label="Eksamensoppgave" title="Hvilken påstand om Bravais-gitre er feil?">
-<ExamRef id="2023-mai" task="1" />
+<Callout title="Fem mulige akser">
+Et gitter kan bare ha 1-, 2-, 3-, 4- og 6-tallige rotasjonsakser. Regulære femkanter, sjukanter og åttekanter kan ikke dekke et plan uten hull.
+</Callout>
 
-<Quiz
-  question={"Which of these statements is incorrect regarding Bravais lattices?"}
-  options={[
-    "The conventional unit cell of the face centered cubic Bravais lattice has angles $\\alpha$, $\\beta$ and $\\gamma$ all equal to 90°.",
-    "A cubic unit cell with one Cs atom at each corner and another Cs atom in the center is simple cubic.",
-    "A Bravais lattice consists of all points with position vector $\\mathbf{R}$ of the form $\\mathbf{R} = n_1\\mathbf{a}_1 + n_2\\mathbf{a}_2 + n_3\\mathbf{a}_3$, where $\\mathbf{a}_1$, $\\mathbf{a}_2$, $\\mathbf{a}_3$ are any three vectors not all in the same plane, and $n_1$, $n_2$, $n_3$ range through all integer values.",
-    "The only possibilities for cubic Bravais lattices are simple cubic, face centered cubic and body centered cubic.",
-    "A Bravais lattice is an infinite array of discrete points with an arrangement and orientation that appears exactly the same, from whichever of the points the lattice is viewed."
-  ]}
-  answer={1}
-  explanation={"Bruk Bravais-testen på cellen med Cs i hjørnene og Cs i sentrum. Hjørneatomet og senteratomet er samme atomslag og ser nøyaktig de samme omgivelsene, så senterpunktet er et gitterpunkt på linje med hjørnene. Da er gitteret romsentrert kubisk, ikke enkelt kubisk. De fire andre påstandene er definisjonen av et Bravais-gitter, formelen for gitterpunktene, de tre kubiske gitrene og vinklene i den kubiske cellen, alle riktige."}
+## Gittertypene
+
+<ExamText>
+
+To vektorer med vilkårlige lengder og vinkel gir et skjevt gitter, som bare har inversjon. Hver spesiell form på $\vec a_1$ og $\vec a_2$ gir flere symmetrier og dermed en ny gittertype, fem i alt i planet. I det sentrert rektangulære gitteret er den primitive cellen en rombe med speillinjene langs diagonalene, og den konvensjonelle cellen er rektangelet med kantene langs speillinjene, med fire hjørner og ett punkt i midten: to gitterpunkter. I rommet finnes det 14 Bravais-gitre, ordnet i sju krystallsystemer etter formen på cellen. Bokstaven sier hvor de ekstra gitterpunktene i den konvensjonelle cellen sitter: P ingen, I i midten, F midt på hver flate, C midt på to motstående flater.
+
+</ExamText>
+
+To vektorer med vilkårlige lengder og en vilkårlig vinkel mellom seg gir et gitter med lite symmetri: bare
+inversjon gjennom gitterpunktene og midt mellom dem. Spesielle lengder og vinkler gir flere symmetrier, og
+hvert slikt sett av symmetrier er en gittertype.
+
+<Simulation
+  src="/sims/gittertyper.js"
+  host="dom"
+  height={320}
+  title="Gittertypene i planet"
+  caption={"Et gitter i planet utspent av $\\vec a_1$ og $\\vec a_2$. Hvert gitterpunkt er tegnet som symbolet for den høyeste rotasjonsaksen gjennom det: en oval for totallig, et kvadrat for firetallig og en sekskant for sekstallig. Speillinjene gjennom O er fiolette og stiplede, og de grå stiplede linjene viser hvor spissen av $\\vec a_2$ fester seg."}
 />
-</Example>
 
-## Enhetsceller og pakning
+Dra spissen av $\vec a_2$ rundt. Så lenge den ikke ligger på en av de grå linjene, er gitteret skjevt: det
+har ingen speillinjer, og alle punktene er ovaler. Dra spissen til den loddrette linja over O, så vinkelen
+mellom vektorene blir $90^\circ$. Gitteret får to speillinjer og er rektangulært. Følg linja til
+sirkelen, der $|\vec a_2| = |\vec a_1|$. Punktene blir kvadrater, og gitteret er kvadratisk. Flytt spissen
+langs sirkelen til $60^\circ$. Gitteret er heksagonalt, med seks speillinjer og sekstallige akser.
 
-En <Term name="Enhetscelle">enhetscelle</Term> fyller rommet uten hull eller
-overlapp når den gjentas med alle $\vec R$. To valg er i bruk.
-
-<Compare>
-
-<CompareCol title="Primitiv celle">
-
-- Nøyaktig ett gitterpunkt.
-- Minst mulig volum, <FormulaRef id="primitiv-celle-volum" />, uansett hvilke vektorer du velger.
-- Ofte skjev, og viser sjelden symmetrien.
-
-</CompareCol>
-
-<CompareCol title="Konvensjonell celle">
-
-- Flere gitterpunkter (fcc: 4, bcc: 2).
-- Et helt antall primitive celler.
-- Valgt fordi den viser symmetrien, typisk en kube.
-
-</CompareCol>
-
-</Compare>
-
-Du regner med den konvensjonelle. Den viser symmetrien, og tabellene oppgir
-kantlengden til den. <Term name="Wigner-Seitz-celle">Wigner–Seitz-cellen</Term>,
-alle punkter nærmere ett gitterpunkt enn noe annet, er både primitiv og
-symmetrisk.
-
-<Term name="Gitterkonstant">Gitterkonstanten</Term> $a$ er kantlengden, og bare
-i enkel kubisk er den også naboavstanden.
-<Term name="Koordinasjonstall">Koordinasjonstallet</Term> teller naboene til et
-atom.
+Sett til slutt spissen på den loddrette linja til høyre for O, over eller under sirkelen. Gitteret har to
+speillinjer, som det rektangulære, men rektangelet langs speillinjene har et gitterpunkt i midten. Gitteret
+er sentrert rektangulært. En primitiv celle er en rombe med speillinjene langs diagonalene. Rektangelet har
+kantene langs speillinjene, som cellen i det rektangulære gitteret, og derfor tegner simuleringen det, med
+fire hjørner og ett punkt i midten: $4 \cdot \tfrac14 + 1 = 2$ gitterpunkter. En slik celle, større enn
+den primitive, men med kantene langs symmetrien til gitteret, er en
+<Term name="Konvensjonell celle">konvensjonell celle</Term>.
 
 <Callout title="Konvensjonell celle">
-
-Du regner i den konvensjonelle kuben. Den har 2 gitterpunkter i bcc og 4 i fcc,
-og kanten $a$ er naboavstanden bare i enkel kubisk.
-
+Den konvensjonelle cellen er større enn den primitive, men kantene følger symmetrien til gitteret.
 </Callout>
 
-Et atom på randen av cellen deles med nabocellene. I en celle med rette vinkler
-deles et hjørneatom av åtte celler, et kantatom av fire og et flateatom av to,
-så de teller $\tfrac18$, $\tfrac14$ og $\tfrac12$
-(<FormulaRef id="atomer-per-celle" />). Forskyver du cellen litt, slipper du
-brøkene.
+<Table
+  columns={["Gittertype", "$\\vec a_1$ og $\\vec a_2$", "Akse"]}
+  rows={[
+    ["kvadratisk", "like lange, $90^\\circ$", "4"],
+    ["heksagonalt", "like lange, $120^\\circ$", "6"],
+    ["rektangulært", "ulike lange, $90^\\circ$", "2"],
+    ["sentrert rektangulært", "like lange, vinkel ikke $60^\\circ$, $90^\\circ$ eller $120^\\circ$", "2"],
+    ["skjevt", "ingen av formene over", "2"],
+  ]}
+  caption={"De fem gittertypene i planet, med den høyeste rotasjonsaksen gjennom gitterpunktene. Kravene gjelder for et passende valg av primitive vektorer, og vinkelen $60^\\circ$ gir det samme heksagonale gitteret som $120^\\circ$."}
+/>
 
-<Example title="atomer per celle og pakningsgrad for fcc">
-
-Hvor mange atomer hører til den konvensjonelle fcc-cellen, og hvor stor del av
-den fyller de?
-
-<Solution>
-
-Tell først opp atomene. $8 \times \tfrac18$ hjørner $+\ 6 \times \tfrac12$ flatesentre
-gir $N = 4$.
-
-Halve flatediagonalen er $0{,}707a$ og kanten $a$, så kulene
-berører langs flatediagonalen. Den rommer fire radier, så $r = a\sqrt2/4$
-(<FormulaRef id="naboavstand-fcc" />).
-
-Da følger pakningsgraden (<FormulaRef id="pakningsgrad" />).
-
-$f = \dfrac{4 \cdot \tfrac43 \pi r^3}{a^3} = \dfrac{16\pi}{3}\left(\dfrac{\sqrt2}{4}\right)^3 = \dfrac{\pi\sqrt2}{6} \approx 0{,}74$
-
-<Answer>$N = 4$, $f = \pi\sqrt2/6 \approx 0{,}74$</Answer>
-
-</Solution>
-
-</Example>
-
-I bcc berører kulene langs romdiagonalen (<FormulaRef id="naboavstand-bcc" />),
-og resten av regningen går likt. Jo flere naboer hvert atom har, desto tettere
-ligger kulene: sc, bcc og fcc har 6, 8 og 12 naboer og pakningsgraden $0{,}52$,
-$0{,}68$ og $0{,}74$.
+I rommet finnes det på samme måte 14 Bravais-gitre. De er ordnet i sju
+<Term name="Krystallsystem">krystallsystemer</Term> etter formen på cellen, med kantene $a_1$, $a_2$ og
+$a_3$ og vinklene $\alpha$ mellom kantene 2 og 3, $\beta$ mellom 3 og 1 og $\gamma$ mellom 1 og 2. Innen
+hvert system sier en bokstav hvor de ekstra gitterpunktene i den konvensjonelle cellen sitter, kalt
+<Term name="Sentrering">sentreringen</Term>: P ingen, I ett i midten, F ett midt på hver flate og C ett
+midt på to motstående flater. Det trigonale gitteret skrives R.
 
 <Table
-  columns={["Struktur", "Atomer per celle", "Koordinasjonstall", "Naboavstand", "Pakningsgrad", "Eksempler"]}
+  columns={["System", "Cellen", "Gitre"]}
   rows={[
-    ["Enkel kubisk (sc)", "1", "6", "$a$", "$0{,}524$", "Po"],
-    ["Romsentrert (bcc)", "2", "8", "$0{,}866a$", "$0{,}680$", "Li, Na"],
-    ["Flatesentrert (fcc)", "4", "12", "$0{,}707a$", "$0{,}740$", "Al, Ca, Pb"],
+    ["triklin", "ingen like kanter eller vinkler", "P"],
+    ["monoklin", "${\\alpha = \\gamma = 90^\\circ}$, ${\\beta \\ne 90^\\circ}$", "P, C"],
+    ["ortorombisk", "alle vinkler $90^\\circ$", "P, C, I, F"],
+    ["tetragonal", "${a_1 = a_2 \\ne a_3}$, alle vinkler $90^\\circ$", "P, I"],
+    ["trigonal", "${a_1 = a_2 = a_3}$, like vinkler, ikke $90^\\circ$", "R"],
+    ["heksagonal", "${a_1 = a_2 \\ne a_3}$, ${\\gamma = 120^\\circ}$", "P"],
+    ["kubisk", "${a_1 = a_2 = a_3}$, alle vinkler $90^\\circ$", "P, I, F"],
   ]}
-  align={["left", "right", "right", "right", "right", "left"]}
-  caption="Nøkkeltall for de kubiske gitrene."
+  caption={"De sju krystallsystemene og de 14 Bravais-gitrene. I det heksagonale systemet er $\\alpha = \\beta = 90^\\circ$, og i det trigonale er vinklene mindre enn $120^\\circ$."}
 />
 
-<Example label="Eksamensoppgave" title="Gitterpunkter i BaTiO$_3$">
-<ExamRef id="2024-mai" task="10" />
+<Example label="Eksamensoppgave" title="Skiver i planet">
+<ExamRef id="2023-mai" task="3" />
 
-In its cubic unit cell, BaTiO$_3$ (barium titanate) has barium atoms
-positioned at the 8 cell corners, a titanium atom in the middle, and oxygen
-atoms centered at each of the 6 faces.
+<Figure src="/figures/eksamen-2023-05-oppgave-3.svg" alt="Store blå skiver i fire rader og fire kolonner, med en liten skive i hvert hull mellom fire store. Prikker på alle fire sider viser at mønsteret fortsetter." width={340} height={300} caption="Figuren fra oppgavesettet, tegnet på nytt." />
+
+The shown dense 2D packing consists of circular disks of two different diameters in close contact, with
+the ratio of their radii allowing the small disks to fit exactly into the voids between the larger disks.
+(Consider the pattern to extend laterally to +/- infinity, as indicated by the dots).
 
 <Quiz
-  question={"How many Bravais lattice points are there in the conventional unit cell?"}
-  options={["1", "3", "15", "4", "5"]}
-  answer={0}
-  explanation={"Gitterpunkter må ha identiske omgivelser, og Ba, Ti og O er forskjellige atomer. Legg gitterpunktene på bariumatomene: åtte hjørner à $\\tfrac18$ gir ett gitterpunkt per konvensjonell celle, et enkelt kubisk gitter. Basisen er de fem atomene i cellen, ett Ba, ett Ti og tre O (seks flater à $\\tfrac12$). Legger du gitterpunktene på titanatomene i stedet, får du det samme gitteret og det samme svaret."}
+  question={"What is the planar group of the 2D structure shown?"}
+  options={["Centred rectangular", "Oblique", "Rectangular", "Square", "Hexagonal"]}
+  answer={3}
+  explanation={"Forskyvningen fra en stor skive til naboskiven i samme rad eller kolonne fører hver skive over på en skive av samme størrelse, så den er en gittervektor. De to vektorene er like lange og står normalt på hverandre: gitteret er kvadratisk. Forskyvningen fra en stor til en liten skive fører store skiver over på små og er ikke en gittervektor, så den lille skiven hører til basisen, sammen med én stor."}
 />
 </Example>
 
-<Example label="Eksamensoppgave" title="Volumet av den primitive cellen i fcc">
+## De kubiske gitrene
+
+<ExamText>
+
+Det kubiske systemet har tre gitre: sc med gitterpunkter i hjørnene av kuben, bcc også i midten og fcc også midt på hver flate. Et hjørne deles av åtte kuber og en flate av to, så kuben har 1, 2 og 4 gitterpunkter. En primitiv celle har ett, så den har volumet $a^3$, $a^3/2$ og $a^3/4$. De nærmeste naboene er 6, 8 og 12, i avstand $a$, $a\sqrt3/2$ og $a/\sqrt2$. Pakningsgraden er 0,52, 0,68 og 0,74. I fcc står de primitive vektorene $60^\circ$ fra hverandre.
+
+</ExamText>
+
+Det kubiske systemet har tre gitre, ett med hver av sentreringene P, I og F: enkel kubisk (sc), romsentrert
+kubisk (bcc) og flatesentrert kubisk (fcc). Alle tre tegnes med en kube med kant $a$,
+<Term name="Gitterkonstant">gitterkonstanten</Term>, men bare i sc er kuben en primitiv celle.
+
+<Simulation
+  src="/sims/kubiske-gitter.js"
+  host="dom"
+  height={340}
+  title="De kubiske gitrene"
+  caption={"Den konvensjonelle kuben med kant $a$ for sc, bcc og fcc, med gitterpunktene som prikker. De fire visningene er kuben, de nærmeste naboene til punktet midt i en blokk på $2 \\times 2 \\times 2$ kuber, de primitive vektorene med cellen de spenner ut og harde kuler som berører hverandre."}
+/>
+
+Velg «bcc» og visningen «Kube», og dra i tegningen for å dreie kuben. Gitterpunktene sitter i de åtte
+hjørnene og midt i kuben. Et hjørne deles av de åtte kubene som møtes der, så de åtte hjørnene gir til
+sammen ett gitterpunkt, og kuben har to. Velg «fcc»: punktene midt på de seks flatene deles av to kuber
+hver. Den samme regelen gjelder for alle punkter i en celle med rette vinkler. Et punkt teller helt inni
+cellen, halvt på en flate, en firedel på en kant og en åttendedel i et hjørne:
+
+<Formula tex={"N = N_\\mathrm{i} + \\frac{N_\\mathrm{f}}{2} + \\frac{N_\\mathrm{k}}{4} + \\frac{N_\\mathrm{h}}{8}"} caption={"Antall punkter i en celle med rette vinkler, med $N_\\mathrm{i}$ punkter inni cellen, $N_\\mathrm{f}$ på flatene, $N_\\mathrm{k}$ på kantene og $N_\\mathrm{h}$ i hjørnene."} />
+
+Kuben har 1 gitterpunkt i sc, $1 + 8 \cdot \tfrac18 = 2$ i bcc og $8 \cdot \tfrac18 + 6 \cdot \tfrac12 = 4$
+i fcc.
+
+Velg «Naboer». Punktet midt i blokken er oransje, og linjene går til de nærmeste naboene. Antallet er
+<Term name="Koordinasjonstall">koordinasjonstallet</Term>: 6 i sc, langs kantene, 8 i bcc, i hjørnene av
+kuben rundt, og 12 i fcc, midt på flatene rundt. Avstanden står på en av linjene. I bcc er den halve
+romdiagonalen, $a\sqrt3/2$, og i fcc den halve flatediagonalen, $a/\sqrt2$.
+
+Velg «Primitiv celle». I både bcc og fcc er den primitive cellen et romboeder, utspent av vektorene
+
+<Formula tex={"\\vec a_1 = \\tfrac{a}{2}(\\hat x + \\hat y - \\hat z), \\allowbreak\\quad \\vec a_2 = \\tfrac{a}{2}(-\\hat x + \\hat y + \\hat z), \\allowbreak\\quad \\vec a_3 = \\tfrac{a}{2}(\\hat x - \\hat y + \\hat z)"} caption={"De primitive gittervektorene i bcc, fra midten av kuben til tre av hjørnene."} />
+
+<Formula tex={"\\vec a_1 = \\tfrac{a}{2}(\\hat x + \\hat y), \\allowbreak\\quad \\vec a_2 = \\tfrac{a}{2}(\\hat y + \\hat z), \\allowbreak\\quad \\vec a_3 = \\tfrac{a}{2}(\\hat z + \\hat x)"} caption={"De primitive gittervektorene i fcc, fra et hjørne av kuben til tre av flatesentrene."} />
+
+Volumet følger av å telle. Kuben har to gitterpunkter i bcc og fire i fcc, og en primitiv celle har ett.
+Den primitive cellen er derfor $a^3/2$ i bcc og $a^3/4$ i fcc. Trippelproduktet
+$|\vec a_1 \cdot (\vec a_2 \times \vec a_3)|$ gir det samme. I fcc står de tre vektorene $60^\circ$ fra
+hverandre.
+
+<Derivation title="Volumet og vinklene, regnet med vektorene">
+
+For fcc er $\vec a_2 \times \vec a_3 = \tfrac{a^2}{4}(\hat y + \hat z) \times (\hat z + \hat x) = \tfrac{a^2}{4}(\hat x + \hat y - \hat z)$,
+så
+
+$$
+V_c = \tfrac{a}{2}(\hat x + \hat y) \cdot \tfrac{a^2}{4}(\hat x + \hat y - \hat z) = \tfrac{a^3}{8} \cdot 2 = \tfrac{a^3}{4} .
+$$
+
+Vinkelen mellom to av vektorene følger av skalarproduktet. Hver vektor har lengden $a/\sqrt2$, og
+$\vec a_1 \cdot \vec a_2 = \tfrac{a^2}{4}$, så
+
+$$
+\cos\theta = \frac{a^2/4}{a^2/2} = \frac12 \quad\Rightarrow\quad \theta = 60^\circ .
+$$
+
+For bcc er $\vec a_2 \times \vec a_3 = \tfrac{a^2}{4}(-\hat x + \hat y + \hat z) \times (\hat x - \hat y + \hat z) = \tfrac{a^2}{4}(2\hat x + 2\hat y)$,
+og
+
+$$
+V_c = \tfrac{a}{2}(\hat x + \hat y - \hat z) \cdot \tfrac{a^2}{4}(2\hat x + 2\hat y) = \tfrac{a^3}{8} \cdot 4 = \tfrac{a^3}{2} .
+$$
+
+</Derivation>
+
+<Example label="Eksamensoppgave" title="Den primitive cellen i fcc">
 <ExamRef id="2025-mai" task="3" />
 
-A face centered (fcc) unit cell has side length $a = 4.20$ Å.
+A face centered (fcc) unit cell has side length $a$ = 4.20 Å.
 
 <Quiz
   question={"What is the volume of the primitive unit cell?"}
   options={["74.1 Å³", "Cannot be answered without information about the basis.", "296 Å³", "18.5 Å³", "4.63 Å³"]}
   answer={3}
-  explanation={"Den konvensjonelle fcc-cellen har fire gitterpunkter, og den primitive cellen har nøyaktig ett, så den primitive cellen er en firedel av den konvensjonelle: $V = a^3/4 = (4{,}20\\ \\text{Å})^3/4 = 18{,}5\\ \\text{Å}^3$. Basisen spiller ingen rolle; volumet av den primitive cellen bestemmes av gitteret alene."}
+  explanation={"fcc-kuben har fire gitterpunkter og en primitiv celle ett, så den primitive cellen er en firedel av kuben: $(4{,}20\\ \\text{Å})^3/4 = 74{,}1\\ \\text{Å}^3/4 = 18{,}5\\ \\text{Å}^3$. Cellen er bestemt av gitteret alene, så basisen spiller ingen rolle. 74,1 Å³ er hele kuben."}
 />
 </Example>
 
-## De 5 gitrene i planet
+Velg «Kuler». Her er atomene harde kuler som akkurat berører de nærmeste naboene. Andelen av kuben kulene
+fyller, er <Term name="Pakningsgrad">pakningsgraden</Term>:
 
-Et gitter i planet er gitt ved lengdene $|\vec a_1|$ og $|\vec a_2|$ og vinkelen
-$\varphi$ mellom dem. Like lengder, en rett vinkel eller $\varphi = 120^\circ$ gir
-mer symmetri, og de spesielle verdiene deler parameterrommet i fire systemer:
-skjevt, rektangulært, kvadratisk og heksagonalt.
+<Formula tex={"f = \\frac{N \\cdot \\tfrac43\\pi r^3}{a^3}"} caption={"Pakningsgraden for $N$ kuler med radius $r$ i en kube med kant $a$."} />
+
+Kulene berører langs linja til den nærmeste naboen. I sc er det kanten, så $2r = a$. I bcc er det
+romdiagonalen, med én radius fra hver av de to hjørnekulene og en hel diameter i midten: $4r = \sqrt3\,a$. I fcc er
+det flatediagonalen, $4r = \sqrt2\,a$. For bcc blir
+
+$$
+f = \frac{2 \cdot \tfrac43\pi\left(\tfrac{\sqrt3}{4}a\right)^3}{a^3} = \frac{\pi\sqrt3}{8} = 0{,}68 .
+$$
+
+På samme måte gir sc $\pi/6 = 0{,}52$ og fcc $\pi\sqrt2/6 = 0{,}74$. Polonium er det eneste grunnstoffet
+med sc-struktur ved vanlige forhold. Natrium og jern er bcc, og aluminium, kobber og bly er fcc.
+
+<Callout title="Kulene berører langs den korteste avstanden">
+Harde kuler berører langs linja til den nærmeste naboen: kanten i sc, romdiagonalen i bcc og flatediagonalen i fcc.
+</Callout>
+
+## Tettpakking
+
+<ExamText>
+
+Like kuler pakkes tettest i lag der hver kule berører seks andre, med hvert lag i gropene i laget under. Over et lag finnes to slag groper, B og C, og et nytt lag kan bare fylle det ene slaget, så det tredje laget avgjør strukturen: rett over det første eller over det andre slaget groper. Lagene er like tette og ligger like dypt i hverandre i begge stablingene, så pakningsgraden blir den samme, og hver kule berører tolv andre: seks i laget, tre over og tre under. I fcc står lagene normalt på en romdiagonal i kuben.
+
+</ExamText>
+
+Appelsiner i en fruktdisk ligger i lag, og hver appelsin hviler i en grop mellom tre appelsiner i laget
+under. Det er den tetteste måten å stable like kuler på. Kepler gjettet det i 1611, og det ble bevist i
+1998. I en krystall er appelsinene atomene, sett som harde kuler som alle er like store.
+
+Hvert lag er tettpakket: hver kule berører seks andre i sitt eget lag. Kobberlaget i «Flytt krystallen» er
+et slikt lag. Over et lag finnes to slag groper, og et nytt lag kan bare fylle det ene slaget, fordi
+nabogropene ligger for tett til at begge kan få en kule. Kall posisjonen til det første laget A og de to
+slagene groper B og C.
 
 <Simulation
-  src={"/sims/bravais2d.js"}
-  host={"dom"}
-  title={"2D-gitter"}
-  caption={"Et plant gitter gitt ved $|\\vec a_1|$, $|\\vec a_2|$ og $\\varphi$. Ringene er sentreringspunktene, og de stiplede vektorene er de primitive vektorene i det sentrerte gitteret."}
+  src="/sims/tettpakking.js"
+  host="dom"
   height={340}
+  title="Stable kuler"
+  caption={"Tettpakkede lag av like kuler, farget etter posisjonen: A oransje, B grønn og C fiolett. Prikkene på det øverste laget markerer gropene der neste lag kan ligge, i fargen til den posisjonen. Med fcc-kuben vist er de 14 kulene som danner kuben, tegnet mindre enn de er."}
 />
 
-Et ekstra punkt midt i hver celle gir et nytt gitter i bare ett av de fire
-systemene. Et sentrert kvadrat er et kvadratisk gitter med side $a/\sqrt2$,
-rotert $45^\circ$, et sentrert skjevt gitter er fortsatt skjevt, og en sentrert
-heksagonal celle gir et rektangulært gitter med sidene $a/2$ og $a\sqrt3/2$. Et
-sentrert rektangel har derimot ingen rektangulær primitiv celle. Den primitive
-cellen er en rombe med sidene fra et hjørne til to sentre, men gitteret har
-fortsatt speillinjene til rektangelet. Det sentrerte rektangulære gitteret er
-altså nytt, og 4 systemer gir 5 gitre.
+Det andre laget ligger allerede i B. Trykk på en oransje prikk for å legge det tredje laget rett over det
+første. Rekkefølgen blir A B A, og fortsetter du slik, får du ABAB, som er
+<Term name="Heksagonal tettpakking">heksagonal tettpakking</Term> (hcp). Ta av laget med «Fjern lag» og
+trykk på en fiolett prikk i stedet. Nå ligger det tredje laget over groper som verken det første eller det
+andre laget dekker, og ABCABC er fcc.
 
-<Table
-  columns={["Gittertype", "Betingelser"]}
-  rows={[
-    ["Skjevt (oblique)", "$|a_1| \\neq |a_2|,\\ \\varphi \\neq 90^\\circ$"],
-    ["Rektangulært", "$|a_1| \\neq |a_2|,\\ \\varphi = 90^\\circ$"],
-    ["Sentrert rektangulært", "som over, $+$ punkt i cellemidten"],
-    ["Kvadratisk", "$|a_1| = |a_2|,\\ \\varphi = 90^\\circ$"],
-    ["Heksagonalt", "$|a_1| = |a_2|,\\ \\varphi = 120^\\circ$"],
-  ]}
-  caption="De fem 2D-Bravais-gitrene, ordnet etter økende symmetri."
-/>
+Legg på et fjerde lag i A, så stabelen er A B C A, og trykk på «fcc-kuben». Simuleringen viser 14 av
+kulene, sett rett mot en flate av kuben de danner: et kvadrat med kuler i hjørnene, midt på sidene og i
+midten.
+Dra for å se at det er en fcc-kube. Lagene står normalt på en romdiagonal i kuben, og hvert lag er en skrå
+skive gjennom den.
 
-<Callout title="Sentrering i planet">
+Begge stablingene fyller 0,74 av rommet, det samme som du fikk for fcc fra kuben. Lagene er like tette, og
+hvert lag ligger like dypt i gropene i laget under. Det eneste som skiller hcp fra fcc, er hvilke groper
+det tredje laget fyller. Av samme grunn berører hver kule tolv andre i begge: seks i sitt eget lag, tre i
+laget over og tre i laget under.
 
-Sentrering gir et nytt gitter bare i det rektangulære systemet. Derfor gir 4
-systemer 5 gitre.
-
+<Callout title="To stablinger, samme pakningsgrad">
+ABAB gir hcp og ABCABC gir fcc. Begge fyller 0,74 av rommet, det tetteste like kuler kan pakkes.
 </Callout>
 
-## De 14 gitrene i rommet
+## Flere atomer i basisen
 
-Tre lengder og tre vinkler gir 7
-<Term name="Krystallsystem">krystallsystemer</Term>. Med
-<Term name="Sentrering">sentreringene</Term> P, C, I, F og R blir det 14 gitre.
-En sentrering teller bare når den verken senker symmetrien eller kan erstattes av
-en mindre celle i samme system. Sentrerer du to motstående flater i en kube, er
-den tredje aksen ikke lenger lik de to andre. Symmetrien faller til tetragonal,
-så C-sentrert kubisk er ikke blant de 14. Flatesentrert tetragonal er det samme
-gitteret som romsentrert tetragonal, beskrevet med en celle som har
-grunnflateside $a/\sqrt2$ og halve volumet.
+<ExamText>
 
-<Simulation
-  src={"/sims/bravais3d.js"}
-  host={"dom"}
-  title={"3D-gitter"}
-  caption={"Den konvensjonelle cellen i hvert krystallsystem, med kantene $a$, $b$, $c$ og vinklene $\\alpha$, $\\beta$, $\\gamma$ merket. I «Hvorfor ikke?» er den mindre cellen tegnet i fiolett."}
-  height={430}
-/>
+Hvert gitterpunkt får en kopi av basisen, med atomene i $\vec r_j = x_j\vec a_1 + y_j\vec a_2 + z_j\vec a_3$. Natrium er bcc med ett atom i basisen. CsCl har atomene på de samme plassene, men forskyvningen fra et hjørne til midten fører Cs over på Cl, så gitteret er sc med Cs i $(0,0,0)$ og Cl i $(\tfrac12,\tfrac12,\tfrac12)$. NaCl er fcc med Na i $(0,0,0)$ og Cl i $(\tfrac12,\tfrac12,\tfrac12)$, fire NaCl i kuben. Diamant er fcc med to C i $(0,0,0)$ og $(\tfrac14,\tfrac14,\tfrac14)$; hvert atom har fire naboer i et tetraeder, og pakningsgraden er 0,34. Tettheten er massen i kuben delt på $a^3$.
 
-<Table
-  columns={["Krystallsystem", "Betingelser", "Sentreringer", "Antall"]}
-  rows={[
-    ["Triklin", "ingen", "P", "1"],
-    ["Monoklin", "$\\alpha = \\gamma = 90^\\circ$", "P, C", "2"],
-    ["Ortorombisk", "alle vinkler $90^\\circ$", "P, C, I, F", "4"],
-    ["Tetragonal", "som ortorombisk, $a = b$", "P, I", "2"],
-    ["Trigonal", "$a = b = c$, like vinkler $< 120^\\circ$, $\\neq 90^\\circ$", "R", "1"],
-    ["Heksagonal", "$a = b$, $\\alpha = \\beta = 90^\\circ$, $\\gamma = 120^\\circ$", "P", "1"],
-    ["Kubisk", "som ortorombisk, $a = b = c$", "P, I, F", "3"],
-  ]}
-  align={["left", "left", "left", "right"]}
-  caption="De 7 krystallsystemene. Alt som ikke står oppført, er fritt."
-/>
+</ExamText>
 
-Et gitter hører til det systemet symmetrien tilsier, ikke det formen på den
-primitive cellen antyder. Fcc har en romboedrisk primitiv celle, men er kubisk.
+Når basisen har flere atomer, er ikke alle atomene gitterpunkter. Posisjonen til atom $j$ i basisen måles
+fra gitterpunktet, i brøker av gittervektorene:
 
-## Symmetri
-
-En <Term name="Symmetrioperasjon">symmetrioperasjon</Term> fører krystallen
-tilbake til noe som ikke lar seg skille fra utgangspunktet.
-<Term name="Speilsymmetri">Speiling</Term>,
-<Term name="Inversjonssymmetri">inversjon</Term> og
-<Term name="Rotasjonssymmetri">rotasjon</Term> lar minst ett punkt stå i ro.
-<Term name="Translasjonssymmetri">Translasjon</Term> krever et uendelig mønster
-og gjør stoffet krystallinsk.
+<Formula tex={"\\vec r_j = x_j\\vec a_1 + y_j\\vec a_2 + z_j\\vec a_3"} caption={"Posisjonen til atom $j$ i basisen, med $0 \\le x_j, y_j, z_j < 1$. I de kubiske strukturene måles posisjonene langs kantene i kuben, med $a$ som enhet, og skrives $(x_j, y_j, z_j)$."} />
 
 <Simulation
-  src={"/sims/symmetri.js"}
-  host={"dom"}
-  title={"Symmetri"}
-  caption={"Den valgte operasjonen virker på en vimpel som er asymmetrisk begge veier. I rotasjonsmodus ligger regulære $n$-kanter kant mot kant rundt ett hjørne."}
-  height={330}
+  src="/sims/strukturer.js"
+  host="dom"
+  height={340}
+  title="Fire krystallstrukturer"
+  caption={"Den konvensjonelle kuben for natrium, CsCl, NaCl og diamant. Med gitteret vist er gitterpunktene prikker, og en strek går fra hvert gitterpunkt til det andre atomet i basisen der det atomet ligger i kuben. Atomene er tegnet mindre enn de er, men i riktig størrelsesforhold til hverandre."}
 />
 
-<Table
-  columns={["Operasjon", "Symbol", "Virkning"]}
-  rows={[
-    ["Translasjon", "$\\vec R$", "Forskyvning med en gittervektor."],
-    ["Speiling", "$m$", "Invarians om et plan, i 2D en linje."],
-    ["Inversjon", "$\\bar 1$", "$\\vec r \\to -\\vec r$ om et senterpunkt."],
-    ["Rotasjon", "$n$", "Rotasjon $360^\\circ/n$ om en akse."],
-  ]}
-  caption="De fire symmetrioperasjonene fra Kittel §1.2."
+Velg «Na» og trykk på «Vis gitteret». Natrium har like atomer i hjørnene og midt i kuben, og hvert atom
+er et gitterpunkt. Gitteret er bcc, og basisen er ett natriumatom. Velg «CsCl». Atomene sitter på de samme
+plassene, men nå er det klor i midten og cesium i hjørnene. Forskyvningen fra et hjørne til midten fører
+cesium over på klor, så den er ikke en gittervektor, og bare forskyvningene langs kantene er igjen.
+Gitteret er sc, med Cs i $(0,0,0)$ og Cl i $(\tfrac12,\tfrac12,\tfrac12)$.
+
+Velg «NaCl». Natriumionene alene sitter i hjørnene og midt på flatene, som gitterpunktene i fcc, og hvert
+av dem har et kloridion i $(\tfrac12,\tfrac12,\tfrac12)$ fra seg. NaCl er fcc med Na i $(0,0,0)$ og Cl i
+$(\tfrac12,\tfrac12,\tfrac12)$.
+
+Nå kan du regne ut tettheten til saltkornet. Kuben har fire natriumioner, ett per gitterpunkt i fcc.
+Kloridionene sitter midt på de tolv kantene og ett midt i kuben, og $12 \cdot \tfrac14 + 1 = 4$. Kuben har
+altså fire NaCl, og tettheten er massen i kuben delt på volumet:
+
+$$
+\rho = \frac{4\,(m_\mathrm{Na} + m_\mathrm{Cl})}{a^3}
+$$
+
+Ett NaCl veier $58{,}44\ \text{u} = 9{,}70 \cdot 10^{-23}$ g, og $a = 5{,}64$ Å $= 5{,}64 \cdot 10^{-8}$ cm.
+Da er
+
+$$
+\rho = \frac{4 \cdot 9{,}70 \cdot 10^{-23}\ \text{g}}{(5{,}64 \cdot 10^{-8}\ \text{cm})^3} = 2{,}16\ \text{g/cm}^3 ,
+$$
+
+og målt tetthet er 2,17 g/cm³.
+
+Velg «Diamant». Gitteret er fcc, og basisen er to karbonatomer, i $(0,0,0)$ og $(\tfrac14,\tfrac14,\tfrac14)$,
+så kuben har $4 \cdot 2 = 8$ atomer. De to atomene i basisen er like, men de ser naboene sine i motsatte
+retninger, som de to atomene i grafen. Hvert atom har fire nærmeste naboer i hjørnene av et tetraeder
+rundt seg, i avstand en firedel av romdiagonalen. Harde kuler som berører langs den avstanden, har
+$2r = \sqrt3\,a/4$, og pakningsgraden blir
+
+$$
+f = \frac{8 \cdot \tfrac43\pi\left(\tfrac{\sqrt3}{8}a\right)^3}{a^3} = \frac{\pi\sqrt3}{16} = 0{,}34 ,
+$$
+
+halvparten av bcc. Silisium og germanium har den samme <Term name="Diamantstruktur">diamantstrukturen</Term>.
+
+<Example label="Eksamensoppgave" title="Kobberoksid">
+<ExamRef id="2024-mai" task="3" />
+
+Copper oxide Cu<sub>2</sub>O is cubic with the following relative atomic coordinates for the atoms in the
+conventional unit cell:
+
+Cu: (¼, ¼, ¼), (¼, ¾, ¾ ), (¾, ¼, ¾), (¾, ¾, ¼)<br />
+O: (0,0,0), ( ½ ½ ½)
+
+<Quiz
+  question={"With the atomic coordinates as given, which statement is true about the crystal structure?"}
+  options={["The structure is simple cubic.", "The structure is body centered cubic.", "The structure is face centered cubic.", "This structure cannot be cubic.", "This structure cannot have long range order."]}
+  answer={0}
+  explanation={"Prøv forskyvningene. $(\\tfrac12,\\tfrac12,\\tfrac12)$ fører O i $(0,0,0)$ over på O, men Cu i $(\\tfrac14,\\tfrac14,\\tfrac14)$ til $(\\tfrac34,\\tfrac34,\\tfrac34)$, der det ikke er noe Cu, så strukturen er ikke bcc. $(\\tfrac12,\\tfrac12,0)$ fører O i $(0,0,0)$ til $(\\tfrac12,\\tfrac12,0)$, der det ikke er noe O, så den er ikke fcc. Bare forskyvningene langs kantene er igjen: gitteret er sc, med alle seks atomene i basisen. Hvert slag for seg ville gitt et annet gitter; det er hele strukturen som avgjør."}
 />
+</Example>
 
-Translasjonssymmetrien begrenser hvilke rotasjoner som er mulige.
-
-<Statement kind="theorem" name="Krystallografisk begrensning">
-
-La $\vec a$ være den <em>korteste</em> gittervektoren langs en gitterrekke, med
-punkter i $A = -\vec a$, $O = \vec 0$ og $B = +\vec a$. En $n$-tellig akse
-gjennom $O$ betyr at rotasjon med $\theta = 2\pi/n$ avbilder gitteret på seg
-selv, og da gjør rotasjon med $-\theta$ det også. Roter $A$ med $+\theta$ til $C$
-og $B$ med $-\theta$ til $D$. Med $\vec a$ langs $x$-aksen er
-$C = (-a\cos\theta, -a\sin\theta)$ og $D = (a\cos\theta, -a\sin\theta)$, to
-gitterpunkter i samme avstand fra rekken. Da er
-$\vec D - \vec C = 2a\cos\theta\,\hat a$ en gittervektor parallell med $\vec a$.
-Enhver slik er $m\vec a$ med $m$ heltall, siden $\vec a$ er den korteste. Altså er $2\cos\theta = m$, og
-$|2\cos\theta| \le 2$ gir $m \in \{-2, -1, 0, 1, 2\}$.
-
-</Statement>
-
-<Formula tex={"2\\cos\\theta = m, \\qquad m \\in \\mathbb{Z}"} caption={"Den <b>krystallografiske begrensningen</b>, med $\\theta = 2\\pi/n$."} />
-
-Fem heltall gir fem vinkler, altså $n = 1, 2, 3, 4$ og $6$
-(<Term name="Krystallografisk begrensning">krystallografisk begrensning</Term>,
-<FormulaRef id="rotasjonsbegrensning" />). En femtellig akse ville krevd
-$2\cos 72^\circ = 0{,}618$, en gittervektor kortere enn den korteste. Et molekyl
-kan godt ha en slik akse; det er kravet om periodisk gjentakelse som utelukker
-den.
-
-<Callout title="Tillatte rotasjonsakser">
-
-Et gitter tillater bare $n = 1, 2, 3, 4$ og $6$, fordi $2\cos(2\pi/n)$ må være
-et heltall. En femtellig akse er utelukket i en krystall, men ikke i et molekyl.
-
+<Callout title="Gitteret kommer fra hele strukturen">
+Et gitterpunkt kan bære flere atomer. Gitteret finner du ved å se hvilke forskyvninger som fører hvert atom over på et atom av samme slag.
 </Callout>
 
-## Sjekk deg selv
+## Plan og retninger
 
-<Quiz
-  question={"Grafén har to like atomer i basisen, forskjøvet $\\vec d = (\\vec a_1 + \\vec a_2)/3$. Flytt det ene atomet til $\\vec d = (\\vec a_1 + \\vec a_2)/2$, midt i den primitive cellen. Hva blir strukturen?"}
-  options={[
-    "et heksagonalt gitter med en basis på to atomer",
-    "et rektangulært Bravais-gitter med ett atom i basisen",
-    "et heksagonalt Bravais-gitter med halvparten så stor celle",
-    "et sentrert rektangulært gitter med en basis på to atomer"
-  ]}
-  answer={1}
-  explanation={"Nå er $2\\vec d = \\vec a_1 + \\vec a_2$ en gittervektor, så begge atomene er gitterpunkter. Punktmengden er det heksagonale gitteret med et punkt midt i hver celle, og det er et rektangulært gitter med sidene $a/2$ og $a\\sqrt3/2$. To atomer i basisen krever at $2\\vec d$ ikke er en gittervektor, som i grafén. Og et sentrert kvadrat blir et mindre kvadrat, men en sentrert heksagonal celle blir ikke en mindre heksagonal celle."}
+<ExamText>
+
+$\{hkl\}$ samler familiene som symmetrien gjør likeverdige, i et kubisk gitter alle ombyttinger av $h$, $k$ og $l$ med begge fortegn. $[uvw]$ er retningen $u\vec a_1 + v\vec a_2 + w\vec a_3$ med minste heltall. Planavstanden følger av at planet gjennom $a/h$, $a/k$ og $a/l$ på aksene, $hx + ky + lz = a$, ligger $a/\sqrt{h^2+k^2+l^2}$ fra origo, og at hvert gitterpunkt i sc ligger på et av planene $hx + ky + lz = ma$. Uforenklede indekser som $(200)$ betyr plan parallelle med $(100)$ i halve avstanden; i bcc er det planene $(200)$ som har alle gitterpunktene. I fcc er $\{111\}$ de tettpakkede lagene.
+
+</ExamText>
+
+Flatene på saltkornet er plan i krystallen, og hver av dem går gjennom gitterpunkter. For å regne på et
+slikt plan trenger du et navn på det. <Term name="Miller-indekser">Miller-indeksene</Term> gir hvert plan tre
+heltall:
+
+<Steps>
+<Step title="Skjæringspunktene">
+Finn hvor planet skjærer aksene, i enheter av $a_1$, $a_2$ og $a_3$.
+</Step>
+<Step title="De inverse">
+Ta de inverse tallene. Et plan parallelt med en akse skjærer den i uendelig, og den inverse er 0.
+</Step>
+<Step title="Minste heltall">
+Gjør dem til de minste heltallene med samme forhold, og skriv $(hkl)$. En negativ indeks får strek over, som i $(\bar 1 00)$.
+</Step>
+</Steps>
+
+Et plan som skjærer aksene i 3, 2 og 2, gir de inverse $\tfrac13$, $\tfrac12$ og $\tfrac12$. Ganget med 6
+blir det $(233)$. Et plan som skjærer den første aksen i 1 og er parallelt med de to andre, gir 1, 0 og 0:
+det er $(100)$. Et plan som skjærer den første aksen i $\tfrac12$, gir 2, 0 og 0. Forenklet er det også
+$(100)$, men uforenklet skrives det $(200)$: planet er parallelt med $(100)$ og skjærer den første aksen i
+$a/2$, så planene $(200)$ ligger dobbelt så tett som $(100)$.
+
+<Simulation
+  src="/sims/miller-plan.js"
+  host="dom"
+  height={360}
+  title="Plan i kuben"
+  caption={"Kuben med kant $a$ og aksene $x$, $y$ og $z$ langs kantene. Planene i familien $(hkl)$ er oransje der de skjærer kuben, og det første planet etter det som går gjennom O, er tegnet sterkest. Pila står normalt på planene, og lengden er planavstanden $d$. Gitterpunktene på planene er fulle, og de mellom planene er svake."}
 />
 
+Skriv 2 3 3 i feltet. Det sterke planet skjærer aksene i $a/2$, $a/3$ og $a/3$, i samme forhold som 3, 2 og
+2, så det tilhører samme familie som planet over. Alle plan i en familie er parallelle og har samme
+indekser. Skriv 1 0 0, og planene er flatene i kuben.
+
+Plan som symmetrien gjør likeverdige, samles i krøllparenteser. Kuben har seks flater, $(100)$,
+$(010)$, $(001)$, $(\bar100)$, $(0\bar10)$ og $(00\bar1)$, og alle er $\{100\}$; i et kubisk gitter gir
+alle ombyttinger av $h$, $k$ og $l$, med begge fortegn, plan i samme $\{hkl\}$. En
+<Term name="Krystallretning">retning</Term> skrives $[uvw]$ og betyr vektoren
+$u\vec a_1 + v\vec a_2 + w\vec a_3$, med minste heltall. $\vec a_1$ peker langs $[100]$, og $-\vec a_2$
+langs $[0\bar10]$.
+
+I et kubisk gitter er planet som skjærer aksene i $a/h$, $a/k$ og $a/l$, gitt ved
+
+$$
+hx + ky + lz = a ,
+$$
+
+som du kan sjekke ved å sette inn skjæringspunktene. Koeffisientene $h$, $k$ og $l$ er komponentene til en
+normalvektor til planet. Retningen $[hkl]$ står derfor normalt på planene $(hkl)$. Det gjelder bare når
+aksene står normalt på hverandre og er like lange, som i kuben. Avstanden fra O til planet er $a$ delt på
+lengden av normalvektoren, og hvert gitterpunkt i sc har koordinater som er hele multipler av $a$, så alle
+punktene ligger på planene $hx + ky + lz = ma$ med heltallig $m$. Avstanden mellom naboplan er
+
+<Formula tex={"d_{hkl} = \\frac{a}{\\sqrt{h^2 + k^2 + l^2}}"} caption={"Planavstanden i familien $(hkl)$ i et kubisk gitter med kant $a$."} />
+
+For $(100)$ gir formelen $a$, kanten i kuben, og for $(111)$ gir den $a/\sqrt3$, en tredel av
+romdiagonalen.
+
+Velg «bcc» med indeksene 1 0 0. Punktet midt i kuben ligger midt mellom to av planene $(100)$. Skriv
+2 0 0: planene $(200)$ ligger dobbelt så tett, og ett av dem går gjennom punktet midt i kuben. I bcc er det
+planene $(200)$, med avstand $a/2$, som har alle gitterpunktene på seg. Skriv 1 1 0: planet går diagonalt
+gjennom kuben, med et gitterpunkt i hvert av de fire hjørnene og ett i midten. Velg så «fcc» og skriv
+1 1 1. Hvert plan er et tettpakket lag
+fra «Stable kuler», og avstanden $a/\sqrt3$ er avstanden mellom lagene.
+
+<Example label="Eksamensoppgave" title="Atomer i et (110)-plan">
+<ExamRef id="2024-mai" task="30" />
+
+A material with a bcc unit cell and one atom per Bravais point has a lattice constant of 3.4 Å.
+
 <Quiz
-  question={"Hvor mange gitterpunkter har den konvensjonelle cellen i basesentrert (C) ortorombisk, med ekstra punkter midt på topp- og bunnflaten?"}
-  options={["1", "2", "3", "4"]}
-  answer={1}
-  explanation={"De åtte hjørnene teller $\\tfrac18$ hver og gir 1. De to flatesentrene deles hvert med cellen på andre siden av flaten og teller $\\tfrac12$, til sammen 1. Summen er 2. Svaret 3 teller flatesentrene som hele punkter, og 4 er fcc, der alle seks flatene er sentrert."}
+  question={"What is the area number density of atoms in the (110) plane?"}
+  options={["12 . 10¹² mm⁻²", "38 . 10¹² mm⁻²", "24 . 10¹² mm⁻²", "17 . 10¹² mm⁻²", "27 . 10¹² mm⁻²"]}
+  answer={0}
+  explanation={"Planet $(110)$ skjærer aksene i $a$, $a$ og uendelig, så det går diagonalt gjennom kuben som et rektangel med sidene $a$ og flatediagonalen $\\sqrt2\\,a$. Det har et gitterpunkt i hvert hjørne, delt av fire rektangler, og punktet midt i kuben: $4 \\cdot \\tfrac14 + 1 = 2$. Tettheten er $2/(\\sqrt2\\,a^2) = 2/(\\sqrt2 \\cdot (3{,}4\\ \\text{Å})^2) = 0{,}122\\ \\text{Å}^{-2} = 12 \\cdot 10^{12}\\ \\text{mm}^{-2}$. Regner du med arealet $a^2$, som om planet var en flate av kuben, får du $17 \\cdot 10^{12}$."}
 />
+</Example>
 
-<SelfCheck question={"Et rektangulært gitter med $|\\vec a_2| = \\sqrt3\\,|\\vec a_1|$ får et ekstra punkt midt i hver celle. Hvilken av de fem 2D-gittertypene er resultatet?"}>
-
-Heksagonalt. Sentrumspunktet ligger
-$\sqrt{(|\vec a_1|/2)^2 + (\sqrt3\,|\vec a_1|/2)^2} = |\vec a_1|$ fra hjørnet,
-like langt som naboen langs $\vec a_1$, og vektoren dit står $60^\circ$ fra
-$\vec a_1$. To like lange primitive vektorer med $60^\circ$ (eller $120^\circ$)
-mellom seg gir det heksagonale gitteret.
-
-</SelfCheck>
+<Callout title="Normalen kommer fra planligningen">
+I et kubisk gitter står $[hkl]$ normalt på planene $(hkl)$, fordi $h$, $k$ og $l$ er koeffisientene i planligningen $hx + ky + lz = a$.
+</Callout>
 
 <KeyTakeaways>
 
-- Krystallstruktur $=$ gitter $+$ basis. Gitterpunktet er et matematisk punkt, og det kan like gjerne ligge i et tomrom som på et atom.
-- Bravais-testen sammenligner retningene til naboene, og du får ikke snu deg underveis.
-- Den konvensjonelle cellen er den du regner med, og den er sjelden primitiv: fcc 4 gitterpunkter, bcc 2.
-- 5 gittertyper i planet, 14 i rommet fordelt på 7 krystallsystemer.
-- sc / bcc / fcc: $1/2/4$ atomer per celle, koordinasjonstall $6/8/12$, pakningsgrad $0{,}52 / 0{,}68 / 0{,}74$.
-- $2\cos\theta$ må være et heltall, og bare fem heltall har $|m| \le 2$.
+- En krystallstruktur er et gitter pluss en basis. Gitterpunktene er stedene krystallen ser helt lik ut fra, i både avstander og retninger, og de trenger ikke ligge på atomer.
+- En primitiv celle har ett gitterpunkt, så alle primitive celler i et gitter har samme volum. Wigner-Seitz-cellen er den primitive cellen med hele symmetrien til gitteret.
+- Et gitter kan bare ha 1-, 2-, 3-, 4- og 6-tallige rotasjonsakser. Det gir fem gittertyper i planet og 14 Bravais-gitre i rommet.
+- sc, bcc og fcc har 1, 2 og 4 gitterpunkter i kuben, 6, 8 og 12 nærmeste naboer og pakningsgrad 0,52, 0,68 og 0,74.
+- Tettpakkede lag stablet ABAB gir hcp og stablet ABCABC gir fcc, begge med pakningsgrad 0,74.
+- CsCl er sc, og NaCl og diamant er fcc, alle med to atomer i basisen. Gitteret finner du med forskyvningene som fører hvert atom over på et atom av samme slag.
+- Miller-indeksene $(hkl)$ er de inverse skjæringspunktene, gjort til heltall. I et kubisk gitter står $[hkl]$ normalt på $(hkl)$, og $d_{hkl} = a/\sqrt{h^2+k^2+l^2}$.
 
 </KeyTakeaways>

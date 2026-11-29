@@ -20,8 +20,8 @@ maintainer), **rewritten** (approved and committed).
 
 | Module | Status | Notes |
 |---|---|---|
-| 01 Krystallgitter, basis og symmetri | to rewrite | Approved restructure, on hold until the writing review is finished: 01 and 02 merge into «Krystallstruktur» (Kittel ch. 1). |
-| 02 Tettpakking, krystallstrukturer og Miller-indekser | to rewrite | Merges into 01 (on hold, see 01). |
+| 01 Krystallgitter, basis og symmetri | rewritten | Now «Krystallstruktur» (Kittel ch. 1), with 02 merged in as the approved restructure; same URL. |
+| 02 Tettpakking, krystallstrukturer og Miller-indekser | rewritten | Merged into 01; its page is gone. |
 | 03 Diffraksjon og det resiproke gitteret | to rewrite |  |
 | 04 Ewald-kulen, strukturfaktoren og Brillouin-soner | to rewrite |  |
 | 05 Krystallbinding | to rewrite | Tag «Uke 36–37» (on hold with the restructure). |

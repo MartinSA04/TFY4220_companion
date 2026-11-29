@@ -36,47 +36,43 @@ formulas:
   - id: gittervektor
     section: Gitter og basis
     tex: "\\vec{R} = n_1\\vec{a}_1 + n_2\\vec{a}_2 + n_3\\vec{a}_3"
-    label: "Gittervektor. $n_i$ er <b>heltall</b> og $\\vec{a}_i$ de primitive gittervektorene. Mengden av alle $\\vec{R}$ <em>er</em> Bravais-gitteret."
-  - id: basis-posisjon
-    section: Gitter og basis
-    tex: "\\vec{r}_j = x_j\\vec{a}_1 + y_j\\vec{a}_2 + z_j\\vec{a}_3"
-    label: "Posisjonen til atom $j$ i basisen, oppgitt i <b>relative</b> koordinater $0 \\le x_j, y_j, z_j < 1$."
+    label: "Gittervektoren. $n_i$ er heltall, og $\\vec{a}_i$ er de primitive gittervektorene. Mengden av alle $\\vec{R}$ er Bravais-gitteret."
   - id: primitiv-celle-volum
-    section: Enhetsceller og pakning
+    section: Den primitive cellen
     tex: "V_c = \\left|\\vec{a}_1 \\cdot (\\vec{a}_2 \\times \\vec{a}_3)\\right|"
-    label: "Volumet av den primitive enhetscellen. Alle valg av primitiv celle gir <b>samme</b> volum."
+    label: "Volumet av den primitive cellen. Hver primitiv celle har ett gitterpunkt, så alle valg gir samme volum."
   - id: atomer-per-celle
-    section: Enhetsceller og pakning
+    section: De kubiske gitrene
     tex: "N = N_\\mathrm{i} + \\dfrac{N_\\mathrm{f}}{2} + \\dfrac{N_\\mathrm{k}}{4} + \\dfrac{N_\\mathrm{h}}{8}"
-    label: "Antall atomer per enhetscelle ved deling med naboceller, i en celle med <b>rette vinkler</b>: indre (i) telles helt, flate (f) halvt, kant (k) kvart og hjørne (h) åttendedels. Ellers teller et hjørne med sin andel av romvinkelen rundt punktet og en kant med sin andel av en hel omdreining."
-  - id: pakningsgrad
-    section: Enhetsceller og pakning
-    tex: "f = \\dfrac{N \\cdot \\tfrac{4}{3}\\pi r^3}{V_\\text{celle}}"
-    label: "Pakningsgrad (<em>packing fraction</em>): andelen av cellevolumet fylt av harde kuler med radius $r$, der $N$ er antall atomer i cellen. I lukket form $\\pi/6$ (sc), $\\pi\\sqrt3/8$ (bcc) og $\\pi\\sqrt2/6$ (fcc)."
-  - id: naboavstand-fcc
-    section: Enhetsceller og pakning
-    tex: "d_\\text{fcc} = \\dfrac{a}{\\sqrt{2}}, \\qquad r = \\dfrac{a\\sqrt{2}}{4}"
-    label: "Nærmeste naboavstand og hardkuleradius i et flatesentrert kubisk gitter med gitterkonstant $a$. Kulene berører langs <b>flatediagonalen</b>."
+    label: "Antall punkter i en celle med rette vinkler. Et punkt inni cellen (i) teller helt, på en flate (f) halvt, på en kant (k) en firedel og i et hjørne (h) en åttendedel."
   - id: naboavstand-bcc
-    section: Enhetsceller og pakning
+    section: De kubiske gitrene
     tex: "d_\\text{bcc} = \\dfrac{a\\sqrt{3}}{2}, \\qquad r = \\dfrac{a\\sqrt{3}}{4}"
-    label: "Nærmeste naboavstand og hardkuleradius i et romsentrert kubisk gitter. Kulene berører langs <b>romdiagonalen</b>."
+    label: "Avstanden til de nærmeste naboene og radien til harde kuler i bcc med gitterkonstant $a$. Kulene berører langs romdiagonalen."
+  - id: naboavstand-fcc
+    section: De kubiske gitrene
+    tex: "d_\\text{fcc} = \\dfrac{a}{\\sqrt{2}}, \\qquad r = \\dfrac{a\\sqrt{2}}{4}"
+    label: "Avstanden til de nærmeste naboene og radien til harde kuler i fcc med gitterkonstant $a$. Kulene berører langs flatediagonalen."
   - id: primitiv-bcc
-    section: Primitive celler i bcc og fcc
-    tex: "\\vec{a}_1 = \\tfrac{a}{2}(\\hat{x}{+}\\hat{y}{-}\\hat{z}), \\quad \\vec{a}_2 = \\tfrac{a}{2}({-}\\hat{x}{+}\\hat{y}{+}\\hat{z}), \\quad \\vec{a}_3 = \\tfrac{a}{2}(\\hat{x}{-}\\hat{y}{+}\\hat{z})"
-    label: "Primitive gittervektorer for bcc, fra et hjørne til tre av romsentrene. Cellen er et romboeder med volum $a^3/2$, halvparten av kuben."
+    section: De kubiske gitrene
+    tex: "\\vec{a}_1 = \\tfrac{a}{2}(\\hat{x}{+}\\hat{y}{-}\\hat{z}), \\allowbreak\\quad \\vec{a}_2 = \\tfrac{a}{2}({-}\\hat{x}{+}\\hat{y}{+}\\hat{z}), \\allowbreak\\quad \\vec{a}_3 = \\tfrac{a}{2}(\\hat{x}{-}\\hat{y}{+}\\hat{z})"
+    label: "De primitive gittervektorene i bcc, fra midten av kuben til tre av hjørnene. Cellen er et romboeder med volum $a^3/2$."
   - id: primitiv-fcc
-    section: Primitive celler i bcc og fcc
-    tex: "\\vec{a}_1 = \\tfrac{a}{2}(\\hat{x}{+}\\hat{y}), \\quad \\vec{a}_2 = \\tfrac{a}{2}(\\hat{y}{+}\\hat{z}), \\quad \\vec{a}_3 = \\tfrac{a}{2}(\\hat{z}{+}\\hat{x})"
-    label: "Primitive gittervektorer for fcc, fra et hjørne til tre av de nærmeste flatesentrene. Cellen er et romboeder med volum $a^3/4$."
-  - id: rotasjonsbegrensning
-    section: Symmetri
-    tex: "2\\cos\\theta = m, \\qquad m \\in \\mathbb{Z}"
-    label: "Krystallografisk begrensning. En $n$-tellig akse er bare forenlig med translasjonssymmetri når $2\\cos(2\\pi/n)$ er et heltall. Siden $|2\\cos\\theta| \\le 2$ er $m \\in \\{-2, -1, 0, 1, 2\\}$, altså $n = 1, 2, 3, 4, 6$."
+    section: De kubiske gitrene
+    tex: "\\vec{a}_1 = \\tfrac{a}{2}(\\hat{x}{+}\\hat{y}), \\allowbreak\\quad \\vec{a}_2 = \\tfrac{a}{2}(\\hat{y}{+}\\hat{z}), \\allowbreak\\quad \\vec{a}_3 = \\tfrac{a}{2}(\\hat{z}{+}\\hat{x})"
+    label: "De primitive gittervektorene i fcc, fra et hjørne av kuben til tre av flatesentrene. Cellen er et romboeder med volum $a^3/4$, og vektorene står $60^\\circ$ fra hverandre."
+  - id: pakningsgrad
+    section: De kubiske gitrene
+    tex: "f = \\dfrac{N \\cdot \\tfrac{4}{3}\\pi r^3}{a^3}"
+    label: "Pakningsgraden for $N$ harde kuler med radius $r$ i en kube med kant $a$. Kulene berører langs linja til den nærmeste naboen: sc gir $\\pi/6 = 0{,}52$, bcc $\\pi\\sqrt3/8 = 0{,}68$ og fcc $\\pi\\sqrt2/6 = 0{,}74$."
+  - id: basis-posisjon
+    section: Flere atomer i basisen
+    tex: "\\vec{r}_j = x_j\\vec{a}_1 + y_j\\vec{a}_2 + z_j\\vec{a}_3"
+    label: "Posisjonen til atom $j$ i basisen, med $0 \\le x_j, y_j, z_j < 1$. I de kubiske strukturene måles den langs kantene i kuben, med $a$ som enhet."
   - id: planavstand-kubisk
-    section: Retninger og planavstand
+    section: Plan og retninger
     tex: "d_{hkl} = \\dfrac{a}{\\sqrt{h^2 + k^2 + l^2}}"
-    label: "Avstanden mellom naboplan i familien $(hkl)$, med indeksene regnet i kuben med kant $a$. I bcc og fcc kan de virkelige gitterplanene ligge tettere; de navngis av indekser som ikke er redusert, som $(200)$ med $d_{200} = a/2$. I kubiske gitter står retningen $[hkl]$ normalt på planet $(hkl)$."
+    label: "Avstanden mellom naboplan i familien $(hkl)$ i et kubisk gitter med kant $a$. Det nærmeste planet som ikke går gjennom origo, er $hx + ky + lz = a$, så $[hkl]$ står normalt på $(hkl)$. Uforenklede indekser som $(200)$ gir plan parallelle med $(100)$ i halve avstanden; i bcc er det planene $(200)$ som har alle gitterpunktene."
   - id: bragg
     section: Braggs lov
     tex: "2d\\sin\\theta = n\\lambda"
@@ -333,85 +329,85 @@ formulas:
 glossary:
   - term: Bravais-gitter
     section: Gitter og basis
-    definition: "Et uendelig sett av punkter generert av $\\vec{R} = n_1\\vec{a}_1 + n_2\\vec{a}_2 + n_3\\vec{a}_3$ med heltallige $n_i$. Gitteret ser <b>nøyaktig likt ut</b> sett fra ethvert gitterpunkt, i både avstand og retning. Et gitter er ren geometri, og det inneholder ingen atomer."
+    definition: "Mengden av alle punktene $\\vec{R} = n_1\\vec{a}_1 + n_2\\vec{a}_2 + n_3\\vec{a}_3$ med heltallige $n_i$. Gitteret ser helt likt ut fra hvert av punktene, i både avstander og retninger. Et gitter er bare punkter; atomene kommer fra basisen."
   - term: Gitterpunkt
     section: Gitter og basis
-    definition: "Et av de matematiske punktene i et Bravais-gitter. Det er ikke det samme som et atom: atomene kommer fra basisen som plasseres på hvert gitterpunkt, og gitterpunktet kan like gjerne ligge i et tomrom."
+    definition: "Et av punktene i et Bravais-gitter, et sted krystallen ser helt lik ut fra. Det trenger ikke ligge på et atom: flyttes alle gitterpunktene like langt, er gitteret det samme."
+  - term: Translasjonssymmetri
+    section: Gitter og basis
+    definition: "Krystallen ser lik ut etter en forskyvning med en gittervektor $\\vec{R}$, som fører hvert atom over på et atom av samme slag. Endepunktene til forskyvningene er gitterpunktene."
   - term: Primitive gittervektorer
     section: Gitter og basis
-    definition: "Et sett vektorer $\\vec{a}_1, \\vec{a}_2, \\vec{a}_3$ som genererer <em>alle</em> gitterpunkter med heltallige koeffisienter, og ikke flere. Valget er ikke entydig, og samme gitter har uendelig mange gyldige sett."
+    definition: "Tre vektorer $\\vec{a}_1, \\vec{a}_2, \\vec{a}_3$ som gir hver gittervektor med heltallige koeffisienter. Valget er ikke entydig, men alle valg gir samme cellevolum."
   - term: Basis
     section: Gitter og basis
-    definition: "Gruppen av atomer som festes til hvert eneste gitterpunkt, oppgitt ved posisjonene $\\vec{r}_j$ relativt til punktet. Basisen er identisk på alle gitterpunkter, i sammensetning, orientering og avstander."
+    definition: "Atomene som hører til ett gitterpunkt, med posisjonene $\\vec{r}_j$ målt fra punktet. Hvert gitterpunkt får en kopi av den samme basisen."
   - term: Krystallstruktur
     section: Gitter og basis
-    definition: "Gitter $+$ basis. Strukturen er det fysiske arrangementet av atomer; gitteret alene er bare translasjonsmønsteret det gjentas etter."
+    definition: "Gitter pluss basis. Hvert gitterpunkt får en kopi av basisen, og kopiene utgjør krystallen."
   - term: Enhetscelle
-    section: Enhetsceller og pakning
-    definition: "Et volum som fyller hele rommet uten hull eller overlapp når det gjentas med alle gittervektorene $\\vec{R}$."
-  - term: Primitiv enhetscelle
-    section: Enhetsceller og pakning
-    definition: "En enhetscelle som inneholder <b>nøyaktig ett</b> gitterpunkt. Den har minst mulig volum, men speiler ofte ikke gitterets symmetri, og derfor brukes den konvensjonelle cellen i praksis."
-  - term: Konvensjonell enhetscelle
-    section: Enhetsceller og pakning
-    definition: "Den cellen du faktisk regner og tegner med, valgt fordi den viser symmetrien (typisk en kube). Den er som regel <b>ikke</b> primitiv: fcc rommer 4 gitterpunkter, bcc 2."
+    section: Den primitive cellen
+    definition: "Et område som dekker hele rommet uten hull eller overlapp når det kopieres med alle gittervektorene. Kalles også en celle."
+  - term: Primitiv celle
+    section: Den primitive cellen
+    definition: "En celle med nøyaktig ett gitterpunkt. Alle primitive celler i et gitter har samme volum, $|\\vec{a}_1 \\cdot (\\vec{a}_2 \\times \\vec{a}_3)|$, men formen avhenger av valget."
   - term: Wigner-Seitz-celle
-    section: Enhetsceller og pakning
-    definition: "Den primitive cellen rundt et gitterpunkt bestående av alle punkter som ligger nærmere <em>dette</em> gitterpunktet enn noe annet. Konstrueres ved å halvere vektorene til alle nærliggende naboer med normalplan. Cellen er både primitiv og entydig, og den har gitterets fulle symmetri."
-  - term: Koordinasjonstall
-    section: Enhetsceller og pakning
-    definition: "Antall nærmeste naboer et <b>atom</b> har. Enkel kubisk har 6, romsentrert kubisk 8 og flatesentrert kubisk 12. Høyere tall følger med tettere pakking."
-  - term: Pakningsgrad
-    section: Enhetsceller og pakning
-    definition: "Andelen av cellevolumet som fylles av harde kuler som akkurat berører hverandre: $0{,}52$ (sc), $0{,}68$ (bcc) og $0{,}74$ (fcc). Ingen pakking av like kuler er tettere enn $0{,}7405$."
-  - term: Gitterkonstant
-    section: Enhetsceller og pakning
-    definition: "Kantlengdene $a, b, c$ i den konvensjonelle enhetscellen. For kubiske gitter er det én verdi $a$, og den brukes som lengdeskala for alt annet i cellen. Den er <b>ikke</b> avstanden mellom naboatomer, unntatt i enkel kubisk."
-  - term: Krystallsystem
-    section: De 14 gitrene i rommet
-    definition: "En av de sju klassene av celleformer i tre dimensjoner (triklin, monoklin, ortorombisk, tetragonal, trigonal, heksagonal og kubisk), bestemt av forholdene mellom $a, b, c$ og vinklene $\\alpha, \\beta, \\gamma$."
-  - term: Sentrering
-    section: De 14 gitrene i rommet
-    definition: "Ekstra gitterpunkter lagt til en konvensjonell celle: <b>P</b> primitiv, <b>C</b> basesentrert, <b>I</b> romsentrert, <b>F</b> flatesentrert og <b>R</b> romboedrisk. En sentrering gir bare et nytt Bravais-gitter hvis den verken senker symmetrien eller kan erstattes av en mindre celle i samme krystallsystem."
+    section: Den primitive cellen
+    definition: "Alle punktene som ligger nærmere ett gitterpunkt enn noe annet. Tegn linjer fra gitterpunktet til naboene og en midtnormal på hver, i rommet et plan; det minste området de stenger inne, er cellen. Den er primitiv og har hele symmetrien til gitteret."
   - term: Symmetrioperasjon
     section: Symmetri
-    definition: "En operasjon som fører krystallen tilbake til en konfigurasjon som ikke kan skilles fra utgangspunktet. De fire som gjelder for et krystallgitter er translasjon, speiling, inversjon og rotasjon."
-  - term: Translasjonssymmetri
-    section: Symmetri
-    definition: "Invarians under forskyvning med en gittervektor $\\vec{R}$. Dette er den definerende symmetrien til et krystallinsk stoff, og den som skiller krystallen fra et amorft materiale. Den er <b>nødvendig, men ikke tilstrekkelig</b> for et Bravais-gitter: også honeycomb-nettet i grafén oppfyller den."
+    definition: "En flytting som fører krystallen over i seg selv. Gitteret har fire slag: translasjon, rotasjon, speiling og inversjon."
   - term: Speilsymmetri
     section: Symmetri
-    definition: "Invarians under speiling om et plan (i 2D: en linje), betegnet $m$. Halvparten av strukturen bestemmer den andre halvparten."
+    definition: "Krystallen ser lik ut etter en speiling i en linje i planet, eller i et plan i rommet. Et speil betegnes $m$."
   - term: Inversjonssymmetri
     section: Symmetri
-    definition: "Invarians under $\\vec{r} \\to -\\vec{r}$ om et senterpunkt, betegnet $\\bar{1}$. I 2D er det det samme som en $180^\\circ$-rotasjon; i 3D er det ikke det. Ethvert Bravais-gitter har den, siden $-\\vec{R}$ er en gittervektor når $\\vec{R}$ er det."
+    definition: "Krystallen ser lik ut når hvert punkt $\\vec{r}$ flyttes til $-\\vec{r}$ gjennom et senterpunkt. I planet er inversjon det samme som en rotasjon på $180^\\circ$, og i rommet er inversjon en rotasjon på $180^\\circ$ fulgt av en speiling i planet normalt på aksen. Hvert Bravais-gitter har inversjon gjennom hvert gitterpunkt, siden $-\\vec{R}$ er en gittervektor når $\\vec{R}$ er det."
   - term: Rotasjonssymmetri
     section: Symmetri
-    definition: "Invarians under rotasjon $360^\\circ/n$ om en akse. I et gitter må $2\\cos(2\\pi/n)$ være et heltall, og siden $|2\\cos\\theta| \\le 2$ finnes det bare fem løsninger, nemlig $n = 1, 2, 3, 4$ og $6$."
+    definition: "Krystallen ser lik ut etter en rotasjon på $360^\\circ/n$ om en $n$-tallig akse. Et gitter kan bare ha $n = 1, 2, 3, 4$ og $6$."
   - term: Krystallografisk begrensning
     section: Symmetri
-    definition: "Kravet $2\\cos(2\\pi/n) \\in \\mathbb{Z}$. Det følger av at $\\vec D - \\vec C = 2a\\cos\\theta\\,\\hat a$ er en gittervektor parallell med den korteste gittervektoren $\\vec a$, og derfor må være et helt multiplum av den. Bare $n = 1, 2, 3, 4$ og $6$ oppfyller det, så en femtellig eller sjutellig akse er umulig i et gitter."
+    definition: "At et gitter bare kan ha 1-, 2-, 3-, 4- og 6-tallige rotasjonsakser. En femtallig akse lar seg ikke forene med translasjonene: regulære femkanter kan ikke legges kant mot kant uten å etterlate hull, og det samme gjelder sjukanter og åttekanter."
+  - term: Konvensjonell celle
+    section: Gittertypene
+    definition: "En celle som er større enn den primitive, men med kantene langs symmetrien til gitteret: kuben i bcc og fcc, med 2 og 4 gitterpunkter, eller rektangelet med et punkt i midten i det sentrert rektangulære gitteret, der den primitive cellen er en rombe."
+  - term: Krystallsystem
+    section: Gittertypene
+    definition: "En av de sju klassene av celleformer i rommet: triklin, monoklin, ortorombisk, tetragonal, trigonal, heksagonal og kubisk, bestemt av kantlengdene $a_1$, $a_2$, $a_3$ og vinklene $\\alpha$, $\\beta$, $\\gamma$. Til sammen har de 14 Bravais-gitre."
+  - term: Sentrering
+    section: Gittertypene
+    definition: "Hvor de ekstra gitterpunktene i en konvensjonell celle sitter: P ingen, I ett i midten, F ett midt på hver flate og C ett midt på to motstående flater. Det trigonale gitteret skrives R."
+  - term: Gitterkonstant
+    section: De kubiske gitrene
+    definition: "Kantlengden i den konvensjonelle cellen, $a$ i de kubiske gitrene. I et sc-gitter med ett atom i basisen er den også avstanden mellom naboatomene."
+  - term: Koordinasjonstall
+    section: De kubiske gitrene
+    definition: "Antall nærmeste naboer et atom eller gitterpunkt har: 6 i sc, 8 i bcc, 12 i fcc og hcp, og 4 i diamant."
+  - term: Pakningsgrad
+    section: De kubiske gitrene
+    definition: "Andelen av rommet som fylles av harde kuler som berører de nærmeste naboene: $0{,}52$ i sc, $0{,}68$ i bcc, $0{,}74$ i fcc og hcp, og $0{,}34$ i diamant. Ingen pakking av like kuler er tettere enn $0{,}74$."
   - term: Tettpakking
-    section: Tettpakkede strukturer
-    definition: "Stabling av like kuler med størst mulig pakningsgrad, $\\pi/\\sqrt{18} \\approx 0{,}74$. Hvert lag ligger i fordypningene til laget under; rekkefølgen ABAB gir hcp og ABC gir fcc. At det ikke går tettere, formodet Kepler i 1611, og Hales beviste det i 1998."
+    section: Tettpakking
+    definition: "Stabling av like kuler så tett som mulig, med pakningsgrad $0{,}74$. Hvert lag er tettpakket og ligger i gropene i laget under; rekkefølgen ABAB gir hcp og ABCABC gir fcc. Kepler gjettet i 1611 at det ikke går tettere, og det ble bevist i 1998."
   - term: Heksagonal tettpakking
-    section: Tettpakkede strukturer
-    definition: "Tettpakkingen med stablingsrekkefølgen ABAB, forkortet hcp. Strukturen er det heksagonale Bravais-gitteret med en basis på to atomer, og pakningsgraden er $0{,}74$, samme som i fcc."
+    section: Tettpakking
+    definition: "Tettpakkingen med stablingsrekkefølgen ABAB, forkortet hcp. Pakningsgraden er $0{,}74$ som i fcc, og hver kule berører tolv andre."
   - term: Diamantstruktur
-    section: Strukturer som gitter pluss basis
-    definition: "fcc-gitteret med en basis på to like atomer, i $(0,0,0)$ og $(\\tfrac14,\\tfrac14,\\tfrac14)$. Hvert atom har 4 naboer, og pakningsgraden er bare $0{,}34$; det er de kovalente bindingene som holder strukturen oppe. Karbon, silisium og germanium krystalliserer slik."
+    section: Flere atomer i basisen
+    definition: "fcc-gitteret med en basis på to like atomer, i $(0,0,0)$ og $(\\tfrac14,\\tfrac14,\\tfrac14)$. Hvert atom har fire naboer i hjørnene av et tetraeder, og pakningsgraden er bare $0{,}34$; det er de kovalente bindingene som holder strukturen oppe. Karbon, silisium og germanium krystalliserer slik."
   - term: Miller-indekser
-    section: Miller-indekser
-    definition: "Tre heltall $(hkl)$ som navngir en familie av gitterplan: les av skjæringspunktene med aksene i gitterkonstanter, inverter og reduser til minste heltall med samme forhold. En indeks $0$ betyr at planet er parallelt med aksen, og strek over betyr negativ, som i $(\\bar{1}00)$. Indekser som ikke er redusert, som $(200)$, navngir familien med halve avstanden til $(100)$."
+    section: Plan og retninger
+    definition: "Tre heltall $(hkl)$ som navngir en familie av parallelle gitterplan: les av skjæringspunktene med aksene i enheter av $a_1$, $a_2$ og $a_3$, ta de inverse og gjør dem til minste heltall med samme forhold. En indeks $0$ betyr at planet er parallelt med aksen, og strek over betyr negativ, som i $(\\bar{1}00)$. Uforenklet betyr $(200)$ et plan parallelt med $(100)$ som skjærer den første aksen i $a/2$."
   - term: Planfamilie
-    section: Miller-indekser
-    definition: "Alle planene med samme Miller-indekser: parallelle og med lik avstand. Symmetriekvivalente familier samles i krøllparenteser; kubens seks flater er $\\{100\\}$."
+    section: Plan og retninger
+    definition: "Alle planene med samme Miller-indekser, parallelle og med lik avstand. Familier som symmetrien gjør likeverdige, samles i krøllparenteser; kubens seks sideflater er $\\{100\\}$."
   - term: Krystallretning
-    section: Retninger og planavstand
+    section: Plan og retninger
     definition: "Retningen $u\\vec{a}_1 + v\\vec{a}_2 + w\\vec{a}_3$, skrevet $[uvw]$ med minste heltall. $\\vec{a}_1$ peker langs $[100]$ og $-\\vec{a}_2$ langs $[0\\bar{1}0]$. I kubiske gitter står $[hkl]$ normalt på planet $(hkl)$."
   - term: Planavstand
-    section: Retninger og planavstand
-    definition: "Avstanden $d$ mellom naboplan i en familie. Med indeksene regnet i kuben er $d_{hkl} = a/\\sqrt{h^2+k^2+l^2}$, så familier med høye indekser ligger tett."
+    section: Plan og retninger
+    definition: "Avstanden $d$ mellom naboplan i en familie. I et kubisk gitter er $d_{hkl} = a/\\sqrt{h^2+k^2+l^2}$, så familier med høye indekser ligger tett."
   - term: Braggs lov
     section: Braggs lov
     definition: "Kravet $2d\\sin\\theta = n\\lambda$ for konstruktiv refleksjon fra en familie av parallelle plan med avstand $d$. Planene virker som svake speil, og gangforskjellen mellom naboplan er $2d\\sin\\theta$. Siden $\\sin\\theta \\le 1$ gir hver planfamilie bare et endelig antall refleksjonsordener $n$."
@@ -743,10 +739,10 @@ symbols:
   # ── Gitter og struktur ──
   - { tex: "\\vec R", meaning: "Gittervektoren, $n_1\\vec a_1 + n_2\\vec a_2 + n_3\\vec a_3$ med heltallige $n_i$", unit: "Å", section: "Gitter og struktur", term: "Bravais-gitter", formula: gittervektor, note: "Ikke naboavstanden $R$ i krystallbindingen eller gasskonstanten $R$." }
   - { tex: "\\vec a_1,\\ \\vec a_2,\\ \\vec a_3", meaning: "De primitive gittervektorene", unit: "Å", section: "Gitter og struktur", term: "Primitive gittervektorer", formula: primitiv-celle-volum, note: "Valget er ikke entydig, men alle valg gir samme cellevolum." }
-  - { tex: "a", meaning: "Gitterkonstanten, kantlengden i den konvensjonelle cellen", unit: "Å", section: "Gitter og struktur", term: "Gitterkonstant", formula: planavstand-kubisk, id: a, note: "Bare i enkel kubisk er den også naboavstanden. I atomkjeden er $a$ avstanden mellom like atomer." }
+  - { tex: "a", meaning: "Gitterkonstanten, kantlengden i den konvensjonelle cellen", unit: "Å", section: "Gitter og struktur", term: "Gitterkonstant", formula: planavstand-kubisk, id: a, note: "I et sc-gitter med ett atom i basisen er den også naboavstanden. I atomkjeden er $a$ avstanden mellom like atomer." }
   - { tex: "N", meaning: "Antall atomer, i cellen eller i hele krystallen", section: "Gitter og struktur", note: "Formelen sier hva som telles: ionpar i $U_\\text{tot}$ for en ionekrystall, primitive celler i Debye-modellen og ledningselektroner i elektrongassen." }
   - { tex: "f", meaning: "Pakningsgraden, andelen av cellevolumet som fylles av harde kuler", section: "Gitter og struktur", term: "Pakningsgrad", formula: pakningsgrad, note: "$0{,}52$ (sc), $0{,}68$ (bcc) og $0{,}74$ (fcc). Ikke atomformfaktoren $f_j$." }
-  - { tex: "n", meaning: "Tallet i en $n$-tellig rotasjonsakse, som dreier $360^\\circ/n$", section: "Gitter og struktur", term: "Rotasjonssymmetri", formula: rotasjonsbegrensning, note: "Bare $n = 1, 2, 3, 4$ og $6$ er mulig i et gitter. Vinkelen skrives $\\theta = 2\\pi/n$ i beviset." }
+  - { tex: "n", meaning: "Tallet i en $n$-tallig rotasjonsakse, som dreier $360^\\circ/n$", section: "Gitter og struktur", term: "Rotasjonssymmetri", note: "Bare $n = 1, 2, 3, 4$ og $6$ er mulig i et gitter." }
   - { tex: "(hkl)", meaning: "Miller-indeksene til en planfamilie", section: "Gitter og struktur", term: "Miller-indekser", id: hkl, note: "$\\{hkl\\}$ er familiene symmetrien gjør likeverdige, og $[uvw]$ er en retning. Indeksen $k$ er et heltall, ikke bølgevektoren." }
   - { tex: "d_{hkl}", meaning: "Avstanden mellom naboplan i familien $(hkl)$", unit: "Å", section: "Gitter og struktur", term: "Planavstand", formula: planavstand-G, id: dhkl, note: "$a/\\sqrt{h^2+k^2+l^2}$ i kubiske gitter. I Braggs lov skrives den $d$." }
   # ── Diffraksjon ──
