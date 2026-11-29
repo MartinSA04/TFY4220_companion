@@ -118,30 +118,30 @@ formulas:
     tex: "\\rho = \\Big[\\sum_{\\vec R}\\delta(\\vec r - \\vec R)\\Big] \\otimes \\rho_c, \\qquad \\mathcal F(f\\otimes g) = \\mathcal F(f)\\,\\mathcal F(g)"
     label: "Krystallen som gitteret konvolvert med innholdet $\\rho_c$ i én celle, og konvolusjonsteoremet. Transformen av gitteret er det resiproke gitteret, så $F(\\vec G) = N\\int\\rho_c\\,e^{-i\\vec G\\cdot\\vec r}\\,dV$: refleksene ligger i $\\vec G$, og styrken er bestemt av cellens innhold."
 
-  - id: pulver-kubisk
-    section: Diffraksjonsmetoder
-    tex: "\\sin^2\\theta = \\dfrac{\\lambda^2}{4a^2}\\left(h^2 + k^2 + l^2\\right)"
-    label: "Ringvinklene i et pulverbilde av et kubisk gitter, fra Braggs lov med $d_{hkl} = a/\\sqrt{h^2+k^2+l^2}$. Ringene ligger etter $h^2+k^2+l^2$, og hvilke som faktisk vises, avgjør strukturfaktoren."
   - id: strukturfaktor
     section: Strukturfaktoren
     tex: "S_{hkl} = \\sum_j f_j\\, e^{-2\\pi i (hx_j + ky_j + lz_j)}"
-    label: "Strukturfaktoren: summen over atomene i basisen, hvert med sin atomformfaktor $f_j$ og fasen fra posisjonen $(x_j, y_j, z_j)$ i relative koordinater. Amplituden fra hele krystallen er $N$ celler ganger $S$, og intensiteten er $I \\propto |S_{hkl}|^2$."
+    label: "Strukturfaktoren til refleksen $(hkl)$: summen over atomene i cellen, hvert med atomformfaktoren $f_j$ og fasen $-\\vec G_{hkl}\\cdot\\vec r_j = -2\\pi(hx_j + ky_j + lz_j)$ fra posisjonen i relative koordinater. Amplituden er $F = NS_{hkl}$, og intensiteten er $I \\propto |S_{hkl}|^2$."
   - id: formfaktor
     section: Strukturfaktoren
     tex: "f_j(\\vec{Q}) = \\int \\rho_j(\\vec{r})\\, e^{-i\\vec{Q}\\cdot\\vec{r}}\\, \\mathrm{d}V"
-    label: "Atomformfaktoren: Fourier-transformen av elektrontettheten i ett atom. Den er lik antall elektroner for $\\vec Q = 0$ og avtar med økende $|\\vec Q|$, så reflekser ved store vinkler er svakere."
+    label: "Atomformfaktoren: Fourier-transformen av elektronskyen i ett atom, i strukturfaktoren tatt i $\\vec Q = \\vec G$. Den er antallet elektroner $Z$ ved $\\vec Q = 0$ og avtar med $|\\vec Q|$, så reflekser langt fra origo er svakere."
   - id: strukturfaktor-bcc
     section: Systematiske utslukkinger
     tex: "\\begin{aligned} S_{hkl} &= f\\left[1 + e^{-i\\pi(h+k+l)}\\right] \\\\ &= \\begin{cases} 2f & h+k+l \\text{ partall} \\\\ 0 & h+k+l \\text{ oddetall} \\end{cases} \\end{aligned}"
-    label: "Strukturfaktoren for bcc regnet i den konvensjonelle kuben, med like atomer i $(0,0,0)$ og $(\\tfrac12,\\tfrac12,\\tfrac12)$. Utvalgsregel: bare reflekser med $h+k+l$ partall."
+    label: "Strukturfaktoren for bcc regnet i den konvensjonelle kuben, med like atomer i $(0,0,0)$ og $(\\tfrac12,\\tfrac12,\\tfrac12)$. Reflekser med $h+k+l$ oddetall er borte, som $(100)$, $(111)$ og $(210)$ i natrium."
   - id: strukturfaktor-fcc
     section: Systematiske utslukkinger
     tex: "S_{hkl} = f\\bigl[1 + e^{-i\\pi(h+k)} \\allowbreak + e^{-i\\pi(h+l)} + e^{-i\\pi(k+l)}\\bigr]"
-    label: "Strukturfaktoren for fcc i den konvensjonelle kuben, med atomer i $(0,0,0)$, $(\\tfrac12,\\tfrac12,0)$, $(\\tfrac12,0,\\tfrac12)$ og $(0,\\tfrac12,\\tfrac12)$. Den er $4f$ når $h, k, l$ er alle partall eller alle oddetall, og $0$ ellers."
+    label: "Strukturfaktoren for fcc i den konvensjonelle kuben, med atomer i $(0,0,0)$, $(\\tfrac12,\\tfrac12,0)$, $(\\tfrac12,0,\\tfrac12)$ og $(0,\\tfrac12,\\tfrac12)$. Den er $4f$ når $h$, $k$ og $l$ er alle partall eller alle oddetall, og $0$ ellers."
+  - id: strukturfaktor-zns
+    section: Ulike atomer i basisen
+    tex: "S_{hkl} = \\left[1 + e^{-i\\pi(h+k)} + e^{-i\\pi(h+l)} + e^{-i\\pi(k+l)}\\right] \\allowbreak \\cdot \\left[f_\\mathrm{Zn} + f_\\mathrm{S}\\, e^{-i\\pi(h+k+l)/2}\\right]"
+    label: "Strukturfaktoren for ZnS, fcc med Zn i $(0,0,0)$ og S i $(\\tfrac14,\\tfrac14,\\tfrac14)$: fcc-gitterets faktor ganger basisens. Diamant og silisium har like atomer, og da er reflekser med $h+k+l = 4n+2$ også borte."
   - id: brillouin-betingelse
-    section: Brillouin-soner
+    section: Brillouin-sonen
     tex: "\\vec{k}\\cdot\\tfrac{1}{2}\\vec{G} = \\left(\\tfrac{1}{2}G\\right)^2"
-    label: "Diffraksjonsbetingelsen $\\vec Q = \\vec G$ skrevet om for den innfallende bølgevektoren. Den er oppfylt for alle $\\vec k$ som ender på planet som halverer $\\vec G$ normalt, og disse planene er grensene til Brillouin-sonene."
+    label: "Diffraksjonsbetingelsen skrevet for bølgevektoren $\\vec k$ til en bølge i krystallen: spissen av $\\vec k$ ligger på planet som halverer $\\vec G$ normalt, og bølgen reflekteres til $\\vec k - \\vec G$. Planene er grensene til Brillouin-sonene."
 
   - id: lennard-jones
     section: Van der Waals-binding
@@ -450,28 +450,28 @@ glossary:
     definition: "Integralet $(f \\otimes g)(\\vec r) = \\int f(\\vec r\\,')\\, g(\\vec r - \\vec r\\,')\\, dV'$, som setter ut $g$ på hvert punkt av $f$. En krystalltetthet er gitteret konvolvert med innholdet i én celle, og konvolusjonsteoremet $\\mathcal{F}(f \\otimes g) = \\mathcal{F}(f) \\cdot \\mathcal{F}(g)$ sier at transformen er produktet av transformene."
   - term: Ewald-kule
     section: Ewald-kulen
-    definition: "Kulen med radius $k = 2\\pi/\\lambda$ om halen til $\\vec k_i$, tegnet i $k$-rommet med spissen av $\\vec k_i$ i origo. Hvert resiprokt gitterpunkt på kuleflaten gir en refleks, for da er $\\vec k_f - \\vec k_i$ en resiprok gittervektor med $|\\vec k_f| = |\\vec k_i|$. Punkter med $|\\vec G| > 2k$ kan aldri gi refleks."
+    definition: "Kulen med radius $k = 2\\pi/\\lambda$ om halen til $\\vec k_i$, når spissen av $\\vec k_i$ står i origo O i det resiproke gitteret. Hvert resiprokt gitterpunkt på kulen gir en refleks, med $\\vec k_f$ fra sentrum til punktet. Bare punkter høyst $4\\pi/\\lambda$ fra O kan komme på kulen, samme grense som $\\lambda \\le 2d$ i Braggs lov."
   - term: Laue-metoden
-    section: Diffraksjonsmetoder
-    definition: "Diffraksjon fra en énkrystall i ro, bestrålt med et kontinuerlig spekter. Hver bølgelengde har sin egen Ewald-kule gjennom origo, og alle resiproke gitterpunkter mellom den minste og den største kulen gir refleks. Bildet viser krystallens symmetri direkte."
+    section: Diffraksjonsmetodene
+    definition: "Diffraksjon fra én krystall i ro med et kontinuerlig spekter av bølgelengder. Hver bølgelengde har sin egen Ewald-kule gjennom origo, og alle resiproke gitterpunkter mellom den minste og den største kulen gir refleks på en gang."
   - term: Pulverdiffraksjon
-    section: Diffraksjonsmetoder
-    definition: "Diffraksjon fra et pulver av små krystallkorn i alle orienteringer, også kalt Debye-Scherrer-metoden. Hvert $\\vec G$ smøres ut til en kuleflate med radius $|\\vec G|$, snittet med Ewald-kulen er en sirkel, og de spredte strålene danner en kjegle med halv toppvinkel $2\\theta$. Resultatet er ringer, avlest som intensitet mot $2\\theta$."
+    section: Diffraksjonsmetodene
+    definition: "Diffraksjon fra et pulver av små krystallkorn med alle retninger, også kalt Debye-Scherrer-metoden. Hvert $\\vec G$ finnes da i alle retninger og danner en kule med radius $|\\vec G|$ om origo. Kulen skjærer Ewald-kulen i en sirkel, så de spredte strålene danner en kjegle med halv åpningsvinkel $2\\theta$. Hver planavstand gir én ring, og prøven trenger ingen bestemt retning."
   - term: Faseproblemet
-    section: Faseproblemet
-    definition: "Detektoren måler $|F(\\vec Q)|^2$, og fasen til $F$ går tapt fordi detektoren bare måler tidsmiddelet av intensiteten. Tettheten kan derfor ikke regnes ut direkte ved å transformere målingen tilbake. Strukturen bestemmes ved å regne ut $|S_{hkl}|^2$ for en modell og sammenligne med de målte intensitetene."
+    section: Strukturfaktoren
+    definition: "Detektoren måler intensiteten $|F|^2$, tidsmiddelet over en bølge som for røntgen svinger rundt $10^{18}$ ganger i sekundet, og fasen til $F$ går tapt. Tettheten kan derfor ikke regnes ut ved å transformere målingen tilbake. En struktur bestemmes ved å regne ut intensitetene for en antatt struktur og sammenligne med målingen."
   - term: Strukturfaktor
     section: Strukturfaktoren
-    definition: "Summen $S_{hkl} = \\sum_j f_j e^{-2\\pi i(hx_j + ky_j + lz_j)}$ over atomene i basisen, med posisjonene i relative koordinater. Den bestemmer styrken til refleksen $(hkl)$: $F = NS_{hkl}$ og $I \\propto |S_{hkl}|^2$. Regnet i den konvensjonelle cellen til et sentrert gitter er den sentreringens faktor ganger basisens faktor."
+    definition: "Summen $S_{hkl} = \\sum_j f_j e^{-2\\pi i(hx_j + ky_j + lz_j)}$ over atomene i cellen, med posisjonene i relative koordinater. Den bestemmer styrken til refleksen $(hkl)$: $F = NS_{hkl}$ og $I \\propto |S_{hkl}|^2$. I et sentrert gitter med en basis er den gitterets faktor ganger basisens."
   - term: Atomformfaktor
     section: Strukturfaktoren
-    definition: "Spredningsamplituden fra ett atom, $f_j(\\vec Q) = \\int \\rho_j e^{-i\\vec Q\\cdot\\vec r}\\,\\mathrm{d}V$. For røntgen er den lik antall elektroner ved $\\vec Q = 0$, så tunge atomer dominerer et røntgenbilde, og hydrogen er nesten usynlig. Den avtar med $|\\vec Q|$."
+    definition: "Fourier-transformen av elektronskyen i ett atom, $f_j(\\vec Q) = \\int \\rho_j e^{-i\\vec Q\\cdot\\vec r}\\,\\mathrm{d}V$. Den er antallet elektroner $Z$ ved $\\vec Q = 0$ og avtar med $|\\vec Q|$, så tunge atomer dominerer et røntgenbilde, og hydrogen ses nesten ikke."
   - term: Systematisk utslukking
     section: Systematiske utslukkinger
-    definition: "En refleks som mangler fordi strukturfaktoren er null: bidragene fra atomene i basisen er i motfase. Regnet i den konvensjonelle kuben er utslukkingene punktene kuben la til det resiproke gitteret, så bcc- og fcc-gitteret selv mister ingen refleks. Regelen for hvilke $(hkl)$ som overlever, kalles utvalgsregelen; for bcc er den $h+k+l$ partall, for fcc at $h, k, l$ er alle partall eller alle oddetall."
+    definition: "En refleks som mangler fordi strukturfaktoren er null: bidragene fra atomene i cellen slukker hverandre. I bcc og fcc, regnet i den konvensjonelle kuben, er utslukkingene punktene kuben la til det resiproke gitteret fordi den ikke er en primitiv celle. En basis kan slukke flere, som reflekser med $h+k+l = 4n+2$ i diamant. Regelen for hvilke $(hkl)$ som er igjen, er utvalgsregelen: $h+k+l$ partall i bcc, og $h$, $k$, $l$ alle partall eller alle oddetall i fcc."
   - term: Brillouin-sone
-    section: Brillouin-soner
-    definition: "Den første Brillouin-sonen er Wigner-Seitz-cellen til det resiproke gitteret: alle $\\vec k$ som ligger nærmere origo enn noe annet resiprokt gitterpunkt. Grensene er planene som halverer vektorene $\\vec G$ normalt, og en bølge med $\\vec k$ på grensen oppfyller diffraksjonsbetingelsen. For fcc er sonen et avkuttet oktaeder, for bcc et rombedodekaeder."
+    section: Brillouin-sonen
+    definition: "Den første Brillouin-sonen er Wigner-Seitz-cellen til det resiproke gitteret: alle $\\vec k$ som ligger nærmere origo enn noe annet resiprokt gitterpunkt. Grensene er planene som halverer vektorene $\\vec G$ normalt, og en bølge med $\\vec k$ på en grense reflekteres til $\\vec k - \\vec G$. I én dimensjon går sonen fra $-\\pi/a$ til $\\pi/a$. For sc er den en kube, for bcc et rombedodekaeder og for fcc et avkuttet oktaeder."
 
   - term: Kohesjonsenergi
     section: Kohesjonsenergi
@@ -778,7 +778,8 @@ symbols:
   - { tex: "V^*", meaning: "Volumet av den primitive cellen i det resiproke gitteret", unit: "Å⁻³", section: "Diffraksjon", formula: resiprokt-volum, id: v-resiprok, note: "$(2\\pi)^3/V_c$." }
   - { tex: "\\rho(\\vec r)", meaning: "Spredningstettheten", section: "Diffraksjon", term: "Spredningstetthet", formula: spredningsamplitude, note: "Elektrontettheten for røntgen, kjernene for nøytroner. $\\rho_{\\vec G}$ er koeffisientene i Fourier-rekken. Ikke resistiviteten $\\rho$." }
   - { tex: "S_{hkl}", meaning: "Strukturfaktoren, summen over atomene i basisen", section: "Diffraksjon", term: "Strukturfaktor", formula: strukturfaktor, id: shkl, note: "Amplituden fra krystallen er $F = NS_{hkl}$, og $I \\propto |S_{hkl}|^2$. $(x_j, y_j, z_j)$ er posisjonen til atom $j$ i relative koordinater." }
-  - { tex: "f_j", meaning: "Atomformfaktoren, spredningsamplituden fra atom $j$", section: "Diffraksjon", term: "Atomformfaktor", formula: formfaktor, note: "Lik antall elektroner $Z$ ved $\\vec Q = 0$. Ikke pakningsgraden $f$." }
+  - { tex: "f_j", meaning: "Atomformfaktoren, spredningsamplituden fra atom $j$", section: "Diffraksjon", term: "Atomformfaktor", formula: formfaktor, note: "Lik antall elektroner $Z$ ved $\\vec Q = 0$; i strukturfaktoren tatt i $\\vec Q = \\vec G$. Ikke pakningsgraden $f$." }
+  - { tex: "\\Gamma", meaning: "Midten av Brillouin-sonen, origo i det resiproke gitteret", section: "Diffraksjon", term: "Brillouin-sone", id: gamma-punkt }
   # ── Krystallbinding ──
   - { tex: "r", meaning: "Avstanden mellom to atomer", unit: "Å", section: "Krystallbinding", formula: lennard-jones, note: "Ikke $R$, den nærmeste naboavstanden i krystallen. I pakningsgraden er $r$ kuleradien." }
   - { tex: "U(r),\\ U_\\text{tot}", meaning: "Parpotensialet mellom to atomer, og den totale energien til krystallen", unit: "eV", section: "Krystallbinding", formula: lennard-jones-krystall, note: "Ved likevekt er $-U_\\text{tot}$ kohesjonsenergien, for en ionekrystall gitterenergien." }

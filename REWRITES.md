@@ -23,7 +23,7 @@ maintainer), **rewritten** (approved and committed).
 | 01 Krystallgitter, basis og symmetri | rewritten | Now «Krystallstruktur» (Kittel ch. 1), with 02 merged in as the approved restructure; same URL. |
 | 02 Tettpakking, krystallstrukturer og Miller-indekser | rewritten | Merged into 01; its page is gone. |
 | 03 Diffraksjon og det resiproke gitteret | rewritten | Scope = lectures 3–4: Bragg, Q = k_f − k_i, the reciprocal lattice, Q = G, the density as a Fourier series and the crystal as a convolution. |
-| 04 Ewald-kulen, strukturfaktoren og Brillouin-soner | to rewrite | Starts where 03 stops (lecture 5, the Ewald sphere); the convolution theorem is already taught in 03. |
+| 04 Ewald-kulen, strukturfaktoren og Brillouin-soner | rewritten | Now «… og Brillouin-sonen»; same URL. Scope = lectures 5–6: the Ewald sphere, the three methods, the structure factor and form factor, bcc/fcc extinctions, CsCl and ZnS, the Brillouin zone in 1D, 2D and 3D. Ring-ratio indexing and `pulver-kubisk` dropped (the XRD lab page covers indexing). |
 | 05 Krystallbinding | to rewrite | Tag «Uke 36–37» (on hold with the restructure). |
 | 06 Gittersvingninger og fononer | to rewrite | Tag «Uke 37–38» (on hold with the restructure). |
 | 07 Fononer og varmekapasitet | to rewrite |  |

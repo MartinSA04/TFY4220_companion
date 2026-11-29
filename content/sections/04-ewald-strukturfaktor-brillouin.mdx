@@ -1,348 +1,355 @@
 ---
 order: 4
-title: "Ewald-kulen, strukturfaktoren og Brillouin-soner"
-summary: "Ewald-kulen som viser hvilke reflekser en krystall gir, de tre metodene for å samle et diffraksjonsbilde, strukturfaktoren som avgjør hvilke reflekser som mangler, og den første Brillouin-sonen."
+title: "Ewald-kulen, strukturfaktoren og Brillouin-sonen"
+summary: "Hvilke reflekser en krystall gir for en gitt stråle, hvorfor et pulver gir ringer, hvordan atomene i cellen gjør refleksene svake eller borte og hva den første Brillouin-sonen er."
 importance: core
-tag: "Uke 36"
+tag: "Uke 36 · Kittel kap. 2"
 part: "Del I: Krystallstruktur"
-updated: 2026-09-07
+updated: 2026-11-29
 ---
 
 <LearningGoals>
 
-- Tegne <Term name="Ewald-kule">Ewald-kulen</Term> og lese av hvilke resiproke gitterpunkter som gir refleks.
-- Forklare hva som varieres i roterende krystall, <Term name="Laue-metoden">Laue-metoden</Term> og <Term name="Pulverdiffraksjon">pulverdiffraksjon</Term>, og regne ut ringvinklene i et pulverbilde (<FormulaRef id="pulver-kubisk" />).
-- Skrive ned <Term name="Strukturfaktor">strukturfaktoren</Term> for en gitt basis og bruke $I \propto |S_{hkl}|^2$ (<FormulaRef id="strukturfaktor" />).
-- Utlede utvalgsreglene for bcc og fcc, og forklare hvorfor CsCl har svake reflekser der bcc ikke har noen.
-- Konstruere den første <Term name="Brillouin-sone">Brillouin-sonen</Term> og forklare hvorfor bølger med $\vec k$ på sonegrensen blir diffraktert (<FormulaRef id="brillouin-betingelse" />).
+- Tegne <Term name="Ewald-kule">Ewald-kulen</Term> for en gitt stråle og lese av hvilke resiproke gitterpunkter som gir refleks.
+- Forklare hvordan roterende krystall, <Term name="Laue-metoden">Laue-metoden</Term> og <Term name="Pulverdiffraksjon">pulverdiffraksjon</Term> får punkter på kulen, og hvorfor et pulver gir ringer.
+- Regne ut <Term name="Strukturfaktor">strukturfaktoren</Term> for en gitt basis og avgjøre om en refleks er sterk, svak eller borte (<FormulaRef id="strukturfaktor" />).
+- Utlede utvalgsreglene for bcc og fcc, og forklare hvorfor det resiproke gitteret til bcc er fcc og omvendt.
+- Konstruere den første <Term name="Brillouin-sone">Brillouin-sonen</Term> og forklare hvorfor en bølge med $\vec k$ på sonegrensen reflekteres (<FormulaRef id="brillouin-betingelse" />).
 
 </LearningGoals>
 
+<ExamText>
+
+Ewald-kulen viser hvilke punkter i det resiproke gitteret som gir refleks for en gitt stråle, og et pulver gir refleks fra alle planavstander med $|\vec G| \le 4\pi/\lambda$ på en gang. Atomene i cellen bestemmer hvor sterk hver refleks er, og i sentrerte gitre er noen reflekser borte. En bølge i krystallen reflekteres når bølgevektoren ender på grensen av en Brillouin-sone.
+
+</ExamText>
+
+Natrium er romsentrert kubisk med kubekanten $a = 4{,}29$ Å. Figur 1 viser pulverbildet med røntgen fra et
+kobberrør, $\lambda = 1{,}54$ Å. Planene $(100)$ i kuben har avstanden $a$, og Braggs lov gir en topp fra dem
+ved $2\theta = 20{,}7°$. Der er det ingen topp. Den første kommer ved $29{,}4°$, fra $(110)$, og toppene fra
+$(111)$ og $(210)$ mangler også.
+
+<Figure
+  src="/figures/natrium-pulver.svg"
+  alt="Intensitet mot to theta fra 15 til 65 grader. Fire skarpe topper ved omtrent 29, 42, 52 og 61 grader, merket 110, 200, 211 og 220; den første er høyest. Stiplede streker ved omtrent 21, 36 og 47 grader er merket 100, 111 og 210, og der er det ingen topp."
+  width={340}
+  height={214}
+  number={1}
+  caption="Pulverbildet av natrium med $\lambda = 1{,}54$ Å. De stiplede strekene står der planene $(100)$, $(111)$ og $(210)$ i kuben ville gitt en topp."
+/>
+
 ## Ewald-kulen
 
-Diffraksjonsbetingelsen $\vec Q = \vec G$ avgjør om en gitt $\vec Q$ gir
-refleks. Hvor mange reflekser en krystall gir for en gitt stråle, finner du
-med Ewald-konstruksjonen i $k$-rommet.
+<ExamText>
 
-En refleks krever $\vec k_f - \vec k_i = \vec G$ og
-$|\vec k_f| = |\vec k_i| = k$. Tegnes $\vec k_i$ med spissen i origo, og
-$\vec k_f$ ut fra halen til $\vec k_i$, ender $\vec k_f$ i $\vec G$. Kravet
-$|\vec k_f| = k$ betyr da at $\vec G$ ligger på kulen med radius $k$ om halen
-til $\vec k_i$.
+Tegn det resiproke gitteret, og tegn $\vec k_i$ med spissen i et gitterpunkt O. Spissen av $\vec k_f$ ligger på kulen med radius $k = 2\pi/\lambda$ om halen til $\vec k_i$, og $\vec Q = \vec k_f - \vec k_i$ går fra O til spissen av $\vec k_f$. $\vec Q = \vec G$ betyr derfor at spissen av $\vec k_f$ står i et gitterpunkt, så hvert punkt på kulen gir en refleks. Punktene er enkeltpunkter og kulen en flate, så kulen går sjelden gjennom noen når krystallen står i ro. Kulen har diameter $4\pi/\lambda$, så bare $|\vec G| \le 4\pi/\lambda$ kan gi refleks, samme grense som $\lambda \le 2d$ i Braggs lov. Kortere bølgelengde eller høyere fotonenergi gir en større kule.
+
+</ExamText>
+
+En krystall som står i ro i en stråle med én bølgelengde, gir sjelden en refleks. Kravet $\vec Q = \vec G$ er
+tre ligninger, og detektoren har bare to vinkler å velge. Ewald-konstruksjonen viser i én tegning hvilke
+punkter i det resiproke gitteret som gir refleks for en gitt stråle.
+
+Tegn det resiproke gitteret, og tegn den innfallende bølgevektoren $\vec k_i$ slik at spissen ligger i et av
+gitterpunktene. Kall punktet O. Den spredte bølgevektoren $\vec k_f$ starter i samme punkt som $\vec k_i$, og
+spredningen er elastisk, så den har samme lengde $k = 2\pi/\lambda$. Uansett retning ligger spissen av
+$\vec k_f$ på kulen med radius $k$ om halen til $\vec k_i$. Spredningsvektoren $\vec Q = \vec k_f - \vec k_i$
+går fra spissen av $\vec k_i$, altså O, til spissen av $\vec k_f$. Kravet $\vec Q = \vec G$ sier da at spissen
+av $\vec k_f$ står i et gitterpunkt. Hvert punkt kulen går gjennom, gir en refleks, og $\vec k_f$ peker fra
+sentrum mot punktet.
+
+<Simulation
+  src="/sims/ewald-sirkel.js"
+  host="dom"
+  height={380}
+  title="Ewald-sirkelen"
+  caption={"Det resiproke gitteret til et rektangulært plant gitter, med origo O. Sirkelen har radius $2\\pi/\\lambda$ om halen til $\\vec k_i$, og et punkt på sirkelen fylles og får pilen $\\vec k_f$; punktene har en overdrevet bredde, så de fylles litt før og etter. Med «Mange bølgelengder» går bølgelengdene fra verdien på slideren til det dobbelte, og i «Pulver» er hver lengde $|\\vec G|$ en stiplet ring om O."}
+/>
+
+Simuleringen viser et plant snitt, så kulen er en sirkel. Ved start ligger ingen punkter på sirkelen, og
+ingen spredt stråle går ut. Trykk «Drei», eller flytt «Dreiing» sakte. Å dreie krystallen dreier det resiproke
+gitteret like mye om O, så punktene går i sirkler om O. Hver gang et punkt krysser Ewald-sirkelen, fylles det,
+og pilen $\vec k_f$ viser hvor den spredte strålen går. Vinkelen mellom $\vec k_i$ og $\vec k_f$ er $2\theta$.
+Slik virker metoden med roterende krystall. Krystallen dreies, og detektoren registrerer refleksene én etter én.
+
+Gjør så bølgelengden kortere. Sirkelen blir større og går gjennom flere punkter når krystallen dreies.
+Diameteren er $2k = 4\pi/\lambda$, så et punkt lenger enn $4\pi/\lambda$ fra O kommer aldri på sirkelen,
+uansett dreining. Grensen er den samme som i Braggs lov. Med $|\vec G| = 2\pi/d$ er kravet
+$2\pi/d \le 4\pi/\lambda$, altså $\lambda \le 2d$. For røntgen er $k = 2\pi/\lambda = 2\pi E/hc$, så høyere
+fotonenergi gir en større kule.
 
 <Steps>
 <Step title="Tegn det resiproke gitteret">
-Origo er et gitterpunkt.
+Velg et av gitterpunktene som origo O.
 </Step>
-<Step title="Tegn $\vec k_i$ med spissen i origo">
-Den innfallende bølgevektoren har lengde $k = 2\pi/\lambda$.
+<Step title="Tegn $\vec k_i$ med spissen i O">
+Lengden er $k = 2\pi/\lambda$, og retningen er strålens.
 </Step>
-<Step title="Slå en kule med radius $k$ om halen til $\vec k_i$">
-Kulen går gjennom origo. I to dimensjoner er den en sirkel.
+<Step title="Tegn kulen med radius $k$ om halen til $\vec k_i$">
+Kulen går gjennom O. I et plant snitt er den en sirkel.
 </Step>
-<Step title="Les av punktene på kuleflaten">
-Hvert resiprokt gitterpunkt på kulen gir en refleks. Vektoren fra kulens
-sentrum til punktet er $\vec k_f$, og vinkelen mellom $\vec k_i$ og $\vec k_f$
-er $2\theta$.
+<Step title="Finn gitterpunktene på kulen">
+Hvert av dem gir en refleks, med $\vec k_f$ fra sentrum til punktet og $2\theta$ mellom $\vec k_i$ og $\vec k_f$.
 </Step>
 </Steps>
 
-Kulen har diameter $2k = 4\pi/\lambda$, så punkter med
-$|\vec G| > 4\pi/\lambda$ kan aldri gi refleks, uansett hvordan krystallen
-dreies. Grensen er den samme som $\sin\theta \le 1$ setter i Braggs lov. For
-en krystall i ro, belyst med én bølgelengde, ligger som regel ingen punkter
-nøyaktig på kulen, fordi gitterpunktene er enkeltpunkter og kulen bare en
-flate. En tilfeldig orientering gir derfor ingen reflekser i det hele tatt, og
-et eksperiment må bringe punkter inn på kuleflaten.
-
 <Callout title="Ewald-kulen">
-
-Et resiprokt gitterpunkt gir refleks når det ligger på kulen med radius
-$2\pi/\lambda$ om halen til $\vec k_i$. Punkter med $|\vec G| > 4\pi/\lambda$
-når aldri kulen.
-
+Et resiprokt gitterpunkt gir refleks når det ligger på kulen med radius $2\pi/\lambda$ om halen til $\vec k_i$. Bare punkter høyst $4\pi/\lambda$ fra O kan komme på kulen.
 </Callout>
 
-## Diffraksjonsmetoder
+<SelfCheck question="Røntgen fra molybden har $\lambda = 0{,}71$ Å og fra kobber $1{,}54$ Å. Omtrent hvor mange ganger flere resiproke gitterpunkter kan gi refleks med molybden når krystallen dreies i alle retninger?">
 
-Punkter kommer inn på kulen på tre måter: krystallen dreies, kulen endrer
-størrelse, eller prøven inneholder alle orienteringer på én gang.
+Et punkt kan gi refleks når det ligger høyst $4\pi/\lambda$ fra O, altså inne i en kule med radius
+$4\pi/\lambda$. Antallet punkter er proporsjonalt med volumet av kulen, og det er proporsjonalt med
+$1/\lambda^3$. Forholdet er $(1{,}54/0{,}71)^3 \approx 10$.
+
+</SelfCheck>
+
+## Diffraksjonsmetodene
+
+<ExamText>
+
+Roterende krystall dreier gitterpunktene gjennom kulen. Laue-metoden bruker en krystall i ro og mange bølgelengder, så alle punkter mellom den minste og den største kulen gir refleks på en gang. Et pulver har korn i alle retninger, så hvert $\vec G$ finnes i alle retninger, som en kule med radius $|\vec G|$ om O. Kulen skjærer Ewald-kulen i en sirkel, de spredte strålene danner en kjegle med halv åpningsvinkel $2\theta$ om strålen, og detektoren ser en ring. Hver ring hører til én planavstand, og det trengs ingen bestemt retning på prøven.
+
+</ExamText>
+
+En refleks krever at et gitterpunkt kommer på kulen, og det finnes tre måter å få det til på: dreie krystallen,
+endre bølgelengden eller bruke mange krystaller med alle retninger på en gang.
+
+Laue-metoden bruker én krystall i ro og et kontinuerlig spekter av bølgelengder. Hver bølgelengde har sin egen
+kule gjennom O. Velg «Mange bølgelengder» i simuleringen «Ewald-sirkelen». Alle punktene i det skyggelagte
+området mellom den minste og den største sirkelen ligger på sirkelen for en av bølgelengdene, og alle gir
+refleks samtidig.
+
+Et pulver er mange små krystallkorn med tilfeldige retninger. Til sammen har kornene alle retninger på en
+gang, så hvert $\vec G$ finnes i alle retninger med samme lengde: i planet en ring om O med radius $|\vec G|$,
+i rommet en kule. Velg «Pulver». Hver ring som krysser sirkelen, gir to reflekser, like langt over og under
+strålen. Ringene med radius større enn $4\pi/\lambda$ krysser aldri sirkelen.
+
+I rommet skjærer kulen med radius $|\vec G|$ Ewald-kulen i en sirkel. Alle $\vec k_f$ til punktene på den
+sirkelen danner en kjegle om strålen med halv åpningsvinkel $2\theta$, og en plan detektor på tvers av strålen
+ser en ring (figur 2). En detektor som går langs $2\theta$, ser en topp, som i figur 1. Hver ring hører til én
+lengde $|\vec G|$ og dermed én planavstand $d = 2\pi/|\vec G|$, og Braggs lov gir vinkelen.
+
+<Figure
+  src="/figures/pulver-kjegler.svg"
+  alt="Røntgenstrålen kommer inn fra venstre og treffer et pulver. Fra pulveret går to kjegler mot høyre om strålen, og der de treffer en plan detektor, blir de to ringer. Vinkelen to theta er merket mellom strålen og den indre kjeglen."
+  width={340}
+  height={224}
+  number={2}
+  caption="Pulveret og to av kjeglene de spredte strålene danner om den innfallende strålen, med halv åpningsvinkel $2\theta$, og ringene der kjeglene treffer en plan detektor."
+/>
+
+For hver planfamilie finnes det alltid korn som ligger riktig. Prøven trenger derfor ingen bestemt retning, og
+å dreie den endrer ikke bildet.
 
 <Table
-  columns={["Metode", "Hva varieres", "Bilde"]}
+  columns={["Metode", "Hva endres", "Bildet"]}
   rows={[
-    ["Roterende krystall", "orienteringen", "flekker"],
-    ["Laue-metoden", "bølgelengden", "flekker"],
-    ["Pulver\u00ADdiffraksjon", "ingenting", "ringer"],
+    ["Roterende krystall", "dreiingen av krystallen", "flekker, én om gangen"],
+    ["Laue-metoden", "bølgelengden, alle på en gang", "flekker"],
+    ["Pulver", "ingenting; kornene har alle retninger", "ringer"],
   ]}
   rowHeader={false}
-  caption="De tre metodene for å samle et diffraksjonsbilde, sett fra Ewald-kulen."
+  caption="De tre metodene, sett fra Ewald-kulen."
 />
 
-I roterende krystall dreies prøven om en akse, og hvert resiprokt gitterpunkt
-går i en sirkel om aksen. Krysser sirkelen kuleflaten, gir punktet refleks to
-ganger per omdreining, én gang på vei inn og én gang på vei ut.
+<Callout title="Pulveret">
+Et pulver har alle retninger på en gang, så hvert $|\vec G| \le 4\pi/\lambda$ gir en kjegle om strålen med halv åpningsvinkel $2\theta$. Hver planavstand gir én ring.
+</Callout>
 
-I Laue-metoden står krystallen i ro og bestråles med et kontinuerlig spekter.
-Hver bølgelengde har sin egen kule, alle går gjennom origo, og alle punktene
-mellom den minste og den største kulen gir refleks samtidig. Bildet viser
-krystallens symmetri direkte og brukes til å orientere énkrystaller.
+<Example label="Eksamensoppgave" title="Prøven dreies">
+<ExamRef id="2024-mai" task="25" />
 
-Pulverdiffraksjon, eller Debye-Scherrer-metoden, bruker en prøve av mange små
-krystallkorn med tilfeldig orientering. Til sammen dekker kornene alle
-orienteringer, så hvert $\vec G$ smøres ut til en kuleflate med radius
-$|\vec G|$ om origo. Snittet mellom denne kuleflaten og Ewald-kulen er en
-sirkel, og de spredte strålene danner en kjegle med halv toppvinkel $2\theta$
-som treffer detektoren som en ring. Ett $|\vec G|$ gir én ring, og alt
-målingen gir, er intensiteten som funksjon av $2\theta$.
+In a diffraction experiment with monochromatic X-ray radiation, an unknown substance is measured. A point
+detector (sensor) is used to measure the intensity as function of scattering angle $2\theta$.
 
-<Simulation
-  src={"/sims/ewald.js"}
-  host={"dom"}
-  title={"Ewald-kulen"}
-  caption={"Det resiproke gitteret til et kvadratisk gitter (grå punkter) og Ewald-sirkelen om halen til $\\vec k_i$. Rødt er reflekser og spredte stråler, grønt er $\\vec G$. For Laue-metoden er området mellom sirklene for kortest og lengst bølgelengde skyggelagt, og for pulveret er hvert $|\\vec G|$ en stiplet ring om origo."}
-  height={380}
-/>
+First, a scan is done of the scattering angle $2\theta$, giving a diffraction pattern $I(2\theta)$ consisting
+of many sharp Bragg peaks.
 
-For et kubisk gitter er planavstanden $d_{hkl} = a/\sqrt{h^2+k^2+l^2}$. Sett
-den inn i Braggs lov $2d_{hkl}\sin\theta = \lambda$ og kvadrer. Høyere orden fra
-$(hkl)$ er første orden fra $(nh\,nk\,nl)$, så andre orden fra $(100)$ er ringen
-$(200)$:
-
-<Formula tex={"\\sin^2\\theta = \\dfrac{\\lambda^2}{4a^2}\\left(h^2 + k^2 + l^2\\right)"} caption={"Ringvinklene i et pulverbilde av et kubisk gitter. Ringene ligger etter $h^2 + k^2 + l^2$."} />
-
-Ringene kommer altså i rekkefølgen $h^2+k^2+l^2 = 1, 2, 3, 4, 5, 6, 8, \dots$;
-tallet 7 er ikke en sum av tre kvadrattall, og den ringen mangler i alle
-kubiske gitre. Hvilke av de andre som faktisk vises, avgjør basisen.
-
-<Example label="Eksamensoppgave" title="Gitterkonstanten fra 311-toppen">
-<ExamRef id="2022-mai" task="1" />
-
-In a powder diffraction experiment, X-ray radiation with photon energy
-$E = 8040$ eV is used. The unit cell of the material is known to be cubic.
-The 311 Bragg diffraction peak is observed at a scattering angle
-$2\theta = 60.7°$.
+Second, the point detector is kept stationary at a position $2\theta_0$ which gave a high measured intensity in
+the first scan. While the sample is rotated through $360°$, the scattered intensity recorded by the detector
+stays high and constant (within experimental error).
 
 <Quiz
-  question={"What is the corresponding unit cell dimension $a$?"}
-  options={["5.1 Å", "9.7 Å", "Cannot be answered because the sample orientation is not specified.", "3.1 Å", "13.1 Å"]}
-  answer={0}
-  explanation={"Bølgelengden er $\\lambda = hc/E = 1{,}542$ Å. Braggs lov gir planavstanden $d_{311} = \\lambda/(2\\sin 30{,}35^\\circ) = 1{,}526$ Å, og i et kubisk gitter er $a = d_{hkl}\\sqrt{h^2 + k^2 + l^2} = 1{,}526\\cdot\\sqrt{11} = 5{,}06$ Å. Pulvermetoden trenger ingen orientering; de kornene som tilfeldigvis står i Bragg-stilling, gir ringen."}
+  question={"Which alternative can explain these observations?"}
+  options={["The sample is a single crystal.", "The sample is a liquid.", "The sample is a gas.", "The sample is an isotropic crystalline powder.", "The sample is amorphous."]}
+  answer={3}
+  explanation={"Skarpe topper krever et gitter, så væske, gass og amorft stoff faller bort; uten gitter er det ingen $\\vec G$ som kan oppfylle $\\vec Q = \\vec G$. En enkrystall gir en refleks bare når et gitterpunkt ligger på Ewald-kulen, og når krystallen dreies, går punktet av kulen igjen, så intensiteten ville kommet og gått. I et pulver finnes alle retninger hele tiden, så det er alltid korn som gir refleksen ved $2\\theta_0$, uansett hvordan prøven dreies."}
 />
 </Example>
-
-## Faseproblemet
-
-Detektoren måler $I \propto |F(\vec Q)|^2$. Feltet ved detektoren svinger med
-strålingens frekvens, rundt $10^{18}$ Hz for røntgen, og ingen detektor
-følger med. Detektoren registrerer tidsmiddelet av intensiteten, og fasen til $F$
-går tapt. Tettheten kan ikke regnes ut ved å Fourier-transformere målingen
-tilbake. Strukturbestemmelse går den
-andre veien: du gjetter en modell, regner ut $|F|^2$ og sammenligner med de
-målte intensitetene. Regnestykket fra modell til intensitet er
-strukturfaktoren.
 
 ## Strukturfaktoren
 
-En krystall er gitter pluss basis. Atom $j$ i cellen ved gitterpunkt
-$\vec R_n$ står i $\vec R_n + \vec r_j$ og sprer med sin egen amplitude
-$f_j$. Summen over alle atomene i krystallen deler seg i to faktorer:
+<ExamText>
+
+Detektoren måler $|F|^2$, og fasen til $F$ går tapt, så tettheten kan ikke regnes tilbake fra målingen. I stedet regner du ut intensitetene for en antatt struktur og sammenligner. Innholdet i cellen er atomer. Atom $j$ i $\vec r_j$ bidrar med $f_j e^{-i\vec G\cdot\vec r_j}$, der atomformfaktoren $f_j$ er transformen av elektronskyen. Med $\vec r_j = x_j\vec a_1 + y_j\vec a_2 + z_j\vec a_3$ og $\vec a_i\cdot\vec b_j = 2\pi\delta_{ij}$ er $\vec G_{hkl}\cdot\vec r_j = 2\pi(hx_j + ky_j + lz_j)$. Med ett atom i cellen er $S = f$, og hvert punkt i det resiproke gitteret gir refleks.
+
+</ExamText>
+
+Posisjonene i figur 1 gir gitteret. Innholdet i cellen avgjør hvilke topper som mangler og hvor sterke de
+andre er. Amplituden $F$ er Fourier-transformen av tettheten, så en transform tilbake ville gitt
+tettheten direkte. Men detektoren måler intensiteten $I \propto |F|^2$, tidsmiddelet over en bølge som for
+røntgen svinger rundt $10^{18}$ ganger i sekundet, og fasen til $F$ går tapt. Problemet at fasen
+ikke kan måles, kalles <Term name="Faseproblemet">faseproblemet</Term>. En struktur bestemmes derfor den andre veien: du antar hva
+cellen inneholder, regner ut intensitetene og sammenligner med målingen.
+
+Amplituden i en refleks er antallet celler $N$ ganger transformen av innholdet $\rho_c$ i én celle,
+$F(\vec G) = N\int\rho_c(\vec r)\,e^{-i\vec G\cdot\vec r}\,dV$. Innholdet er atomer. Atom $j$ sitter i
+$\vec r_j$ og har sin elektronsky $\rho_j$ rundt seg, så tettheten fra det er $\rho_j(\vec r - \vec r_j)$. Sett
+$\vec r = \vec r_j + \vec r\,'$. Da deler transformen seg i en fase fra posisjonen og transformen av skyen
+selv, som er <Term name="Atomformfaktor">atomformfaktoren</Term> $f_j$:
 
 $$
-\begin{aligned}
-F(\vec Q) &= \sum_n \sum_j f_j\, e^{-i\vec Q\cdot(\vec R_n + \vec r_j)} \\
-&= \Big(\sum_n e^{-i\vec Q\cdot\vec R_n}\Big)\Big(\sum_j f_j\, e^{-i\vec Q\cdot\vec r_j}\Big)
-\end{aligned}
+\int \rho_j(\vec r - \vec r_j)\, e^{-i\vec G\cdot\vec r}\, dV \allowbreak = e^{-i\vec G\cdot\vec r_j} \int \rho_j(\vec r\,')\, e^{-i\vec G\cdot\vec r\,'}\, dV' \allowbreak = f_j\, e^{-i\vec G\cdot\vec r_j} .
 $$
 
-Den første summen løper over alle de $N$ gitterpunktene. Den er null unntatt
-når $\vec Q = \vec G$, fordi fasene ellers fordeler seg rundt enhetssirkelen;
-når $\vec Q = \vec G$, er hvert ledd 1 og summen $N$. Den andre summen er
-strukturfaktoren. Skriv $\vec Q = \vec G_{hkl} = h\vec b_1 + k\vec b_2 + l\vec b_3$
-og atomposisjonene i relative koordinater,
-$\vec r_j = x_j\vec a_1 + y_j\vec a_2 + z_j\vec a_3$. Av de ni produktene
-$\vec b_i \cdot \vec a_j$ i $\vec G_{hkl} \cdot \vec r_j$ er bare de tre med
-$i = j$ ulik null, og de er $2\pi$. Da er
-$\vec G_{hkl} \cdot \vec r_j = 2\pi(hx_j + ky_j + lz_j)$.
+Summen over atomene i cellen er strukturfaktoren, og $F = NS$. Skriv posisjonene i relative koordinater,
+$\vec r_j = x_j\vec a_1 + y_j\vec a_2 + z_j\vec a_3$. Av de ni produktene $\vec b_i\cdot\vec a_j$ i
+$\vec G_{hkl}\cdot\vec r_j$ er bare de tre med $i = j$ forskjellige fra null, og de er $2\pi$. Da er
+$\vec G_{hkl}\cdot\vec r_j = 2\pi(hx_j + ky_j + lz_j)$:
 
-<Statement kind="definition" name="Strukturfaktoren" id="strukturfaktoren-definisjon">
+<Formula tex={"S_{hkl} = \\sum_j f_j\\, e^{-i\\vec G_{hkl}\\cdot\\vec r_j} \\allowbreak = \\sum_j f_j\\, e^{-2\\pi i (hx_j + ky_j + lz_j)}"} caption={"Strukturfaktoren til refleksen $(hkl)$, summert over atomene i cellen. Amplituden er $F = NS_{hkl}$, og intensiteten er $I \\propto |S_{hkl}|^2$."} />
 
-Strukturfaktoren til refleksen $(hkl)$ er summen over atomene i basisen,
-hvert med sin amplitude $f_j$ og fasen fra posisjonen $(x_j, y_j, z_j)$ i
-relative koordinater. Amplituden fra hele krystallen er $F = N S_{hkl}$, og
-intensiteten er $I \propto |S_{hkl}|^2$.
-
-</Statement>
-
-<Formula tex={"S_{hkl} = \\sum_j f_j\\, e^{-2\\pi i (hx_j + ky_j + lz_j)}"} caption={"Strukturfaktoren til refleksen $(hkl)$, summert over atomene i basisen."} />
-
-Refleksen er sterk når bidragene fra atomene i basisen er i fase, og svak
-eller borte når de motvirker hverandre. Med ett atom i basisen, i origo, er
-$S_{hkl} = f$ for alle $(hkl)$, og hvert resiprokt gitterpunkt gir refleks.
+Hvert ledd er et komplekst tall med lengden $f_j$ og vinkelen fra posisjonen til atomet. Når alle leddene har
+samme vinkel, er $|S|$ summen av alle $f_j$, og refleksen er så sterk som den kan bli. Med ett atom i cellen,
+i origo, er $S = f$ for alle $(hkl)$, og hvert punkt i det resiproke gitteret gir refleks.
 
 ### Atomformfaktoren
 
-Amplituden $f_j$ er Fourier-transformen av elektrontettheten i det ene
-atomet:
+<ExamText>
 
-<Formula tex={"f_j(\\vec{Q}) = \\int \\rho_j(\\vec{r})\\, e^{-i\\vec{Q}\\cdot\\vec{r}}\\, \\mathrm{d}V"} caption={"Atomformfaktoren. For $\\vec Q = 0$ er den lik antall elektroner $Z$."} />
+Ved $\vec Q = 0$ er alle delene av elektronskyen i fase, så $f_j = Z$. Med økende $|\vec Q|$ kommer delene ut av fase, og en sky med bredden $\sigma$ gir en $f_j$ som faller over omtrent $1/\sigma$. Atomer med nesten samme $Z$ er vanskelige å skille med røntgen.
 
-For $\vec Q = 0$ er alle bidragene i fase, og integralet er antall elektroner
-$Z$. Med økende $|\vec Q|$ kommer bidragene fra ulike deler av elektronskyen
-ut av fase, og $f_j$ avtar, så reflekser ved store vinkler er svakere enn ved
-små. Så lenge $|\vec Q|$ ganger radien til elektronskyen er mye mindre enn 1,
-er bidragene nesten i fase og $f_j \approx Z$. Derfor dominerer tunge atomer
-røntgenbildet, hydrogen med sitt ene elektron er nesten usynlig, og atomer med
-nesten samme $Z$ er vanskelige å skille fra hverandre.
+</ExamText>
 
-<Example label="Eksamensoppgave" title="Intensiteten fra en gitt strukturfaktor">
-<ExamRef id="2024-mai" task="20" />
+Atomformfaktoren er Fourier-transformen av elektronskyen i ett atom. Den er en funksjon av $\vec Q$, og i
+strukturfaktoren tas den i $\vec Q = \vec G$:
 
-A cubic crystal structure containing two elements with atomic form factors
-$f_A$ and $f_B$ has structure factor given by
+<Formula tex={"f_j(\\vec Q) = \\int \\rho_j(\\vec r)\\, e^{-i\\vec Q\\cdot\\vec r}\\, dV"} caption={"Atomformfaktoren. Ved $\\vec Q = 0$ er den antallet elektroner $Z$."} />
 
-$$
-S_{hkl} = f_A\big(1 + (-1)^{h+k+l}\big) \allowbreak + f_B\, i^{(h+k+l)}\cdot\big[1 + (-1)^{h+k} \allowbreak + (-1)^{k+l} + (-1)^{l+h}\big].
-$$
+Ved $\vec Q = 0$ er alle delene av skyen i fase, og integralet er antallet elektroner $Z$. Med økende $|\vec Q|$
+kommer delene av skyen ut av fase, og $f_j$ avtar. En sky med bredden $\sigma$ gir en $f_j$ som faller over
+omtrent $1/\sigma$, slik Fourier-transformen av en gausskurve med bredden $\sigma$ har bredden $1/\sigma$.
+Refleksene langt fra O er derfor svakere enn de nær O.
 
-<Quiz
-  question={"Which expression is proportional to the scattered intensity in the special case of $h = 4$, $k = l = 0$? Assume $f_A, f_B \\in \\mathbb{R}$."}
-  options={["$4(f_A + 2f_B)^2$", "$4i(-1)^n f_B^2,\\ n\\in\\mathbb{Z}$", "$0$", "$16f_B^2$", "$(f_A + f_B)^2$"]}
-  answer={0}
-  explanation={"Sett inn $h = 4$, $k = l = 0$: $(-1)^{h+k+l} = 1$, $i^4 = 1$, og alle fire leddene i hakeparentesen er $+1$. Da er $S_{400} = 2f_A + 4f_B$, og intensiteten er proporsjonal med $|S_{400}|^2 = 4(f_A + 2f_B)^2$. Oppgaven skriver fasen som $i^{h+k+l}$, altså fortegnet $e^{+i\\vec G\\cdot\\vec r}$; med reelle $f$ gir begge fortegn samme $|S|^2$."}
-/>
-</Example>
+Siden $f_j \approx Z$ ved små vinkler, sprer tunge atomer røntgen mye sterkere enn lette. Hydrogen med sitt ene
+elektron er nesten usynlig ved siden av tunge atomer, og to atomer med nesten samme $Z$ er vanskelige å skille.
+
+<Callout title="Atomformfaktoren">
+$f_j = Z$ ved $\vec Q = 0$ og avtar med $|\vec Q|$. Tunge atomer dominerer et røntgenbilde, og hydrogen ses nesten ikke.
+</Callout>
 
 ## Systematiske utslukkinger
 
-Regn i den konvensjonelle kuben, med alle atomene i den som basis. bcc er da
-enkelt kubisk med to like atomer, i $(0,0,0)$ og
-$(\tfrac12,\tfrac12,\tfrac12)$, og det resiproke gitteret til kuben er enkelt
-kubisk med kant $2\pi/a$. Se på refleksen $(100)$. Planene $(100)$ gjennom
-hjørneatomene har avstand $a$, og i Bragg-vinkelen deres er veiforskjellen
-mellom to naboplan én bølgelengde. Atomet i romsenteret ligger i et plan midt
-mellom, så det sprer med en halv bølgelengdes veiforskjell, i motfase med
-hjørneatomene. Planene midt mellom har like mange atomer som hjørneplanene, så
-bidragene slukker hverandre. Strukturfaktoren gjør regningen for alle $(hkl)$
-på én gang:
+<ExamText>
 
-$$
-\begin{aligned}
-S_{hkl} &= f\left[1 + e^{-i\pi(h+k+l)}\right] \\
-&= \begin{cases} 2f & h+k+l \text{ partall} \\ 0 & h+k+l \text{ oddetall} \end{cases}
-\end{aligned}
-$$
+Regnet i den konvensjonelle kuben har bcc to like atomer, i $(0,0,0)$ og $(\tfrac12,\tfrac12,\tfrac12)$. For $(100)$ ligger atomet i midten midt mellom planene gjennom hjørneatomene og sprer i motfase med dem, og det er like mange atomer i midten som i hjørnene, så bidragene slukker hverandre. I fcc ligger to av de fire atomene i kuben midt mellom planene $(100)$, og refleksen slukkes på samme måte. Kuben er ikke en primitiv celle, så det resiproke gitteret til kuben har punkter som ikke hører til det resiproke gitteret til bcc eller fcc, og strukturfaktoren er null der. Punktene som er igjen, danner fcc for bcc og bcc for fcc.
 
-Refleksene med $h+k+l$ oddetall mangler, mens $(110)$, $(200)$ og $(211)$ er
-til stede. Slike manglende reflekser kalles
-<Term name="Systematisk utslukking">systematiske utslukkinger</Term>, og
-regelen for hvilke som overlever, kalles utvalgsregelen.
+</ExamText>
 
-Utslukkingene kommer av at kuben ikke er en primitiv celle. Kuben rommer to
-gitterpunkter, så det resiproke gitteret til kuben har dobbelt så mange punkter
-som det resiproke gitteret til bcc. Punktene med $h+k+l$ partall danner et
-fcc-gitter med kant $4\pi/a$, og dette fcc-gitteret er det resiproke gitteret
-til bcc. $(100)$ er altså ingen resiprok gittervektor for bcc. Punktet kom med
-fordi kuben er dobbelt så stor som den primitive cellen, og strukturfaktoren
-tar det bort igjen, så bcc-gitteret selv mister ingen refleks.
+Natrium er bcc. Regn på natrium i den konvensjonelle kuben, som om gitteret var enkelt kubisk med kant $a$ og
+basisen hadde to like atomer: ett i $(0,0,0)$ og ett i $(\tfrac12,\tfrac12,\tfrac12)$. Da er det resiproke
+gitteret til kuben enkelt kubisk med kant $2\pi/a$, og $(hkl)$ er de vanlige indeksene i kuben.
 
-fcc har fire atomer i kuben, i $(0,0,0)$, $(\tfrac12,\tfrac12,0)$,
-$(\tfrac12,0,\tfrac12)$ og $(0,\tfrac12,\tfrac12)$. For $(100)$ ligger to av
-dem i hjørneplanene og to midt mellom, der de sprer i motfase, så $(100)$
-slukkes som i bcc. Generelt er
-
-$$
-S_{hkl} = f\left[1 + e^{-i\pi(h+k)} + e^{-i\pi(h+l)} + e^{-i\pi(k+l)}\right]
-$$
-
-Er $h$, $k$ og $l$ alle partall eller alle oddetall, er hver eksponent et
-partall ganger $i\pi$, og $S = 4f$. Er de blandet, er to av de tre
-eksponentene et oddetall ganger $i\pi$, og summen er $1 + 1 - 1 - 1 = 0$.
-Punktene som overlever, danner et bcc-gitter med kant $4\pi/a$, og dette
-bcc-gitteret er det resiproke gitteret til fcc.
-
-<Callout title="Utvalgsreglene">
-
-Regnet i den konvensjonelle kuben gir bcc bare reflekser med $h+k+l$ partall,
-og fcc bare de med $h$, $k$ og $l$ alle partall eller alle oddetall. De
-utslukkede refleksene er punktene kuben la til det resiproke gitteret.
-
-</Callout>
-
-<Table
-  columns={["Gitter", "Utvalgsregel", "Første ringer"]}
-  rows={[
-    ["sc", "alle $(hkl)$", "1, 2, 3, 4, 5, 6, 8"],
-    ["bcc", "$h+k+l$ partall", "2, 4, 6, 8, 10, 12, 14"],
-    ["fcc", "alle partall eller alle oddetall", "3, 4, 8, 11, 12, 16, 19"],
-  ]}
-  caption="Utvalgsreglene for de kubiske gitrene, og $h^2+k^2+l^2$ for de sju første ringene i et pulverbilde."
+<Simulation
+  src="/sims/atomet-i-midten.js"
+  host="dom"
+  height={460}
+  title="Atomet i midten"
+  caption={"En kubisk krystall sett langs en kubekant, med et atom i hvert hjørne og et i midten av hver kube, en halv kubekant lenger inn. Arealet av et atom viser hvor sterkt det sprer, ikke hvor stort det er, og et atom er fylt i fase med atomet i O og tomt i motfase; de oransje linjene er stedene der $\\vec G\\cdot\\vec r$ er et helt antall $2\\pi$. I Q-rommet er arealet av hvert punkt $|S|^2$ delt på verdien når alle atomene er i fase, uten fallet i formfaktoren."}
 />
 
-Indeksene står ikke i pulverbildet. Du måler $\sin^2\theta$ for hver ring og
-deler på verdien for den første. I fcc står de to første ringene i forholdet
-$3 : 4$, så fcc skiller seg ut med en gang. I bcc er
-$h^2+k^2+l^2 = 2, 4, 6, \dots, 14$ for de sju første ringene, så forholdene er
-$1, 2, \dots, 7$. I sc er de $1, 2, 3, 4, 5, 6, 8$, ettersom ingen ring har
-$h^2+k^2+l^2 = 7$. De seks
-første ringene gir derfor de samme forholdene i sc og bcc, og først den
-sjuende skiller dem.
+Simuleringen starter med refleksen $(100)$ i bcc. De oransje linjene er planene $(100)$ gjennom hjørneatomene,
+med avstanden $a$. Hjørneatomene ligger på linjene og er fylt, fordi bølgene fra dem er i fase. I
+Bragg-vinkelen for $(100)$ er gangforskjellen mellom to naboplan én bølgelengde. Atomene i midten ligger midt
+mellom planene, så gangforskjellen for dem er en halv bølgelengde, og de er tomme, i motfase. Det er like
+mange atomer i midten som i hjørnene, og de sprer like sterkt, så bidragene slukker hverandre. Punktet $(100)$ i Q-rommet er en tom ring.
 
-<Callout title="Gitteret fra ringene">
+Trykk på $(110)$. Linjene går nå på skrå gjennom både hjørnene og midten, alle atomene er fylt, og punktet er
+fullt. Trykk på $(200)$. Linjene kommer dobbelt så tett, atomene i midten ligger på dem, og refleksen er der
+igjen. Strukturfaktoren gjør regningen for alle $(hkl)$ på en gang:
 
-Forholdene mellom $\sin^2\theta$ for ringene viser gitteret. fcc starter med
-$3 : 4$, og sc og bcc skilles først av den sjuende ringen, som står ved 8
-ganger den første i sc og 7 ganger i bcc.
+<Formula tex={"\\begin{aligned} S_{hkl} &= f\\left[1 + e^{-i\\pi(h+k+l)}\\right] \\\\ &= \\begin{cases} 2f & h+k+l \\text{ partall} \\\\ 0 & h+k+l \\text{ oddetall} \\end{cases} \\end{aligned}"} caption={"Strukturfaktoren for bcc, regnet i den konvensjonelle kuben."} />
 
+For $(100)$, $(111)$ og $(210)$ er $h+k+l$ et oddetall, og $S = 0$. Det er de tre toppene som mangler i
+pulverbildet av natrium. For $(110)$, $(200)$, $(211)$ og $(220)$ er summen et partall, og de fire toppene er
+der. En refleks som mangler fordi $S = 0$, kalles en
+<Term name="Systematisk utslukking">systematisk utslukking</Term>, og regelen for hvilke $(hkl)$ som er igjen,
+er utvalgsregelen.
+
+Kuben er ikke en primitiv celle, fordi den rommer to gitterpunkter. Den har dobbelt så stort volum som den
+primitive cellen, og et resiprokt gitter har cellevolumet $(2\pi)^3/V_c$. Det resiproke gitteret til kuben har
+derfor halvt så stor celle og dobbelt så mange punkter som det resiproke gitteret til bcc, og strukturfaktoren
+er null i de punktene som er for mange. Punktene som er igjen, de med $h+k+l$ partall, er $(110)$,
+$(200)$, $(211)$ og så videre, og de sitter i hjørnene og midt på flatene av kuber med kant $4\pi/a$. Det
+resiproke gitteret til bcc er derfor fcc. Q-rommet i simuleringen viser planet med $l = 0$. Der er annethvert
+punkt borte, og punktene som er igjen, danner et kvadratisk mønster dreid $45°$.
+
+fcc har fire atomer i kuben, i $(0,0,0)$, $(\tfrac12,\tfrac12,0)$, $(\tfrac12,0,\tfrac12)$ og
+$(0,\tfrac12,\tfrac12)$. For $(100)$ ligger atomene i $(\tfrac12,\tfrac12,0)$ og $(\tfrac12,0,\tfrac12)$ midt
+mellom planene gjennom de to andre, to mot to, og refleksen slukkes som i bcc. For alle $(hkl)$ er
+
+<Formula tex={"S_{hkl} = f\\bigl[1 + e^{-i\\pi(h+k)} \\allowbreak + e^{-i\\pi(h+l)} + e^{-i\\pi(k+l)}\\bigr]"} caption={"Strukturfaktoren for fcc, regnet i den konvensjonelle kuben. $S = 4f$ når $h$, $k$ og $l$ er alle partall eller alle oddetall, og $0$ ellers."} />
+
+Er $h$, $k$ og $l$ alle partall eller alle oddetall, er hver av de parvise summene et partall, hvert ledd er $1$, og
+$S = 4f$. Er de blandet, er to av de tre summene oddetall, og $S = f(1 + 1 - 1 - 1) = 0$. Punktene som er igjen,
+$(111)$, $(200)$, $(220)$, $(311)$ og så videre, sitter i hjørnene og i midten av kuber med kant $4\pi/a$, så
+det resiproke gitteret til fcc er bcc.
+
+<Table
+  columns={["Gitter", "Utvalgsregel", "Resiprokt"]}
+  rows={[
+    ["sc", "alle $(hkl)$", "sc"],
+    ["bcc", "$h+k+l$ partall", "fcc"],
+    ["fcc", "alle partall eller alle oddetall", "bcc"],
+  ]}
+  rowHeader={false}
+  caption="Utvalgsreglene i den konvensjonelle kuben og de resiproke gitrene. Kuben i det resiproke gitteret har kant $2\pi/a$ for sc og $4\pi/a$ for bcc og fcc."
+/>
+
+<Callout title="Utslukkingene">
+I bcc er $(hkl)$ med $h+k+l$ oddetall borte, og i fcc de med blandede partall og oddetall. De manglende refleksene er punktene kuben la til det resiproke gitteret fordi den ikke er en primitiv celle.
 </Callout>
 
-<Example title="første ring fra et bcc-metall">
+<SelfCheck question="Kobber er fcc med $a = 3{,}61$ Å. Ved hvilken vinkel $2\theta$ kommer den første toppen med $\lambda = 1{,}54$ Å?">
 
-Et pulver av et romsentrert kubisk metall med $a = 4{,}60$ Å bestråles med
-røntgen med energi $E = 8040$ eV. Ved hvilken vinkel $2\theta$ kommer den
-første ringen?
+I fcc er $(100)$ og $(110)$ borte, så den første toppen er $(111)$, med $d = a/\sqrt 3 = 2{,}084$ Å. Braggs lov
+gir $\sin\theta = \lambda/2d = 0{,}369$, $\theta = 21{,}7°$ og $2\theta = 43{,}4°$.
 
-<Solution>
+</SelfCheck>
 
-Bølgelengden er
+<Example label="Eksamensoppgave" title="Den første toppen fra et bcc-pulver">
+<ExamRef id="2024-mai" task="27" />
 
-$$
-\lambda = \frac{hc}{E} = \frac{12{,}40\ \text{keV·Å}}{8{,}040\ \text{keV}} = 1{,}542\ \text{Å}
-$$
+In a powder diffraction experiment, X-rays of energy $E$ = 8040 eV is used. A body centred cubic structure has
+lattice constant $a$ = 4.60 Å.
 
-I bcc er $(100)$ borte, så den første ringen er $(110)$ med
-$h^2+k^2+l^2 = 2$:
-
-$\sin^2\theta = \dfrac{(1{,}542\ \text{Å})^2}{4 \cdot (4{,}60\ \text{Å})^2} \cdot 2 = 0{,}0562$
-
-Det gir $\sin\theta = 0{,}237$, $\theta = 13{,}7^\circ$ og
-$2\theta = 27{,}4^\circ$.
-
-<Answer>$2\theta = 27{,}4^\circ$, fra $(110)$</Answer>
-
-</Solution>
-
+<Quiz
+  question={"At what scattering angle $2\\theta$ can the lowest-order diffraction peak be expected?<br><br><em>Hint:</em> The structure factor is zero for <em>h</em>+<em>k</em>+<em>l</em> = <em>odd</em> number."}
+  options={["$2\\theta$ = 32.3°", "$2\\theta$ = 27.4°", "Cannot be answered because the sample orientation is not specified.", "$2\\theta$ = 52.3°", "$2\\theta$ = 42.3°"]}
+  answer={1}
+  explanation={"Bølgelengden er $\\lambda = hc/E = 12{,}40\\ \\text{keV Å}/8{,}04\\ \\text{keV} = 1{,}542$ Å. I bcc er $(100)$ borte, så den første toppen er $(110)$, med $d = a/\\sqrt 2 = 3{,}253$ Å. Braggs lov gir $\\sin\\theta = \\lambda/2d = 0{,}237$, $\\theta = 13{,}7°$ og $2\\theta = 27{,}4°$. Et pulver har korn i alle retninger, så retningen til prøven trengs ikke."}
+/>
 </Example>
 
-<Example title="refleksene fra CsCl">
+## Ulike atomer i basisen
 
-CsCl har enkelt kubisk gitter med $\mathrm{Cs}^+$ i $(0,0,0)$ og
-$\mathrm{Cl}^-$ i $(\tfrac12,\tfrac12,\tfrac12)$. Regn med $f$ lik antall
-elektroner i ionet, verdien ved $\vec Q = 0$: 54 for $\mathrm{Cs}^+$ og 18 for
-$\mathrm{Cl}^-$. Hvor mye svakere er $(100)$ enn $(110)$?
+<ExamText>
 
-<Solution>
+I CsCl er atomene i hjørnene og i midten forskjellige, så $S = f_\mathrm{Cs} \pm f_\mathrm{Cl}$, og refleksene som er borte i bcc, blir svake. Jo likere atomformfaktorene er, jo svakere blir de. I et sentrert gitter med en basis står hvert atom i et gitterpunkt pluss en basisvektor, så fasen deler seg, og summen blir gitterets faktor ganger basisens, $S = S_\text{gitter} \cdot S_\text{basis}$. Gitterets faktor gir utvalgsregelen, og basisens fordeler styrken. Diamant mister i tillegg reflekser med $h+k+l = 4n + 2$.
 
-Strukturfaktoren har to ledd:
+</ExamText>
+
+CsCl har samme kube som bcc, men med $\mathrm{Cs}^+$ i hjørnene og $\mathrm{Cl}^-$ i midten. Gitteret er enkelt
+kubisk med to ulike atomer i basisen, og strukturfaktoren har to ledd:
 
 $$
-\begin{aligned}
-S_{hkl} &= f_\mathrm{Cs} + f_\mathrm{Cl}\, e^{-i\pi(h+k+l)} \\
-&= f_\mathrm{Cs} \pm f_\mathrm{Cl}
-\end{aligned}
+S_{hkl} = f_\mathrm{Cs} + f_\mathrm{Cl}\, e^{-i\pi(h+k+l)} \allowbreak = f_\mathrm{Cs} \pm f_\mathrm{Cl} ,
 $$
 
-med pluss for $h+k+l$ partall og minus for oddetall. Da er
+med pluss når $h+k+l$ er et partall og minus når den er et oddetall. Ved små vinkler er $f$ omtrent antallet
+elektroner i ionet, 54 for $\mathrm{Cs}^+$ og 18 for $\mathrm{Cl}^-$. Da er
 
 $$
 \begin{aligned}
@@ -351,164 +358,183 @@ $$
 \end{aligned}
 $$
 
-Forholdet er $5184/1296 = 4$. Refleksen $(100)$ er til stede, men fire
-ganger svakere enn $(110)$. Hadde de to ionene vært like, hadde $(100)$ vært
-borte, for da er strukturen bcc. Ved vinklene til $(100)$ og $(110)$ er
-$|\vec Q|$ ikke null, og begge formfaktorene er mindre enn $Z$, så forholdet
-$1/4$ er et anslag.
+Refleksen $(100)$ er der, men fire ganger svakere enn $(110)$. Ved vinklene til $(100)$ og $(110)$ er $f$
+mindre enn antallet elektroner, så forholdet $1/4$ er et anslag. Med $\mathrm{Cl}^-$ i origo og $\mathrm{Cs}^+$
+i midten bytter de to leddene plass, og $|S|^2$ er den samme.
 
-<Answer>$I_{100}/I_{110} = 1/4$</Answer>
+Trykk på $(100)$ igjen i simuleringen «Atomet i midten», og flytt «Spredning fra atomet i midten» ned til
+CsCl. Atomene i midten er
+fortsatt i motfase for $(100)$, men de sprer svakere enn hjørneatomene, så bidragene slukker ikke hverandre
+helt, og punktet $(100)$ kommer tilbake, mindre enn $(110)$. Jo likere de to atomene sprer, jo svakere blir
+refleksene der de er i motfase. Uten atom i midten er krystallen enkelt kubisk, og alle punktene er like store.
 
-</Solution>
-
-</Example>
-
-Når de to atomene i basisen er forskjellige, blir refleksene som er utslukket i
-bcc, svake i stedet for borte. Jo likere formfaktorene er, jo svakere blir
-refleksene der atomene sprer i motfase, og med like atomer er de borte. Med
-like ioner ville NaCl, fcc med $\mathrm{Cl}^-$ i $(0,0,0)$ og $\mathrm{Na}^+$ i
-$(\tfrac12,\tfrac12,\tfrac12)$, vært enkelt kubisk med kant $a/2$.
-
-<Simulation
-  src={"/sims/strukturfaktor.js"}
-  host={"dom"}
-  title={"Pulverbildet og basisen"}
-  caption={"Pulverbildet av et kubisk gitter med to atomer A og B i basisen, for CsCl-, NaCl- og ZnS-typen. Søylehøyden er $|S_{hkl}|^2$ alene, uten fallet i formfaktoren, og en refleks som er borte, står med dempet navn på aksen."}
-  height={380}
-/>
-
-ZnS har fcc-gitter med Zn i $(0,0,0)$ og S i $(\tfrac14,\tfrac14,\tfrac14)$.
-Regnet i kuben er basisen åtte atomer: Zn i de fire fcc-punktene $(0,0,0)$,
-$(\tfrac12,\tfrac12,0)$, $(\tfrac12,0,\tfrac12)$ og $(0,\tfrac12,\tfrac12)$, og S i
-hvert av dem forskjøvet med $(\tfrac14,\tfrac14,\tfrac14)$. Hvert S-ledd har
-fasen til Zn-leddet i samme fcc-punkt ganget med
-$e^{-2\pi i(h+k+l)/4} = e^{-i\pi(h+k+l)/2}$, så summen over de fire
-fcc-punktene går ut som felles faktor:
-
-$$
-S_{hkl} = \left[1 + e^{-i\pi(h+k)} + e^{-i\pi(h+l)} + e^{-i\pi(k+l)}\right] \allowbreak \times \left[f_\mathrm{Zn} + f_\mathrm{S}\, e^{-i\pi(h+k+l)/2}\right]
-$$
-
-Den første faktoren er fcc-gitterets og gir utvalgsregelen. Den andre er
-basisens og fordeler styrke på de tillatte refleksene. Regnet i den
-konvensjonelle cellen til et sentrert gitter er strukturfaktoren sentreringens
-faktor ganger basisens. Diamant er ZnS med to like atomer.
-
-## Brillouin-soner
-
-En bølge som går inne i krystallen, for eksempel et elektron, blir diffraktert
-av gitteret etter den samme betingelsen som røntgenstrålen. Skriv
-diffraksjonsbetingelsen for bølgevektoren $\vec k$:
-$\vec k_f = \vec k + \vec G$ med $|\vec k_f| = |\vec k|$. Kvadrering gir
-
-$$
-|\vec k + \vec G|^2 = k^2 \;\Rightarrow\; 2\vec k\cdot\vec G + G^2 = 0
-$$
-
-Bytt $\vec G$ med $-\vec G$, som også er en resiprok gittervektor, og del på 4:
-
-<Formula tex={"\\vec{k}\\cdot\\tfrac{1}{2}\\vec{G} = \\left(\\tfrac{1}{2}G\\right)^2"} caption={"Diffraksjonsbetingelsen skrevet for bølgevektoren $\\vec k$."} />
-
-Venstresiden er projeksjonen av $\vec k$ på retningen til $\vec G$, ganger
-$G/2$. Projeksjonen er altså $G/2$, og spissen av $\vec k$ ligger på planet som
-halverer $\vec G$ normalt. For den korteste $\vec G$ normalt på planer med
-avstand $d$ er $G/2 = \pi/d$ og projeksjonen $k\sin\theta$, med $\theta$
-mellom $\vec k$ og planene. Kravet $k\sin\theta = \pi/d$ er Braggs lov
-$2d\sin\theta = \lambda$.
-
-Halveringsplanene deler $k$-rommet i områder. Det minste området planene
-lukker om origo, består av punktene som ligger nærmere origo enn noe annet
-resiprokt gitterpunkt, og er altså Wigner-Seitz-cellen til det resiproke
-gitteret.
-
-<Statement kind="definition" name="Den første Brillouin-sonen">
-
-Den første Brillouin-sonen er Wigner-Seitz-cellen til det resiproke gitteret.
-Trekk linjer fra origo til de nærliggende resiproke gitterpunktene, og halver
-hver linje med et normalplan. Det minste volumet planene lukker om origo, er
-sonen.
-
-</Statement>
-
-Sonen er en primitiv celle i $k$-rommet, og den har det resiproke gitterets
-fulle symmetri. En bølge med $\vec k$ på grensen til den første sonen
-oppfyller diffraksjonsbetingelsen og reflekteres av krystallen. En bølge med
-$\vec k$ inne i sonen ligger på ingen av halveringsplanene og blir ikke
-diffraktert.
-
-<Callout title="Sonegrensen">
-
-En bølge med $\vec k$ på grensen til den første Brillouin-sonen oppfyller
-diffraksjonsbetingelsen og reflekteres av krystallen. Grensene er planene som
-halverer de resiproke gittervektorene normalt.
-
+<Callout title="Ulike atomer">
+Når to atomer i basisen sprer ulikt, blir en refleks der de er i motfase svak i stedet for borte. Den er borte bare når atomene sprer like sterkt.
 </Callout>
 
-For de kubiske gitrene ga utvalgsreglene de resiproke gitrene. Punktene som
-overlever i bcc, danner et fcc-gitter, og de som overlever i fcc, et
-bcc-gitter.
+ZnS har fcc-gitter med Zn i $(0,0,0)$ og S i $(\tfrac14,\tfrac14,\tfrac14)$. I kuben er det åtte atomer: Zn i
+de fire fcc-punktene, og S i hvert av dem forskjøvet med $(\tfrac14,\tfrac14,\tfrac14)$. Fasen til et S-atom er
+fasen til Zn-atomet i samme fcc-punkt ganget med $e^{-2\pi i(h+k+l)/4} = e^{-i\pi(h+k+l)/2}$. Summen over de
+fire fcc-punktene kommer da ut som en felles faktor:
+
+<Formula tex={"S_{hkl} = \\left[1 + e^{-i\\pi(h+k)} + e^{-i\\pi(h+l)} + e^{-i\\pi(k+l)}\\right] \\allowbreak \\cdot \\left[f_\\mathrm{Zn} + f_\\mathrm{S}\\, e^{-i\\pi(h+k+l)/2}\\right]"} caption={"Strukturfaktoren for ZnS: fcc-gitterets faktor ganger basisens."} />
+
+Den første faktoren er fcc-gitterets og gir utvalgsregelen. Den andre er basisens og fordeler styrken på
+refleksene som er igjen. Slik er det for hvert sentrert gitter med en basis: hvert atom står i et gitterpunkt
+pluss en basisvektor, fasen deler seg i to, og $S$ er gitterets faktor ganger basisens.
+
+<Callout title="Gitter ganger basis">
+I et sentrert gitter med en basis er $S$ gitterets faktor ganger basisens. Gitterets faktor gir utvalgsregelen, og basisens fordeler styrken.
+</Callout>
+
+Diamant og silisium er ZnS med to like atomer. Da er basisfaktoren $f[1 + (-i)^{h+k+l}]$, som er null når
+$h+k+l = 4n + 2$. $(200)$ og $(222)$ er derfor borte, selv om fcc tillater dem.
+
+<SelfCheck question="KCl har samme struktur som NaCl: fcc med $\mathrm{K}^+$ i $(0,0,0)$ og $\mathrm{Cl}^-$ i $(\tfrac12,\tfrac12,\tfrac12)$. Begge ionene har 18 elektroner. Hvilke reflekser ser røntgen?">
+
+$S = S_\text{fcc}\cdot[f_\mathrm{K} + f_\mathrm{Cl}\, e^{-i\pi(h+k+l)}]$. fcc-faktoren krever at $h$, $k$ og $l$
+er alle partall eller alle oddetall. Er de alle oddetall, er $h+k+l$ et oddetall, og basisfaktoren er
+$f_\mathrm{K} - f_\mathrm{Cl} \approx 0$. Bare refleksene med alle indeksene partall er igjen, som $(200)$,
+$(220)$ og $(222)$. For røntgen ser KCl ut som et enkelt kubisk gitter med kanten $a/2$.
+
+</SelfCheck>
+
+<Example label="Eksamensoppgave" title="Intensiteten fra en gitt strukturfaktor">
+<ExamRef id="2024-mai" task="20" />
+
+A cubic crystal structure containing two elements with atomic form factors $f_A$ and $f_B$ has structure factor
+given by
+
+$$
+S_{hkl} = f_A\big(1 + (-1)^{h+k+l}\big) \allowbreak + f_B\, i^{(h+k+l)}\cdot\big[1 + (-1)^{h+k} \allowbreak + (-1)^{k+l} + (-1)^{l+h}\big].
+$$
+
+<Quiz
+  question={"Which expression is proportional to the scattered <em>intensity</em> in the special case of <em>h</em>=4, <em>k</em> = <em>l</em> = 0? Assume $f_A, f_B \\in \\mathbb{R}$."}
+  options={["$4(f_A + 2f_B)^2$", "$4i(-1)^n f_B^2,\\ n\\in\\mathbb{Z}$", "$0$", "$16f_B^2$", "$(f_A + f_B)^2$"]}
+  answer={0}
+  explanation={"Med $h = 4$ og $k = l = 0$ er $(-1)^{h+k+l} = 1$, $i^4 = 1$, og alle fire leddene i hakeparentesen er $1$. Da er $S_{400} = 2f_A + 4f_B$, og intensiteten er proporsjonal med $|S_{400}|^2 = 4(f_A + 2f_B)^2$. Med reelle $f$ gir $i^{h+k+l}$ og $(-i)^{h+k+l}$ samme $|S|^2$, så fortegnet i eksponenten endrer ikke svaret."}
+/>
+</Example>
+
+## Brillouin-sonen
+
+<ExamText>
+
+En bølge med bølgevektoren $\vec k$ kan reflekteres til $\vec k - \vec G$, like lang som $\vec k$. Kvadrert gir det $\vec k\cdot\tfrac12\vec G = (\tfrac12 G)^2$, så spissen av $\vec k$ ligger på planet som halverer $\vec G$ normalt, og den reflekterte bølgen er $\vec k$ speilet i planet. Planene deler det resiproke rommet i soner, og den første er alle $\vec k$ nærmere O enn noe annet gitterpunkt, Wigner-Seitz-cellen til det resiproke gitteret. I én dimensjon går den fra $-\pi/a$ til $\pi/a$. sc har en kube, bcc et rombedodekaeder fra de tolv nærmeste punktene, og fcc et oktaeder fra de åtte nærmeste, kuttet av de seks nest nærmeste.
+
+</ExamText>
+
+Diffraksjonsbetingelsen gjelder for enhver bølge som går gjennom et gitter. Ta først en
+bølge som går langs en rad av atomer med avstanden $a$. Bølgene som spres bakover fra to naboatomer, har
+gangforskjellen $2a$, fram og tilbake. De er i fase når $2a$ er et helt antall bølgelengder, og første gang er
+det når $\lambda = 2a$, altså $k = 2\pi/\lambda = \pi/a$. Da reflekteres bølgen rett tilbake, til
+bølgetallet $-\pi/a = k - 2\pi/a$. Kravet $\lambda = 2a$ er Braggs lov med $\theta = 90°$. En bølge med $|k| < \pi/a$ reflekteres ikke, og
+intervallet fra $-\pi/a$ til $\pi/a$ er den første Brillouin-sonen i én dimensjon.
+
+I tre dimensjoner er $\vec k$ bølgevektoren til bølgen i krystallen. Diffraksjonsbetingelsen gjelder for alle
+resiproke gittervektorer, også $-\vec G$, så bølgen kan reflekteres til $\vec k - \vec G$. Spredningen er
+elastisk, så $|\vec k - \vec G| = |\vec k|$. Kvadrer, så er $k^2 - 2\vec k\cdot\vec G + G^2 = k^2$, og del på 4:
+
+<Formula tex={"\\vec k\\cdot\\tfrac12\\vec G = \\left(\\tfrac12 G\\right)^2"} caption={"Diffraksjonsbetingelsen skrevet for bølgevektoren $\\vec k$. Spissen av $\\vec k$ ligger på planet som halverer $\\vec G$ normalt."} />
+
+Venstresiden er projeksjonen av $\vec k$ på retningen til $\vec G$, ganget med $\tfrac12 G$. Ligningen sier da
+at projeksjonen er $\tfrac12 G$, så spissen av $\vec k$ ligger på planet som halverer $\vec G$ normalt. Planet
+består av punktene som ligger like langt fra O og fra $\vec G$, og $\vec k - \vec G$ er vektoren fra $\vec G$ til
+spissen av $\vec k$.
+
+<Simulation
+  src="/sims/sonegrense.js"
+  host="dom"
+  height={380}
+  title="Sonegrensene"
+  caption={"Det resiproke gitteret til et plant gitter, med tynne linjer fra O til de nærmeste punktene og stiplede halveringslinjer, som står normalt på vektorene fra O til nabopunktene midt på dem. Det skyggelagte området er den første Brillouin-sonen. Når spissen av $\\vec k$ ligger på en halveringslinje, blir linjen oransje, $\\vec G$ er den fiolette pilen og $\\vec k - \\vec G$ den stiplede, og den prikkede sirkelen om O har radius $|\\vec k|$."}
+/>
+
+Dra spissen av $\vec k$ langs den vannrette aksen i det kvadratiske gitteret. Halvveis til nabopunktet smetter
+spissen inn på halveringslinjen, $\vec G$ peker mot nabopunktet, og $\vec k - \vec G$ peker rett tilbake. Bølgen
+går langs en rad av atomer og reflekteres rett tilbake, som i én dimensjon. Dra spissen oppover langs
+halveringslinjen. $\vec k - \vec G$ er nå speilbildet av $\vec k$:
+den vannrette komponenten er snudd, og den loddrette er den samme. Bølgen speiles i planene normalt på
+$\vec G$, slik Bragg antok. Dra spissen inn i det skyggelagte området. Der ligger den på ingen av
+halveringslinjene, og bølgen reflekteres ikke.
+
+Halveringslinjene deler planet i områder. Det minste området de lukker om O, består av alle $\vec k$ som ligger
+nærmere O enn noe annet gitterpunkt, og området er Wigner-Seitz-cellen til det resiproke gitteret.
+
+<Statement kind="definition" name="Den første Brillouin-sonen" id="forste-brillouin-sone">
+Den første Brillouin-sonen er Wigner-Seitz-cellen til det resiproke gitteret. Tegn vektorene fra O til de nærmeste resiproke gitterpunktene, og halver hver vektor med et plan normalt på den. Det minste volumet planene lukker om O, er sonen.
+</Statement>
+
+Velg «Rektangulært», «Heksagonalt» og «Skjevt». Sonen er et rektangel i det rektangulære gitteret og en
+sekskant i de to andre.
+
+Ewald-kulen sier det samme på en annen måte. Kulen går gjennom O, og den går gjennom et gitterpunkt $\vec G$
+nøyaktig når sentrum ligger like langt fra O og fra $\vec G$, altså på planet som halverer $\vec G$. Sentrum er
+der $-\vec k_i$ ender når den tegnes fra O, og fordi $-\vec G$ også er et gitterpunkt, er planene de samme for
+$\vec k_i$ og $-\vec k_i$.
+
+<Callout title="Sonegrensen">
+En bølge med $\vec k$ på et plan som halverer en $\vec G$, reflekteres til $\vec k - \vec G$, like lang og speilet i planet. En bølge med $\vec k$ inne i den første sonen reflekteres ikke.
+</Callout>
+
+I tre dimensjoner er halveringslinjene plan, og sonen er et polyeder. Midten av sonen, origo, kalles $\Gamma$.
+
+<Simulation
+  src="/sims/sone-3d.js"
+  host="dom"
+  height={380}
+  title="Brillouin-sonen i tre dimensjoner"
+  caption={"Den første Brillouin-sonen til et kubisk krystallgitter, med det resiproke gitteret rundt $\\Gamma$ og de primitive resiproke vektorene $\\vec b_1$, $\\vec b_2$ og $\\vec b_3$. Tomme punkter er de nest nærmeste i fcc. Kantene bak sonen er stiplet, og hvert gitter er tegnet i sin egen skala."}
+/>
+
+Velg «sc». Det resiproke gitteret er enkelt kubisk med kant $2\pi/a$. De seks nærmeste punktene,
+$(2\pi/a)(\pm1,0,0)$ og tilsvarende langs de andre aksene, gir en kube med kant $2\pi/a$. Velg «bcc». Det
+resiproke gitteret er fcc, og de tolv nærmeste punktene, $(2\pi/a)(\pm1,\pm1,0)$ og tilsvarende, gir tolv
+flater, et rombedodekaeder. Velg «fcc», og slå av «Nest nærmeste punkter». Det resiproke gitteret er bcc, og de
+åtte nærmeste punktene, $(2\pi/a)(\pm1,\pm1,\pm1)$, gir et oktaeder. Slå knappen på igjen. De seks nest
+nærmeste punktene, $(2\pi/a)(\pm2,0,0)$ og tilsvarende, kutter av hjørnene på oktaederet, og sonen er et
+avkuttet oktaeder med åtte sekskanter og seks kvadrater.
 
 <Table
   columns={["Gitter", "Resiprokt", "1. sone"]}
   rows={[
     ["sc", "sc", "kube"],
-    ["fcc", "bcc", "avkuttet oktaeder"],
     ["bcc", "fcc", "rombe\u00ADdodekaeder"],
+    ["fcc", "bcc", "avkuttet oktaeder"],
   ]}
-  caption="Konvensjonell kant $a$ gir resiprok kant $2\pi/a$ for sc og $4\pi/a$ for bcc og fcc. Sonen til fcc er Wigner-Seitz-cellen til bcc, og omvendt."
+  rowHeader={false}
+  caption="Den første Brillouin-sonen til de kubiske gitrene."
 />
 
-<Simulation
-  src={"/sims/brillouin.js"}
-  host={"dom"}
-  title={"Den første Brillouin-sonen"}
-  caption={"Det resiproke gitteret til et gitter i to dimensjoner, med linjer fra origo til de nærmeste punktene og stiplede normaler gjennom midtpunktene. Det skyggelagte området er den første Brillouin-sonen."}
-  height={360}
-/>
+<Example label="Eksamensoppgave" title="En sone fra pensum">
+<ExamRef id="2025-mai" task="8" />
 
-To bølger med bølgevektorene $\vec k$ og $\vec k + \vec G$ har samme verdi i
-alle gitterpunktene, siden $e^{i\vec G\cdot\vec R} = 1$. En bølge som bare har
-verdier i gitterpunktene, som utsvingene til atomene i en gittersvingning, kan
-derfor alltid beskrives med en $\vec k$ i den første sonen. En røntgenbølge
-har verdier overalt i rommet, og for den er $\vec k$ og $\vec k + \vec G$ to
-forskjellige bølger.
+A central figure from the syllabus is reproduced in the figure below:
 
-## Sjekk deg selv
-
-<Quiz
-  question={"Et pulverbilde av et kubisk metall har sju ringer med $\\sin^2\\theta$ = 0,109, 0,218, 0,328, 0,437, 0,546, 0,655 og 0,764. Hvilket gitter har metallet?"}
-  options={["Enkelt kubisk", "Romsentrert kubisk", "Flatesentrert kubisk", "Det kan ikke avgjøres uten intensitetene"]}
-  answer={1}
-  explanation={"Del på første ring: forholdene er $1 : 2 : 3 : 4 : 5 : 6 : 7$. De seks første passer både sc og bcc, men i sc ville den sjuende stått ved 8, fordi ingen ring har $h^2+k^2+l^2 = 7$. bcc med $h^2+k^2+l^2 = 2, 4, \\dots, 14$ gir 7. fcc ville startet med $3 : 4$. Posisjonene alene avgjør gitteret, så intensitetene trengs ikke."}
+<Figure
+  src="/figures/eksamen-2025-05-oppgave-8.svg"
+  alt="Et avkuttet oktaeder med åtte sekskanter og seks kvadrater, med pilene b1, b2 og b3 ut gjennom tre av sekskantene. Inne i det er punktene Gamma, L, K, W, U og X merket med rødt og forbundet med røde linjer."
+  width={340}
+  height={320}
+  caption="Figuren fra oppgavesettet, tegnet på nytt."
 />
 
 <Quiz
-  question={"Bølgelengden dobles. Hva skjer med Ewald-kulen og antallet resiproke gitterpunkter som kan gi refleks?"}
-  options={["Radien dobles, og flere punkter kan gi refleks", "Radien halveres, og færre punkter kan gi refleks", "Radien er uendret; bare $2\\theta$ endres", "Radien halveres, men antallet er uendret"]}
-  answer={1}
-  explanation={"Radien er $k = 2\\pi/\\lambda$, omvendt proporsjonal med bølgelengden, så den halveres. Bare punkter med $|\\vec G| \\le 2k = 4\\pi/\\lambda$ kan nå kuleflaten, og når den grensen halveres, faller de ytterste punktene utenfor."}
+  question={"Which statement is <em>incorrect</em>?"}
+  options={["The figure shows the first Brillouin zone of a simple cubic Bravais lattice.", "The figure shows the first Brillouin zone of a face-centered cubic Bravais lattice.", "The points K, L, U, X, W are all at the Brillouin zone boundary.", "The $\\Gamma$-point is at the origin of reciprocal space.", "The red lines indicate high-symmetry directions."]}
+  answer={0}
+  explanation={"Figuren er et avkuttet oktaeder med åtte sekskanter og seks kvadrater, den første sonen til fcc. Sonen til et enkelt kubisk gitter er en kube, så det første utsagnet er galt. $\\Gamma$ er midten av sonen, origo, og K, L, U, X og W ligger på flatene og kantene av sonen."}
 />
-
-<SelfCheck question={"Diamant er fcc med to like karbonatomer i basisen, i $(0,0,0)$ og $(\\tfrac14,\\tfrac14,\\tfrac14)$. Hvilke reflekser er til stede?"}>
-
-Strukturfaktoren er fcc-faktoren ganger basisens:
-$S_{hkl} = S_\mathrm{fcc} \cdot f\left[1 + e^{-i\pi(h+k+l)/2}\right]$.
-fcc-faktoren krever at $h$, $k$ og $l$ er alle partall eller alle oddetall.
-Basisfaktoren er $1 + (-i)^{h+k+l}$: for $h+k+l = 4n$ er den 2, for
-$h+k+l = 4n+2$ er den $1 + e^{-i\pi} = 0$, og for oddetall er den $1 \pm i$
-med $|1 \pm i|^2 = 2$. Til stede er derfor alle reflekser med $h$, $k$, $l$
-alle oddetall, og de med alle partall der $h+k+l = 4n$. $(200)$ og $(222)$
-mangler; $(111)$, $(220)$, $(311)$ og $(400)$ er med.
-
-</SelfCheck>
+</Example>
 
 <KeyTakeaways>
 
-- Ewald-kulen har radius $2\pi/\lambda$ om halen til $\vec k_i$, med spissen i origo. Hvert resiprokt gitterpunkt på kuleflaten gir en refleks.
-- Roterende krystall dreier punktene gjennom kulen, Laue-metoden varierer kulens størrelse, og pulver smører hvert $\vec G$ ut til en kuleflate. Pulverbildet av et kubisk gitter er ringer ordnet etter $h^2+k^2+l^2$, og forholdene mellom $\sin^2\theta$ viser gitteret.
-- Fasen til $F$ går tapt i målingen. Strukturen bestemmes ved å regne ut $|S_{hkl}|^2$ for en modell og sammenligne med de målte intensitetene.
-- $S_{hkl} = \sum_j f_j e^{-2\pi i(hx_j+ky_j+lz_j)}$ over basisen, $F = NS_{hkl}$ og $I \propto |S_{hkl}|^2$. Atomformfaktoren $f_j$ er $Z$ ved $\vec Q = 0$ og avtar med $|\vec Q|$.
-- Utvalgsregler i den konvensjonelle kuben: bcc krever $h+k+l$ partall, fcc krever $h$, $k$, $l$ alle partall eller alle oddetall. De utslukkede refleksene er punktene kuben la til det resiproke gitteret. Ulike atomer i basisen gjør de utslukkede refleksene svake i stedet for borte.
-- Den første Brillouin-sonen er Wigner-Seitz-cellen til det resiproke gitteret. Bølger med $\vec k$ på sonegrensen diffrakteres. En bølge som bare har verdier i gitterpunktene, kan beskrives med en $\vec k$ i sonen, siden $\vec k$ og $\vec k + \vec G$ gir samme verdier der.
+- Ewald-kulen har radius $2\pi/\lambda$ om halen til $\vec k_i$, med spissen av $\vec k_i$ i O. Hvert resiprokt gitterpunkt på kulen gir en refleks, og bare $|\vec G| \le 4\pi/\lambda$ kan komme på kulen.
+- Roterende krystall dreier punktene gjennom kulen, Laue-metoden bruker mange bølgelengder på en gang, og et pulver har alle retninger, så hver planavstand gir en kjegle med halv åpningsvinkel $2\theta$ og en ring.
+- Fasen går tapt i målingen. $S_{hkl} = \sum_j f_j e^{-2\pi i(hx_j+ky_j+lz_j)}$ over atomene i cellen, $F = NS$ og $I \propto |S|^2$. $f_j = Z$ ved $\vec Q = 0$ og avtar med $|\vec Q|$.
+- I den konvensjonelle kuben er reflekser med $h+k+l$ oddetall borte i bcc, og de med blandede indekser i fcc. Punktene som er igjen, gjør det resiproke gitteret til bcc til fcc og omvendt.
+- Ulike atomer i basisen gjør refleksene der de er i motfase svake i stedet for borte. I et sentrert gitter med basis er $S = S_\text{gitter} \cdot S_\text{basis}$.
+- En bølge med $\vec k$ på planet som halverer en $\vec G$, reflekteres til $\vec k - \vec G$. Den første Brillouin-sonen er Wigner-Seitz-cellen til det resiproke gitteret: en kube for sc, et rombedodekaeder for bcc og et avkuttet oktaeder for fcc.
 
 </KeyTakeaways>
