@@ -20,15 +20,14 @@ maintainer), **rewritten** (approved and committed).
 
 | Module | Status | Notes |
 |---|---|---|
-| 01 Krystallgitter, basis og symmetri | rewritten | Now «Krystallstruktur» (Kittel ch. 1), with 02 merged in as the approved restructure; same URL. |
-| 02 Tettpakking, krystallstrukturer og Miller-indekser | rewritten | Merged into 01; its page is gone. |
-| 03 Diffraksjon og det resiproke gitteret | rewritten | Scope = lectures 3–4: Bragg, Q = k_f − k_i, the reciprocal lattice, Q = G, the density as a Fourier series and the crystal as a convolution. |
-| 04 Ewald-kulen, strukturfaktoren og Brillouin-soner | rewritten | Now «… og Brillouin-sonen»; same URL. Scope = lectures 5–6: the Ewald sphere, the three methods, the structure factor and form factor, bcc/fcc extinctions, CsCl and ZnS, the Brillouin zone in 1D, 2D and 3D. Ring-ratio indexing and `pulver-kubisk` dropped (the XRD lab page covers indexing). |
-| 05 Krystallbinding | to rewrite | Tag «Uke 36–37» (on hold with the restructure). |
-| 06 Gittersvingninger og fononer | to rewrite | Tag «Uke 37–38» (on hold with the restructure). |
-| 07 Fononer og varmekapasitet | to rewrite |  |
-| 08 Den frie elektrongassen | to rewrite |  |
-| 09 Energibånd | to rewrite |  |
+| 01 Krystallgitter, basis og symmetri | rewritten | Now «Krystallstruktur» (Kittel ch. 1), with the old 02 «Tettpakking, krystallstrukturer og Miller-indekser» merged in as the approved restructure; same URL. The old 02 page is gone, and the files after it were renumbered down by one (2026-11-29) to match the numbers the site shows. |
+| 02 Diffraksjon og det resiproke gitteret | rewritten | Scope = lectures 3–4: Bragg, Q = k_f − k_i, the reciprocal lattice, Q = G, the density as a Fourier series and the crystal as a convolution. |
+| 03 Ewald-kulen, strukturfaktoren og Brillouin-soner | rewritten | Now «… og Brillouin-sonen»; same URL. Scope = lectures 5–6: the Ewald sphere, the three methods, the structure factor and form factor, bcc/fcc extinctions, CsCl and ZnS, the Brillouin zone in 1D, 2D and 3D. Ring-ratio indexing and `pulver-kubisk` dropped (the XRD lab page covers indexing). |
+| 04 Krystallbinding | to rewrite | Tag «Uke 36–37» (on hold with the restructure). |
+| 05 Gittersvingninger og fononer | to rewrite | Tag «Uke 37–38» (on hold with the restructure). |
+| 06 Fononer og varmekapasitet | to rewrite |  |
+| 07 Den frie elektrongassen | to rewrite |  |
+| 08 Energibånd | to rewrite |  |
 | 91 Røntgendiffraksjon (XRD) | to rewrite | Lab page: follows the handout; rewrite after the modules it draws on. |
 | 92 Infrarød spektroskopi (FTIR) | to rewrite | Lab page, as 91. |
 | 93 Elektronmikroskopi (TEM) | to rewrite | Lab page, as 91. |
