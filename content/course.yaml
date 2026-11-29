@@ -73,34 +73,50 @@ formulas:
     section: Plan og retninger
     tex: "d_{hkl} = \\dfrac{a}{\\sqrt{h^2 + k^2 + l^2}}"
     label: "Avstanden mellom naboplan i familien $(hkl)$ i et kubisk gitter med kant $a$. Det nærmeste planet som ikke går gjennom origo, er $hx + ky + lz = a$, så $[hkl]$ står normalt på $(hkl)$. Uforenklede indekser som $(200)$ gir plan parallelle med $(100)$ i halve avstanden; i bcc er det planene $(200)$ som har alle gitterpunktene."
+  - id: stralingsenergi
+    section: Røntgen, elektroner og nøytroner
+    tex: "E = \\dfrac{hc}{\\lambda}, \\qquad E = \\dfrac{h^2}{2m\\lambda^2}"
+    label: "Energien til strålingen med bølgelengden $\\lambda$: den første for fotoner, den andre for elektroner og nøytroner, med $m$ massen til elektronet eller nøytronet. Ved $\\lambda = 1$ Å er den 12,4 keV for røntgen, 150 eV for elektroner og 0,08 eV for nøytroner."
   - id: bragg
     section: Braggs lov
     tex: "2d\\sin\\theta = n\\lambda"
-    label: "Braggs lov. Konstruktiv refleksjon fra en planfamilie med avstand $d$; vinkelen $\\theta$ måles fra <b>planet</b>, ikke fra normalen, og heltallet $n$ er refleksjonens orden. Siden $\\sin\\theta \\le 1$ finnes bare et endelig antall ordener."
+    label: "Braggs lov. $\\theta$ er vinkelen mellom strålen og planene, $d$ er planavstanden, og heltallet $n$ er ordenen. Detektoren står $2\\theta$ fra den innfallende strålen. Siden $\\sin\\theta \\le 1$, gir en planfamilie bare reflekser når $\\lambda \\le 2d$."
   - id: spredningsvektor
     section: Spredningsvektoren
     tex: "\\vec{Q} = \\vec{k}_f - \\vec{k}_i, \\qquad |\\vec{Q}| = \\dfrac{4\\pi}{\\lambda}\\sin\\theta"
-    label: "Spredningsvektoren. Ved elastisk spredning er $|\\vec{k}_f| = |\\vec{k}_i| = 2\\pi/\\lambda$, og $2\\theta$ er vinkelen mellom innfallende og spredt stråle."
-  - id: spredningsamplitude
+    label: "Spredningsvektoren. Ved elastisk spredning er $|\\vec{k}_f| = |\\vec{k}_i| = 2\\pi/\\lambda$, og $2\\theta$ er vinkelen mellom innfallende og spredt stråle. Bølgen fra et atom i $\\vec r$ har fasen $-\\vec Q\\cdot\\vec r$ mot bølgen fra origo."
+  - id: laue-ligningene
     section: Spredningsvektoren
-    tex: "F(\\vec{Q}) = \\int \\rho(\\vec{r})\\, e^{-i\\vec{Q}\\cdot\\vec{r}}\\, \\mathrm{d}V"
-    label: "Spredningsamplituden: bidraget fra hvert volumelement, summert med faseforskjellen $-\\vec{Q}\\cdot\\vec{r}$. Dette er Fourier-transformen av spredningstettheten. Detektoren måler intensiteten $I \\propto |F|^2$, så fasen går tapt."
-  - id: fourier-tetthet
-    section: Det resiproke gitteret
-    tex: "\\rho(\\vec{r}) = \\sum_{\\vec{G}} \\rho_{\\vec{G}}\\, e^{i\\vec{G}\\cdot\\vec{r}}"
-    label: "En gitterperiodisk tetthet skrevet som Fourier-rekke. Bare bølgevektorer på det resiproke gitteret bidrar; alle andre bryter periodisiteten $\\rho(\\vec{r} + \\vec{R}) = \\rho(\\vec{r})$."
+    tex: "\\vec a_i\\cdot\\vec Q = 2\\pi m_i, \\quad i = 1, 2, 3"
+    label: "Laue-ligningene, med heltallige $m_i$. Alle atomene sprer i fase når de holder for de tre primitive gittervektorene. Hver av dem er gitterligningen for en rad av atomer."
   - id: resiproke-vektorer
     section: Det resiproke gitteret
     tex: "\\vec{b}_1 = 2\\pi\\,\\dfrac{\\vec{a}_2 \\times \\vec{a}_3}{\\vec{a}_1 \\cdot (\\vec{a}_2 \\times \\vec{a}_3)} \\;\\; \\text{(og syklisk)}, \\qquad \\vec{a}_i \\cdot \\vec{b}_j = 2\\pi\\,\\delta_{ij}"
-    label: "De primitive vektorene for det resiproke gitteret. $\\vec{b}_1$ står normalt på både $\\vec{a}_2$ og $\\vec{a}_3$, og lengden skalerer som $2\\pi$ delt på en gitteravstand: et stort direkte gitter gir et lite resiprokt."
+    label: "De primitive vektorene i det resiproke gitteret. $\\vec{b}_1$ står normalt på $\\vec{a}_2$ og $\\vec{a}_3$, og lengden følger av $\\vec a_1\\cdot\\vec b_1 = 2\\pi$. Nevneren er volumet $V_c$ av den primitive cellen."
+  - id: resiprokt-volum
+    section: Det resiproke gitteret
+    tex: "V^* = \\vec b_1\\cdot(\\vec b_2\\times\\vec b_3) = \\dfrac{(2\\pi)^3}{V_c}"
+    label: "Volumet av den primitive cellen i det resiproke gitteret. Når aksene står normalt på hverandre, er det $(2\\pi/a_1)(2\\pi/a_2)(2\\pi/a_3)$."
   - id: laue-betingelse
-    section: Diffraksjonsbetingelsen
+    section: Det resiproke gitteret
     tex: "\\vec{Q} = \\vec{G}"
-    label: "Diffraksjonsbetingelsen (Laue): sterk spredning bare når spredningsvektoren treffer et resiprokt gitterpunkt. Da er $F = V\\rho_{\\vec{G}}$; ellers er $F \\approx 0$. Ekvivalent med Braggs lov."
+    label: "Diffraksjonsbetingelsen: en sterk stråle bare når spredningsvektoren er en resiprok gittervektor. Da er $F = V\\rho_{\\vec{G}}$, ellers er $F \\approx 0$. Elastisk spredning gir også formen $2\\vec k_i\\cdot\\vec G = G^2$, og betingelsen gir Braggs lov."
   - id: planavstand-G
-    section: Diffraksjonsbetingelsen
+    section: Diffraksjonsbetingelsen og planene
     tex: "d_{hkl} = \\dfrac{2\\pi}{|\\vec{G}_{hkl}|}, \\qquad \\vec{G}_{hkl} = h\\vec{b}_1 + k\\vec{b}_2 + l\\vec{b}_3"
-    label: "$\\vec{G}_{hkl}$ står normalt på planfamilien $(hkl)$, og den korteste slike gir planavstanden. Gjelder i alle gitre; i kubiske reduseres den til $d_{hkl} = a/\\sqrt{h^2+k^2+l^2}$."
+    label: "$\\vec{G}_{hkl}$ står normalt på planene $(hkl)$, og avstanden mellom dem er $2\\pi/|\\vec{G}_{hkl}|$. Gjelder i alle gitre; i et kubisk gitter er det $d_{hkl} = a/\\sqrt{h^2+k^2+l^2}$."
+  - id: spredningsamplitude
+    section: Tettheten som Fourier-rekke
+    tex: "F(\\vec{Q}) = \\int \\rho(\\vec{r})\\, e^{-i\\vec{Q}\\cdot\\vec{r}}\\, \\mathrm{d}V"
+    label: "Spredningsamplituden: bidraget fra hvert volumelement, summert med fasen $-\\vec{Q}\\cdot\\vec{r}$. Den er Fourier-transformen av spredningstettheten, og detektoren måler $I \\propto |F|^2$. Med $e^{+i\\vec Q\\cdot\\vec r}$ blir $|F|^2$ den samme."
+  - id: fourier-tetthet
+    section: Tettheten som Fourier-rekke
+    tex: "\\rho(\\vec{r}) = \\sum_{\\vec{G}} \\rho_{\\vec{G}}\\, e^{i\\vec{G}\\cdot\\vec{r}}"
+    label: "En gitterperiodisk tetthet som Fourier-rekke. Bare de resiproke gittervektorene gir ledd som er uendret når $\\vec r$ flyttes med en gittervektor. Ved $\\vec Q = \\vec G$ er $F = V\\rho_{\\vec G}$, så intensiteten i refleksen $\\vec G$ er proporsjonal med $|\\rho_{\\vec G}|^2$."
+  - id: konvolusjonsteoremet
+    section: Krystallen som konvolusjon
+    tex: "\\rho = \\Big[\\sum_{\\vec R}\\delta(\\vec r - \\vec R)\\Big] \\otimes \\rho_c, \\qquad \\mathcal F(f\\otimes g) = \\mathcal F(f)\\,\\mathcal F(g)"
+    label: "Krystallen som gitteret konvolvert med innholdet $\\rho_c$ i én celle, og konvolusjonsteoremet. Transformen av gitteret er det resiproke gitteret, så $F(\\vec G) = N\\int\\rho_c\\,e^{-i\\vec G\\cdot\\vec r}\\,dV$: refleksene ligger i $\\vec G$, og styrken er bestemt av cellens innhold."
 
   - id: pulver-kubisk
     section: Diffraksjonsmetoder
@@ -410,25 +426,28 @@ glossary:
     definition: "Avstanden $d$ mellom naboplan i en familie. I et kubisk gitter er $d_{hkl} = a/\\sqrt{h^2+k^2+l^2}$, så familier med høye indekser ligger tett."
   - term: Braggs lov
     section: Braggs lov
-    definition: "Kravet $2d\\sin\\theta = n\\lambda$ for konstruktiv refleksjon fra en familie av parallelle plan med avstand $d$. Planene virker som svake speil, og gangforskjellen mellom naboplan er $2d\\sin\\theta$. Siden $\\sin\\theta \\le 1$ gir hver planfamilie bare et endelig antall refleksjonsordener $n$."
+    definition: "Kravet $2d\\sin\\theta = n\\lambda$ for at speilingene fra en familie av parallelle plan med avstand $d$ er i fase. Gangforskjellen mellom naboplan er $2d\\sin\\theta$, og tusenvis av plan bidrar, så refleksene er skarpe. Siden $\\sin\\theta \\le 1$, gir hver planfamilie bare noen få ordener $n$."
   - term: Kinematisk diffraksjonsteori
     section: Spredningsvektoren
     definition: "Diffraksjonsteorien som antar at hver bølge spres høyst én gang i prøven, og at spredningen er elastisk. Da kan bidragene fra alle volumelementene summeres med hver sin fase, og amplituden er Fourier-transformen av spredningstettheten."
   - term: Spredningsvektor
     section: Spredningsvektoren
-    definition: "Endringen i bølgevektor ved spredningen, $\\vec{Q} = \\vec{k}_f - \\vec{k}_i$. Elastisk spredning gir $|\\vec{Q}| = (4\\pi/\\lambda)\\sin\\theta$, der $2\\theta$ er vinkelen mellom strålene. Diffraksjonsbildet leses som funksjon av $\\vec{Q}$."
+    definition: "Endringen i bølgevektor ved spredningen, $\\vec{Q} = \\vec{k}_f - \\vec{k}_i$. Elastisk spredning gir $|\\vec{Q}| = (4\\pi/\\lambda)\\sin\\theta$, der $2\\theta$ er vinkelen mellom strålene. Bølgen fra et atom i $\\vec r$ har fasen $-\\vec Q\\cdot\\vec r$ mot bølgen fra origo."
   - term: Spredningstetthet
-    section: Spredningsvektoren
-    definition: "Tettheten $\\rho(\\vec{r})$ som sprer bølgen: elektrontettheten for røntgen, kjernene for nøytroner og begge deler for elektroner. Valget av probe avgjør derfor hva et eksperiment ser."
+    section: Røntgen, elektroner og nøytroner
+    definition: "Tettheten $\\rho(\\vec{r})$ av det som sprer bølgen: elektrontettheten for røntgen, kjernene for nøytroner og begge deler for elektroner. Valget av stråling avgjør derfor hva et eksperiment ser."
   - term: Resiprokt gitter
     section: Det resiproke gitteret
-    definition: "Mengden av vektorer $\\vec{G}$ med $e^{i\\vec{G}\\cdot\\vec{R}} = 1$, altså $\\vec{G}\\cdot\\vec{R} = 2\\pi \\cdot \\text{heltall}$, for alle gittervektorer $\\vec{R}$. Det er selv et Bravais-gitter i $k$-rommet, generert av $\\vec{b}_1, \\vec{b}_2, \\vec{b}_3$, og store avstander i det direkte gitteret gir små i det resiproke. Den korteste $\\vec G$ i en retning står normalt på en familie av gitterplan, og $|\\vec G| = 2\\pi/d$."
+    definition: "Mengden av vektorer $\\vec{G}$ med $e^{i\\vec{G}\\cdot\\vec{R}} = 1$ for alle gittervektorer $\\vec{R}$, altså de spredningsvektorene som setter alle atomene i fase. Det er selv et Bravais-gitter, med primitive vektorer $\\vec b_j$ gitt ved $\\vec a_i\\cdot\\vec b_j = 2\\pi\\delta_{ij}$, og lange avstander i gitteret gir korte i det resiproke. $\\vec G_{hkl}$ står normalt på planene $(hkl)$, og $|\\vec G_{hkl}| = 2\\pi/d_{hkl}$."
+  - term: Laue-ligningene
+    section: Spredningsvektoren
+    definition: "De tre kravene $\\vec a_i\\cdot\\vec Q = 2\\pi m_i$ med heltallige $m_i$, ett for hver primitive gittervektor. Hver av dem sier at atomene langs en akse sprer i fase, slik spaltene i et optisk gitter gjør, og sammen er de diffraksjonsbetingelsen $\\vec Q = \\vec G$."
   - term: Diffraksjonsbetingelsen
-    section: Diffraksjonsbetingelsen
-    definition: "Betingelsen $\\vec{Q} = \\vec{G}$, også kalt Laue-betingelsen: spredningsamplituden er null med mindre spredningsvektoren er en resiprok gittervektor. Komponentvis er den de tre Laue-ligningene $\\vec{a}_i \\cdot \\vec{Q} = 2\\pi m_i$. Ekvivalent med Braggs lov."
+    section: Det resiproke gitteret
+    definition: "Betingelsen $\\vec{Q} = \\vec{G}$, også kalt Laue-betingelsen: en krystall sprer en sterk stråle bare når spredningsvektoren er en resiprok gittervektor. Komponentvis er den Laue-ligningene $\\vec{a}_i \\cdot \\vec{Q} = 2\\pi m_i$, og den gir Braggs lov."
   - term: Konvolusjon
     section: Krystallen som konvolusjon
-    definition: "Integralet $(f \\circledast g)(x) = \\int f(x')\\, g(x - x')\\, \\mathrm{d}x'$: den ene funksjonen stemples ut på hvert punkt av den andre. En krystalltetthet er gitteret konvolvert med basisens tetthet, og konvolusjonsteoremet $\\mathcal{F}(f \\circledast g) = \\mathcal{F}(f) \\cdot \\mathcal{F}(g)$ sier at transformen da faktoriserer."
+    definition: "Integralet $(f \\otimes g)(\\vec r) = \\int f(\\vec r\\,')\\, g(\\vec r - \\vec r\\,')\\, dV'$, som setter ut $g$ på hvert punkt av $f$. En krystalltetthet er gitteret konvolvert med innholdet i én celle, og konvolusjonsteoremet $\\mathcal{F}(f \\otimes g) = \\mathcal{F}(f) \\cdot \\mathcal{F}(g)$ sier at transformen er produktet av transformene."
   - term: Ewald-kule
     section: Ewald-kulen
     definition: "Kulen med radius $k = 2\\pi/\\lambda$ om halen til $\\vec k_i$, tegnet i $k$-rommet med spissen av $\\vec k_i$ i origo. Hvert resiprokt gitterpunkt på kuleflaten gir en refleks, for da er $\\vec k_f - \\vec k_i$ en resiprok gittervektor med $|\\vec k_f| = |\\vec k_i|$. Punkter med $|\\vec G| > 2k$ kan aldri gi refleks."
@@ -752,7 +771,12 @@ symbols:
   - { tex: "\\vec k", meaning: "Bølgevektoren til strålingen, en gittersvingning eller et elektron", unit: "m⁻¹", section: "Diffraksjon", id: k, note: "Lengden er $k = 2\\pi/\\lambda$. Ikke Boltzmanns konstant $k_B$ eller Miller-indeksen $k$ i $(hkl)$." }
   - { tex: "\\vec Q", meaning: "Spredningsvektoren, $\\vec k_f - \\vec k_i$", unit: "m⁻¹", section: "Diffraksjon", term: "Spredningsvektor", formula: spredningsvektor, note: "$\\vec k_i$ er den innfallende og $\\vec k_f$ den spredte bølgevektoren, like lange når spredningen er elastisk." }
   - { tex: "\\vec G", meaning: "Resiprok gittervektor, $m_1\\vec b_1 + m_2\\vec b_2 + m_3\\vec b_3$ med heltallige $m_i$", unit: "m⁻¹", section: "Diffraksjon", term: "Resiprokt gitter", formula: laue-betingelse, id: g, note: "$\\vec b_i$ er de primitive resiproke vektorene, og $\\vec G_{hkl}$ står normalt på planene $(hkl)$." }
-  - { tex: "\\rho(\\vec r)", meaning: "Spredningstettheten", section: "Diffraksjon", term: "Spredningstetthet", formula: spredningsamplitude, note: "Elektrontettheten for røntgen, kjernene for nøytroner. Ikke resistiviteten $\\rho$." }
+  - { tex: "\\vec b_1,\\ \\vec b_2,\\ \\vec b_3", meaning: "De primitive vektorene i det resiproke gitteret", unit: "m⁻¹", section: "Diffraksjon", term: "Resiprokt gitter", formula: resiproke-vektorer, note: "$\\vec a_i\\cdot\\vec b_j = 2\\pi\\delta_{ij}$, så $\\vec b_1$ står normalt på $\\vec a_2$ og $\\vec a_3$." }
+  - { tex: "F(\\vec Q)", meaning: "Spredningsamplituden", section: "Diffraksjon", formula: spredningsamplitude, note: "Intensiteten er $I \\propto |F|^2$." }
+  - { tex: "V_c", meaning: "Volumet av den primitive cellen", unit: "Å³", section: "Diffraksjon", formula: primitiv-celle-volum, id: vc, note: "$\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)$, nevneren i $\\vec b_i$." }
+  - { tex: "V", meaning: "Volumet av krystallen", unit: "Å³", section: "Diffraksjon", formula: fourier-tetthet, id: v-krystall, note: "I $F = V\\rho_{\\vec G}$. Ikke akselerasjonsspenningen $V$ i elektronmikroskopet." }
+  - { tex: "V^*", meaning: "Volumet av den primitive cellen i det resiproke gitteret", unit: "Å⁻³", section: "Diffraksjon", formula: resiprokt-volum, id: v-resiprok, note: "$(2\\pi)^3/V_c$." }
+  - { tex: "\\rho(\\vec r)", meaning: "Spredningstettheten", section: "Diffraksjon", term: "Spredningstetthet", formula: spredningsamplitude, note: "Elektrontettheten for røntgen, kjernene for nøytroner. $\\rho_{\\vec G}$ er koeffisientene i Fourier-rekken. Ikke resistiviteten $\\rho$." }
   - { tex: "S_{hkl}", meaning: "Strukturfaktoren, summen over atomene i basisen", section: "Diffraksjon", term: "Strukturfaktor", formula: strukturfaktor, id: shkl, note: "Amplituden fra krystallen er $F = NS_{hkl}$, og $I \\propto |S_{hkl}|^2$. $(x_j, y_j, z_j)$ er posisjonen til atom $j$ i relative koordinater." }
   - { tex: "f_j", meaning: "Atomformfaktoren, spredningsamplituden fra atom $j$", section: "Diffraksjon", term: "Atomformfaktor", formula: formfaktor, note: "Lik antall elektroner $Z$ ved $\\vec Q = 0$. Ikke pakningsgraden $f$." }
   # ── Krystallbinding ──
@@ -828,5 +852,5 @@ symbols:
   - { tex: "k_B", meaning: "Boltzmanns konstant", unit: "J/K", section: "Konstanter", id: kb, note: "$k_BT = 26$ meV ved romtemperatur. Ikke bølgevektoren $k$." }
   - { tex: "\\hbar", meaning: "Redusert Plancks konstant, $h/2\\pi$", unit: "J·s", section: "Konstanter", note: "$1{,}05 \\cdot 10^{-34}$ J·s." }
   - { tex: "e", meaning: "Elementærladningen", unit: "C", section: "Konstanter", note: "$1{,}60 \\cdot 10^{-19}$ C. Elektronet har ladning $-e$." }
-  - { tex: "m", meaning: "Elektronmassen", unit: "kg", section: "Konstanter", note: "$9{,}11 \\cdot 10^{-31}$ kg. I $k = 2\\pi m/L$ og $2\\cos\\theta = m$ er $m$ et heltall." }
+  - { tex: "m", meaning: "Elektronmassen", unit: "kg", section: "Konstanter", note: "$9{,}11 \\cdot 10^{-31}$ kg. I $k = 2\\pi m/L$, $2\\cos\\theta = m$, Laue-ligningene og $\\vec Q = m\\vec G$ er $m$ et heltall, og i $E = h^2/2m\\lambda^2$ er $m$ massen til elektronet eller nøytronet." }
   - { tex: "R", meaning: "Gasskonstanten, $N_Ak_B$", unit: "J/(mol·K)", section: "Konstanter", note: "$8{,}31$ J/(mol·K). Ikke naboavstanden $R$." }

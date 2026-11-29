@@ -1,426 +1,589 @@
 ---
 order: 3
 title: "Diffraksjon og det resiproke gitteret"
-summary: "Hvorfor det trengs røntgen, elektroner eller nøytroner for å se atomer, Braggs lov for refleksjon fra gitterplan og det resiproke gitteret som gjør diffraksjonsbildet til et kart over krystallen."
+summary: "Hvorfor krystaller sprer røntgen-, elektron- og nøytronstråling bare i bestemte retninger, hvordan Braggs lov gir planavstanden fra vinkelen og hvorfor diffraksjonsbildet er et kart over det resiproke gitteret."
 importance: core
-tag: "Uke 35"
+tag: "Uke 35 · Kittel kap. 2"
 part: "Del I: Krystallstruktur"
-updated: 2026-09-27
+updated: 2026-11-29
 ---
 
 <LearningGoals>
 
-- Velge probe ut fra bølgelengde og hva den spres av: røntgen, elektroner eller nøytroner.
-- Bruke <Term name="Braggs lov">Braggs lov</Term> til å regne ut refleksjonsvinkler og antall ordener (<FormulaRef id="bragg" />).
-- Regne ut <Term name="Spredningsvektor">spredningsvektoren</Term> og lese spredningsamplituden som en Fourier-transform (<FormulaRef id="spredningsamplitude" />).
-- Konstruere det <Term name="Resiprokt gitter">resiproke gitteret</Term> til et gitt Bravais-gitter (<FormulaRef id="resiproke-vektorer" />).
-- Bruke <Term name="Diffraksjonsbetingelsen">diffraksjonsbetingelsen</Term> $\vec Q = \vec G$ og vise at den er Braggs lov (<FormulaRef id="laue-betingelse" />).
-- Finne planavstander fra den resiproke gittervektoren (<FormulaRef id="planavstand-G" />).
+- Velge stråling ut fra bølgelengden og hva den spres av: røntgen, elektroner eller nøytroner.
+- Bruke <Term name="Braggs lov">Braggs lov</Term> til å finne planavstanden fra en vinkel og vinkelen fra en planavstand (<FormulaRef id="bragg" />).
+- Forklare hvorfor alle atomene sprer i fase bare når <Term name="Spredningsvektor">spredningsvektoren</Term> $\vec Q$ er en resiprok gittervektor.
+- Regne ut de primitive vektorene i det <Term name="Resiprokt gitter">resiproke gitteret</Term> fra gittervektorene.
+- Vise at <Term name="Diffraksjonsbetingelsen">diffraksjonsbetingelsen</Term> $\vec Q = \vec G$ gir Braggs lov, og bruke $d_{hkl} = 2\pi/|\vec G_{hkl}|$.
+- Forklare hvorfor posisjonene i et diffraksjonsbilde gir gitteret, mens styrken til refleksene avhenger av hva som ligger i cellen.
 
 </LearningGoals>
 
+<ExamText>
+
+Bølgene fra atomene i en krystall forsterker hverandre bare i bestemte retninger. Vinklene gir avstanden mellom planene i krystallen, og retningene er et kart over det resiproke gitteret.
+
+</ExamText>
+
+Atomene i en krystall ligger noen få ångström fra hverandre. Et lysmikroskop kan ikke skille detaljer som er
+mindre enn omtrent halve bølgelengden til lyset, rundt 200 nm, så det er tusen ganger for grovt.
+Røntgenstråling fra et rør med kobberanode har bølgelengden 1,54 Å og er kort nok, men ingen linse kan samle
+røntgenstråling til et bilde av atomene.
+
+Det du får i stedet, er et diffraksjonsbilde. Sendt mot et pulver av grafitt kommer strålingen ut igjen bare
+i noen få vinkler fra den innfallende strålen, den sterkeste 26,6°, og nesten ingenting kommer ut mellom dem.
+Den ene vinkelen er nok til å regne ut avstanden mellom lagene av karbonatomer.
+
 ## Røntgen, elektroner og nøytroner
 
-Gitrene og planene har så langt vært geometri. Kunnskapen om virkelige
-krystallstrukturer kommer fra diffraksjon, og diffraksjon krever en bølgelengde
-som passer til avstandene den skal måle. Typisk avstand mellom naboatomer er
-noen få ångstrøm. Synlig lys har bølgelengder på 400 til 700 nm, og
-oppløsningsgrensen på omtrent $\lambda/2$ ligger dermed flere tusen ångstrøm
-over det som trengs. Tre prober når ned til atomær skala, og de spres av hver
-sin del av atomet.
+<ExamText>
+
+Bølgelengden kan ikke være lengre enn omtrent avstanden mellom atomene. For fotoner er $E = hc/\lambda$, og for elektroner og nøytroner er $E = h^2/2m\lambda^2$, så massen gjør energiene ved samme bølgelengde svært forskjellige. Røntgen spres av elektronene, fordi feltet setter de lette elektronene i svingninger. Nøytroner har ingen ladning og spres av kjernene. Spredningstettheten $\rho(\vec r)$ er tettheten av det som sprer strålingen.
+
+</ExamText>
+
+En bølge kan bare vise detaljer som er omtrent like store som bølgelengden eller større, så bølgelengden kan
+ikke være lengre enn omtrent avstanden mellom atomene. Røntgenstråling og nøytroner brukes med bølgelengder
+rundt 1 Å. For fotoner er energien $E = hc/\lambda$, og med $hc = 12{,}4$ keV·Å gir 1 Å energien 12,4 keV.
+Elektroner og nøytroner er bølger med $\lambda = h/p$, og med $E = p^2/2m$ er energien $E = h^2/2m\lambda^2$.
 
 <Table
-  columns={["Probe", "Typisk $\\lambda$", "Kilde", "Spres av"]}
+  columns={["Stråling", "E ved 1 Å", "Spres av"]}
   rows={[
-    ["Røntgen", "$\\sim 1$ Å", "røntgenrør, synkrotron", "elektrontettheten"],
-    ["Elektroner", "$< 1$ Å (de Broglie)", "glødetråd med akselerasjonsspenning", "elektroner og kjerner"],
-    ["Nøytroner", "$\\sim 1$ Å", "reaktor", "kjernene"],
+    ["Røntgen", "12,4 keV", "elektronene"],
+    ["Elektroner", "150 eV", "elektronene og kjernene"],
+    ["Nøytroner", "0,08 eV", "kjernene"],
   ]}
-  caption="Tre prober med bølgelengde på atomær skala, og hva hver av dem spres av."
+  caption="De tre slags stråling som brukes til diffraksjon, med energien ved bølgelengden 1 Å."
 />
 
-For alle tre virker atomene i krystallen som et diffraksjonsgitter: det spredte
-signalet samler seg i skarpe reflekser, og av refleksene kan strukturen leses
-ut.
+Energiene er så forskjellige fordi $E = h^2/2m\lambda^2$ faller med massen. Et nøytron er 1840 ganger tyngre
+enn et elektron og trenger 1840 ganger mindre energi for samme bølgelengde. Elektronene i et
+elektronmikroskop akselereres gjennom rundt 200 kV og har bølgelengder på noen hundredels ångström, så
+vinklene i diffraksjonsbildet blir svært små.
+
+De tre slags stråling spres også av ulike ting. Røntgenstråling er elektromagnetisk, og feltet setter de lette
+elektronene i atomene i svingninger, mens de tunge kjernene nesten ikke rører seg. Det er derfor elektronene
+som sprer røntgenstrålingen. Nøytroner har ingen ladning og spres av kjernene. Elektroner har ladning og spres
+av både elektronene og kjernene, og så sterkt at de bare kommer et kort stykke inn i en krystall. Tettheten av
+det som sprer strålingen, er <Term name="Spredningstetthet">spredningstettheten</Term> $\rho(\vec r)$:
+elektrontettheten for røntgen og tettheten av kjerner for nøytroner.
+
+<SelfCheck question="Nøytroner fra en reaktor har energi rundt 25 meV. Hvilken bølgelengde har de?">
+
+For nøytroner er $E = h^2/2m\lambda^2$, så $\lambda \propto 1/\sqrt E$. Ved 1 Å er energien 82 meV, og da er
+$\lambda = 1\ \text{Å} \cdot \sqrt{82/25} = 1{,}8$ Å. Nøytronene fra reaktoren passer like godt til
+atomavstandene som røntgenstrålingen fra et kobberrør.
+
+</SelfCheck>
 
 ## Braggs lov
 
-Den enkleste beskrivelsen av røntgendiffraksjon er Braggs. En krystall inneholder
-familier av parallelle plan med lik avstand $d$
-(<Term name="Planfamilie">planfamiliene</Term>), og hvert plan reflekterer en
-liten del av strålen speilende, med samme vinkel ut som inn. Strålen som
-reflekteres fra naboplanet under, går et stykke lenger: $d\sin\theta$ ned til
-planet og $d\sin\theta$ opp igjen. Refleksen oppstår der bidragene fra alle
-planene er i fase.
+<ExamText>
 
-<Statement kind="law" name="Braggs lov" id="bragg-loven">
+Braggs lov behandler hver familie av parallelle plan som svake speil. Strålen fra et plan har gangforskjellen $2d\sin\theta$ til strålen fra planet over, og bølgene fra alle planene forsterker hverandre bare når gangforskjellen er et helt antall bølgelengder. Litt ved siden av en Bragg-vinkel opphever planene hverandre parvis, og tusenvis av plan bidrar, så refleksene er skarpe. Siden $\sin\theta \le 1$, gir en planfamilie bare noen få ordener, og ingen hvis $\lambda > 2d$.
 
-Refleksjon fra en planfamilie med avstand $d$ er konstruktiv når
-gangforskjellen mellom naboplan er et helt antall bølgelengder:
-$2d\sin\theta = n\lambda$. Vinkelen $\theta$ måles mellom strålen og planet.
+</ExamText>
 
-</Statement>
-
-<Formula tex={"2d\\sin\\theta = n\\lambda"} caption={"Braggs lov. Heltallet $n$ er refleksjonens orden."} />
-
-Heltallet $n$ er refleksjonens orden. Refleksjon skjer bare ved bestemte
-vinkler, én for hver orden, og $\sin\theta \le 1$ setter et tak: en
-planfamilie gir høyst $2d/\lambda$ ordener. Er $\lambda$ større enn
-$2d$, finnes ingen løsning i det hele tatt, og det er grunnen til at synlig lys
-aldri viser gitterdiffraksjon.
+Bragg tenkte seg atomene ordnet i parallelle plan, slik karbonatomene ligger i lag i grafitt. Hvert plan
+speiler en liten del av strålingen, med like stor vinkel ut som inn, og slipper resten videre til planene
+under. Speilingen fra ett plan er svak. En sterk stråle ut, en refleks, får du bare når speilingene fra mange
+plan forsterker hverandre.
 
 <Simulation
-  src={"/sims/bragg.js"}
-  host={"dom"}
-  title={"Braggs lov"}
-  caption={"Gitterplan med avstand $d$ og to stråler som reflekteres fra de to øverste. De fiolette stykkene er den ekstra veien for strålen fra det andre planet, og søylen nederst viser gangforskjellen $2d\\sin\\theta$ mot merker for hele bølgelengder. Grønt markerer en refleks og dens orden $n$."}
-  height={380}
+  src="/sims/bragg-refleksjon.js"
+  host="dom"
+  height={340}
+  title="Bragg-refleksjon"
+  caption={"Lagene i grafitt, med avstanden $d = 3{,}35$ Å, og røntgenstråling med $\\lambda = 1{,}54$ Å. Strekene på tvers av strålene er bølgetoppene, én per bølgelengde, og inni krystallen er strålene tegnet svakere. De oransje stykkene er gangforskjellen for strålen fra det andre planet. Strålene er tegnet til de øverste planene, men detektoren lyser med intensiteten fra 30 plan."}
 />
 
-<Example title="refleksene fra grafitt">
+Strekene på tvers av strålene er bølgetoppene. På vei inn ligger de på rette linjer på tvers av alle
+strålene, så strålene inn er i fase. På vei ut er strekene forskjøvet fra stråle til stråle som en trapp,
+fordi strålene ikke lenger er i fase, og detektoren er mørk.
 
-Karbonlagene i grafitt ligger med avstand $d = 3{,}35$ Å, og et røntgenrør med
-kobberanode gir $\lambda = 1{,}54$ Å. Detektoren står i vinkelen $2\theta$ fra
-den direkte strålen. Hvor finner den refleksene fra lagene, og hvor mange er
-det?
+Strålen fra det andre planet går lenger enn strålen fra det øverste. Gangforskjellen er de to oransje
+stykkene, ett på vei ned og ett på vei opp, og hvert er $d\sin\theta$ langt. Bølgene fra de to planene er i
+fase når gangforskjellen $2d\sin\theta$ er et helt antall bølgelengder. Da er bølgene fra alle planene i fase,
+fordi hvert plan ligger like langt under det forrige. Flytt slideren til $\theta = 13{,}3°$. Der møtes
+strekene i rette linjer, og detektoren lyser.
 
-<Solution>
+<Formula tex={"2d\\sin\\theta = n\\lambda"} caption={"Braggs lov. $\\theta$ er vinkelen mellom strålen og planene, $d$ er avstanden mellom planene, og heltallet $n$ er refleksjonens orden."} />
 
-Løs Braggs lov for vinkelen:
+I grafittpulveret ligger noen korn alltid slik at lagene danner riktig vinkel med strålen. Den sterkeste
+refleksen kommer 26,6° fra den innfallende strålen, og det er $2\theta$, vinkelen mellom strålen inn og
+strålen ut. Da er $\theta = 13{,}3°$, og med $n = 1$ er
 
-$\sin\theta = \dfrac{n\lambda}{2d} = n \cdot \dfrac{1{,}54\ \text{Å}}{2 \cdot 3{,}35\ \text{Å}} = 0{,}230\,n$
+$$
+d = \frac{\lambda}{2\sin\theta} = \frac{1{,}54\ \text{Å}}{2 \cdot 0{,}230} = 3{,}35\ \text{Å} ,
+$$
 
-For $n = 1$ er $\theta = 13{,}3^\circ$, så refleksen står i $2\theta = 26{,}6^\circ$.
-$n = 2$, $3$ og $4$ gir på samme måte $2\theta = 54{,}7^\circ$, $87{,}2^\circ$
-og $133{,}7^\circ$. For $n = 5$ måtte $\sin\theta$ vært $1{,}15$, og det finnes
-ikke. Familien gir nøyaktig fire reflekser.
+som er avstanden mellom lagene i grafitt.
 
-<Answer>$2\theta = 26{,}6^\circ$, $54{,}7^\circ$, $87{,}2^\circ$ og $133{,}7^\circ$; fire ordener</Answer>
+Detektoren lyser også ved $\theta = 27{,}4°$, $43{,}6°$ og $66{,}8°$. Der er gangforskjellen to, tre og fire
+bølgelengder, $n = 2$, 3 og 4. En femte orden finnes ikke, fordi den ville kreve
+$\sin\theta = 5\lambda/2d = 1{,}15$. En planfamilie gir bare noen få reflekser, og ingen hvis
+$\lambda > 2d$.
 
-</Solution>
+Litt ved siden av en Bragg-vinkel er detektoren mørk. Hvert plan er da bare litt ut av fase med planet over,
+men forskyvningen vokser for hvert plan nedover. Et plan et stykke ned er i motfase med det øverste, planet
+under det med det andre, og slik opphever bølgene hverandre parvis. I en ekte krystall speiler hvert plan bare
+$10^{-3}$ til $10^{-5}$ av strålingen, så tusenvis av plan bidrar, og refleksene blir svært skarpe.
 
-</Example>
+<Callout title="To vinkler">
+$\theta$ er vinkelen mellom strålen og planene. Detektoren står $2\theta$ fra den innfallende strålen, og målinger viser intensiteten mot $2\theta$.
+</Callout>
 
-<Example label="Eksamensoppgave" title="Spredningsvinkelen for 110-refleksen">
-<ExamRef id="2025-mai" task="6" />
+<SelfCheck question="Hvor mange ordener gir lagene i grafitt med røntgenstråling fra molybden, $\lambda = 0{,}709$ Å?">
 
-A simple cubic unit cell has $a = 6.80$ Å. X-ray radiation with
-$\lambda = 1.54$ Å is used for diffraction.
+Braggs lov krever $\sin\theta = n\lambda/2d \le 1$, så $n \le 2d/\lambda = 6{,}70/0{,}709 = 9{,}4$. Det gir ni
+ordener. Med kortere bølgelengde kommer ordenene tettere og ved mindre vinkler.
+
+</SelfCheck>
+
+<Example label="Eksamensoppgave" title="Planavstanden fra vinkelen">
+<ExamRef id="2020-jun" task="6" />
+
+In a powder diffraction experiment, X-rays of energy $E$ = 8040 eV are used. A Bragg diffraction peak is
+observed at a scattering angle $2\theta$ = 28.7°.
 
 <Quiz
-  question={"What is the scattering angle $2\\theta$ for the 110 reflection?"}
-  options={["$2\\theta$ = 4.60 deg.", "$2\\theta$ = 18.4 deg.", "$2\\theta$ = 13.0 deg.", "Cannot be answered because the sample orientation is not specified.", "$2\\theta$ = 9.19 deg."]}
-  answer={1}
-  explanation={"Planavstanden i et kubisk gitter er $d_{110} = a/\\sqrt{1 + 1 + 0} = 4{,}81$ Å. Braggs lov med $n = 1$ gir $\\sin\\theta = \\lambda/2d = 0{,}160$, altså $\\theta = 9{,}2^\\circ$ og $2\\theta = 18{,}4^\\circ$. Orienteringen trengs ikke; Bragg-vinkelen er en egenskap ved planavstanden."}
+  question={"What is the corresponding layer spacing $d$?"}
+  options={["$d$ = 3.11 Å", "$d$ = 1.61 Å", "$d$ = 3.21 Å", "Cannot be answered because the sample orientation is not specified.", "$d$ = 3.11 Å$^{-1}$"]}
+  answer={0}
+  explanation={"Bølgelengden er $\\lambda = hc/E = 12{,}40\\ \\text{keV Å}/8{,}04\\ \\text{keV} = 1{,}542$ Å. Med $2\\theta = 28{,}7°$ er $\\theta = 14{,}35°$, og $d = \\lambda/(2\\sin\\theta) = 1{,}542\\ \\text{Å}/(2 \\cdot 0{,}248) = 3{,}11$ Å. Bruker du $28{,}7°$ som $\\theta$, får du 1,61 Å. Retningen til prøven trengs ikke, fordi vinkelen og bølgelengden gir $d$ for planene som reflekterer, og et pulver har alltid noen korn som ligger riktig."}
 />
 </Example>
 
 ## Spredningsvektoren
 
-Med Braggs lov finner du vinklene, men ikke hvor sterke refleksene blir, og
-loven antar at plan av matematiske punkter reflekterer. Begge deler krever
-spredningsteori.
+<ExamText>
 
-<Term name="Kinematisk diffraksjonsteori">Kinematisk diffraksjonsteori</Term>
-antar at spredningen er elastisk, så innkommende og spredt bølge har samme
-bølgelengde, og at hver bølge spres høyst én gang i prøven. Den andre
-antakelsen holder når prøven bare sprer en liten del av strålen, slik det er
-for røntgen og nøytroner i vanlige prøver. Elektroner spres mye sterkere, og i en prøve tykkere
-enn noen titalls nanometer spres mange av dem flere ganger. En planbølge
-beskrives av bølgevektoren $\vec k$, som peker langs utbredelsesretningen og
-har lengde $k = 2\pi/\lambda$. Inn kommer $\vec k_i$, ut går $\vec k_f$, med
-$|\vec k_f| = |\vec k_i|$.
+Kinematisk teori lar hver bølge spres én gang, elastisk. Veien inn til et atom i $\vec r$ er $\hat k_i\cdot\vec r$ lenger enn til origo, og veien ut er $\hat k_f\cdot\vec r$ kortere, så faseforskjellen er $-\vec Q\cdot\vec r$. $|\vec Q| = 2k\sin\theta$ fordi $\vec k_i$ og $\vec k_f$ er like lange med vinkelen $2\theta$ mellom seg. Hver gittervektor er $n_1\vec a_1 + n_2\vec a_2 + n_3\vec a_3$, så det holder å kreve fase for $\vec a_1$, $\vec a_2$ og $\vec a_3$, og hver av de tre ligningene er gitterligningen for en rad av atomer.
 
-Endringen i bølgevektor er <Term name="Spredningsvektor">spredningsvektoren</Term>
-$\vec Q = \vec k_f - \vec k_i$. De to bølgevektorene er like lange og spenner
-vinkelen $2\theta$, så $\vec k_i$, $\vec k_f$ og $\vec Q$ danner en likebeint
-trekant. Halverer du toppvinkelen, får du to rettvinklede trekanter med
-hypotenus $k$ og vinkel $\theta$, så halve $|\vec Q|$ er $k\sin\theta$ og
-$|\vec Q| = 2k\sin\theta$. Lengden er null for en bølge som går rett fram, og
-størst, $2k$, for en bølge som spres rett tilbake.
+</ExamText>
 
-<Formula tex={"\\vec{Q} = \\vec{k}_f - \\vec{k}_i, \\qquad |\\vec{Q}| = \\dfrac{4\\pi}{\\lambda}\\sin\\theta"} caption={"Spredningsvektoren. $2\\theta$ er vinkelen mellom innfallende og spredt stråle."} />
+Braggs lov forutsetter at et lag av atomer speiler strålen, og den ser på én planfamilie om gangen. Den sier
+ikke hvorfor et lag av atomer skulle virke som et speil, og heller ikke hvilke av de mange planfamiliene i en
+krystall som gir en refleks i en gitt retning. Begge svarene får du ved å følge bølgen fra hvert atom.
 
-Et volumelement $\mathrm{d}V$ i posisjon $\vec r$ sprer med amplitude
-proporsjonal med tettheten $\rho(\vec r)$ der. Sammenlignet med en bølge som
-spres i origo, når den innkommende bølgen volumelementet med fasen
-$\vec k_i \cdot \vec r$. Den spredte bølgen har $\hat k_f \cdot \vec r$ kortere
-vei til detektoren, så den får fasen $-\vec k_f \cdot \vec r$. Faseforskjellen
-er $(\vec k_i - \vec k_f)\cdot\vec r = -\vec Q \cdot \vec r$. Summen over hele
-prøven er
+Anta at strålingen spres høyst én gang i prøven, og at spredningen er elastisk, så den spredte bølgen har
+samme bølgelengde som den innfallende. De to antakelsene er
+<Term name="Kinematisk diffraksjonsteori">kinematisk diffraksjonsteori</Term>. De holder godt for røntgen og
+nøytroner, fordi hvert plan bare speiler $10^{-3}$ til $10^{-5}$ av strålingen. Elektroner spres så sterkt at
+de ofte spres flere ganger, og da er kinematisk teori bare en tilnærming.
 
-<Formula tex={"F(\\vec{Q}) = \\int \\rho(\\vec{r})\\, e^{-i\\vec{Q}\\cdot\\vec{r}}\\, \\mathrm{d}V"} caption={"Spredningsamplituden er Fourier-transformen av spredningstettheten."} />
+Den innfallende bølgen har bølgevektoren $\vec k_i = k\hat k_i$, der $\hat k_i$ er enhetsvektoren langs strålen
+og $k = 2\pi/\lambda$. Bølgen mot detektoren har $\vec k_f = k\hat k_f$, like lang og med vinkelen $2\theta$
+mot $\vec k_i$. Endringen i bølgevektor er spredningsvektoren. Siden $\vec k_i$ og $\vec k_f$ er like lange
+med vinkelen $2\theta$ mellom seg, er lengden $2k\sin\theta$:
 
-Hva <Term name="Spredningstetthet">spredningstettheten</Term> $\rho$ er,
-avhenger av proben: elektrontettheten for røntgen, kjernene for nøytroner og
-begge deler for elektroner. Detektoren måler ikke $F$, men intensiteten
-$I \propto |F(\vec Q)|^2$. Absoluttverdien beholdes, fasen går tapt.
+<Formula tex={"\\vec Q = \\vec k_f - \\vec k_i, \\qquad |\\vec Q| = \\frac{4\\pi}{\\lambda}\\sin\\theta"} caption={"Spredningsvektoren og lengden ved elastisk spredning."} />
 
-<Callout title="Spredningsamplituden">
+Sammenlign bølgen som spres fra et atom i $\vec r$ med bølgen fra et atom i origo O. Figur 1 viser de to
+veiene. Veien inn til $\vec r$ er $\hat k_i\cdot\vec r$ lenger, fordi $\vec r$ ligger så mye lenger fram langs
+den innfallende strålen. Veien ut er $\hat k_f\cdot\vec r$ kortere, fordi $\vec r$ ligger så mye nærmere
+detektoren. Gangforskjellen er $(\hat k_i - \hat k_f)\cdot\vec r$, og ganget med $2\pi/\lambda$ blir den
+faseforskjellen $(\vec k_i - \vec k_f)\cdot\vec r = -\vec Q\cdot\vec r$. Fasen avhenger bare av $\vec Q$, ikke
+av $\vec k_i$ og $\vec k_f$ hver for seg.
 
-Amplituden $F(\vec Q)$ er Fourier-transformen av spredningstettheten, og
-detektoren måler bare $|F|^2$.
+<Figure
+  src="/figures/fase-to-veier.svg"
+  alt="To parallelle stråler kommer inn fra venstre, den ene til origo O og den andre til et punkt r lenger fram. Begge spres ned mot høyre. Stykket den andre strålen går lenger på vei inn, og stykket den første går lenger på vei ut, er merket med oransje."
+  width={340}
+  height={170}
+  number={1}
+  caption="Bølgen spredt i origo O og i $\vec r$. De oransje stykkene er gangforskjellen: $\hat k_i\cdot\vec r$ lenger på vei inn til $\vec r$, $\hat k_f\cdot\vec r$ lenger på vei ut fra O. De stiplede linjene er bølgefronter."
+/>
 
+Bølgen fra atomet i en gittervektor $\vec R$ er i fase med bølgen fra O når $\vec Q\cdot\vec R$ er et helt
+antall $2\pi$. En refleks krever at det gjelder for alle atomene. Hver gittervektor er
+$\vec R = n_1\vec a_1 + n_2\vec a_2 + n_3\vec a_3$ med heltallige $n_i$, så
+
+$$
+\vec Q\cdot\vec R = n_1\,\vec Q\cdot\vec a_1 \allowbreak + n_2\,\vec Q\cdot\vec a_2 \allowbreak + n_3\,\vec Q\cdot\vec a_3 .
+$$
+
+Er hvert av de tre produktene $\vec Q\cdot\vec a_i$ et helt antall $2\pi$, er summen det også. At hvert
+produkt er et helt antall $2\pi$, er også nødvendig, fordi $\vec a_1$, $\vec a_2$ og $\vec a_3$ selv er
+gittervektorer. Kravet blir tre ligninger, <Term name="Laue-ligningene">Laue-ligningene</Term>:
+
+<Formula tex={"\\begin{aligned} \\vec a_1\\cdot\\vec Q &= 2\\pi m_1 \\\\ \\vec a_2\\cdot\\vec Q &= 2\\pi m_2 \\\\ \\vec a_3\\cdot\\vec Q &= 2\\pi m_3 \\end{aligned}"} caption={"Laue-ligningene. $m_1$, $m_2$ og $m_3$ er heltall."} />
+
+Du kjenner hver av ligningene fra optikken. Atomene langs $\vec a_1$ er en rad med avstanden $a_1$, som
+spaltene i et optisk gitter. Med $\alpha_i$ og $\alpha_f$ som vinklene mellom raden og strålene inn og ut er
+$\vec a_1\cdot\vec Q = k a_1(\cos\alpha_f - \cos\alpha_i)$. Den første ligningen sier derfor at
+$a_1(\cos\alpha_f - \cos\alpha_i) = m_1\lambda$, altså at gangforskjellen mellom naboatomer i raden er et
+helt antall bølgelengder, som i gitterligningen. En krystall er tre slike gitre på en gang, og en refleks
+kommer ut bare der alle tre ligningene holder.
+
+<Callout title="Fasen fra hvert atom">
+Bølgen fra et atom i $\vec r$ har fasen $-\vec Q\cdot\vec r$ mot bølgen fra origo. Alle atomene er i fase når $\vec a_i\cdot\vec Q$ er et helt antall $2\pi$ for de tre primitive gittervektorene.
 </Callout>
+
+<Simulation
+  src="/sims/atomer-i-fase.js"
+  host="dom"
+  height={440}
+  title="Atomene i fase"
+  caption={"Et plant gitter med ett atom i hvert gitterpunkt, og spredningsvektoren $\\vec Q$. Hvert atom er fylt etter fasen bølgen fra det har mot atomet i O, helt fylt i fase og tomt i motfase. De oransje linjene er stedene der $\\vec Q\\cdot\\vec r$ er et helt antall $2\\pi$, og $d$ er avstanden mellom dem. Sirkelen på spissen av $\\vec Q$ fylles jo sterkere den spredte strålen er, og de fiolette punktene er stedene der alle atomene er i fase. «Vis gitteret» tegner $\\vec b_1$ og $\\vec b_2$, og stiplet retningene til $\\vec a_1$ og $\\vec a_2$."}
+/>
+
+Dra spissen av $\vec Q$ rundt i «Q-rommet». De oransje linjene i «krystallen» står normalt på $\vec Q$ med
+avstanden $2\pi/|\vec Q|$. For de fleste $\vec Q$ ligger atomene spredt mellom linjene med alle mulige faser,
+og bølgene fra dem opphever hverandre. Noen steder havner alle atomene på linjene. Der smetter spissen inn, og
+punktet merkes. Finn fem eller seks slike punkter. Origo er merket fra start, fordi $\vec Q = 0$ er strålen som
+går rett gjennom, og der er alle atomene i fase.
 
 ## Det resiproke gitteret
 
-Krystallens tetthet er gitterperiodisk: $\rho(\vec r + \vec R) = \rho(\vec r)$
-for alle gittervektorer $\vec R$. Se først på én dimensjon. En funksjon med
-periode $a$ kan skrives som en Fourier-rekke, og rekka inneholder bare
-bølgetallene $k = 2\pi m/a$ med heltallig $m$; alle andre bryter periodisiteten. Disse punktene
-er selv et gitter på $k$-aksen, med avstand $2\pi/a$: Fourier-transformen av et
-gitter er et nytt gitter, og stor gitterkonstant gir kort avstand $2\pi/a$.
+<ExamText>
 
-I tre dimensjoner heter det nye gitteret det
-<Term name="Resiprokt gitter">resiproke gitteret</Term>.
+En $\vec Q$ som setter alle atomene i fase, er en resiprok gittervektor, fordi Laue-ligningene gjør hver koeffisient $c_j$ i $\vec Q = \sum_j c_j\vec b_j$ til et heltall når $\vec a_i\cdot\vec b_j = 2\pi\delta_{ij}$. $\vec b_1$ må stå normalt på $\vec a_2$ og $\vec a_3$ og oppfylle $\vec a_1\cdot\vec b_1 = 2\pi$, og det gir kryssproduktet. Med aksene normalt på hverandre er $\vec b_i$ parallell med $\vec a_i$ og har lengden $2\pi/a_i$. Cellen i det resiproke gitteret har volumet $(2\pi)^3/V_c$.
+
+</ExamText>
+
+I simuleringen «Atomene i fase» ligger punktene du har merket, selv i et gitter. Trykk «Vis gitteret», og
+alle punktene der alle atomene er i fase, kommer fram. De er det
+<Term name="Resiprokt gitter">resiproke gitteret</Term>, og vektorene til dem er resiproke gittervektorer
+$\vec G$. Gittervektorene har enheten lengde, og de resiproke gittervektorene har enheten 1/lengde, som
+$\vec Q$.
 
 <Statement kind="definition" name="Det resiproke gitteret" id="resiproke-gitteret-definisjon">
-
-Det resiproke gitteret til et Bravais-gitter er mengden av vektorer $\vec G$
-som oppfyller $e^{i\vec G \cdot \vec R} = 1$, altså
-$\vec G \cdot \vec R = 2\pi \cdot \text{heltall}$, for alle gittervektorer
-$\vec R$. En planbølge $e^{i\vec G \cdot \vec r}$ har da gitterets fulle
-periodisitet.
-
+Det resiproke gitteret til et Bravais-gitter er alle vektorer $\vec G$ med $e^{i\vec G\cdot\vec R} = 1$, altså $\vec G\cdot\vec R = 2\pi \cdot \text{heltall}$, for hver gittervektor $\vec R$.
 </Statement>
 
-Bølgefrontene til $e^{i\vec G \cdot \vec r}$, flatene der fasen
-$\vec G \cdot \vec r$ er et helt multiplum av $2\pi$, er plan normalt på
-$\vec G$ med avstand $2\pi/|\vec G|$. Kravet $e^{i\vec G \cdot \vec R} = 1$
-sier at hvert gitterpunkt ligger på en av disse frontene. For den korteste
-$\vec G$ i en retning har hver front gitterpunkter; hadde bare hver andre front
-hatt det, ville også $\vec G/2$ oppfylt kravet. Frontene er da en familie av
-gitterplan: $\vec G$ peker langs normalen til planene, og $|\vec G|$ er $2\pi$
-delt på planavstanden. De lengre vektorene $n\vec G$ i samme retning har $n$
-ganger tettere fronter, og bare hver $n$-te av dem har gitterpunkter.
+Laue-ligningene sier hvordan du finner de primitive vektorene. Velg $\vec b_1$ som den $\vec Q$ som har
+$m_1 = 1$ og $m_2 = m_3 = 0$ i Laue-ligningene, altså $\vec a_1\cdot\vec b_1 = 2\pi$ og
+$\vec a_2\cdot\vec b_1 = \vec a_3\cdot\vec b_1 = 0$. Velg $\vec b_2$ og $\vec b_3$ på samme måte. Til sammen er
+det
 
-<Callout title="Resiprokt gitter og gitterplan">
+<Formula tex={"\\vec a_i\\cdot\\vec b_j = 2\\pi\\,\\delta_{ij}"} caption={"$\\delta_{ij}$ er 1 når $i = j$ og 0 ellers."} />
 
-Den korteste $\vec G$ i en retning står normalt på en familie av gitterplan, og
-$|\vec G| = 2\pi/d$, der $d$ er planavstanden.
-
-</Callout>
-
-Skriv $\vec G = m_1\vec b_1 + m_2\vec b_2 + m_3\vec b_3$ og krev
-$\vec a_i \cdot \vec b_j = 2\pi\delta_{ij}$. Med
-$\vec R = n_1\vec a_1 + n_2\vec a_2 + n_3\vec a_3$ er da
-$\vec G \cdot \vec R = 2\pi(n_1 m_1 + n_2 m_2 + n_3 m_3)$, et helt multiplum av
-$2\pi$ når $m_i$ er heltall. Kravet $\vec a_2 \cdot \vec b_1 = \vec a_3 \cdot \vec b_1 = 0$
-betyr at $\vec b_1$ står normalt på både $\vec a_2$ og $\vec a_3$, så
-$\vec b_1 = c\,\vec a_2 \times \vec a_3$. Kravet $\vec a_1 \cdot \vec b_1 = 2\pi$
-bestemmer $c = 2\pi/\big(\vec a_1 \cdot (\vec a_2 \times \vec a_3)\big)$, der
-nevneren er volumet $V_c$ av den primitive cellen. $\vec b_2$ og $\vec b_3$
-følger på samme måte, med indeksene byttet syklisk:
-
-<Formula tex={"\\vec{b}_1 = 2\\pi\\,\\dfrac{\\vec{a}_2 \\times \\vec{a}_3}{\\vec{a}_1 \\cdot (\\vec{a}_2 \\times \\vec{a}_3)}"} caption={"Konstruksjonen av $\\vec b_1$; $\\vec b_2$ og $\\vec b_3$ følger syklisk. Nevneren er volumet av den primitive cellen."} />
-
-Hver $\vec G$ med $\vec G \cdot \vec R = 2\pi \cdot \text{heltall}$ for alle
-$\vec R$ har denne formen. Skriv en vilkårlig vektor som
-$\vec G = \sum_i x_i \vec b_i$. Med $\vec R = \vec a_j$ er
-$\vec G \cdot \vec a_j = 2\pi x_j$, og det er et helt multiplum av $2\pi$ bare
-når $x_j$ er et heltall. Det resiproke gitteret er selv et
-Bravais-gitter. Vektorene $\vec G$ er bølgevektorer, så gitteret ligger i
-$k$-rommet, rommet av bølgevektorer, der lengder måles i inverse meter.
-
-Når $\vec a_1$, $\vec a_2$ og $\vec a_3$ står vinkelrett på hverandre, er
-$\vec b_i$ parallell med $\vec a_i$ og har lengden $2\pi/|\vec a_i|$. For enkel
-kubisk med kant $a$ peker $\vec b_i$ dermed langs aksene med lengde $2\pi/a$,
-så det resiproke gitteret er også enkelt kubisk. Volumet av den primitive
-cellen i det resiproke gitteret er i det ortogonale tilfellet produktet av de
-tre lengdene, $(2\pi)^3/V_c$, og det samme uttrykket gjelder i alle gitre.
-
-<Simulation
-  src={"/sims/resiprok.js"}
-  host={"dom"}
-  title={"Direkte og resiprokt gitter"}
-  caption={"Til venstre et todimensjonalt gitter med de primitive vektorene $\\vec a_1$ og $\\vec a_2$, til høyre det resiproke gitteret med $\\vec b_1$ og $\\vec b_2$. De stiplede linjene til høyre går langs $\\vec a_1$ og $\\vec a_2$."}
-  height={380}
-/>
-
-Tettheten er gitterperiodisk, så Fourier-rekka for den løper over de
-resiproke gittervektorene:
-
-<Formula tex={"\\rho(\\vec{r}) = \\sum_{\\vec{G}} \\rho_{\\vec{G}}\\, e^{i\\vec{G}\\cdot\\vec{r}}"} caption={"Den gitterperiodiske tettheten som Fourier-rekke, med én koeffisient $\\rho_{\\vec G}$ per resiprokt gitterpunkt."} />
-
-<Example label="Eksamensoppgave" title="En resiprok gittervektor i et tetragonalt gitter">
-<ExamRef id="2024-mai" task="15" />
-
-A single crystal is oriented in the orthogonal laboratory coordinate system
-$(\mathbf{x}, \mathbf{y}, \mathbf{z})$, where $\mathbf{z}$ is the vertical
-direction. The crystal belongs to the tetragonal crystal system with
-translation vectors oriented with $\mathbf{a} = a\hat{\mathbf{x}}$,
-$\mathbf{b} = a\hat{\mathbf{y}}$ and $\mathbf{c} = c\hat{\mathbf{z}}$. The
-incoming X-ray beam is directed along $\hat{\mathbf{y}}$. The point detector
-(sensor) is placed in the $(y, z)$ plane, and is at an angle $2\theta$ with
-respect to the horizontal, as shown in the figure.
-
-<Figure src="/figures/eksamen-2024-05-oppgave-15.png" alt="Røntgenkilden sender strålen langs y-aksen mot en krystall i origo, og detektoren står i yz-planet i vinkelen 2θ over horisontalen." width={1070} height={610} caption="Figuren fra oppgavesettet." />
-
-Define a reciprocal coordinate system $(X, Y, Z)$ with
-$\hat{\mathbf{X}}\,||\,\hat{\mathbf{x}}$, $\hat{\mathbf{Y}}\,||\,\hat{\mathbf{y}}$,
-and $\hat{\mathbf{Z}}\,||\,\hat{\mathbf{z}}$.
-
-<Quiz
-  question={"Which expression gives a correct representation of the reciprocal lattice vector $\\mathbf{G}_{2\\bar{1}1}$?"}
-  options={[
-    "$\\mathbf{G}_{2\\bar{1}1} = a\\langle 2, -1, 1\\rangle$",
-    "$\\mathbf{G}_{2\\bar{1}1} = \\dfrac{2\\pi}{\\lambda}\\langle 0, \\cos 2\\theta - 1, \\sin 2\\theta\\rangle$",
-    "$\\mathbf{G}_{2\\bar{1}1} = \\dfrac{2\\pi}{a}\\langle 2, -1, \\tfrac{a}{c}\\rangle$",
-    "$\\mathbf{G}_{2\\bar{1}1} = 2\\pi\\langle \\tfrac1a\\sin\\theta, 0, \\tfrac1c\\cos\\theta\\rangle$",
-    "The question cannot be answered without further information."
-  ]}
-  answer={2}
-  explanation={"I et tetragonalt gitter står $\\mathbf{a}$, $\\mathbf{b}$ og $\\mathbf{c}$ vinkelrett på hverandre, så kryssproduktene i definisjonen av de resiproke vektorene gir $\\mathbf{b}_1 = \\tfrac{2\\pi}{a}\\hat{\\mathbf{x}}$, $\\mathbf{b}_2 = \\tfrac{2\\pi}{a}\\hat{\\mathbf{y}}$ og $\\mathbf{b}_3 = \\tfrac{2\\pi}{c}\\hat{\\mathbf{z}}$. Da er $\\mathbf{G}_{2\\bar11} = 2\\mathbf{b}_1 - \\mathbf{b}_2 + \\mathbf{b}_3$. Vektoren er en egenskap ved gitteret og avhenger verken av $\\lambda$ eller av $\\theta$; oppstillingen i figuren avgjør bare hvilke vektorer som kan måles."}
-/>
-</Example>
-
-<Example label="Eksamensoppgave" title="Volumet av den resiproke enhetscellen">
-<ExamRef id="2021-jun" task="7" />
-
-Assuming that the primitive translation vectors of a lattice are given by
-$\mathbf{a} = \sqrt2(\hat{\mathbf{x}} - \hat{\mathbf{y}})$; $\mathbf{b} = \sqrt2(\hat{\mathbf{x}} + \hat{\mathbf{y}})$;
-$\mathbf{c} = 3\hat{\mathbf{z}}$.
-
-<Quiz
-  question={"What is the corresponding volume of the reciprocal space unit cell?"}
-  options={["$\\dfrac{\\pi}{6}$", "$\\dfrac{4}{9}\\pi^3$", "$\\dfrac{2}{3}\\pi^3$", "$\\dfrac{2\\pi}{27}$", "$\\dfrac{8}{27}\\pi^3$"]}
-  answer={2}
-  explanation={"De tre vektorene står vinkelrett på hverandre, med $|\\mathbf{a}| = |\\mathbf{b}| = 2$ og $|\\mathbf{c}| = 3$, så cellevolumet er $V_c = 2\\cdot 2\\cdot 3 = 12$. For innbyrdes ortogonale vektorer gir $\\mathbf{b}_1 = 2\\pi(\\mathbf{b}\\times\\mathbf{c})/V_c$ en resiprok vektor langs $\\mathbf{a}$ med lengde $2\\pi/|\\mathbf{a}| = \\pi$, og tilsvarende $\\pi$ langs $\\mathbf{b}$ og $2\\pi/3$ langs $\\mathbf{c}$. Volumet av den resiproke cellen er $(2\\pi)^3/V_c$, som her er produktet $\\pi\\cdot\\pi\\cdot 2\\pi/3 = 2\\pi^3/3$."}
-/>
-</Example>
-
-## Diffraksjonsbetingelsen
-
-Sett Fourier-rekka $\rho(\vec r) = \sum_{\vec G} \rho_{\vec G}\, e^{i\vec G\cdot\vec r}$
-inn i spredningsamplituden:
-
-$$
-F(\vec Q) = \sum_{\vec G} \rho_{\vec G} \int e^{i(\vec G - \vec Q)\cdot\vec r}\, \mathrm{d}V
-$$
-
-Integranden er en planbølge som svinger rundt null, så integralet over en stor
-prøve forsvinner, unntatt når eksponenten er null. Treffer $\vec Q$ en resiprok
-gittervektor, er integranden 1 overalt, og amplituden blir $V\rho_{\vec G}$.
-Over en prøve med lengde $L$ er integralet stort så lenge $\vec Q$ ligger
-innenfor omtrent $2\pi/L$ fra $\vec G$. Prøven er tusenvis av gitterkonstanter
-lang, så $2\pi/L$ er liten mot avstanden mellom de resiproke gitterpunktene, og
-refleksene blir skarpe.
+Skriv nå en hvilken som helst $\vec Q$ som $c_1\vec b_1 + c_2\vec b_2 + c_3\vec b_3$. Skalarproduktet med
+$\vec a_i$ er $\vec a_i\cdot\vec Q = 2\pi c_i$, så Laue-ligningene sier at hver $c_i$ er et heltall $m_i$.
+Alle atomene er i fase nøyaktig når $\vec Q = m_1\vec b_1 + m_2\vec b_2 + m_3\vec b_3$ med heltallige $m_i$,
+og disse vektorene er det resiproke gitteret.
 
 <Statement kind="theorem" name="Diffraksjonsbetingelsen" id="diffraksjonsbetingelsen-teoremet">
-
-Sterk spredning skjer bare når spredningsvektoren treffer det resiproke
-gitteret: $\vec Q = \vec G$. Betingelsen kalles også Laue-betingelsen, og
-komponentvis er den de tre Laue-ligningene
-$\vec a_i \cdot \vec Q = 2\pi m_i$.
-
+En krystall gir en refleks bare når spredningsvektoren er en resiprok gittervektor, $\vec Q = \vec G$.
 </Statement>
 
-Et diffraksjonsbilde er dermed et kart over krystallens resiproke gitter: hver
-refleks er ett resiprokt gitterpunkt, avlest i $\vec Q$. Slik ble
-krystallstrukturer bestemt lenge før noen kunne avbilde atomer direkte.
-
-Braggs lov følger av betingelsen. Planet $(hkl)$ nærmest origo skjærer aksene i
-$\vec a_1/h$, $\vec a_2/k$ og $\vec a_3/l$, med $h$, $k$ og $l$ uten felles
-faktor. Ta $\vec G_{hkl} = h\vec b_1 + k\vec b_2 + l\vec b_3$. Med
-$\vec a_i \cdot \vec b_j = 2\pi\delta_{ij}$ er
-$\vec G_{hkl} \cdot \vec a_1/h = 2\pi$, og det samme gjelder de to andre
-skjæringspunktene. Alle tre ligger dermed på fronten
-$\vec G_{hkl} \cdot \vec r = 2\pi$, så planet $(hkl)$ er denne fronten, og
-planet gjennom origo er fronten med fase null. $\vec G_{hkl}$ står altså
-normalt på familien, og planavstanden er avstanden mellom frontene,
-$2\pi/|\vec G_{hkl}|$. Er en indeks null, er planet parallelt med den aksen,
-$\vec G_{hkl}$ står normalt på aksen, og regningen er den samme. Indeksene har
-ingen felles faktor, så $\vec G_{hkl}$ er den korteste resiproke
-gittervektoren i sin retning. Regningen brukte bare
-$\vec a_i \cdot \vec b_j = 2\pi\delta_{ij}$, så planavstanden er i alle gitre
-
-<Formula tex={"d_{hkl} = \\dfrac{2\\pi}{|\\vec{G}_{hkl}|}"} caption={"Planavstanden fra den korteste resiproke gittervektoren normalt på familien. Gjelder i alle gitre."} />
-
-I enkel kubisk er $|\vec G_{100}| = |\vec b_1| = 2\pi/a$, og formelen gir
-$d_{100} = a$, kanten i kuben.
-
-Elastisk spredning gir $|\vec Q| = (4\pi/\lambda)\sin\theta$, og
-$\vec Q = n\vec G_{hkl}$ krever da
-
-$$
-\frac{4\pi}{\lambda}\sin\theta = n\,\frac{2\pi}{d_{hkl}} \quad\allowbreak\Longleftrightarrow\quad 2d_{hkl}\sin\theta = n\lambda
-$$
-
-Bragg og Laue er samme betingelse: refleksjon fra planfamilien $(hkl)$ i orden
-$n$ er diffraksjon på det resiproke gitterpunktet $n\vec G_{hkl}$.
-
-<Callout title="Bragg og Laue">
-
-Hver refleks er ett resiprokt gitterpunkt $\vec G = \vec Q$. Refleksen fra
-planfamilien $(hkl)$ i orden $n$ er punktet $n\vec G_{hkl}$.
-
+<Callout title="Et kart over det resiproke gitteret">
+Hver retning en krystall gir refleks i, svarer til et punkt $\vec G$ i det resiproke gitteret, så et diffraksjonsbilde er et kart over det resiproke gitteret.
 </Callout>
 
-## Krystallen som konvolusjon
+$\vec b_1$ skal stå normalt på både $\vec a_2$ og $\vec a_3$, så den peker langs $\vec a_2\times\vec a_3$.
+Lengden følger av $\vec a_1\cdot\vec b_1 = 2\pi$, så du deler $\vec a_2\times\vec a_3$ på
+$\vec a_1\cdot(\vec a_2\times\vec a_3)$, som er volumet $V_c$ av den primitive cellen, og ganger med $2\pi$.
+$\vec b_2$ og $\vec b_3$ får du på samme måte.
 
-Tettheten i en krystall kan deles i to, på samme måte som strukturen selv: et
-gitter av deltafunksjoner, én på hvert gitterpunkt,
-<Term name="Konvolusjon">konvolvert</Term> med basisens tetthet. Konvolusjonen
-stempler basisen ut på hvert gitterpunkt, og det er nøyaktig hva «gitter pluss
-basis» betyr.
+<Formula tex={"\\begin{aligned} \\vec b_1 &= 2\\pi\\,\\frac{\\vec a_2\\times\\vec a_3}{\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)} \\\\ \\vec b_2 &= 2\\pi\\,\\frac{\\vec a_3\\times\\vec a_1}{\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)} \\\\ \\vec b_3 &= 2\\pi\\,\\frac{\\vec a_1\\times\\vec a_2}{\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)} \\end{aligned}"} caption={"De primitive vektorene i det resiproke gitteret. Nevneren er volumet $V_c$ av den primitive cellen."} />
 
-Konvolusjonsteoremet sier at Fourier-transformen av en konvolusjon er
-produktet av transformene. Amplituden faktoriserer derfor i to deler:
-transformen av gitteret, som er deltafunksjoner på de resiproke gitterpunktene
-og bestemmer hvor refleksene kan stå, og transformen av basisen, som bestemmer
-hvor sterk hver enkelt refleks blir.
+I simuleringen «Atomene i fase» står $\vec b_1$ normalt på $\vec a_2$ og $\vec b_2$ normalt på $\vec a_1$,
+merket med rette vinkler. I det skjeve gitteret peker $\vec b_1$ derfor ikke langs $\vec a_1$. Velg
+«Rektangulært». Der er $\vec a_2$ lengre enn $\vec a_1$, og $\vec b_2$ kortere enn $\vec b_1$. $\vec b_2$ er
+parallell med $\vec a_2$, så $\vec a_2\cdot\vec b_2 = 2\pi$ gir $|\vec b_2| = 2\pi/|\vec a_2|$. Lange avstander
+i krystallen gir korte i det resiproke gitteret. Står aksene normalt på hverandre, er hver $\vec b_i$
+parallell med $\vec a_i$ og har lengden $2\pi/a_i$.
 
-<Callout title="Posisjon og styrke">
+Cellen utspent av $\vec b_1$, $\vec b_2$ og $\vec b_3$ har volumet $(2\pi)^3/V_c$. Når aksene står normalt på
+hverandre, ser du det direkte, fordi volumet da er $(2\pi/a_1)(2\pi/a_2)(2\pi/a_3)$.
 
-Gitteret bestemmer hvor refleksene står, og basisen bestemmer hvor sterke de
-blir.
+<Derivation title="Volumet av den resiproke cellen">
 
-</Callout>
+Volumet er $\vec b_1\cdot(\vec b_2\times\vec b_3)$. Sett inn $\vec b_2$ og $\vec b_3$:
 
-<Derivation title="Instrumentets bidrag til toppbredden">
+$$
+\vec b_2\times\vec b_3 = \frac{(2\pi)^2}{V_c^2}\,(\vec a_3\times\vec a_1)\times(\vec a_1\times\vec a_2) .
+$$
 
-Instrumentet måler det sanne signalet konvolvert med sin egen
-oppløsningsfunksjon. Hver topp arver derfor en bredde fra apparatet, og en
-refleks er aldri uendelig skarp.
+Med regelen $(\vec A\times\vec B)\times(\vec A\times\vec C) = [\vec A\cdot(\vec B\times\vec C)]\,\vec A$ og
+$\vec a_3\times\vec a_1 = -\vec a_1\times\vec a_3$ er det doble kryssproduktet
+$-[\vec a_1\cdot(\vec a_3\times\vec a_2)]\,\vec a_1 = V_c\,\vec a_1$. Da er
+
+$$
+\vec b_1\cdot(\vec b_2\times\vec b_3) = \frac{(2\pi)^2}{V_c}\,\vec b_1\cdot\vec a_1 = \frac{(2\pi)^3}{V_c} .
+$$
 
 </Derivation>
 
-## Sjekk deg selv
+<SelfCheck question="Velg «Heksagonalt» i simuleringen «Atomene i fase», med 120° mellom $\vec a_1$ og $\vec a_2$. Hvilken vinkel er det mellom $\vec b_1$ og $\vec b_2$?">
 
-<Quiz
-  question={"Et tetragonalt gitter har $c = 2a$. Hvilken refleks står ved minst Bragg-vinkel?"}
-  options={["$(001)$", "$(100)$", "$(001)$ og $(100)$ ved samme vinkel", "$(110)$"]}
-  answer={0}
-  explanation={"$\\vec b_3$ peker langs $c$-aksen med lengde $2\\pi/c = \\pi/a$, mens $\\vec b_1$ har lengde $2\\pi/a$. $\\vec G_{001}$ er altså kortest, og $\\sin\\theta = \\lambda|\\vec G|/4\\pi$ gir den minste vinkelen. Svaret $(100)$ kommer av å bruke de direkte lengdene, men den lange $c$-aksen gir den korte resiproke vektoren. $(110)$ har $|\\vec G| = 2\\sqrt2\\,\\pi/a$ og ligger enda lenger ut."}
-/>
-
-<Quiz
-  question={"En planfamilie har $d = 2{,}0$ Å og bestråles med $\\lambda = 1{,}54$ Å. Hvor mange refleksjonsordener gir familien?"}
-  options={["1", "2", "3"]}
-  answer={1}
-  explanation={"$\\sin\\theta = n \\cdot 1{,}54/(2 \\cdot 2{,}0) = 0{,}385\\,n$. Både $n = 1$ og $n = 2$ gir $\\sin\\theta$ under 1, mens $n = 3$ ville krevd $1{,}16$. To ordener. Taket er $2d/\\lambda = 2{,}6$, og det rundes ned, ikke opp til 3. Med $d/\\lambda = 1{,}3$ har du glemt at gangforskjellen er $2d\\sin\\theta$, og får bare én orden."}
-/>
-
-<SelfCheck question={"Bruk $d_{hkl} = 2\\pi/|\\vec G_{hkl}|$ til å utlede planavstandsformelen for kubiske gitter."}>
-
-For enkel kubisk med kant $a$ er $\vec b_1 = (2\pi/a)\hat x$,
-$\vec b_2 = (2\pi/a)\hat y$ og $\vec b_3 = (2\pi/a)\hat z$. Da er
-
-$|\vec G_{hkl}| = \dfrac{2\pi}{a}\sqrt{h^2 + k^2 + l^2}$
-
-og dermed $d_{hkl} = 2\pi/|\vec G_{hkl}| = a/\sqrt{h^2 + k^2 + l^2}$, samme
-formel som <FormulaRef id="planavstand-kubisk" />.
+60°. $\vec b_1$ står normalt på $\vec a_2$ og $\vec b_2$ normalt på $\vec a_1$, så vinkelen mellom dem er
+$180° - 120° = 60°$. De to er like lange, så det resiproke gitteret er også heksagonalt, men dreid 30° i
+forhold til krystallen.
 
 </SelfCheck>
 
+## Diffraksjonsbetingelsen og planene
+
+<ExamText>
+
+$\vec G_{hkl} = h\vec b_1 + k\vec b_2 + l\vec b_3$ står normalt på planene $(hkl)$, fordi $\vec G_{hkl}\cdot(\vec a_1/h - \vec a_2/k) = 2\pi - 2\pi = 0$, og avstanden fra O til planet nærmest er $2\pi/|\vec G_{hkl}|$. Siden $\vec k_i$ og $\vec k_f$ er like lange, står $\vec Q$ normalt på halveringslinjen mellom dem. Når $\vec Q$ også står normalt på planene, er vinklene inn og ut like, og lengden $2k\sin\theta = n \cdot 2\pi/d$ gir $2d\sin\theta = n\lambda$. Med fast krystall og én bølgelengde er $\vec Q = \vec G$ tre ligninger med bare to vinkler å velge, så en refleks kommer bare ved en tilfeldighet.
+
+</ExamText>
+
+Slå på «Vis gitteret» i simuleringen «Atomene i fase», og sett spissen på $\vec b_1$. Da ligger hvert atom på
+en linje, og hver linje har atomer. Linjene er en familie av gitterlinjer, i rommet en familie av gitterplan,
+og de står normalt på $\vec b_1$ med avstanden $d = 2\pi/|\vec b_1|$. Flytt spissen til $2\vec b_1$. Linjene
+kommer dobbelt så tett, og annenhver linje har ingen atomer. Alle atomene er fortsatt i fase, fordi hvert atom
+ligger på en linje. Det er andre orden fra de samme planene.
+
+Planfamilien $(hkl)$ hører til $\vec G_{hkl} = h\vec b_1 + k\vec b_2 + l\vec b_3$. Planet nærmest O skjærer
+aksene i $\vec a_1/h$, $\vec a_2/k$ og $\vec a_3/l$. Forskjellen mellom to av disse punktene, for eksempel
+$\vec a_1/h - \vec a_2/k$, ligger i planet, og
+$\vec G_{hkl}\cdot(\vec a_1/h - \vec a_2/k) = 2\pi - 2\pi = 0$. $\vec G_{hkl}$ står derfor normalt på planet,
+og avstanden fra O til planet er $(\vec a_1/h)\cdot\vec G_{hkl}/|\vec G_{hkl}| = 2\pi/|\vec G_{hkl}|$.
+
+<Formula tex={"\\begin{aligned} d_{hkl} &= \\frac{2\\pi}{|\\vec G_{hkl}|} \\\\ \\vec G_{hkl} &= h\\vec b_1 + k\\vec b_2 + l\\vec b_3 \\end{aligned}"} caption={"Planavstanden i familien $(hkl)$, i alle gitre. $\\vec G_{hkl}$ står normalt på planene."} />
+
+Bruker du kantene i kuben som akser, $\vec a_1 = a\hat x$ og så videre, er $\vec b_1 = (2\pi/a)\,\hat x$, og
+tilsvarende for $\vec b_2$ og $\vec b_3$. Da er $|\vec G_{hkl}| = (2\pi/a)\sqrt{h^2 + k^2 + l^2}$ og
+$d_{hkl} = a/\sqrt{h^2 + k^2 + l^2}$, planavstanden i kuben. Generelt peker $\vec G_{hkl}$ langs retningen
+$[hkl]$ bare når aksene står normalt på hverandre og er like lange.
+
+<Example label="Eksamensoppgave" title="En resiprok gittervektor">
+<ExamRef id="2025-mai" task="4" />
+
+An orthorhombic unit cell has $a$ = 4.2 Å, $b$ = 3.7 Å, and $c$ = 6.9 Å (and $\alpha = \beta = \gamma = 90^o$).
+
+<Quiz
+  question={"The $\\mathbf{G}_{110}$ reciprocal lattice vector is given by:"}
+  options={["(1.50, 1.70, 0)  Å$^{-1}$", "2.30 Å$^{-1}$", "(1.70, 1.50, 0)  Å$^{-1}$", "(1,1,0) Å$^{-1}$", "6.1 Å"]}
+  answer={0}
+  explanation={"Aksene står normalt på hverandre, så $\\vec b_1 = (2\\pi/a)\\,\\hat x$, $\\vec b_2 = (2\\pi/b)\\,\\hat y$ og $\\vec b_3 = (2\\pi/c)\\,\\hat z$. Da er $\\vec G_{110} = \\vec b_1 + \\vec b_2 = (2\\pi/4{,}2,\\ 2\\pi/3{,}7,\\ 0)$ Å$^{-1}$ $= (1{,}50,\\ 1{,}70,\\ 0)$ Å$^{-1}$, normalen til planene $(110)$. Den korte kanten $b$ gir den lange komponenten; (1.70, 1.50, 0) bytter dem om. 6.1 Å har enheten til en lengde, ikke til en resiprok vektor."}
+/>
+</Example>
+
+Nå kan du se hva $\vec Q = \vec G$ sier om strålene, og figur 2 viser det. $\vec k_i$ og $\vec k_f$ er like
+lange, så $\vec Q = \vec k_f - \vec k_i$ står normalt på linjen som halverer vinkelen mellom dem. Når
+$\vec Q = \vec G$, står $\vec Q$ også normalt på planene, så halveringslinjen ligger langs planene, og strålen
+inn og strålen ut danner samme vinkel $\theta$ med dem. Det er speilingen Bragg antok.
+
+<Figure
+  src="/figures/speil-og-q.svg"
+  alt="Tre atomplan. En stråle kommer inn under vinkelen theta og speiles ut under samme vinkel. Til høyre er de to bølgevektorene tegnet med felles hale og vinkelen to theta mellom seg, og Q går loddrett fra spissen av den innfallende til spissen av den spredte, normalt på planene."
+  width={340}
+  height={236}
+  number={2}
+  caption="Strålen inn og strålen ut speilet i et plan, og de samme bølgevektorene med felles hale. $\vec Q = \vec k_f - \vec k_i$ går fra spissen av $\vec k_i$ til spissen av $\vec k_f$ og står normalt på planene, langs den fiolette normalen."
+/>
+
+Lengden gir resten. $|\vec Q| = (4\pi/\lambda)\sin\theta$, og de resiproke gittervektorene normalt på en
+planfamilie med avstanden $d$ er hele multipler av den korteste, med lengdene $n \cdot 2\pi/d$. Setter du
+dem like, får du
+
+$$
+\frac{4\pi}{\lambda}\sin\theta = n\,\frac{2\pi}{d} \allowbreak \quad\Rightarrow\quad 2d\sin\theta = n\lambda .
+$$
+
+Ordenen $n$ er hvor mange ganger lengre $\vec G$ er enn den korteste $\vec G$ i samme retning. Andre orden fra
+planene $(hkl)$ er derfor det samme som første orden fra $(2h\,2k\,2l)$, planene i halve avstanden.
+
+Den samme betingelsen skrives ofte uten vinkler. Kvadrer $\vec k_f = \vec k_i + \vec G$ og bruk
+$|\vec k_f| = |\vec k_i|$, så er $2\vec k_i\cdot\vec G + G^2 = 0$. Siden $-\vec G$ også er en resiprok
+gittervektor, kan betingelsen skrives $2\vec k_i\cdot\vec G = G^2$.
+
+<Callout title="Retningen og lengden">
+$\vec G_{hkl}$ står normalt på planene $(hkl)$, og $|\vec G_{hkl}| = 2\pi/d_{hkl}$. Retningen i $\vec Q = \vec G$ gir Braggs speiling, og lengden gir $2d\sin\theta = n\lambda$.
+</Callout>
+
+Med en fast krystall og én bølgelengde er $\vec k_i$ gitt, og detektoren velger bare retningen til
+$\vec k_f$, to vinkler. $\vec Q = \vec G$ er tre ligninger, så de holder bare ved en tilfeldighet. For å få
+reflekser må du dreie krystallen eller bruke mange bølgelengder på en gang.
+
+<Example label="Eksamensoppgave" title="Detektoren i et plan">
+<ExamRef id="2022-mai" task="20" />
+
+A diffractometer is endowed with an orthogonal laboratory coordinate system $(x, y, z)$, where $\mathbf z$ is
+the vertical direction. A single crystal is placed at the origin. The crystal structure is tetragonal, and its
+unique axis *c* is three times as long as the *a* axis. The **c** axis is oriented along
+$\hat{\mathbf x}$, and the **a** and **b** axes are in the (*y*,*z*)-plane. The incoming X-ray beam is
+monochromatic and directed along $\hat{\mathbf y}$. The point detector (sensor) is placed in the (*y*,*z*)
+plane, and is scanned by the angle $2\theta$ with respect to the horizontal, as shown in the figure.
+
+<Figure
+  src="/figures/eksamen-2022-05-oppgave-20.svg"
+  alt="Røntgenkilden sender strålen langs y-aksen mot en krystall i origo på en plate i xy-planet. Detektoren står i yz-planet, i vinkelen 2 theta over horisontalen."
+  width={340}
+  height={210}
+  caption="Figuren fra oppgavesettet, tegnet på nytt."
+/>
+
+Complete the following statement with the correct alternative:
+
+<Quiz
+  question={"<em>If the detector angle $2\\theta$ is scanned from 0° to 180° , while the sample is kept stationary ...</em>"}
+  options={["... only <em>hk0</em> Bragg peaks can potentially be observed", "... it is certain that many Bragg reflections will be observed.", "... only Bragg reflections giving $|\\mathbf{k_f}| = 3|\\mathbf{k_i}|$ can potentially be observed.", "... only Bragg reflections with $|\\mathbf{G_{hkl}}| = \\frac{2\\pi}{\\lambda}\\sin(\\theta)$ can potentially be observed", "... any <em>hkl</em> Bragg peaks can potentially be observed"]}
+  answer={0}
+  explanation={"Strålen inn og detektoren ligger i $(y,z)$-planet, så $\\vec Q = \\vec k_f - \\vec k_i$ har ingen $x$-komponent, og bare en $\\vec G$ uten $x$-komponent kan oppfylle $\\vec Q = \\vec G$. Med $c$ langs $x$ og $a$, $b$ i $(y,z)$-planet er $\\vec b_3 = (2\\pi/c)\\,\\hat x$, mens $\\vec b_1$ og $\\vec b_2$ ligger i $(y,z)$-planet, så $l = 0$. «Potentially» fordi krystallen står i ro: også en $hk0$ må ha riktig retning og lengde for å gi refleks, så det er ikke sikkert at mange reflekser dukker opp. $|\\vec k_f| = 3|\\vec k_i|$ bryter med elastisk spredning, og lengden til $\\vec G$ er $(4\\pi/\\lambda)\\sin\\theta$, ikke $(2\\pi/\\lambda)\\sin\\theta$."}
+/>
+</Example>
+
+## Tettheten som Fourier-rekke
+
+<ExamText>
+
+Hvert volumelement sprer med en amplitude proporsjonal med $\rho\,dV$ og med fasen $-\vec Q\cdot\vec r$, så amplituden er Fourier-transformen av spredningstettheten, og detektoren måler $I \propto |F|^2$. I Fourier-rekken til en periodisk tetthet er bare bølgevektorer med $e^{i\vec q\cdot\vec R} = 1$ med, altså de resiproke gittervektorene. Leddene med $\vec G \ne \vec Q$ svinger og gir nesten null, så $F = V\rho_{\vec G}$ i $\vec Q = \vec G$ og nesten null ellers.
+
+</ExamText>
+
+I simuleringen «Atomene i fase» er hvert atom et punkt, og alle punktene i det resiproke gitteret gir like
+sterk stråle. I en ekte krystall er refleksene ikke like sterke. Atomene er skyer av elektroner, og cellen kan
+ha flere atomer. $\vec Q = \vec G$ sier hvor refleksene ligger, men ikke hvor sterke de er.
+
+Hvert lite volum $dV$ i prøven sprer med en amplitude som er proporsjonal med $\rho(\vec r)\,dV$, og med fasen
+$-\vec Q\cdot\vec r$. Amplituden $F$ mot detektoren er summen av alle bidragene:
+
+<Formula tex={"F(\\vec Q) = \\int \\rho(\\vec r)\\, e^{-i\\vec Q\\cdot\\vec r}\\, dV"} caption={"Spredningsamplituden, Fourier-transformen av spredningstettheten."} />
+
+Detektoren måler intensiteten, $I \propto |F|^2$. Noen skriver $e^{+i\vec Q\cdot\vec r}$ i stedet. Med en
+reell tetthet gjør det andre fortegnet $F$ om til den komplekskonjugerte, og $|F|^2$ blir den samme.
+
+Tettheten i en krystall gjentar seg, $\rho(\vec r + \vec R) = \rho(\vec r)$, og en periodisk funksjon kan
+skrives som en Fourier-rekke. I én dimensjon med perioden $a$ har leddene bølgetallene $2\pi p/a$ med
+heltallig $p$. I tre dimensjoner er hvert ledd en plan bølge $e^{i\vec q\cdot\vec r}$. Leddet er uendret når
+$\vec r$ flyttes med en gittervektor bare hvis $e^{i\vec q\cdot\vec R} = 1$, og det er definisjonen av det
+resiproke gitteret. Bølgevektorene i rekken er derfor de resiproke gittervektorene:
+
+<Formula tex={"\\rho(\\vec r) = \\sum_{\\vec G} \\rho_{\\vec G}\\, e^{i\\vec G\\cdot\\vec r}"} caption={"En periodisk tetthet som Fourier-rekke. Koeffisienten $\\rho_{\\vec G}$ sier hvor mye av tettheten som svinger med bølgevektoren $\\vec G$."} />
+
+Sett rekken inn i $F$. Leddet med $\vec G$ gir $\rho_{\vec G}\int e^{i(\vec G - \vec Q)\cdot\vec r}\,dV$. Når
+$\vec G \neq \vec Q$, svinger integranden, og over en krystall med volumet $V$ blir integralet nesten null.
+Når $\vec G = \vec Q$, er integranden 1, og integralet er $V$. Bare ett ledd blir igjen:
+
+$$
+F(\vec G) = V\rho_{\vec G} , \qquad F(\vec Q) \approx 0 \ \text{ellers} .
+$$
+
+Betingelsen $\vec Q = \vec G$ kommer ut igjen, nå med en amplitude. Intensiteten i refleksen $\vec G$ er
+proporsjonal med $|\rho_{\vec G}|^2$, hvor mye av tettheten som svinger med bølgevektoren $\vec G$.
+
+## Krystallen som konvolusjon
+
+<ExamText>
+
+Tettheten er innholdet i én celle satt ut på hvert gitterpunkt, altså gitteret konvolvert med cellen. Fourier-transformen av en konvolusjon er produktet av transformene, og transformen av et gitter av punkter er det resiproke gitteret. Refleksene ligger derfor i $\vec G$ uansett hva cellen inneholder, og styrken er bestemt av transformen av cellens innhold i $\vec G$. Transformen av en gausskurve med bredden $\sigma$ har bredden $1/\sigma$, så et bredt innhold gir svake reflekser langt ute.
+
+</ExamText>
+
+Hvor sterk hver refleks er, avhenger av hva som ligger i cellen, og det ser du ved å dele tettheten i to.
+Tettheten i en krystall er innholdet i én celle, $\rho_c(\vec r)$, satt ut på hvert gitterpunkt:
+
+$$
+\rho(\vec r) = \sum_{\vec R} \rho_c(\vec r - \vec R) .
+$$
+
+Det er en <Term name="Konvolusjon">konvolusjon</Term> av gitteret med innholdet i cellen. Skriv gitteret som en
+sum av deltafunksjoner, $\sum_{\vec R}\delta(\vec r - \vec R)$, én i hvert gitterpunkt. Konvolusjonen
+$f\otimes g$ setter ut $g$ på hvert punkt av $f$:
+
+<Formula tex={"\\begin{aligned} (f\\otimes g)(\\vec r) &= \\int f(\\vec r\\,')\\, g(\\vec r - \\vec r\\,')\\, dV' \\\\ \\rho &= \\Big[\\sum_{\\vec R}\\delta(\\vec r - \\vec R)\\Big] \\otimes \\rho_c \\end{aligned}"} caption={"Konvolusjonen, og krystallen som gitteret konvolvert med innholdet i én celle."} />
+
+Fourier-transformen av en konvolusjon er produktet av de to transformene. Transformen av gitteret er
+$\sum_{\vec R} e^{-i\vec Q\cdot\vec R}$, den samme summen over fasene som i simuleringen «Atomene i fase». Den
+er lik antallet celler $N$ når $\vec Q = \vec G$ og nesten null ellers, så Fourier-transformen av et gitter er
+det resiproke gitteret. Amplituden blir
+
+$$
+\begin{aligned} F(\vec G) &= N \int \rho_c(\vec r)\, e^{-i\vec G\cdot\vec r}\, dV \\ F(\vec Q) &\approx 0 \ \text{ellers} \end{aligned}
+$$
+
+<Derivation title="Konvolusjonsteoremet">
+
+Transformen av $f\otimes g$ er
+
+$$
+\int (f\otimes g)(\vec r)\, e^{-i\vec Q\cdot\vec r}\, dV = \iint f(\vec r\,')\, g(\vec r - \vec r\,')\, e^{-i\vec Q\cdot\vec r}\, dV'\, dV .
+$$
+
+Sett $\vec s = \vec r - \vec r\,'$. Da er $e^{-i\vec Q\cdot\vec r} = e^{-i\vec Q\cdot\vec r\,'}\, e^{-i\vec Q\cdot\vec s}$, og
+integralet deler seg i to:
+
+$$
+\int f(\vec r\,')\, e^{-i\vec Q\cdot\vec r\,'}\, dV' \cdot \int g(\vec s)\, e^{-i\vec Q\cdot\vec s}\, dV_s ,
+$$
+
+produktet av transformen av $f$ og transformen av $g$.
+
+</Derivation>
+
+Refleksene ligger i det resiproke gitteret uansett hva cellen inneholder, og styrken til refleksen i
+$\vec G$ er bestemt av transformen av cellens innhold i $\vec G$. Braggs lov sier derfor hvor reflekser kan
+ligge, men ikke hvor sterke de er.
+
+<Simulation
+  src="/sims/tetthet-flekker.js"
+  host="dom"
+  height={360}
+  title="Tettheten og flekkene"
+  caption={"En tetthet som gjentar seg med avstanden $d$ i én retning, som plan av atomer med samme profil, tegnet sterkest der tettheten er størst. I Q-rommet er flekkene i $\\vec Q = m\\vec G$, større jo sterkere de er, men ikke i skala. Flekken i origo kommer fra gjennomsnittet av tettheten."}
+/>
+
+Simuleringen viser dette i én retning. Tettheten er plan med avstanden $d$, alle med samme gaussiske profil,
+altså en rad av plan konvolvert med én profil. Hver flekk i Q-rommet er en refleks. Dra flekken $\vec G$.
+Planene dreier og endrer avstand, og flekkene ligger alltid på linjen gjennom origo normalt på planene, i
+$\vec Q = m\vec G$ med heltallig $m$. Det er Bragg-ordenene.
+
+Styrken til flekkene følger transformen av profilen. Transformen av en gausskurve med bredden $\sigma$ er en
+gausskurve med bredden $1/\sigma$. Gjør planene smale med slideren, og flekkene fortsetter langt ut. Dra
+slideren helt til høyre, og bare de to nærmeste flekkene blir igjen ved siden av origo. Flekken i origo kommer
+fra gjennomsnittet av tettheten og ligger der strålen går rett gjennom.
+
+<Callout title="Posisjon og styrke">
+Posisjonene i diffraksjonsbildet gir det resiproke gitteret og dermed gitteret. Styrken til refleksen i $\vec G$ er bestemt av hva som ligger i cellen, og et bredt innhold gir svake reflekser langt ute.
+</Callout>
+
+<SelfCheck question="Hvert atom i en krystall byttes ut med en elektronsky som er dobbelt så bred, mens gitteret er det samme. Hva skjer med refleksene?">
+
+De ligger på samme steder, fordi gitteret og dermed det resiproke gitteret er det samme. Transformen av den
+bredere skyen er halvparten så bred, så refleksene langt ut fra origo blir svakere.
+
+</SelfCheck>
+
+<Example label="Eksamensoppgave" title="Striper og flekker">
+<ExamRef id="2022-mai" task="21" />
+
+A real space density distribution (extending to infinity in all directions) is shown as the "Real space
+object":
+
+<Figure
+  src="/figures/eksamen-2022-05-oppgave-21-objekt.svg"
+  alt="Et kvadrat med like brede svarte og hvite striper som går fra øvre venstre mot nedre høyre hjørne, og en gråskala fra 0 til 2."
+  width={320}
+  height={256}
+  caption="Figuren fra oppgavesettet, tegnet på nytt."
+/>
+
+The density variation $\rho(x,y)$ is given by a planar square wave on a flat constant background, ensuring
+that the density is everywhere ≥ 0.
+
+(The origin of Fourier space is in the middle of these patterns).
+
+<Figure
+  src="/figures/eksamen-2022-05-oppgave-21-monstre.svg"
+  alt="Fem svarte ruter med hvite flekker. a: tre flekker på en kort linje fra nedre venstre mot øvre høyre. b: to flekker langs stripene. c: tre flekker langs stripene. d: en lang rekke flekker fra nedre venstre mot øvre høyre. e: en lang rekke flekker langs stripene."
+  width={340}
+  height={276}
+  caption="Mønstrene fra oppgavesettet, tegnet på nytt."
+/>
+
+<Quiz
+  question={"Which of the suggested patterns depicts the corresponding absolute square (\"power spectrum\") of the Fourier transform, i.e., $|FT(\\rho)|^2$?"}
+  options={["pattern a)", "pattern b)", "pattern c)", "pattern d)", "pattern e)"]}
+  answer={3}
+  explanation={"Stripene går fra øvre venstre mot nedre høyre, så $\\vec G$ står normalt på dem, langs linjen fra nedre venstre mot øvre høyre. Bare a og d ligger langs den; b, c og e ligger langs stripene. En firkantbølge har skarpe kanter og trenger mange ordener, så flekkene fortsetter langt ut: d. Mønster a, med bare $\\pm\\vec G$ og origo, hører til en ren cosinus. I d mangler annenhver orden, slik Fourier-rekken til en firkantbølge med like brede topper og bunner bare har odde ledd."}
+/>
+</Example>
+
 <KeyTakeaways>
 
-- Synlig lys er flere tusen ganger for grovt for atomavstander. Røntgen, elektroner og nøytroner har $\lambda \sim 1$ Å og spres av hver sin del av atomet.
-- Braggs lov $2d\sin\theta = n\lambda$: naboplan reflekterer med gangforskjell $2d\sin\theta$, og $\sin\theta \le 1$ gir et endelig antall ordener.
-- $\vec Q = \vec k_f - \vec k_i$ med $|\vec Q| = (4\pi/\lambda)\sin\theta$. Amplituden $F(\vec Q)$ er Fourier-transformen av spredningstettheten, og detektoren måler $I \propto |F|^2$.
-- Det resiproke gitteret er alle $\vec G$ med $\vec G \cdot \vec R = 2\pi \cdot$ heltall. Det er selv et Bravais-gitter, med $\vec a_i \cdot \vec b_j = 2\pi\delta_{ij}$, og et stort direkte gitter gir et lite resiprokt.
-- Diffraksjonsbetingelsen $\vec Q = \vec G$ er Braggs lov i vektorform, og et diffraksjonsbilde er et kart over det resiproke gitteret.
-- $\vec G_{hkl}$ står normalt på planene $(hkl)$, og $d_{hkl} = 2\pi/|\vec G_{hkl}|$, som i kubiske gitter gir $a/\sqrt{h^2+k^2+l^2}$. Refleksenes posisjoner kommer fra gitteret, styrkene fra basisen.
+- Bølgelengden må være høyst omtrent avstanden mellom atomene. Røntgen (12,4 keV ved 1 Å) spres av elektronene, nøytroner (0,08 eV) av kjernene og elektroner av begge.
+- Braggs lov, $2d\sin\theta = n\lambda$, er kravet for at speilingene fra alle planene er i fase. Tusenvis av plan bidrar, så refleksene er skarpe. $2\theta$ er vinkelen mellom strålene.
+- Bølgen fra et atom i $\vec r$ har fasen $-\vec Q\cdot\vec r$, og alle atomene er i fase når Laue-ligningene $\vec a_i\cdot\vec Q = 2\pi m_i$ holder, altså når $\vec Q = \vec G$.
+- Det resiproke gitteret har $\vec a_i\cdot\vec b_j = 2\pi\delta_{ij}$. $\vec b_1$ står normalt på $\vec a_2$ og $\vec a_3$, og lange gittervektorer gir korte resiproke.
+- $\vec G_{hkl}$ står normalt på planene $(hkl)$ med $|\vec G_{hkl}| = 2\pi/d_{hkl}$, og $\vec Q = \vec G$ gir Braggs lov.
+- Amplituden er Fourier-transformen av tettheten. Refleksene ligger i det resiproke gitteret, og styrken er bestemt av hva som ligger i cellen.
 
 </KeyTakeaways>
