@@ -1,522 +1,605 @@
 ---
 order: 4
 title: "Krystallbinding"
-summary: "Hva som holder krystallen sammen: kohesjonsenergi og gitterenergi, van der Waals-binding med Lennard-Jones-potensialet, ionisk binding med Madelung-konstanten, og kovalent, metallisk og hydrogenbinding."
+summary: "Hva som holder en krystall sammen: van der Waals-tiltrekning og Pauli-frastøtning i Lennard-Jones-potensialet, summen over alle atomparene i en edelgasskrystall, Madelung-energien i ionekrystaller, og kovalent, metallisk og hydrogenbinding."
 importance: core
-tag: "Uke 36"
+tag: "Uke 36–37 · Kittel kap. 3"
 part: "Del I: Krystallstruktur"
-updated: 2026-09-27
+updated: 2026-11-29
 ---
 
 <LearningGoals>
 
-- Definere <Term name="Kohesjonsenergi">kohesjonsenergi</Term> og <Term name="Gitterenergi">gitterenergi</Term>, og regne kohesjonsenergien til NaCl ut fra gitterenergi, ioniseringsenergi og elektronaffinitet.
-- Forklare de to leddene i <Term name="Lennard-Jones-potensialet">Lennard-Jones-potensialet</Term>, og finne likevektsavstanden og kohesjonsenergien til en edelgasskrystall (<FormulaRef id="lennard-jones" />).
-- Sette opp den totale energien til en ionekrystall og utlede energien ved likevekt (<FormulaRef id="madelung-likevekt" />).
-- Definere <Term name="Madelung-konstant">Madelung-konstanten</Term> og regne ut bidraget fra én enhetscelle i NaCl (<FormulaRef id="madelung-konstant" />).
-- Skille de fem bindingstypene fra hverandre på hva som binder, hvor sterk bindingen er, om den har retning, og hvilke stoffer som har den.
+- Definere <Term name="Kohesjonsenergi">kohesjonsenergien</Term> og <Term name="Gitterenergi">gitterenergien</Term>, og regne ut kohesjonsenergien til en ionekrystall fra gitterenergien, <Term name="Ioniseringsenergi">ioniseringsenergien</Term> og <Term name="Elektronaffinitet">elektronaffiniteten</Term>.
+- Forklare hvor de to leddene i <Term name="Lennard-Jones-potensialet">Lennard-Jones-potensialet</Term> kommer fra, og finne bunnen av brønnen for et atompar.
+- Summere parpotensialet over en edelgasskrystall og finne naboavstanden og kohesjonsenergien i likevekt.
+- Regne ut <Term name="Madelung-konstant">Madelung-konstanten</Term> for en kjede av ioner og bidraget fra én kube i NaCl, og forklare hvorfor summen må tas i nøytrale grupper.
+- Finne energien til en ionekrystall i likevekt, og forklare hvorfor frastøtningen bare tar omtrent en tidel av den.
+- Skille de fem bindingstypene fra hverandre på hva som binder, hvor sterkt, om bindingen har retning og hvilke stoffer som har den.
 
 </LearningGoals>
 
-## Kohesjonsenergi
+<ExamText>
 
-Krystallen holdes sammen av den elektrostatiske tiltrekningen mellom
-elektroner og kjerner. Bindingstypene er ulike måter å ordne elektronene på,
-slik at denne tiltrekningen vinner over frastøtningen mellom kjernene og
-mellom elektronene. Målet på hvor mye den vinner med, er kohesjonsenergien.
+All binding i en krystall er elektrostatisk. Bindingstypene skiller seg på hvor de ytterste elektronene er: i atomet (van der Waals), flyttet til naboen (ionisk), delt mellom to naboer (kovalent) eller spredt over hele krystallen (metallisk). Energien til krystallen er summen av vekselvirkningene mellom alle par: en tiltrekning som rekker lenger, og en frastøtning som bare virker når elektronskyene overlapper. Likevekten er bunnen av denne summen.
+
+</ExamText>
+
+Fra målinger på argongass kan energien til et par argonatomer bestemmes. Den er lavest når atomene står
+3,82 Å fra hverandre, og der er den 0,0104 eV lavere enn når de er langt fra hverandre. Under 84 K fryser
+argon til en fcc-krystall. Der står nærmeste naboer 3,76 Å fra hverandre, og å dele krystallen opp i frie
+atomer koster 0,080 eV per atom, nesten åtte ganger så mye som å skille paret. Begge tallene for krystallen
+følger av paret, når du tar med at atomene ikke ligger helt i ro.
+
+## Kohesjonsenergien
+
+<ExamText>
+
+Kohesjonsenergien spenner fra 0,02 eV per atom i neon til 8,9 eV i wolfram, og bindingstypen avgjør hvor stor den er.
+
+</ExamText>
 
 <Statement kind="definition" name="Kohesjonsenergi" id="kohesjonsenergi-definisjon">
 
-Kohesjonsenergien er energien som må tilføres for å dele krystallen opp i
-frie, nøytrale atomer i ro, uendelig langt fra hverandre og med samme
-elektronkonfigurasjon som i krystallen.
+Kohesjonsenergien er energien som må tilføres krystallen for å dele den opp i frie, nøytrale atomer i ro,
+uendelig langt fra hverandre og med samme elektronkonfigurasjon.
 
 </Statement>
 
-Den oppgis per atom, og spennet er stort: 0,02 eV for neon, 7,37 eV for
-karbon i diamant og 8,90 eV for wolfram. Forskjellen ligger i bindingstypen.
-Neon har <Term name="Van der Waals-binding">van der Waals-binding</Term>,
-diamant har <Term name="Kovalent binding">kovalent binding</Term> og wolfram
-har <Term name="Metallisk binding">metallisk binding</Term>.
-
-En ionekrystall er bygd av ioner, så for den er det mer naturlig å regne fra
-frie ioner enn fra frie atomer, og da heter energien gitterenergi. De to
-skiller seg med energien det koster å lage ionene. For NaCl er regnskapet
-
-$$
-\begin{aligned}
-\mathrm{Na} + 5{,}14\ \text{eV} &\to \mathrm{Na}^+ + e^- \\
-\mathrm{Cl} + e^- &\to \mathrm{Cl}^- + 3{,}61\ \text{eV} \\
-\mathrm{Na}^+ + \mathrm{Cl}^- &\to \mathrm{NaCl} + 7{,}9\ \text{eV}
-\end{aligned}
-$$
-
-Den første linjen er <Term name="Ioniseringsenergi">ioniseringsenergien</Term>
-til natrium, den andre er <Term name="Elektronaffinitet">elektronaffiniteten</Term>
-til klor, og den tredje er gitterenergien per ionpar. Kohesjonsenergien regnet
-fra nøytrale atomer er dermed $7{,}9 - 5{,}14 + 3{,}61 = 6{,}4$ eV per ionpar,
-eller 3,2 eV per atom.
-
-<Callout title="Gitterenergi og kohesjonsenergi">
-
-Gitterenergien regnes fra frie ioner, kohesjonsenergien fra frie, nøytrale
-atomer. For NaCl skiller de seg med ioniseringsenergien til natrium minus
-elektronaffiniteten til klor: 7,9 eV mot 6,4 eV per ionpar.
-
-</Callout>
+For argon er kohesjonsenergien 0,080 eV per atom. Spennet mellom stoffene er stort: 0,02 eV per atom i neon,
+7,37 eV i diamant og 8,90 eV i wolfram. Kraften som binder, er den samme i alle tre, den elektrostatiske
+tiltrekningen mellom elektronene og kjernene. Forskjellen ligger i hvor de ytterste elektronene er. I neon
+blir de i atomet, i diamant deles de mellom naboatomer, og i wolfram spres de over hele krystallen. Hver måte
+å plassere elektronene på er en bindingstype.
 
 ## Van der Waals-binding
 
-Edelgassatomene har fylte skall, kulesymmetrisk ladningsfordeling og høy
-ioniseringsenergi. Et kulesymmetrisk atom har ingen permanent dipol, så to
-slike atomer skulle ikke tiltrekke hverandre. Likevel fryser neon ved 24 K og
-xenon ved 161 K, og alle edelgassene unntatt helium krystalliserer i fcc.
+<ExamText>
 
-Elektronene i atom A beveger seg, og i et gitt øyeblikk har atomet et
-dipolmoment $\vec p_A$. Dipolen gir et felt av størrelse
-$E \approx p_A/(4\pi\varepsilon_0 r^3)$ ved atom B i avstand $r$, og feltet
-induserer en dipol $p_B = \alpha E$ der, med $\alpha$ som
-polariserbarheten. De to dipolene tiltrekker hverandre med energien
+Et nøytralt atom med en stiv, kulesymmetrisk elektronsky lager ikke noe felt utenfor seg selv. Skyen flytter seg likevel hele tiden litt, og et øyeblikkelig dipolmoment $p_A$ gir et felt $E \propto p_A/r^3$ ved naboen. Naboen får en dipol $p_B \propto E$ langs feltet, og energien blir $\propto -p_Ap_B/r^3 \propto -p_A^2/r^6$. $p_A$ er null i snitt, men $p_A^2$ er det ikke. Når elektronskyene overlapper, må elektronene etter Pauli-prinsippet delvis opp i høyere tilstander, og energien stiger bratt, skrevet $1/r^{12}$. Bunnen av brønnen er der $dU/dr = 0$, i $r_0 = 2^{1/6}\sigma$, og der er $U = -\varepsilon$.
 
-$$
-U \approx -\frac{p_A\, p_B}{4\pi\varepsilon_0 r^3}
-= -\frac{\alpha\, p_A^2}{(4\pi\varepsilon_0)^2\, r^6}
-$$
+</ExamText>
 
-Den induserte dipolen snur seg med $\vec p_A$, så de to dipolene tiltrekker
-hverandre uansett hvilken vei $\vec p_A$ peker. Tidsmiddelet av $\vec p_A$ er
-null, men tidsmiddelet av $p_A^2$ er det ikke, og tiltrekningen blir ikke null
-i middel. Den avtar som $r^{-6}$.
+Argon har fylte skall, og elektronskyen i et fritt atom er kulesymmetrisk. Et nøytralt atom med en stiv,
+kulesymmetrisk sky lager ikke noe elektrisk felt utenfor seg selv, fordi feltet fra skyen opphever feltet fra
+kjernen. To slike atomer ville ikke merket hverandre før skyene møttes, og argon ville aldri blitt flytende.
 
-Når atomene kommer så nær hverandre at elektronskyene overlapper, slår
-Pauli-prinsippet inn. To elektroner kan ikke ha samme sett kvantetall, så
-elektroner fra det ene atomet må opp i høyere tilstander når de skal dele rom
-med det andre. Energien stiger derfor bratt når avstanden minker. Frastøtningen
-skrives $B/r^{12}$, og eksponenten 12 er valgt fordi den er enkel å regne med,
-ikke utledet. Med $C$ for konstantene i tiltrekningen er summen
-$U = B/r^{12} - C/r^6$. Potensialet er null der $r^6 = B/C$, og den avstanden
-kalles $\sigma$. Minimum ligger der $\mathrm dU/\mathrm dr = 0$, altså ved
-$r^6 = 2B/C = 2\sigma^6$, og der er $U = -C^2/4B$. Brønndybden kalles
-$\varepsilon$, så $C = 4\varepsilon\sigma^6$ og $B = 4\varepsilon\sigma^{12}$, og
-summen er Lennard-Jones-potensialet:
+<Simulation
+  src="/sims/to-atomer.js"
+  host="dom"
+  height={400}
+  title="To argonatomer"
+  caption={"To argonatomer med elektronskyen rundt kjernen. Under dem er energien $U(r)$ til paret tegnet mot avstanden $r$ mellom kjernene, på samme akse som atomene står på. Den heltrukne kurven er Lennard-Jones-potensialet med argons $\\varepsilon$ og $\\sigma$, og de stiplede kurvene er tiltrekningen og frastøtningen hver for seg. Pila er kraften på det høyre atomet, og rødt er overlappet mellom skyene. Bevegelsen i skyene er sterkt overdrevet."}
+/>
 
-<Formula tex={"U(r) = 4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^{6}\\right]"} caption={"Lennard-Jones-potensialet. $\\varepsilon$ er dybden av brønnen, og $\\sigma$ er avstanden der $U = 0$. Minimum ligger i $r = 2^{1/6}\\sigma = 1{,}12\\,\\sigma$."} />
+Dra det høyre atomet inn mot det venstre. Et stykke ute, rundt 5 Å, er pila over atomet kort og blå og peker
+mot det venstre atomet. Atomene trekker svakt på hverandre, og lenger ute er kraften for liten til at pila synes.
+Skyene flytter seg litt fram og tilbake, og den høyre følger den venstre. Når skyene begynner å
+overlappe, snur pila og blir rød, og energien stiger bratt. Mellom de to, ved 3,82 Å, ligger bunnen av
+brønnen, der kraften er null.
 
-De to parametrene måles i gassfase.
-
-### Krystallen
-
-Krystallens energi er summen over alle par. Med nærmeste naboavstand $R$ og
-avstand $p_j R$ fra et referanseatom til atom $j$ har referanseatomet energien
-$\sum_j 4\varepsilon\left[(\sigma/p_jR)^{12} - (\sigma/p_jR)^6\right]$ med de
-andre. Krystallen har $N$ atomer, og hvert par skal telles én gang, så totalen
-er $\tfrac12 N$ ganger summen:
-
-<Formula tex={"U_\\text{tot} = 2N\\varepsilon\\left[A_{12}\\left(\\frac{\\sigma}{R}\\right)^{12} - A_6\\left(\\frac{\\sigma}{R}\\right)^{6}\\right]"} caption={"Total energi for en Lennard-Jones-krystall. $A_n = \\sum_j p_j^{-n}$ er gittersummene."} />
-
-Gittersummene avhenger bare av gittertypen. For fcc er
+Tiltrekningen kommer av at skyen ikke er stiv. Elektronene beveger seg, og i hvert øyeblikk står skyen i atom
+A litt forskjøvet fra kjernen. Da har A et dipolmoment $p_A$. Ved atom B, i avstanden $r$, gir dipolen et
+elektrisk felt som avtar som
 
 $$
-\begin{aligned}
-A_{12} &= \sum_j p_j^{-12} = 12{,}13 \\
-A_6 &= \sum_j p_j^{-6} = 14{,}45
-\end{aligned}
+E \propto \frac{p_A}{4\pi\varepsilon_0 r^3}
 $$
 
-De tolv nærmeste naboene bidrar med 12 til begge. Resten av gitteret legger
-nesten ingenting til den første summen og 2,45 til den andre, for
-tiltrekningen rekker lenger enn frastøtningen.
-
-Likevekt er der $\mathrm dU_\text{tot}/\mathrm dR = 0$:
+Feltet drar skyen i B den ene veien og kjernen den andre, så B får et dipolmoment $p_B \propto E$ langs feltet.
+En dipol som står langs feltet den sitter i, har lavere energi, så de to dipolene tiltrekker hverandre, med
+energien
 
 $$
--12A_{12}\frac{\sigma^{12}}{R_0^{13}} + 6A_6\frac{\sigma^6}{R_0^7} = 0
-\quad\Rightarrow\quad 2A_{12}\left(\frac{\sigma}{R_0}\right)^{6} = A_6
+U \propto -\frac{p_A\, p_B}{4\pi\varepsilon_0 r^3} \propto -\frac{p_A^2}{r^6}
 $$
 
-Med tallene for fcc er
+Dipolmomentet til A skifter retning hele tiden og er null i snitt. Dipolen i B følger etter, så paret
+tiltrekker hverandre uansett hvilken vei $p_A$ peker, og energien går med $p_A^2$, som ikke er null i snitt.
+Tiltrekningen mellom induserte dipoler er <Term name="Van der Waals-binding">van der Waals-vekselvirkningen</Term>.
+Den er svak og avtar raskt. Dobbel avstand gir en sekstifiredel av energien.
+
+Frastøtningen kommer fra Pauli-prinsippet, som sier at to elektroner ikke kan ha alle kvantetallene like. Når skyene
+overlapper, er tilstandene i overlappet allerede fylt av elektronene i det andre atomet, så elektronene må
+delvis opp i tomme tilstander med høyere energi. Overlappet vokser raskt når atomene nærmer seg, og energien
+med det, så frastøtningen er bratt. Den skrives vanligvis $\propto 1/r^{12}$. Eksponenten er ikke utledet,
+men den gir en kurve som er nesten en vegg, og den er lett å regne med.
+
+Summen av de to leddene er kurven i simuleringen:
+
+<Formula tex={"U(r) = 4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12} - \\left(\\frac{\\sigma}{r}\\right)^{6}\\right]"} caption={"Lennard-Jones-potensialet mellom to atomer i avstand $r$. $\\varepsilon$ er dybden av brønnen, og $\\sigma$ er avstanden der $U = 0$."} />
+
+$U = 0$ i $r = \sigma$, og bunnen ligger der kraften $-dU/dr$ er null:
 
 $$
-\frac{R_0}{\sigma} = \left(\frac{2A_{12}}{A_6}\right)^{1/6}
-= \left(\frac{2 \cdot 12{,}13}{14{,}45}\right)^{1/6} = 1{,}09
+\frac{dU}{dr} = 4\varepsilon\left(-\frac{12\,\sigma^{12}}{r^{13}} + \frac{6\,\sigma^{6}}{r^{7}}\right) = 0
+\allowbreak\quad\Rightarrow\quad r_0 = 2^{1/6}\sigma \approx 1{,}12\,\sigma
 $$
 
-Forholdet er det samme for alle edelgassene, siden bare gittertypen inngår.
+I $r_0$ er $(\sigma/r_0)^6 = \tfrac12$, så $U(r_0) = 4\varepsilon(\tfrac14 - \tfrac12) = -\varepsilon$. Faktoren 4 står der for at
+dybden skal bli nøyaktig $\varepsilon$. For argon gir
+målingene på gassen $\varepsilon = 0{,}0104$ eV og $\sigma = 3{,}40$ Å, og bunnen ligger i 3,82 Å. Dette er
+argonparet fra åpningen.
 
-Sett $(\sigma/R_0)^6 = A_6/2A_{12}$ inn i $U_\text{tot}$. Frastøtningsleddet blir
-$A_6^2/4A_{12}$ og tiltrekningsleddet $A_6^2/2A_{12}$, så
-
-$$
-U_\text{tot}(R_0) = -\frac{14{,}45^2}{2 \cdot 12{,}13}\, N\varepsilon = -8{,}6\, N\varepsilon
-$$
-
-Kohesjonsenergien per atom er altså $8{,}6\,\varepsilon$, uansett edelgass.
-Med bare de tolv nærmeste naboene, $A_{12} = A_6 = 12$, ville den vært
-$6\,\varepsilon$, én brønndybde for hvert av de seks parene per atom. Resten
-kommer fra tiltrekningen til atomene lenger ute.
-
-<Callout title="Edelgasskrystallen">
-
-I fcc gir Lennard-Jones-potensialet likevektsavstanden $R_0 = 1{,}09\,\sigma$
-og kohesjonsenergien $8{,}6\,\varepsilon$ per atom, for alle edelgassene.
-
+<Callout title="Van der Waals og Pauli">
+To nøytrale atomer tiltrekker hverandre fordi en øyeblikksdipol i det ene induserer en dipol i det andre, med energi $\propto -1/r^6$. Når skyene overlapper, gir Pauli-prinsippet en bratt frastøtning.
 </Callout>
-
-<Example title="argonkrystallen">
-
-Argon har $\varepsilon = 0{,}0104$ eV og $\sigma = 3{,}40$ Å fra gassfasen.
-Finn nærmeste naboavstand og kohesjonsenergien i krystallen, og sammenlign med
-de målte verdiene $3{,}76$ Å og $0{,}080$ eV per atom.
-
-<Solution>
-
-Nærmeste naboavstand:
-
-$$
-R_0 = 1{,}09 \cdot 3{,}40\ \text{Å} = 3{,}71\ \text{Å}
-$$
-
-Kohesjonsenergi per atom:
-
-$$
-\frac{|U_\text{tot}(R_0)|}{N} = 8{,}6 \cdot 0{,}0104\ \text{eV} = 0{,}089\ \text{eV}
-$$
-
-Avstanden treffer på 1 %, energien på 10 %. Målt er $R_0/\sigma$ lik 1,09 for
-Xe, 1,10 for Kr, 1,11 for Ar og 1,14 for Ne. Modellen regner atomene i ro, og
-nullpunktsbevegelsen gjør den virkelige krystallen litt større og løsere bundet,
-mest for de letteste atomene. Helium fryser ikke i det hele tatt ved normalt
-trykk.
-
-<Answer>$R_0 = 3{,}71$ Å og $0{,}089$ eV per atom, mot målt $3{,}76$ Å og $0{,}080$ eV</Answer>
-
-</Solution>
-
-</Example>
 
 <Example label="Eksamensoppgave" title="Lennard-Jones-potensialet">
 <ExamRef id="2016-mai" task="1 a" />
 
-A typical interatomic potential is described by the Lennard-Jones potential.
-Sketch this potential, and explain the origin of the two terms it is made of.
+A typical interatomic potential is described by the Lennard-Jones potential. Sketch this potential, and
+explain the origin of the two terms it is made of.
 
 <Solution>
-Potensialet er $U(r) = 4\varepsilon[(\sigma/r)^{12} - (\sigma/r)^6]$. Skissen
-er en brønn: $U$ vokser mot uendelig når $r \to 0$, krysser null i
-$r = \sigma$, har minimum $-\varepsilon$ i $r_0 = 2^{1/6}\sigma$ og går mot
-null fra undersiden for store $r$.
 
-Det tiltrekkende leddet $-r^{-6}$ er van der Waals-vekselvirkningen:
-ladningsfordelingen i et nøytralt atom fluktuerer, det øyeblikkelige
-dipolmomentet induserer et dipolmoment i naboen, og energien til de to
-dipolene faller som $r^{-6}$. Det frastøtende leddet $+r^{-12}$ kommer fra
-Pauli-prinsippet: når elektronskyene overlapper, må elektronene inn i høyere
-tilstander, og energien stiger bratt. Eksponenten 12 er valgt fordi den er
-enkel å regne med, ikke fordi den følger av teorien.
+Skissen er brønnen i simuleringen «To argonatomer»: $U$ stiger mot uendelig når $r \to 0$, krysser null i
+$r = \sigma$, har bunnen $-\varepsilon$ i $r_0 = 2^{1/6}\sigma$ og går mot null fra undersiden når $r$ blir
+stor. Kurven er bratt innenfor bunnen og flat utenfor.
 
-<Answer>Brønn med minimum $-\varepsilon$ i $2^{1/6}\sigma$; $-r^{-6}$ fra induserte dipoler, $+r^{-12}$ fra Pauli-frastøtning ved overlapp.</Answer>
+Leddet $-4\varepsilon(\sigma/r)^6$ er van der Waals-tiltrekningen. Et øyeblikkelig dipolmoment i det ene
+atomet gir et felt $\propto 1/r^3$ ved det andre og induserer et dipolmoment som peker samme vei. Energien
+mellom de to dipolene er da $\propto -1/r^6$. Leddet $+4\varepsilon(\sigma/r)^{12}$ er frastøtningen når
+elektronskyene overlapper: Pauli-prinsippet tvinger elektronene i overlappet opp i tilstander med høyere
+energi. Eksponenten 12 er valgt fordi den gir en bratt vegg og er lett å regne med.
+
+<Answer>En brønn med bunnen $-\varepsilon$ i $2^{1/6}\sigma$ og $U = 0$ i $\sigma$; $-r^{-6}$ fra induserte dipoler, $+r^{-12}$ fra Pauli-frastøtning når skyene overlapper</Answer>
+
 </Solution>
+
 </Example>
+
+## Edelgasskrystallene
+
+<ExamText>
+
+I krystallen virker parpotensialet mellom alle par av atomer. $U_\text{tot}$ er $N$ ganger energien til ett atom med alle de andre, delt på to fordi hvert par telles fra begge ender. Summene $\sum_j p_j^{-12}$ og $\sum_j p_j^{-6}$ avhenger bare av gitteret og er nær antallet nærmeste naboer, 12 i fcc. Atomene lenger ute frastøter nesten ikke, siden $r^{-12}$ avtar mye raskere enn $r^{-6}$, men de tiltrekker. Bunnen er der $dU_\text{tot}/dR = 0$. Atomenes nullpunktsenergi tar ti prosent av bindingen i argon, og bindingen har ingen retning, så atomene pakker seg tett.
+
+</ExamText>
+
+I krystallen har hvert atom mange naboer, og parpotensialet virker mellom alle par. Energien til krystallen
+er summen over parene. Velg ett atom, og la $p_jR$ være avstanden til atom $j$, med $R$ som nærmeste
+naboavstand; de nærmeste naboene har $p_j = 1$. Energien til atomet med alle de andre er
+$\sum_j U(p_jR)$. Gang med antallet atomer $N$, og hvert par er telt to ganger, én gang fra hver ende.
+Derfor står det en halv foran:
+
+<Formula tex={"U_\\text{tot} = \\tfrac12 N\\cdot 4\\varepsilon\\left[\\left(\\frac{\\sigma}{R}\\right)^{12}\\sum_j p_j^{-12} - \\left(\\frac{\\sigma}{R}\\right)^{6}\\sum_j p_j^{-6}\\right]"} caption={"Energien til en krystall av $N$ atomer med nærmeste naboavstand $R$, summert over alle par. Summene går over alle andre atomer $j$, i avstand $p_jR$ fra ett atom."} />
+
+Summene $\sum_j p_j^{-12}$ og $\sum_j p_j^{-6}$ er rene tall som bare avhenger av gitteret. Edelgassene
+krystalliserer i fcc, og der er summene 12,13 og 14,45. Begge er nær 12, fordi et atom i fcc har 12
+nærmeste naboer med $p_j = 1$, og leddene fra atomene lenger ute er små. Det neste skallet har 6 atomer i
+$p_j = \sqrt2$ og legger bare $6/2^6 = 0{,}09$ til den første summen, men $6/2^3 = 0{,}75$ til den andre.
+
+<Simulation
+  src="/sims/naboskall.js"
+  host="dom"
+  height={520}
+  title="Naboskallene"
+  caption={"En fcc-krystall av argon rundt ett atom i midten (størst). Grafen er energien per atom mot naboavstanden $R$, summert over naboskallene som er med. Atomene i skallene som er med, er fylte, og det sist lagte skallet er oransje. Den prikkede kurven er ett par alene, $U(r)$ med $r = R$. Atomene er tegnet mindre enn de er."}
+/>
+
+Sett «Naboskall» til 1, så bare de 12 nærmeste naboene er med. Bunnen ligger da i 3,82 Å, der paret har sin,
+og den er 62 meV dyp, seks ganger dybden for ett par. Hvert atom har 12 naboer, men hver binding deles med
+naboen, så det blir seks bindinger per atom. Legg til flere skall. Bunnen blir dypere og flytter seg innover,
+og med hele krystallen ligger den i 3,71 Å og er 90 meV dyp. Atomene lenger ute er for langt unna til å
+frastøte, men de tiltrekker fortsatt, siden $r^{-6}$ avtar mye saktere enn $r^{-12}$. Den ekstra
+tiltrekningen trekker krystallen sammen til frastøtningen fra de nærmeste naboene tar den igjen.
+
+Bunnen er der $dU_\text{tot}/dR = 0$, med summene for fcc satt inn:
+
+$$
+\frac{dU_\text{tot}}{dR} = 2N\varepsilon\left(-12\cdot 12{,}13\,\frac{\sigma^{12}}{R^{13}} + 6\cdot 14{,}45\,\frac{\sigma^{6}}{R^{7}}\right) = 0
+\allowbreak\quad\Rightarrow\quad \left(\frac{R_0}{\sigma}\right)^6 = \frac{2\cdot 12{,}13}{14{,}45}
+\allowbreak\quad\Rightarrow\quad R_0 = 1{,}09\,\sigma
+$$
+
+Sett inn $(\sigma/R_0)^6 = 14{,}45/24{,}26 = 0{,}596$:
+
+$$
+U_\text{tot}(R_0) = 2N\varepsilon\left(12{,}13\cdot 0{,}596^2 - 14{,}45\cdot 0{,}596\right) \allowbreak = -8{,}61\,N\varepsilon
+$$
+
+Begge tallene inneholder bare $\varepsilon$ og $\sigma$, så forholdet $R_0/\sigma = 1{,}09$ er det samme for alle
+edelgassene i fcc. For argon er $1{,}09\,\sigma = 3{,}71$ Å og $8{,}61\,\varepsilon = 0{,}090$ eV per atom, mot
+målt 3,76 Å og 0,080 eV. Regningen holder atomene i ro. Et atom som er stengt inne mellom naboene, har
+likevel en kinetisk nullpunktsenergi, som en partikkel i en boks. Den tar ti prosent av bindingen i argon
+og skyver atomene litt fra hverandre. Med den blir kohesjonsenergien $0{,}9\cdot 8{,}61\,\varepsilon = 7{,}7\,\varepsilon$, de
+nesten åtte gangene fra åpningen. Nullpunktsenergien er større jo lettere atomet er. I neon tar den 28
+prosent av bindingen, i xenon 4.
+
+Van der Waals-bindingen har ingen retning, så et atom tiltrekker naboene like sterkt fra alle kanter.
+Krystallen får lavest energi når hvert atom har så mange naboer tett inntil som mulig, og atomene pakker seg
+tett. Edelgassene unntatt helium krystalliserer i fcc, en av de to tettpakkede strukturene.
+
+<Callout title="Summen over krystallen">
+En edelgasskrystall har energien $-8{,}6\,\varepsilon$ per atom ved $R_0 = 1{,}09\,\sigma$. De 12 nærmeste naboene alene gir $-6\varepsilon$ ved $2^{1/6}\sigma$; atomene lenger ute gir resten og trekker krystallen litt sammen.
+</Callout>
+
+<Quiz
+  question={"Målinger på kryptongass gir $\\varepsilon = 0{,}0140$ eV og $\\sigma = 3{,}65$ Å. Krypton krystalliserer i fcc. Hvilken nærmeste naboavstand og kohesjonsenergi per atom gir modellen, med atomene i ro?"}
+  options={["$3{,}65$ Å og $0{,}014$ eV", "$4{,}10$ Å og $0{,}084$ eV", "$3{,}98$ Å og $0{,}121$ eV", "$3{,}98$ Å og $0{,}242$ eV"]}
+  answer={2}
+  explanation={"$R_0 = 1{,}09\\cdot 3{,}65 = 3{,}98$ Å og $8{,}61\\cdot 0{,}0140 = 0{,}121$ eV; målt er 4,01 Å og 0,116 eV. $3{,}65$ Å og $0{,}014$ eV er $\\sigma$ og dybden for ett par. $4{,}10$ Å og $0{,}084$ eV er $2^{1/6}\\sigma$ og $6\\varepsilon$, bare de nærmeste naboene. $0{,}242$ eV er det dobbelte, med hvert par telt to ganger."}
+/>
 
 ## Ionisk binding
 
-I NaCl gir natrium fra seg ett elektron og klor tar det imot, og begge ionene
-får fylte skall: $\mathrm{Na}^+$ har neons konfigurasjon og $\mathrm{Cl}^-$
-har argons. Ionene er kulesymmetriske, og bindingen er Coulomb-tiltrekningen
-mellom motsatte ladninger. Den rekker langt og har ingen retning. Å lage
-ionene koster $5{,}14 - 3{,}61 = 1{,}53$ eV per ionpar, og gitteret gir 7,9 eV
-tilbake, så krystallen av ioner har lavere energi enn de frie atomene.
+<ExamText>
 
-Velg et referanseion $i$, og la $p_{ij}R$ være avstanden til ion $j$, med $R$
-som nærmeste naboavstand. Vekselvirkningen med ion $j$ er
+I NaCl gir natrium ett elektron til klor, og begge ionene får fylte skall. Å lage ionene koster ioniseringsenergien, elektronaffiniteten gir noe av den tilbake, og gitterenergien er mye større enn forskjellen, så ionekrystallen har lavere energi enn de frie atomene. Gitterenergien er Madelung-energien, Coulomb-energien summert over hele krystallen, minus en frastøtning med kort rekkevidde mellom nærmeste naboer. Coulomb-kraften har ingen retning.
+
+</ExamText>
+
+For ioner med ladningen $q = \pm e$ er $q^2/4\pi\varepsilon_0 = 14{,}40$ eV·Å. Et $\mathrm{Na^+}$-ion og et $\mathrm{Cl^-}$-ion
+i avstanden $R = 2{,}82$ Å, som i NaCl, har derfor Coulomb-energien
 
 $$
-U_{ij} = \begin{cases}
-\lambda\, e^{-R/\rho} - \dfrac{q^2}{4\pi\varepsilon_0 R} & \text{nærmeste naboer} \\[8pt]
-\pm\, \dfrac{q^2}{4\pi\varepsilon_0\, p_{ij} R} & \text{alle andre}
-\end{cases}
+-\frac{q^2}{4\pi\varepsilon_0 R} = -\frac{14{,}40\ \text{eV·Å}}{2{,}82\ \text{Å}} \allowbreak = -5{,}1\ \text{eV}
 $$
 
-med pluss for ioner med samme ladning som referanseionet og minus for motsatt.
-Som i edelgassene kommer frastøtningen av at elektronskyene overlapper og
-Pauli-prinsippet tvinger elektroner opp i høyere tilstander. Bølgefunksjonene avtar eksponentielt utover fra atomet, så overlappet avtar
-også eksponentielt med avstanden, og frastøtningen skrives $\lambda e^{-R/\rho}$.
-I edelgassene ble den skrevet $B/r^{12}$ fordi det er enkelt å regne med.
-$\lambda$ og $\rho$ er empiriske parametere, og $\rho$ er rekkevidden, omtrent
-en tidel av $R$. Frastøtningen tas bare med for de $z$ nærmeste naboene. Ved
-de nest nærmeste, i avstand $\sqrt2 R$ i NaCl, er den mindre med faktoren
-$e^{-(\sqrt2 - 1)R/\rho} \approx e^{-4} \approx 0{,}02$.
+I krystallen koster det 7,9 eV per ionpar å skille ionene fra hverandre, over halvannen gang så mye. Hvert
+ion har mange naboer, som atomene i argon, og Coulomb-kraften rekker langt. Den har ingen retning, så et ion
+tiltrekker naboene med motsatt ladning like sterkt fra alle kanter.
 
-<Statement kind="definition" name="Madelung-konstanten">
+Natrium har ett elektron utenfor et fylt skall, og klor mangler ett. Å ta elektronet fra et fritt
+natriumatom koster ioniseringsenergien, 5,14 eV. Et fritt kloratom som tar imot elektronet, gir fra seg
+elektronaffiniteten, 3,61 eV. Begge ionene har da fylte skall, $\mathrm{Na^+}$ som neon og $\mathrm{Cl^-}$ som
+argon. Å lage et ionpar av to atomer koster altså $5{,}14 - 3{,}61 = 1{,}53$ eV, og krystallen gir 7,9 eV
+tilbake. Figur 1 viser regnskapet.
 
-Madelung-konstanten er summen av $\pm 1/p_{ij}$ over alle de andre ionene i
-krystallen, med pluss for ioner med motsatt ladning av referanseionet og minus
-for ioner med samme. Den er et rent tall som bare avhenger av strukturen.
+<Figure
+  src="/figures/nacl-energi.svg"
+  alt="Energinivåer per ionpar. Fra Na pluss Cl som atomer går en rød pil 5,14 eV opp til Na pluss, elektron og Cl. En blå pil går 3,61 eV ned til Na pluss og Cl minus, og en lang blå pil 7,9 eV videre ned til NaCl-krystallen. Til høyre går en pil 6,4 eV fra krystallen opp til atomene."
+  width={340}
+  height={314}
+  number={1}
+  caption="Energien per ionpar i NaCl, i eV. Den røde pila koster energi, og de blå gir energi. Den grå pila til høyre er kohesjonsenergien."
+/>
+
+De 7,9 eV er energien som skal til for å skille krystallen i frie ioner:
+
+<Statement kind="definition" name="Gitterenergi" id="gitterenergi-definisjon">
+
+Gitterenergien er energien som må tilføres en ionekrystall for å dele den opp i frie ioner i ro, uendelig
+langt fra hverandre.
 
 </Statement>
 
-<Formula tex={"\\alpha = \\sum_j \\frac{(\\pm)}{p_{ij}}"} caption={"Madelung-konstanten. 1,7476 for NaCl, 1,7627 for CsCl og 1,6381 for ZnS."} />
+Kohesjonsenergien regnes fra nøytrale atomer, så den er gitterenergien minus energien det koster å lage ionene.
+For NaCl er den $7{,}9 - 5{,}14 + 3{,}61 = 6{,}4$ eV per ionpar, eller 3,2 eV per atom.
 
-For NaCl er $\alpha = 1{,}7476$, så Coulomb-energien til ett ion med hele
-krystallen er 1,75 ganger energien med ett motsatt ladet ion i avstand $R$.
-
-Summen av $U_{ij}$ over alle $j$ gir energien til ett ion. Frastøtningen gir
-$z\lambda\, e^{-R/\rho}$ fra de $z$ nærmeste naboene. Coulomb-leddene har alle
-faktoren $q^2/4\pi\varepsilon_0 R$, og resten er $-\sum_j (\pm)/p_{ij} = -\alpha$,
-med minus fordi Madelung-konstanten regner motsatt ladning som pluss:
-
-$$
-U_i = z\lambda\,e^{-R/\rho} - \frac{\alpha q^2}{4\pi\varepsilon_0 R}
-$$
-
-Krystallen har $2N$ ioner, $N$ av hvert slag, og hvert par skal telles én
-gang, så totalen er $N$ ganger $U_i$:
-
-<Formula tex={"U_\\text{tot} = N\\left(z\\lambda\\, e^{-R/\\rho} - \\frac{\\alpha q^2}{4\\pi\\varepsilon_0 R}\\right)"} caption={"Total energi for en ionekrystall med $N$ ionpar. $z$ er antall nærmeste naboer, og $\\alpha$ er Madelung-konstanten."} />
-
-Coulomb-leddet alene kalles Madelung-energien. Likevekt er der
-$\mathrm dU_\text{tot}/\mathrm dR = 0$:
-
-$$
-\begin{aligned}
-\frac{z\lambda}{\rho}\, e^{-R_0/\rho} &= \frac{\alpha q^2}{4\pi\varepsilon_0 R_0^2} \\
-z\lambda\, e^{-R_0/\rho} &= \frac{\rho}{R_0}\,\frac{\alpha q^2}{4\pi\varepsilon_0 R_0}
-\end{aligned}
-$$
-
-Den andre linjen gir frastøtningsleddet $z\lambda\, e^{-R_0/\rho}$ uttrykt ved
-Coulomb-leddet. Sett uttrykket inn i $U_\text{tot}$, så får du
-
-<Formula tex={"U_\\text{tot}(R_0) = -\\frac{N\\alpha q^2}{4\\pi\\varepsilon_0 R_0}\\left(1 - \\frac{\\rho}{R_0}\\right)"} caption={"Energien til en ionekrystall ved likevekt."} />
-
-Frastøtningen gjør altså bindingen ved likevekt bare andelen
-$\rho/R_0 \approx 0{,}1$ svakere enn Madelung-energien alene.
-
-For NaCl er $R_0 = 2{,}82$ Å og $\rho = 0{,}32$ Å, og
-$q^2/(4\pi\varepsilon_0) = 14{,}40$ eV·Å:
-
-$$
-\begin{aligned}
-1 - \frac{\rho}{R_0} &= 1 - \frac{0{,}32}{2{,}82} = 0{,}887 \\
-\frac{U_\text{tot}(R_0)}{N} &= -\frac{1{,}748 \cdot 14{,}40}{2{,}82}\ \text{eV} \cdot 0{,}887 \\
-&= -8{,}92\ \text{eV} \cdot 0{,}887 = -7{,}9\ \text{eV}
-\end{aligned}
-$$
-
-Tallet stemmer med den målte gitterenergien, 7,9 eV per ionpar. Med disse
-tallene er $R_0/\rho = 8{,}8$, så frastøtningen fra ett av de nest nærmeste
-ionene er bare $e^{-(\sqrt2 - 1) \cdot 8{,}8} \approx 0{,}03$ av frastøtningen
-fra ett av de nærmeste.
-
-<Callout title="Ionekrystallen ved likevekt">
-
-Ved likevekt er energien til ionekrystallen Madelung-energien
-$-N\alpha q^2/4\pi\varepsilon_0 R_0$ ganget med $1 - \rho/R_0$. Frastøtningen
-tar bare rundt en tidel, så gitterenergien er nesten bare Coulomb-energi.
-
+<Callout title="Kohesjonsenergien til en ionekrystall">
+Kohesjonsenergien er gitterenergien minus ioniseringsenergien pluss elektronaffiniteten.
 </Callout>
 
-### Å summere Madelung-konstanten
+<Quiz
+  question={"KCl har gitterenergien 7,19 eV per ionpar. Ioniseringsenergien til kalium er 4,34 eV, og elektronaffiniteten til klor er 3,61 eV. Hva er kohesjonsenergien per ionpar?"}
+  options={["$6{,}46$ eV", "$7{,}92$ eV", "$2{,}85$ eV", "$-0{,}76$ eV"]}
+  answer={0}
+  explanation={"$7{,}19 - 4{,}34 + 3{,}61 = 6{,}46$ eV. Å lage ionene koster $4{,}34 - 3{,}61 = 0{,}73$ eV, og det trekkes fra gitterenergien. $7{,}92$ eV har fortegnene byttet om, $2{,}85$ eV glemmer elektronaffiniteten, og $-0{,}76$ eV trekker fra elektronaffiniteten, som om klor måtte få energi for å ta imot elektronet."}
+/>
 
-Ta $\mathrm{Na}^+$ i NaCl som referanseion. Det har 6 $\mathrm{Cl}^-$ i
-avstand $R$, 12 $\mathrm{Na}^+$ i $\sqrt2 R$, 8 $\mathrm{Cl}^-$ i $\sqrt3 R$,
-6 $\mathrm{Na}^+$ i $2R$, 24 $\mathrm{Cl}^-$ i $\sqrt5 R$, og så videre:
+### Madelung-konstanten
 
-$$
-\alpha = \frac{6}{1} - \frac{12}{\sqrt2} + \frac{8}{\sqrt3} - \frac{6}{2} + \frac{24}{\sqrt5} - \dots
-$$
+<ExamText>
 
-Delsummene er 6, $-2{,}49$, 2,13, $-0{,}87$, 9,87 og så videre. Summert skall for
-skall roer rekken seg aldri. Alle ionene i et skall har samme ladning, og
-skallene lenger ute har i snitt flere ioner, så leddene blir ikke mindre:
-$24/\sqrt5 = 10{,}7$ er større enn det første leddet, 6. Rekken må summeres i
-grupper som er nøytrale. Evjens metode tar ionene innenfor en kube om
-referanseionet og teller ionene på overflaten med den andelen som ligger inne
-i kuben: halve ioner på flatene, kvarte på kantene og åttendedeler i hjørnene.
-Da er hver kube nøytral, og når kuben vokser med ett lag, er laget også
-nøytralt. Sett fra referanseionet opphever ladningene i laget nesten
-hverandre, så summen er 1,75 allerede etter to kuber, mot den eksakte 1,7476.
+Coulomb-energien til ett ion med alle de andre er $-\alpha q^2/4\pi\varepsilon_0 R$, der $q$ er ladningen til ionene og Madelung-konstanten $\alpha$ summerer over hele krystallen med pluss for ioner med motsatt ladning. For en kjede er $\alpha = 2\ln 2 = 1{,}39$. Et naboskall har bare én ladning, og antallet ioner i det vokser som $r^2$ mens bidraget per ion avtar som $1/r$, så summen naboskall for naboskall hopper opp og ned. En nøytral gruppe like symmetrisk som kuben har verken nettoladning eller dipol, og bidraget fra den avtar så raskt at summen konvergerer. I kuben teller ioner på en flate ½, på en kant ¼ og i et hjørne ⅛, og den første kuben gir 1,46.
 
-<Callout title="Summer i nøytrale grupper">
+</ExamText>
 
-Skall for skall roer Madelung-rekken seg aldri. Kube for kube, med ionene på
-overflaten talt med andelen som ligger inne i kuben, er hver kube nøytral, og
-to kuber gir 1,75 mot den eksakte 1,7476.
+Velg ett ion $i$, og la $p_{ij}R$ være avstanden til ion $j$. Coulomb-energien mellom $i$ og $j$ er
+$\mp q^2/4\pi\varepsilon_0\, p_{ij}R$, negativ når de har motsatt ladning og positiv når de har samme. Skriv summen
+over alle de andre ionene som ett tall, med pluss for motsatt ladning og minus for samme:
 
-</Callout>
+<Formula tex={"\\alpha = \\sum_j \\frac{(\\pm)}{p_{ij}}"} caption={"Madelung-konstanten. Summen går over alle andre ioner i krystallen, med pluss for ioner med motsatt ladning av ion $i$ og minus for samme ladning."} />
 
-<Example title="Madelung-konstanten fra én enhetscelle i NaCl">
+Da er Coulomb-energien til ion $i$ med hele krystallen $-\alpha q^2/4\pi\varepsilon_0 R$. Med én nabo av motsatt
+ladning og ingen andre er $\alpha = 1$.
 
-Ta $\mathrm{Na}^+$ i sentrum av en kube med kant $2R$. Kuben har 6
-$\mathrm{Cl}^-$ midt på flatene, 12 $\mathrm{Na}^+$ midt på kantene og 8
-$\mathrm{Cl}^-$ i hjørnene. Hva bidrar denne kuben med til $\alpha$?
-
-<Solution>
-
-Ionene på flatene ligger i avstand $R$ og teller halvt, de på kantene i
-$\sqrt2 R$ og teller kvart, og de i hjørnene i $\sqrt3 R$ og teller
-åttendedels:
+Det minste tilfellet er en kjede av ioner med vekslende ladning og avstanden $R$. Fra ion $i$ ligger to ioner
+med motsatt ladning i $R$, to med samme ladning i $2R$, to med motsatt i $3R$ og så videre:
 
 $$
-\begin{aligned}
-\alpha_1 &= \frac{6 \cdot \tfrac12}{1} - \frac{12 \cdot \tfrac14}{\sqrt2} + \frac{8 \cdot \tfrac18}{\sqrt3} \\
-&= 3 - 2{,}12 + 0{,}58 = 1{,}46
-\end{aligned}
+\alpha = 2\left(1 - \frac12 + \frac13 - \frac14 + \cdots\right) \allowbreak = 2\ln 2 = 1{,}39
 $$
 
-Nettoladningen i kuben er $1 - 3 + 3 - 1 = 0$, så gruppen er nøytral. Kuben
-med kant $4R$ gir 1,75, og den eksakte verdien er 1,7476.
+Rekken i parentesen er $\ln(1 + x)$ med $x = 1$. Naboene med samme ladning i $2R$ tar mye av det de nærmeste
+gir, men de med motsatt ladning i $3R$ gir noe tilbake, og summen ender over 1.
 
-<Answer>$\alpha_1 = 1{,}46$, mot 1,7476 for hele krystallen</Answer>
-
-</Solution>
-
-</Example>
+I NaCl har ion $i$ seks naboer med motsatt ladning i $R$, tolv med samme ladning i $\sqrt2 R$, åtte med motsatt
+i $\sqrt3 R$ og så videre utover.
 
 <Simulation
-  src={"/sims/madelung.js"}
-  host={"dom"}
-  title={"Madelung-summen"}
-  caption={"Et kvadratisk gitter av vekslende ladninger, med referanseionet i midten. Ionene som er med i delsummen, er fylt, med vekten som fyllgrad, og den stiplede kanten er skallet eller kvadratet som er summert. Diagrammet viser delsummen for hvert skall eller kvadrat, og den grønne stiplede linjen er grenseverdien 1,616 for dette todimensjonale gitteret."}
-  height={380}
+  src="/sims/madelung-kube.js"
+  host="dom"
+  height={520}
+  title="Madelung-summen"
+  caption={"NaCl rundt ett $\\mathrm{Cl^-}$-ion i midten (med tykk kant), med $\\mathrm{Na^+}$ små og fiolette og $\\mathrm{Cl^-}$ store og grønne. Bare ionene som er med i summen, er tegnet, og hvor fylt et ion er, viser hvor mye det teller. Grafen er delsummen $\\alpha$ mot antallet naboskall eller kuber, og den stiplede linjen er verdien for hele krystallen. Ionene er tegnet mindre enn de er."}
 />
 
-## Kovalent binding
+Velg «Hele naboskall», og legg til ett naboskall om gangen. Hvert naboskall har bare én ladning og mange ioner,
+så delsummen hopper opp og ned og roer seg ikke. Etter fem naboskall er den nesten 10. Antallet ioner i et
+naboskall vokser som $r^2$, mens bidraget per ion avtar som $1/r$, så et naboskall langt ute gir minst like mye
+som et nært.
 
-Den kovalente bindingen er elektronparet: to atomer deler to elektroner, og
-bølgefunksjonene overlapper. Det enkleste eksemplet er $\mathrm{H}_2$. Med
-motsatte spinn kan begge elektronene oppholde seg i området mellom kjernene,
-der de trekkes av begge, og energien går ned. Med parallelle spinn holder
-Pauli-prinsippet dem fra hverandre, tettheten mellom kjernene blir liten, og
-tilstanden binder ikke.
+Summen konvergerer når ionene tas med i grupper som er nøytrale og like symmetriske som kuben. En slik gruppe har
+verken nettoladning eller dipol. Sett fra ion $i$ langt unna opphever plussene og minusene i den hverandre nesten
+helt, og bidraget avtar så raskt at summen konvergerer. Velg «Nøytrale kuber». Den første kuben har kant $2R$ med ion $i$ i midten, og den er én enhetscelle. Et ion
+på en flate av kuben deles med nabokuben og teller halvt, et ion på en kant deles av fire kuber og teller en
+firedel, og et ion i et hjørne deles av åtte og teller en åttedel. Med et $\mathrm{Cl^-}$-ion i midten er ladningen i kuben da
+$-1 + 6\cdot\tfrac12 - 12\cdot\tfrac14 + 8\cdot\tfrac18 = 0$, i enheter av $e$, og summen er
 
-Bindingen er sterk, flere eV per atom: 7,37 eV i diamant, 4,63 eV i silisium
-og 3,85 eV i germanium. Og den har retning. Karbon, silisium og germanium
-står i gruppe IV og mangler fire elektroner på et fylt skall. Grunntilstanden
-$s^2p^2$ i det frie atomet har ikke fire like elektroner, men i krystallen
-blandes $s$-orbitalen og de tre $p$-orbitalene til fire likeverdige
-$sp^3$-orbitaler som peker mot hjørnene i et tetraeder. Hvert atom binder
-derfor nøyaktig fire naboer i tetraedervinkler, og resultatet er
-<Term name="Diamantstruktur">diamantstrukturen</Term> med
-<Term name="Koordinasjonstall">koordinasjonstall</Term> 4 og
-<Term name="Pakningsgrad">pakningsgrad</Term> 0,34, mot 0,74 i fcc. Kovalente
-krystaller er harde og sprø, og de leder dårlig, for elektronene sitter i
-bindingene.
+$$
+\alpha \approx 6\cdot\tfrac12\cdot 1 - 12\cdot\tfrac14\cdot\frac{1}{\sqrt2} + 8\cdot\tfrac18\cdot\frac{1}{\sqrt3}
+= 3 - 2{,}12 + 0{,}58 = 1{,}46
+$$
 
-Overgangen til ionisk binding er glidende. I forbindelser mellom ulike atomer
-trekkes elektronparet mot det mest elektronegative atomet, og bindingen får en
-ionisk andel: SiC og GaAs er mest kovalente, ZnS er mer ionisk enn kovalent,
-og NaCl er nesten helt ionisk.
+Flytt «Kuber» til 2, og summen er 1,752. Med 3 er den 1,747, og hele krystallen gir $\alpha = 1{,}748$.
 
-## Metallisk binding
+<Callout title="Madelung-konstanten">
+Madelung-konstanten samler Coulomb-energien fra hele krystallen på ett ion. Summen må tas i nøytrale grupper; for NaCl er den 1,748.
+</Callout>
 
-Metallene i gruppe I, II og III har få og løst bundne valenselektroner. I
-krystallen løsner de fra atomene og beveger seg fritt gjennom hele gitteret,
-og det som er igjen, er positive ioner i en sjø av elektroner. Bindingen
-kommer av at elektronenes kinetiske energi synker når de får bre seg ut over
-hele krystallen i stedet for å være stengt inne i hvert sitt atom, slik
-energien til en partikkel i en boks synker når boksen blir større.
+### Likevekten
 
-Bindingen har ingen retning, så metaller pakker tett i fcc, hcp eller bcc. De
-leder strøm og varme, og de lar seg forme, siden ionene kan gli forbi
-hverandre uten at noen binding må brytes. Alkalimetallene er svakt bundet,
-1,11 eV per atom for natrium. Overgangsmetallene er sterkt bundet, 8,90 eV
-for wolfram, for der bidrar også $d$-elektronene. De overlapper med naboene
-og gir bindingen et kovalent innslag.
+<ExamText>
 
-## Hydrogenbinding
+Ionene har fylte skall, og Pauli-prinsippet gir en bratt frastøtning med kort rekkevidde $\rho$ mellom de $z$ nærmeste naboene. Det står $N$ og ikke $2N$ foran fordi hvert par telles én gang. I likevekt har frastøtningen og Madelung-energien like bratt helling med motsatt fortegn. Den eksponentielle frastøtningen har hellingen energien delt på $\rho$, og Madelung-energien, som går som $1/R$, har hellingen energien delt på $R_0$. Krystallen er stivere jo krummere $U_\text{tot}$ er i bunnen. Frastøtningen kan også skrives som en potens $1/R^n$, summert over krystallen med en gittersum $\sum_j p_{ij}^{-n}$.
 
-Hydrogen har ett elektron og skulle bare kunne binde ett atom. Når hydrogen
-sitter mellom to sterkt elektronegative atomer, som F, O eller N, trekkes
-elektronet så langt over mot det ene at det som er igjen, i praksis er et
-proton. Protonet tiltrekker begge naboene, men er så lite at ingen
-tredje nabo får plass. Bindingen er svak, rundt 0,1 eV, og den holder sammen
-is, HF og de to trådene i DNA.
+</ExamText>
 
-## Bindingstypene
+Coulomb-energien alene trekker ionene sammen uten stans. Ionene har fylte skall, som argonatomene, og
+Pauli-prinsippet gir en bratt frastøtning når skyene overlapper. For ioner skrives frastøtningen mellom to
+nærmeste naboer vanligvis $\lambda e^{-R/\rho}$. Her er $\lambda$ styrken og $\rho$ rekkevidden. Frastøtningen tas
+bare med for nærmeste naboer, og hvert ion har $z$ av dem, seks i NaCl. Det finnes ingen målinger på frie ioner
+som kan gi $\lambda$ og $\rho$, så de tilpasses to målinger på krystallen: naboavstanden og hvor lett krystallen lar seg
+presse sammen. Hvor lett den lar seg presse sammen, avhenger av hvor krum $U_\text{tot}$ er i bunnen. Jo krummere
+bunn, jo stivere krystall. Med $N$ ionpar, altså $2N$ ioner, er energien til krystallen
 
-<Table
-  columns={["Binding", "Hva binder", "Typisk for", "Styrke"]}
-  rows={[
-    ["van der Waals", "induserte dipoler", "edelgasser (gruppe VIII)", "0,02 til 0,2 eV per atom"],
-    ["ionisk", "Coulomb-kraft mellom ioner", "I–VII-forbindelser: NaCl, CsCl", "flere eV per ionpar"],
-    ["kovalent", "delte elektronpar", "gruppe IV: diamant, Si, Ge", "3,9 til 7,4 eV per atom, med retning"],
-    ["metallisk", "delokaliserte elektroner", "gruppe I, II og III, overgangs­metaller", "1 til 9 eV per atom"],
-    ["hydrogen", "et proton mellom to atomer", "is, HF, DNA", "0,1 eV"],
-  ]}
-  rowHeader={false}
-  caption="De fem bindingstypene. Grensene er glidende: forbindelser mellom ulike atomer ligger mellom kovalent og ionisk, og overgangsmetallene har et kovalent innslag."
+<Formula tex={"U_\\text{tot} = N\\left(z\\lambda\\, e^{-R/\\rho} - \\frac{\\alpha q^2}{4\\pi\\varepsilon_0 R}\\right)"} caption={"Energien til en ionekrystall med $N$ ionpar og nærmeste naboavstand $R$. Det andre leddet er Madelung-energien."} />
+
+Energien per ion telles for alle $2N$ ioner, og da er hvert par telt to ganger. Derfor står det $N$ og ikke
+$2N$ foran.
+
+<Figure
+  src="/figures/nacl-ur.svg"
+  alt="Energi per ionpar mot naboavstanden R fra 1,8 til 6 ångström. En blå stiplet kurve, Madelung, stiger fra under minus 13 mot null. En rød stiplet kurve, frastøtning, faller bratt fra over 7 og er nesten null fra 3,5 ångström. Summen har en bunn på minus 7,9 eV ved R null lik 2,82 ångström."
+  width={340}
+  height={250}
+  number={2}
+  caption="Energien per ionpar i NaCl mot naboavstanden $R$: Madelung-energien (blått), frastøtningen (rødt) og summen. Parametrene er tilpasset NaCl."
 />
 
-<Example label="Eksamensoppgave" title="Bindingstypene i faste stoffer">
-<ExamRef id="2018-mai" task="Introductory questions b" />
+Figur 2 viser de to leddene og summen for NaCl. I bunnen, ved $R_0$, er kraften null, og der har frastøtningen og
+Madelung-energien like bratt helling med motsatt fortegn. For en eksponentiell er hellingen energien delt på
+lengden den avtar over, $\rho$. For Madelung-energien, som går som $1/R$, er hellingen energien delt på $R$. Like
+hellinger gir
 
-List the most common types of bonding in solids and give a brief
-description of each.
+$$
+\frac{z\lambda\, e^{-R_0/\rho}}{\rho} = \frac{1}{R_0}\cdot\frac{\alpha q^2}{4\pi\varepsilon_0 R_0}
+\allowbreak\quad\Rightarrow\quad z\lambda\, e^{-R_0/\rho} = \frac{\rho}{R_0}\cdot\frac{\alpha q^2}{4\pi\varepsilon_0 R_0}
+$$
+
+Frastøtningen tar altså andelen $\rho/R_0$ av Madelung-energien:
+
+<Formula tex={"U_\\text{tot}(R_0) = -\\frac{N\\alpha q^2}{4\\pi\\varepsilon_0 R_0}\\left(1 - \\frac{\\rho}{R_0}\\right)"} caption={"Energien til en ionekrystall i likevekt. Frastøtningen tar andelen $\\rho/R_0$ av Madelung-energien."} />
+
+For NaCl er $R_0 = 2{,}82$ Å og $\rho = 0{,}32$ Å, så frastøtningen tar 11 prosent. Madelung-energien er
+$1{,}7476\cdot 14{,}40/2{,}82 = 8{,}92$ eV per ionpar, og $8{,}92\cdot(1 - 0{,}11) = 7{,}9$ eV, det samme som den
+målte gitterenergien. Det er en ekte kontroll, fordi $\lambda$ og $\rho$ er tilpasset naboavstanden og hvor lett
+krystallen lar seg presse sammen, ikke energien. Madelung-konstanten gjør de 5,1 eV for ett ionpar til 8,9 eV,
+og frastøtningen tar elleve prosent av det, så krystallen holder på hvert ionpar med 7,9 eV.
+
+Rekkevidden $\rho$ er en tidel av naboavstanden, så frastøtningen er nesten en vegg, som i argon. Den skrives
+også som en potens $1/R^n$, slik Lennard-Jones-potensialet gjør med $n = 12$. Summert over krystallen får den
+da en gittersum $\sum_j p_{ij}^{-n}$, som summene for edelgassene, og likevekten følger på samme måte.
+
+<Callout title="Frastøtningen i likevekt">
+I likevekt er frastøtningsenergien bare andelen $\rho/R_0 \approx 0{,}1$ av Madelung-energien, fordi frastøtningen har så kort rekkevidde.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Born-Landé-energien og Madelung-konstanten">
+<ExamRef id="2008-des" task="1 (d)" />
+
+(d) The total lattice energy for an ionic solid may be described by the Born-Landé equation:
+
+$$
+U = N\left(\frac{\beta b}{R^n} - \frac{Aq^2}{4\pi\varepsilon_0 R}\right)
+$$
+
+Define the quantities in the above equation.
+
+The bulk modulus B is a measure of the stiffness of the ionic solid, and is given by:
+
+$$
+B = V\left(\frac{\partial^2 U}{\partial V^2}\right)_0
+$$
+
+where the subscript 0 refers to the equilibrium distance $R_0$ between atoms in the solid.
+
+Find an expression for the bulk modulus B expressed by $R_0$, $A$, $q$ and $n$.
+
+Define the Madelung constant and calculate the contribution to the Madelung constant from one unit cell for
+NaCl.
+
+(Tip: start with the sentral atom in the unit cell and consider the nearest, next nearest, and third nearest
+neighbors.)
 
 <Solution>
-Van der Waals-binding: svak tiltrekning mellom nøytrale atomer eller
-molekyler fra induserte dipoler, energi som $r^{-6}$, med Pauli-frastøtning
-ved overlapp; Lennard-Jones-potensialet. Edelgasskrystaller og
-molekylkrystaller.
 
-Ionisk binding: elektroner overføres fra ett atom til et annet, og
-Coulomb-kraften mellom ionene holder krystallen sammen; energien beskrives
-med Madelung-konstanten. Uten retning, flere eV per ionpar. NaCl, CsCl.
+$U$ er energien til krystallen med $N$ ionpar og nærmeste naboavstand $R$. Det første leddet er
+frastøtningen: $\beta$ er styrken, $n$ sier hvor bratt den er, og $b = \sum_j p_{ij}^{-n}$ er gittersummen over
+de andre ionene. Det andre leddet er Madelung-energien: $q$ er ladningen til ionene og $A = \sum_j (\pm)/p_{ij}$
+er Madelung-konstanten.
 
-Kovalent binding: naboatomer deler elektronpar med motsatt spinn, og
-elektrontettheten hoper seg opp mellom kjernene. Sterk og retningsbestemt;
-harde og sprø krystaller som leder dårlig. Diamant, Si, Ge.
+Likevekt, $dU/dR = 0$, gir
 
-Metallisk binding: valenselektronene løsner fra atomene og danner en felles
-elektronsjø som holder ionene sammen. Uten retning, gir ledningsevne og
-formbarhet. Na, Al, W.
+$$
+\frac{n\beta b}{R_0^{\,n+1}} = \frac{Aq^2}{4\pi\varepsilon_0 R_0^2}
+$$
 
-Hydrogenbinding: et hydrogenatom bundet til et sterkt elektronegativt atom
-binder svakt til et annet, som i is.
+I NaCl-strukturen har kuben med kant $2R$ fire ionpar, så hvert ion har volumet $R^3$, og $V = 2NR^3$ med
+$dV/dR = 6NR^2$. Kjerneregelen gir
+$\partial^2U/\partial V^2 = U''(R)\,(dR/dV)^2 + U'(R)\,d^2R/dV^2$, og i $R_0$ er $U' = 0$. Da er
 
-<Answer>Van der Waals-, ionisk, kovalent, metallisk og hydrogenbinding, beskrevet over.</Answer>
+$$
+B = 2NR_0^3\cdot\frac{U''(R_0)}{(6NR_0^2)^2} = \frac{U''(R_0)}{18NR_0}
+$$
+
+Den andrederiverte, med likevektsbetingelsen satt inn for $n\beta b$, er
+
+$$
+U''(R_0) = N\left(\frac{n(n+1)\beta b}{R_0^{\,n+2}} - \frac{2Aq^2}{4\pi\varepsilon_0 R_0^3}\right)
+= N\,\frac{(n-1)Aq^2}{4\pi\varepsilon_0 R_0^3}
+$$
+
+så $B = (n-1)Aq^2/(72\pi\varepsilon_0 R_0^4)$.
+
+Madelung-konstanten er summen over alle andre ioner, med pluss for motsatt ladning og avstandene i enheter av
+$R$. I enhetscellen rundt et ion ligger 6 ioner med motsatt ladning på flatene i $R$ (teller ½), 12 med samme
+ladning på kantene i $\sqrt2 R$ (teller ¼) og 8 med motsatt ladning i hjørnene i $\sqrt3 R$ (teller ⅛):
+$3 - 2{,}12 + 0{,}58 = 1{,}46$, mot $1{,}748$ for hele krystallen.
+
+<Answer>$B = \dfrac{(n-1)Aq^2}{72\pi\varepsilon_0 R_0^4}$; bidraget fra én enhetscelle er $A \approx 1{,}46$</Answer>
+
 </Solution>
+
 </Example>
 
-## Sjekk deg selv
+## Kovalent, metallisk og hydrogenbinding
 
-<Quiz
-  question={"Et edelgassatom i en hcp-krystall har også tolv nærmeste naboer i avstand $R$. Hvor ligger likevektsavstanden $R_0$ i hcp, sammenlignet med $1{,}09\\,\\sigma$ i fcc?"}
-  options={["Nesten i $1{,}09\\,\\sigma$, for gittersummene domineres av de tolv nærmeste naboene", "Lenger ut, for hcp har en annen stabling og dermed andre gittersummer", "Nærmere, for hcp pakker atomene tettere enn fcc gjør", "I $2^{1/6}\\sigma$, for da ligger hvert nabopar i bunnen av brønnen"]}
-  answer={0}
-  explanation={"De tolv nærmeste naboene bidrar med 12 til både $A_{12}$ og $A_6$. I hcp ligger de i samme avstand som i fcc, og atomene lenger ut ligger nesten likt, så gittersummene endrer seg knapt, og $R_0 = (2A_{12}/A_6)^{1/6}\\,\\sigma$ blir $1{,}09\\,\\sigma$ også her. Begge stablingene har pakningsgrad 0,74. $2^{1/6}\\sigma = 1{,}12\\,\\sigma$ er minimum for ett par alene, og tiltrekningen fra atomene lenger ut trekker krystallen litt sammen."}
+<ExamText>
+
+I en kovalent binding deles to elektroner med motsatt spinn mellom to naboatomer. Pauli-prinsippet tillater overlappet fordi spinnene er motsatte, så elektronparet samles mellom kjernene og binder begge. Bindingen er sterk og har retning. I gruppe IV gir fire like $sp^3$-orbitaler fire bindinger i tetraedervinkler og diamantstrukturen, som fyller 34 prosent av rommet. I et metall spres valenselektronene over hele krystallen og får lavere kinetisk energi enn i atomet; bindingen har ingen retning, så metaller pakker tett, leder strøm og lar seg forme. En hydrogenbinding er et nesten nakent proton mellom to sterkt elektronegative atomer, F, O eller N, og er rundt 0,1 eV.
+
+</ExamText>
+
+Karbon, silisium og germanium står i gruppe IV og mangler fire elektroner på et fylt skall. Atomene fyller
+skallet ved å dele elektroner med fire naboer. Hver <Term name="Kovalent binding">kovalent binding</Term> er et
+par elektroner, ett fra hvert atom, med motsatt spinn. Pauli-prinsippet ga frastøtningen mellom
+edelgassatomer, men her tillater det overlappet, fordi de to elektronene har motsatt spinn og kan dele samme
+tilstand mellom atomene. Elektronparet samles mellom de to kjernene og trekker på begge. Bindingen er sterk, og
+kohesjonsenergien til diamant er 7,37 eV per atom.
+
+For å binde likt til fire naboer må de fire valenselektronene være likeverdige, men i atomet er to av dem i $s$
+og to i $p$. De blandes til fire like $sp^3$-orbitaler som peker mot hjørnene i et tetraeder, og bindingene
+står i tetraedervinkler. Den kovalente bindingen har derfor retning, og den låser atomene i diamantstrukturen
+med fire naboer. Strukturen fyller bare 34 prosent av rommet, mot 74 prosent for tettpakkede kuler.
+
+I et metall forlater valenselektronene atomene og beveger seg fritt gjennom hele krystallen, ett eller to per
+atom. Atomene blir igjen som positive ioner i en sjø av elektroner, og elektronene holdes fortsatt av
+tiltrekningen fra ionene. Metallet får lavere energi enn de frie atomene fordi den kinetiske energien til
+valenselektronene synker. Et elektron som kan bevege seg i hele krystallen, har lavere kinetisk energi enn et som
+er stengt inne i ett atom, slik en partikkel i en større boks har lavere energi. Den lavere energien er det som
+binder i <Term name="Metallisk binding">metallisk binding</Term>. Bindingen har ingen retning, så metaller
+krystalliserer i tette strukturer: fcc og hcp, eller bcc, som er nesten like tett. De frie elektronene leder strøm, og
+ionene kan gli forbi hverandre uten at bindingen brytes, så metallet lar seg forme. Styrken varierer mye: 1,11
+eV per atom i natrium og 8,90 eV i wolfram, der $d$-elektronene også binder.
+
+Et hydrogenatom har bare ett elektron og burde binde til ett atom. Mellom to sterkt elektronegative atomer, F,
+O eller N, kan det likevel binde to. Elektronet trekkes nesten helt over til det ene, og protonet som er igjen,
+tiltrekker begge. Protonet er så lite at det bare er plass til to naboer rundt det. Denne
+<Term name="Hydrogenbinding">hydrogenbindingen</Term> er svak, rundt 0,1 eV, og den holder vannmolekylene sammen
+i is.
+
+Figur 3 viser de fem bindingstypene side om side. Den kovalente raden er en sikksakk med tetraedervinkelen
+109,5° mellom bindingene, slik atomene ligger langs en rad i diamant.
+
+<Figure
+  src="/figures/bindingstyper.svg"
+  alt="Fem rader. Van der Waals, Ar: fire like, runde elektronskyer med en kjerne i midten. Ionisk, NaCl: små plussioner og store minusioner annenhver. Kovalent, C og Si: små atomer i sikksakk med vinkelen 109,5 grader, og en avlang sky mellom hvert par, merket med pil opp og pil ned. Metallisk, Na og Cu: små plussioner i et jevnt farget bånd. Hydrogenbinding, HF2 minus: et rødt proton merket H pluss mellom to store minusioner."
+  width={340}
+  height={508}
+  number={3}
+  caption="De fem bindingstypene, med elektronskyene tegnet som i simuleringen «To argonatomer». Kjernene er grå, og fargen viser hvor elektronene er. Pilene ↑↓ er de to spinnene i et kovalent elektronpar."
 />
 
-<Quiz
-  question={"Gitterenergien til KCl er 7,2 eV per ionpar, og ioniseringsenergien til kalium er 4,34 eV. Hva er kohesjonsenergien til KCl, regnet fra nøytrale atomer?"}
-  options={["6,5 eV per ionpar", "7,9 eV per ionpar", "2,9 eV per ionpar", "10,8 eV per ionpar"]}
-  answer={0}
-  explanation={"Fra nøytrale atomer må du først lage ionene. Å ionisere kalium koster 4,34 eV, og klor gir 3,61 eV tilbake når det tar imot elektronet, så ionene koster $4{,}34 - 3{,}61 = 0{,}73$ eV per par, og $7{,}2 - 0{,}73 = 6{,}5$ eV. Legger du kostnaden til i stedet for å trekke den fra, får du 7,9 eV. Glemmer du elektronaffiniteten, får du 2,9 eV, og glemmer du ioniseringsenergien, 10,8 eV."}
+Plassen i periodesystemet sier omtrent hvilken binding et stoff får. Edelgassene i gruppe VIII har van der
+Waals-binding, forbindelser av gruppe I og gruppe VII er ioniske, grunnstoffene i gruppe IV er kovalente, og
+grunnstoffene i gruppe I til III er metaller.
+
+<Table
+  columns={["Binding", "Hva binder", "eV"]}
+  rowHeader={false}
+  rows={[
+    ["van der Waals", "induserte dipoler", "0,02–0,2"],
+    ["ionisk", "Coulomb-kraft mellom ioner", "3,2 (NaCl)"],
+    ["kovalent", "delt elektronpar, med retning", "4,6 (Si), 7,4 (C)"],
+    ["metallisk", "elektroner spredt over krystallen", "1,1 (Na), 8,9 (W)"],
+    ["hydrogen", "proton mellom F, O eller N", "0,1"],
+  ]}
+  caption="Kohesjonsenergien i eV per atom, for van der Waals fra neon til xenon. For hydrogenbindingen er tallet energien per binding."
 />
 
-<SelfCheck question={"Finn Madelung-konstanten for en uendelig rett kjede av ioner med vekslende ladning og naboavstand $R$."}>
+<Callout title="Retning">
+Den kovalente bindingen har retning og gir fire naboer i diamantstrukturen. Van der Waals-, ionisk og metallisk binding har ingen retning; edelgassene og metallene pakker tett.
+</Callout>
 
-Referanseionet har to naboer med motsatt ladning i avstand $R$, to med samme
-i $2R$, to med motsatt i $3R$, og så videre:
+<Example label="Eksamensoppgave" title="Bindingstypene">
+<ExamRef id="2018-mai" task="Introductory questions b" />
 
-$$
-\alpha = 2\left(1 - \frac12 + \frac13 - \frac14 + \dots\right) = 2\ln 2 = 1{,}386
-$$
+Give brief answers to the following questions:
 
-Rekken er $\ln(1 + x)$ med $x = 1$. Den konvergerer, men bare fordi leddene
-kommer i riktig rekkefølge; ordnet annerledes kan den gis hvilken som helst
-verdi.
+b) List the most common types of bonding in solids and give a brief description of each.
 
-</SelfCheck>
+<Solution>
+
+Van der Waals-binding holder atomer med fylte skall sammen, som edelgassene. Øyeblikksdipoler induserer dipoler
+i naboene, og tiltrekningen går som $-1/r^6$; når skyene overlapper, gir Pauli-prinsippet en bratt frastøtning.
+Bindingen er svak, 0,02 til 0,2 eV per atom, og har ingen retning.
+
+Ionisk binding er Coulomb-tiltrekningen mellom positive og negative ioner med fylte skall, som i NaCl.
+Coulomb-energien summert over krystallen er Madelung-energien. Bindingen er sterk, flere eV per ionpar, og har
+ingen retning.
+
+Kovalent binding er et elektronpar med motsatt spinn som deles mellom to naboatomer, som i diamant og silisium.
+Den er sterk og har retning, og gir få naboer.
+
+Metallisk binding er positive ioner i en sjø av valenselektroner som er spredt over hele krystallen. Den har
+ingen retning, så metaller pakker tett, leder og lar seg forme.
+
+Hydrogenbindingen er svakere, rundt 0,1 eV. Den er et proton mellom to sterkt elektronegative atomer, F, O eller N,
+som i is.
+
+<Answer>Van der Waals (induserte dipoler, svak), ionisk (Coulomb mellom ioner), kovalent (delt elektronpar, retning) og metallisk (elektronsjø); hydrogenbindingen er den femte, rundt 0,1 eV</Answer>
+
+</Solution>
+
+</Example>
+
+<Quiz
+  question={"Tørris er en krystall av $\\mathrm{CO_2}$-molekyler, og atomene i hvert molekyl er bundet kovalent. Hva holder molekylene sammen i krystallen?"}
+  options={["Kovalente bindinger mellom molekylene", "Van der Waals-binding", "Hydrogenbindinger", "Metallisk binding"]}
+  answer={1}
+  explanation={"Hvert $\\mathrm{CO_2}$-molekyl er nøytralt, og atomene har fylte skall når bindingene i molekylet er med, så molekylene binder som edelgassatomer, med induserte dipoler. Tørris går over til gass ved $-78$ °C, så bindingen er svak. Molekylene har ingen elektroner igjen å dele, så kovalente bindinger mellom dem er utelukket. En hydrogenbinding trenger et hydrogenatom, og det finnes ikke i $\\mathrm{CO_2}$. Metallisk binding trenger elektroner som kan spres over krystallen."}
+/>
+
+## Atomradier
+
+<ExamText>
+
+En elektronsky har ingen skarp kant, men radier som legges sammen, gir avstandene i krystaller innenfor noen prosent. Radiene må passe til bindingen. Med ioneradiene for $\mathrm{Na^+}$ og $\mathrm{F^-}$ treffer summen avstanden i NaF, mens radiene til de nøytrale atomene bommer med elleve prosent.
+
+</ExamText>
+
+Røntgendiffraksjon måler avstanden mellom atomene i en krystall svært nøyaktig. En elektronsky har ingen
+skarp kant, så det finnes ingen bestemt grense der ett atom slutter og naboen begynner. Likevel kan hvert
+atom få en radius slik at summen av to radier gir avstanden mellom dem, innenfor noen prosent, og da kan
+gitterkonstanten til en struktur forutsies før den er laget.
+
+Radiene må passe til bindingen. Med ioneradiene 0,97 Å for $\mathrm{Na^+}$ og 1,36 Å for $\mathrm{F^-}$ er
+avstanden i NaF $0{,}97 + 1{,}36 = 2{,}33$ Å, og målt er den 2,32 Å. Med radiene til de nøytrale atomene, halve
+naboavstanden i metallisk natrium og halve bindingslengden i $\mathrm{F_2}$, blir den 2,58 Å. Kovalente radier
+virker på samme måte. Halve naboavstanden er 0,77 Å i diamant og 1,17 Å i silisium, og summen 1,94 Å ligger
+nær bindingslengden 1,89 Å i SiC.
 
 <KeyTakeaways>
 
-- Kohesjonsenergien er energien som må til for å dele krystallen opp i frie, nøytrale atomer. For ionekrystaller regnes gitterenergien fra frie ioner, og de to skiller seg med ioniseringsenergi minus elektronaffinitet: $7{,}9 - 5{,}14 + 3{,}61 = 6{,}4$ eV per ionpar i NaCl.
-- Van der Waals-binding er tiltrekningen $-r^{-6}$ mellom en øyeblikksdipol og dipolen den induserer, pluss Pauli-frastøtningen $+r^{-12}$. I fcc gir Lennard-Jones-potensialet $R_0 = 1{,}09\,\sigma$ og $U_\text{tot} = -8{,}6\,N\varepsilon$.
-- Ionisk binding er Coulomb-tiltrekningen mellom ioner med fylte skall. Ved likevekt er $U_\text{tot} = -\frac{N\alpha q^2}{4\pi\varepsilon_0 R_0}\left(1 - \frac{\rho}{R_0}\right)$, og frastøtningen tar bare rundt en tidel.
-- Madelung-konstanten $\alpha = \sum_j (\pm)/p_{ij}$ avhenger bare av strukturen: 1,7476 for NaCl. Rekken må summeres i nøytrale grupper; én kube om referanseionet gir 1,46, to gir 1,75.
-- Kovalent binding er et delt elektronpar med motsatte spinn, sterk og med retning; $sp^3$-orbitalene i gruppe IV gir diamantstrukturen med pakningsgrad 0,34.
-- Metallisk binding er ioner i en sjø av delokaliserte elektroner, uten retning, og hydrogenbinding er et proton mellom to elektronegative atomer, rundt 0,1 eV.
+- Kohesjonsenergien er energien som skal til for å dele krystallen i frie, nøytrale atomer. For en ionekrystall er den gitterenergien minus ioniseringsenergien pluss elektronaffiniteten, $7{,}9 - 5{,}14 + 3{,}61 = 6{,}4$ eV per ionpar i NaCl.
+- Van der Waals: en øyeblikksdipol induserer en dipol i naboen, og $U \propto -1/r^6$. Pauli-prinsippet gir en bratt frastøtning når fylte skall overlapper. Lennard-Jones-potensialet har bunnen $-\varepsilon$ i $r = 2^{1/6}\sigma$.
+- I en krystall summeres parpotensialet over alle par, med en halv for dobbelttellingen. Med summene for fcc, 12,13 og 14,45, er bunnen $-8{,}6\,N\varepsilon$ ved $R_0 = 1{,}09\,\sigma$.
+- Madelung-konstanten $\alpha = \sum_j (\pm)/p_{ij}$ samler Coulomb-energien fra hele krystallen: $2\ln 2$ for en kjede og 1,748 for NaCl. Summen må tas i nøytrale grupper, og den første kuben i NaCl gir 1,46.
+- I likevekt tar frastøtningen andelen $\rho/R_0 \approx 0{,}1$ av Madelung-energien, så $U_\text{tot}(R_0) = -(N\alpha q^2/4\pi\varepsilon_0 R_0)(1 - \rho/R_0)$.
+- Kovalent binding er et delt elektronpar med motsatt spinn og har retning; metallisk binding er elektroner spredt over krystallen, uten retning; hydrogenbinding er et proton mellom to elektronegative atomer, rundt 0,1 eV.
 
 </KeyTakeaways>

@@ -146,23 +146,23 @@ formulas:
   - id: lennard-jones
     section: Van der Waals-binding
     tex: "U(r) = 4\\varepsilon\\left[\\left(\\dfrac{\\sigma}{r}\\right)^{12} - \\left(\\dfrac{\\sigma}{r}\\right)^{6}\\right]"
-    label: "Lennard-Jones-potensialet mellom to edelgassatomer. Leddet $-r^{-6}$ er tiltrekningen mellom induserte dipoler, leddet $+r^{-12}$ er frastøtningen når elektronskyene overlapper (Pauli-prinsippet). $\\varepsilon$ er dybden av brønnen, $\\sigma$ er avstanden der $U = 0$, og minimum ligger i $r = 2^{1/6}\\sigma$."
+    label: "Lennard-Jones-potensialet mellom to atomer i avstand $r$: tiltrekningen $-r^{-6}$ mellom induserte dipoler og frastøtningen $+r^{-12}$ når elektronskyene overlapper (Pauli-prinsippet). $\\varepsilon$ er dybden av brønnen og $\\sigma$ avstanden der $U = 0$. Bunnen ligger i $r_0 = 2^{1/6}\\sigma$, der $U = -\\varepsilon$."
   - id: lennard-jones-krystall
-    section: Van der Waals-binding
-    tex: "U_\\text{tot} = 2N\\varepsilon\\left[A_{12}\\left(\\dfrac{\\sigma}{R}\\right)^{12} - A_6\\left(\\dfrac{\\sigma}{R}\\right)^{6}\\right]"
-    label: "Total energi for $N$ edelgassatomer, med $R$ som nærmeste naboavstand. Gittersummene $A_n = \\sum_j p_j^{-n}$ over avstandene $p_j R$ til de andre atomene avhenger bare av gittertypen; for fcc er $A_{12} = 12{,}13$ og $A_6 = 14{,}45$. Likevekt ved $R_0 = 1{,}09\\,\\sigma$, der $U_\\text{tot} = -8{,}6\\,N\\varepsilon$."
+    section: Edelgasskrystallene
+    tex: "U_\\text{tot} = \\tfrac12 N\\cdot 4\\varepsilon\\left[\\left(\\dfrac{\\sigma}{R}\\right)^{12}\\sum_j p_j^{-12} - \\left(\\dfrac{\\sigma}{R}\\right)^{6}\\sum_j p_j^{-6}\\right]"
+    label: "Energien til en krystall av $N$ edelgassatomer med nærmeste naboavstand $R$, summert over alle par. $p_jR$ er avstanden fra ett atom til atom $j$, og en halv fordi hvert par telles fra begge ender. For fcc er $\\sum_j p_j^{-12} = 12{,}13$ og $\\sum_j p_j^{-6} = 14{,}45$, og bunnen ligger i $R_0 = 1{,}09\\,\\sigma$ med $U_\\text{tot} = -8{,}6\\,N\\varepsilon$."
   - id: madelung-energi
     section: Ionisk binding
     tex: "U_\\text{tot} = N\\left(z\\lambda\\, e^{-R/\\rho} - \\dfrac{\\alpha q^2}{4\\pi\\varepsilon_0 R}\\right)"
-    label: "Total energi for en ionekrystall med $N$ ionpar og nærmeste naboavstand $R$. Frastøtningen $\\lambda e^{-R/\\rho}$ tas med for de $z$ nærmeste naboene, med $\\lambda$ og $\\rho$ som empiriske parametere. Coulomb-leddet summerer over hele krystallen gjennom Madelung-konstanten $\\alpha$, og kalles alene Madelung-energien."
+    label: "Energien til en ionekrystall med $N$ ionpar og nærmeste naboavstand $R$. Frastøtningen $\\lambda e^{-R/\\rho}$ virker mellom de $z$ nærmeste naboene, og $\\lambda$ og $\\rho$ tilpasses målinger på krystallen. Det andre leddet er Madelung-energien. Det står $N$ og ikke $2N$ fordi hvert par telles én gang."
   - id: madelung-konstant
     section: Ionisk binding
     tex: "\\alpha = \\sum_j \\dfrac{(\\pm)}{p_{ij}}"
-    label: "Madelung-konstanten: summen over alle andre ioner $j$ i krystallen, med $p_{ij}R$ som avstanden fra referanseionet $i$, pluss for motsatt ladning og minus for samme. Den er $1{,}7476$ for NaCl, $1{,}7627$ for CsCl og $1{,}6381$ for ZnS. Rekken konvergerer bare når den summeres i nøytrale grupper."
+    label: "Madelung-konstanten: summen over alle andre ioner $j$ i krystallen, med $p_{ij}R$ som avstanden fra ion $i$, pluss for motsatt ladning og minus for samme. Coulomb-energien til ion $i$ med hele krystallen er $-\\alpha q^2/4\\pi\\varepsilon_0 R$. Den er $2\\ln 2$ for en kjede og $1{,}748$ for NaCl, og summen må tas i nøytrale grupper."
   - id: madelung-likevekt
     section: Ionisk binding
     tex: "U_\\text{tot}(R_0) = -\\dfrac{N\\alpha q^2}{4\\pi\\varepsilon_0 R_0}\\left(1 - \\dfrac{\\rho}{R_0}\\right)"
-    label: "Energien til en ionekrystall ved likevektsavstanden $R_0$, fra $\\mathrm{d}U_\\text{tot}/\\mathrm{d}R = 0$. Frastøtningen reduserer Madelung-energien med andelen $\\rho/R_0 \\approx 0{,}1$. For NaCl gir $R_0 = 2{,}82$ Å og $\\rho = 0{,}32$ Å $7{,}9$ eV per ionpar, som målt."
+    label: "Energien til en ionekrystall i likevekt. I bunnen har frastøtningen og Madelung-energien like bratt helling; hellingen til frastøtningen er energien delt på rekkevidden $\\rho$, og til Madelung-energien energien delt på $R_0$, så frastøtningen tar andelen $\\rho/R_0$ av Madelung-energien. For NaCl gir $R_0 = 2{,}82$ Å og $\\rho = 0{,}32$ Å $7{,}9$ eV per ionpar, som målt."
 
   - id: dispersjon-enatomig
     section: Gittersvingninger
@@ -474,38 +474,38 @@ glossary:
     definition: "Den første Brillouin-sonen er Wigner-Seitz-cellen til det resiproke gitteret: alle $\\vec k$ som ligger nærmere origo enn noe annet resiprokt gitterpunkt. Grensene er planene som halverer vektorene $\\vec G$ normalt, og en bølge med $\\vec k$ på en grense reflekteres til $\\vec k - \\vec G$. I én dimensjon går sonen fra $-\\pi/a$ til $\\pi/a$. For sc er den en kube, for bcc et rombedodekaeder og for fcc et avkuttet oktaeder."
 
   - term: Kohesjonsenergi
-    section: Kohesjonsenergi
-    definition: "Energien som må tilføres for å dele krystallen opp i frie, nøytrale atomer i ro, uendelig langt fra hverandre og med samme elektronkonfigurasjon som i krystallen (<em>cohesive energy</em>). Oppgis per atom: $0{,}02$ eV for Ne, $7{,}37$ eV for diamant og $8{,}90$ eV for W."
+    section: Kohesjonsenergien
+    definition: "Energien som må tilføres for å dele krystallen opp i frie, nøytrale atomer i ro, uendelig langt fra hverandre og med samme elektronkonfigurasjon (<em>cohesive energy</em>). Den oppgis per atom: $0{,}02$ eV i neon, $7{,}37$ eV i diamant og $8{,}90$ eV i wolfram."
   - term: Gitterenergi
-    section: Kohesjonsenergi
-    definition: "Kohesjonsenergien til en ionekrystall regnet fra frie <b>ioner</b> i stedet for frie atomer. Den er større enn kohesjonsenergien med energien det koster å lage ionene: for NaCl er gitterenergien $7{,}9$ eV per ionpar og kohesjonsenergien $7{,}9 - 5{,}14 + 3{,}61 = 6{,}4$ eV per ionpar, eller $3{,}2$ eV per atom."
+    section: Ionisk binding
+    definition: "Energien som må tilføres en ionekrystall for å dele den opp i frie <b>ioner</b> i ro, uendelig langt fra hverandre. For NaCl er den $7{,}9$ eV per ionpar. Kohesjonsenergien er gitterenergien minus ioniseringsenergien pluss elektronaffiniteten: $7{,}9 - 5{,}14 + 3{,}61 = 6{,}4$ eV per ionpar, eller $3{,}2$ eV per atom."
   - term: Ioniseringsenergi
-    section: Kohesjonsenergi
-    definition: "Energien som skal til for å fjerne det løsest bundne elektronet fra et fritt atom, så det blir et positivt ion. $5{,}14$ eV for natrium."
+    section: Ionisk binding
+    definition: "Energien som skal til for å ta det løsest bundne elektronet fra et fritt atom, så det blir et positivt ion. $5{,}14$ eV for natrium."
   - term: Elektronaffinitet
-    section: Kohesjonsenergi
-    definition: "Energien som frigjøres når et fritt atom tar imot et elektron og blir et negativt ion. $3{,}61$ eV for klor."
+    section: Ionisk binding
+    definition: "Energien et fritt atom gir fra seg når det tar imot et elektron og blir et negativt ion. $3{,}61$ eV for klor."
   - term: Van der Waals-binding
     section: Van der Waals-binding
-    definition: "Bindingen mellom nøytrale atomer med fylte skall, som i edelgasskrystallene. Øyeblikksdipolen i det ene atomet induserer en dipol i det andre, og de to tiltrekker hverandre med en energi som avtar som $-1/r^6$. Bindingen er svak, $0{,}02$ til $0{,}17$ eV per atom, og uten retning, så atomene pakker tett. Edelgassene unntatt helium krystalliserer i fcc."
+    definition: "Bindingen mellom nøytrale atomer eller molekyler med fylte skall, som i edelgasskrystallene. En øyeblikksdipol i det ene atomet induserer en dipol i det andre langs feltet fra den første, og energien er $\\propto -1/r^6$. Bindingen er svak, $0{,}02$ til $0{,}2$ eV per atom, og har ingen retning, så atomene pakker seg tett."
   - term: Lennard-Jones-potensialet
     section: Van der Waals-binding
-    definition: "$U(r) = 4\\varepsilon[(\\sigma/r)^{12} - (\\sigma/r)^{6}]$: van der Waals-tiltrekningen $-r^{-6}$ pluss Pauli-frastøtningen $+r^{-12}$ når elektronskyene overlapper. $\\varepsilon$ og $\\sigma$ måles i gassfase; for argon er de $0{,}0104$ eV og $3{,}40$ Å."
+    definition: "$U(r) = 4\\varepsilon[(\\sigma/r)^{12} - (\\sigma/r)^{6}]$ mellom to atomer i avstand $r$: van der Waals-tiltrekningen $-r^{-6}$ og frastøtningen $+r^{-12}$ når elektronskyene overlapper. Bunnen har dybden $\\varepsilon$ og ligger i $2^{1/6}\\sigma$. For argon er $\\varepsilon = 0{,}0104$ eV og $\\sigma = 3{,}40$ Å, målt på gassen."
   - term: Ionisk binding
     section: Ionisk binding
-    definition: "Bindingen i krystaller av positive og negative ioner med fylte skall, som NaCl og CsCl. Elektronet flyttes fra metallet til ikke-metallet, og Coulomb-tiltrekningen mellom motsatte ladninger holder krystallen sammen. Den rekker langt, har ingen retning og gir flere eV per ionpar."
+    definition: "Bindingen i krystaller av positive og negative ioner med fylte skall, som NaCl. Et elektron flyttes fra det ene atomet til det andre, og Coulomb-kraften mellom ionene, summert over hele krystallen, binder. Den har ingen retning og gir flere eV per ionpar."
   - term: Madelung-konstant
     section: Ionisk binding
-    definition: "Det rene tallet $\\alpha = \\sum_j (\\pm)/p_{ij}$ som samler Coulomb-energien fra hele krystallen på ett ion, med pluss for motsatt ladning. Den avhenger bare av strukturen: $1{,}7476$ for NaCl, $1{,}7627$ for CsCl og $1{,}6381$ for ZnS. Summert skall for skall konvergerer ikke rekken; den må summeres i nøytrale grupper."
+    definition: "Tallet $\\alpha = \\sum_j (\\pm)/p_{ij}$ som samler Coulomb-energien fra hele krystallen på ett ion, med pluss for motsatt ladning, så Coulomb-energien er $-\\alpha q^2/4\\pi\\varepsilon_0 R$. Den er $2\\ln 2$ for en kjede og $1{,}748$ for NaCl. Summert skall for skall konvergerer ikke summen; den må tas i nøytrale grupper."
   - term: Kovalent binding
-    section: Kovalent binding
-    definition: "Et elektronpar delt mellom to atomer, med overlappende bølgefunksjoner og motsatte spinn. Sterk, flere eV per atom, og med retning: i gruppe IV danner $sp^3$-orbitalene fire bindinger i tetraedervinkler, og resultatet er diamantstrukturen med pakningsgrad $0{,}34$."
+    section: Kovalent, metallisk og hydrogenbinding
+    definition: "Et elektronpar med motsatt spinn som deles mellom to naboatomer og samles mellom kjernene. Bindingen er sterk, flere eV per atom, og har retning: i gruppe IV gir fire $sp^3$-orbitaler fire bindinger i tetraedervinkler og diamantstrukturen, som fyller $34$ prosent av rommet."
   - term: Metallisk binding
-    section: Metallisk binding
-    definition: "Positive ioner i en sjø av delokaliserte valenselektroner. Bindingen kommer av at elektronenes kinetiske energi synker når de får bre seg over hele krystallen. Den har ingen retning, så metaller pakker tett, leder og lar seg forme. Fra $1{,}11$ eV per atom i natrium til $8{,}90$ eV i wolfram, der $d$-elektronene også bidrar."
+    section: Kovalent, metallisk og hydrogenbinding
+    definition: "Positive ioner i en sjø av valenselektroner som er spredt over hele krystallen. Elektronene har lavere kinetisk energi enn i atomet, og den lavere energien binder. Bindingen har ingen retning, så metaller pakker tett, leder strøm og lar seg forme. Fra $1{,}11$ eV per atom i natrium til $8{,}90$ eV i wolfram, der $d$-elektronene også binder."
   - term: Hydrogenbinding
-    section: Hydrogenbinding
-    definition: "Et hydrogenatom mellom to sterkt elektronegative atomer, som F, O eller N. Elektronet trekkes over til det ene, og protonet som er igjen, binder begge. Svak, rundt $0{,}1$ eV, og viktig i is, HF og DNA."
+    section: Kovalent, metallisk og hydrogenbinding
+    definition: "Et nesten nakent proton mellom to sterkt elektronegative atomer, F, O eller N, som tiltrekker begge. Bindingen er svak, rundt $0{,}1$ eV, og har plass til bare to naboer. Den holder vannmolekylene sammen i is."
 
   - term: Harmonisk tilnærming
     section: Gittersvingninger
@@ -722,7 +722,7 @@ exams:
       url: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_200603.pdf/1a689e2e-088c-f544-8573-40e69a43e999",
     }
 
-  # To eldre sett er med fordi modulene siterer oppgaver fra dem: de nyere
+  # Tre eldre sett er med fordi modulene siterer oppgaver fra dem: de nyere
   # settene har ingen oppgaver om krystallbinding eller om diamant- og
   # steinsaltstrukturen.
   - {
@@ -737,6 +737,13 @@ exams:
       date: 2016-05-28,
       url: "https://www.ntnu.no/documents/10422/1270653991/E-TFY4220-28mai2016.pdf/5481d722-088f-47cd-b19d-865627ec18e7",
       solutionUrl: "https://www.ntnu.no/documents/10422/1270653991/L-TFY4220-28mai2016.pdf/832b0083-8d45-4f2e-8aa1-3ca00e6a36d0",
+    }
+  - {
+      label: "Ordinær eksamen, desember 2008",
+      id: "2008-des",
+      date: 2008-12-16,
+      url: "https://www.ntnu.no/documents/10422/1270653991/E-TFY4220-16des2008.pdf/eb892bf8-a77b-42ae-bbf8-da10d295f153",
+      solutionUrl: "https://www.ntnu.no/documents/10422/1270653991/L-TFY4220-16des2008.pdf/8ed905f9-a440-4be3-9015-40b0fefe51b9",
     }
 
 # Hele arkivet hos Institutt for fysikk — rendres som siste rad i lista.
@@ -783,13 +790,15 @@ symbols:
   # ── Krystallbinding ──
   - { tex: "r", meaning: "Avstanden mellom to atomer", unit: "Å", section: "Krystallbinding", formula: lennard-jones, note: "Ikke $R$, den nærmeste naboavstanden i krystallen. I pakningsgraden er $r$ kuleradien." }
   - { tex: "U(r),\\ U_\\text{tot}", meaning: "Parpotensialet mellom to atomer, og den totale energien til krystallen", unit: "eV", section: "Krystallbinding", formula: lennard-jones-krystall, note: "Ved likevekt er $-U_\\text{tot}$ kohesjonsenergien, for en ionekrystall gitterenergien." }
-  - { tex: "R", meaning: "Nærmeste naboavstand i krystallen", unit: "Å", section: "Krystallbinding", formula: madelung-energi, note: "$R_0$ er avstanden i likevekt, $2{,}82$ Å i NaCl. Ikke gittervektoren $\\vec R$." }
-  - { tex: "\\varepsilon", meaning: "Dybden av brønnen i Lennard-Jones-potensialet", unit: "eV", section: "Krystallbinding", term: "Lennard-Jones-potensialet", formula: lennard-jones, note: "$0{,}0104$ eV for argon. Ikke energien $\\varepsilon$ til et elektron." }
+  - { tex: "R", meaning: "Nærmeste naboavstand i krystallen", unit: "Å", section: "Krystallbinding", formula: madelung-energi, note: "$R_0$ er avstanden i likevekt: $3{,}71$ Å i modellen for argon og $2{,}82$ Å i NaCl. Ikke gittervektoren $\\vec R$." }
+  - { tex: "\\varepsilon", meaning: "Dybden av brønnen i Lennard-Jones-potensialet", unit: "eV", section: "Krystallbinding", term: "Lennard-Jones-potensialet", formula: lennard-jones, note: "$0{,}0104$ eV for argon. Ikke $\\varepsilon_0$ i $4\\pi\\varepsilon_0$, og ikke energien $\\varepsilon$ til et elektron." }
   - { tex: "\\sigma", meaning: "Avstanden der Lennard-Jones-potensialet er null", unit: "Å", section: "Krystallbinding", formula: lennard-jones, note: "$3{,}40$ Å for argon. Ikke ledningsevnen $\\sigma$." }
-  - { tex: "\\alpha", meaning: "Madelung-konstanten", section: "Krystallbinding", term: "Madelung-konstant", formula: madelung-konstant, id: alpha, note: "$1{,}7476$ for NaCl. Ikke cellevinkelen $\\alpha$ eller polariserbarheten $\\alpha$ i van der Waals-bindingen." }
+  - { tex: "\\alpha", meaning: "Madelung-konstanten", section: "Krystallbinding", term: "Madelung-konstant", formula: madelung-konstant, id: alpha, note: "$1{,}748$ for NaCl. Ikke cellevinkelen $\\alpha$ eller polariserbarheten $\\alpha$ i van der Waals-bindingen." }
   - { tex: "\\lambda", meaning: "Styrken på frastøtningen $\\lambda e^{-R/\\rho}$ mellom nærmeste naboer", unit: "eV", section: "Krystallbinding", formula: madelung-energi, note: "En empirisk parameter. Ikke bølgelengden $\\lambda$." }
   - { tex: "\\rho", meaning: "Rekkevidden til frastøtningen mellom ionene", unit: "Å", section: "Krystallbinding", formula: madelung-likevekt, note: "$0{,}32$ Å i NaCl, omtrent en tidel av $R_0$. Ikke resistiviteten $\\rho$." }
-  - { tex: "q", meaning: "Ladningen til et ion", unit: "C", section: "Krystallbinding", formula: madelung-energi, note: "For NaCl er $q^2/4\\pi\\varepsilon_0 = 14{,}40$ eV·Å." }
+  - { tex: "q", meaning: "Ladningen til et ion", unit: "C", section: "Krystallbinding", formula: madelung-energi, note: "For ioner med én elementærladning er $q^2/4\\pi\\varepsilon_0 = 14{,}40$ eV·Å." }
+  - { tex: "p_j,\\ p_{ij}", meaning: "Avstanden fra ett atom eller ion til atom eller ion $j$, i enheter av $R$", section: "Krystallbinding", formula: madelung-konstant, id: pij, note: "De nærmeste naboene har $p_j = 1$. Ikke dipolmomentet $p_A$ i van der Waals-bindingen." }
+  - { tex: "z", meaning: "Antallet nærmeste naboer", section: "Krystallbinding", formula: madelung-energi, id: z, note: "$6$ i NaCl og $12$ i fcc." }
   # ── Fononer og varmekapasitet ──
   - { tex: "u_n", meaning: "Utsvinget til atom $n$ fra likevekt", section: "Fononer og varmekapasitet", note: "Med to atomtyper er $u_n$ og $v_n$ utsvingene til de to atomene i celle $n$. $v_n$ er ikke en hastighet." }
   - { tex: "M", meaning: "Massen til et atom i kjeden", unit: "kg", section: "Fononer og varmekapasitet", formula: dispersjon-enatomig, note: "Med to atomtyper er $M_1 > M_2$. Ikke elektronmassen $m$." }

@@ -23,7 +23,7 @@ maintainer), **rewritten** (approved and committed).
 | 01 Krystallgitter, basis og symmetri | rewritten | Now «Krystallstruktur» (Kittel ch. 1), with the old 02 «Tettpakking, krystallstrukturer og Miller-indekser» merged in as the approved restructure; same URL. The old 02 page is gone, and the files after it were renumbered down by one (2026-11-29) to match the numbers the site shows. |
 | 02 Diffraksjon og det resiproke gitteret | rewritten | Scope = lectures 3–4: Bragg, Q = k_f − k_i, the reciprocal lattice, Q = G, the density as a Fourier series and the crystal as a convolution. |
 | 03 Ewald-kulen, strukturfaktoren og Brillouin-soner | rewritten | Now «… og Brillouin-sonen»; same URL. Scope = lectures 5–6: the Ewald sphere, the three methods, the structure factor and form factor, bcc/fcc extinctions, CsCl and ZnS, the Brillouin zone in 1D, 2D and 3D. Ring-ratio indexing and `pulver-kubisk` dropped (the XRD lab page covers indexing). |
-| 04 Krystallbinding | to rewrite | Tag «Uke 36–37» (on hold with the restructure). |
+| 04 Krystallbinding | rewritten | Scope = lecture 6 pp. 3–6 and lecture 7: van der Waals, Lennard-Jones, the sum over an fcc crystal with its minimum (R₀ = 1,09σ), NaCl and the Madelung constant, covalent, metallic and hydrogen bonds, atomic radii. New exam entry 2008-des for its Born–Landé task. `madelung` replaced by `madelung-kube`. |
 | 05 Gittersvingninger og fononer | to rewrite | Tag «Uke 37–38» (on hold with the restructure). |
 | 06 Fononer og varmekapasitet | to rewrite |  |
 | 07 Den frie elektrongassen | to rewrite |  |
