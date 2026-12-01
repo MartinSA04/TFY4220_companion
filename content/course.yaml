@@ -164,22 +164,34 @@ formulas:
     tex: "U_\\text{tot}(R_0) = -\\dfrac{N\\alpha q^2}{4\\pi\\varepsilon_0 R_0}\\left(1 - \\dfrac{\\rho}{R_0}\\right)"
     label: "Energien til en ionekrystall i likevekt. I bunnen har frastøtningen og Madelung-energien like bratt helling; hellingen til frastøtningen er energien delt på rekkevidden $\\rho$, og til Madelung-energien energien delt på $R_0$, så frastøtningen tar andelen $\\rho/R_0$ av Madelung-energien. For NaCl gir $R_0 = 2{,}82$ Å og $\\rho = 0{,}32$ Å $7{,}9$ eV per ionpar, som målt."
 
+  - id: kraftkonstant
+    section: Bindingene er fjærer
+    tex: "C = U''(r_0) = \\dfrac{72\\,\\varepsilon}{r_0^2}"
+    label: "Kraftkonstanten til bindingen mellom to naboatomer: krumningen i bunnen av parpotensialet. Nær likevekt er $U(r) \\approx U(r_0) + \\tfrac12 U''(r_0)(r - r_0)^2$, så kraften er $-C(r - r_0)$, Hookes lov. Det siste uttrykket gjelder Lennard-Jones-potensialet, og for argon er $C = 0{,}82$ N/m."
   - id: dispersjon-enatomig
-    section: Gittersvingninger
+    section: Dispersjonsrelasjonen
     tex: "\\omega(k) = 2\\sqrt{\\dfrac{C}{M}}\\,\\left|\\sin\\dfrac{ka}{2}\\right|"
-    label: "Dispersjonsrelasjonen for en kjede av atomer med masse $M$ i avstand $a$, med kraftkonstant $C$ mellom nærmeste naboer. Kraftkonstanten skrives også $K$ eller $\\gamma$. $k$ og $k + 2\\pi/a$ gir samme utsving på alle atomene, så alle svingninger ligger i første Brillouin-sone $-\\pi/a < k \\le \\pi/a$, og $\\omega$ er periodisk med periode $2\\pi/a$. Maksimum $2\\sqrt{C/M}$ er på sonegrensen."
+    label: "Dispersjonsrelasjonen for en kjede av like atomer med masse $M$ i avstand $a$ og kraftkonstant $C$ mellom nærmeste naboer, fra $M\\ddot u_n = C(u_{n+1} + u_{n-1} - 2u_n)$ med $u_n = u\\,e^{i(kna - \\omega t)}$. Den er periodisk med $2\\pi/a$, fordi $k$ og $k - 2\\pi/a$ er samme svingning, og har toppen $2\\sqrt{C/M}$ på sonegrensen $k = \\pi/a$."
   - id: lydhastighet
-    section: Gittersvingninger
-    tex: "v = \\dfrac{\\omega}{k} = a\\sqrt{\\dfrac{C}{M}}, \\qquad v_g = \\dfrac{\\mathrm d\\omega}{\\mathrm dk}"
-    label: "Lydhastigheten i kjeden, fra grensen $ka \\ll 1$ der $\\omega \\approx vk$, og gruppehastigheten, som er hastigheten til et signal. For lange bølger er de like; på sonegrensen $k = \\pi/a$ er $v_g = 0$ og bølgen står stille."
+    section: Fasehastighet og gruppehastighet
+    tex: "v = \\dfrac{\\omega}{k}, \\qquad v_g = \\dfrac{\\mathrm d\\omega}{\\mathrm dk} = a\\sqrt{\\dfrac{C}{M}}\\cos\\dfrac{ka}{2}"
+    label: "Fasehastigheten, som toppene i bølgen går med, og gruppehastigheten, som energien i en bølgepakke går med. Den siste formen gjelder kjeden for $0 \\le k \\le \\pi/a$. For lange bølger er begge lydhastigheten $a\\sqrt{C/M}$. På sonegrensen er $v_g = 0$ og $v = 2a\\sqrt{C/M}/\\pi$, og bølgen er stående."
   - id: dispersjon-toatomig
-    section: Gittersvingninger
-    tex: "\\begin{aligned} &\\omega^2 = C\\frac{M_1 + M_2}{M_1 M_2}\\times \\\\ &\\bigl[1 \\pm \\sqrt{1 - \\tfrac{4M_1 M_2}{(M_1 + M_2)^2}\\sin^2\\!\\tfrac{ka}{2}}\\bigr] \\end{aligned}"
-    label: "Dispersjonsrelasjonen for en kjede med to atomtyper $M_1 > M_2$ per celle og samme kraftkonstant $C$. Plusstegnet gir den optiske grenen, som starter på $\\omega^2 = 2C(1/M_1 + 1/M_2)$ ved $k = 0$; minustegnet gir den akustiske, som går som $\\omega \\propto k$. På sonegrensen er $\\omega^2 = 2C/M_1$ og $2C/M_2$, og mellom dem er det et gap uten løsninger."
+    section: To atomtyper i cellen
+    tex: "\\omega^2 = C\\,\\dfrac{M_1 + M_2}{M_1 M_2}\\left[1 \\pm \\sqrt{1 - \\dfrac{4M_1M_2}{(M_1 + M_2)^2}\\sin^2\\dfrac{ka}{2}}\\,\\right]"
+    label: "Dispersjonsrelasjonen for en kjede med tunge ($M_1$) og lette ($M_2$) atomer annethvert, samme kraftkonstant $C$ og $a$ som avstanden mellom like atomer. Plusstegnet gir den optiske grenen, med $\\omega^2 = 2C(1/M_1 + 1/M_2)$ og $u/v = -M_2/M_1$ ved $k = 0$; minustegnet gir den akustiske, med $\\omega \\to 0$. På sonegrensen er $\\omega^2 = 2C/M_1$ og $2C/M_2$, og mellom dem er et gap uten bølger."
   - id: fonon-energi
     section: Fononer
-    tex: "\\begin{aligned} E_n(k) &= \\left(n + \\tfrac12\\right)\\hbar\\omega(k) \\\\ \\vec p &= \\hbar\\vec k \\end{aligned}"
-    label: "Energien i gittersvingningen med bølgevektor $k$ og $n$ fononer, med nullpunktsenergien $\\tfrac12\\hbar\\omega$, og krystallimpulsen til et fonon. $n$ har ingen øvre grense, så fononer er bosoner. Den fysiske impulsen til en svingning med $k \\ne 0$ er null."
+    tex: "E_n(k) = \\left(n + \\tfrac12\\right)\\hbar\\omega(k)"
+    label: "Energien i gittersvingningen med bølgevektor $k$ og $n$ fononer, med nullpunktsenergien $\\tfrac12\\hbar\\omega$. I et harmonisk gitter er hver bølge en uavhengig oscillator der alle atomene er med. $n$ har ingen øvre grense, så fononer er bosoner."
+  - id: noytronspredning
+    section: Slik måles dispersjonsrelasjonen
+    tex: "\\begin{aligned} \\vec k_i + \\vec G &= \\vec k_f \\pm \\vec q \\\\ \\frac{\\hbar^2k_i^2}{2m_n} &= \\frac{\\hbar^2k_f^2}{2m_n} \\pm \\hbar\\omega(\\vec q) \\end{aligned}"
+    label: "Uelastisk spredning av et nøytron fra $\\vec k_i$ til $\\vec k_f$: krystallimpulsen og energien er bevart. Pluss når nøytronet lager fononet $\\vec q$ og minus når det tar det opp. $\\vec G$ velges slik at $\\vec q$ ligger i første Brillouin-sone, og retningen og energien til nøytronet før og etter gir ett punkt $(\\vec q, \\omega)$ på en gren."
+  - id: kjede-flere-naboer
+    section: Slik måles dispersjonsrelasjonen
+    tex: "\\omega^2 = \\dfrac{2}{M}\\sum_{p \\ge 1} C_p\\,(1 - \\cos pka)"
+    label: "Dispersjonsrelasjonen når hvert plan drar i planene $p$ plan unna med kraftkonstanten $C_p$. Med bare $C_1 = C$ er den $\\omega = 2\\sqrt{C/M}\\,|\\sin(ka/2)|$. Hvert ledd har sin egen periode i $k$, så kraftkonstantene kan leses ut av en målt kurve."
 
   - id: planck-fordeling
     section: Varmekapasitet
@@ -508,26 +520,29 @@ glossary:
     definition: "Et nesten nakent proton mellom to sterkt elektronegative atomer, F, O eller N, som tiltrekker begge. Bindingen er svak, rundt $0{,}1$ eV, og har plass til bare to naboer. Den holder vannmolekylene sammen i is."
 
   - term: Harmonisk tilnærming
-    section: Gittersvingninger
-    definition: "Parpotensialet erstattet med parabelen $U(a) + \\tfrac12 U''(a)(r - a)^2$ rundt likevekt, så kraften mellom naboatomer følger Hookes lov med kraftkonstanten $C = U''(a)$. Gjelder for små utsving, og gir et harmonisk gitter der alle svingninger er uavhengige."
+    section: Bindingene er fjærer
+    definition: "Parpotensialet erstattet med parabelen $U(r_0) + \\tfrac12 U''(r_0)(r - r_0)^2$ rundt likevektsavstanden $r_0$, så kraften mellom naboatomer følger Hookes lov med kraftkonstanten $C = U''(r_0)$. Gjelder for små utsving, og gir et harmonisk gitter, kuler på fjærer, der hver bølge svinger uavhengig av de andre."
   - term: Dispersjonsrelasjon
-    section: Gittersvingninger
-    definition: "Sammenhengen $\\omega(k)$ mellom frekvensen og bølgevektoren til en bølge i gitteret. For kjeden med én atomtype er den $\\omega = 2\\sqrt{C/M}\\,|\\sin(ka/2)|$. $k$ og $k + 2\\pi/a$ gir samme svingning, så alt ligger i første Brillouin-sone, og $\\omega(k)$ er periodisk med $2\\pi/a$. Stigningen $\\mathrm d\\omega/\\mathrm dk$ er gruppehastigheten."
+    section: Dispersjonsrelasjonen
+    definition: "Sammenhengen $\\omega(k)$ mellom frekvensen og bølgevektoren til en bølge i gitteret. For kjeden med én atomtype er den $\\omega = 2\\sqrt{C/M}\\,|\\sin(ka/2)|$. Bølgen finnes bare på atomene, så $k$ og $k - 2\\pi/a$ er samme svingning, alt ligger i første Brillouin-sone, og $\\omega(k)$ er periodisk med $2\\pi/a$. Stigningen $\\mathrm d\\omega/\\mathrm dk$ er gruppehastigheten."
   - term: Gruppehastighet
-    section: Gittersvingninger
-    definition: "$v_g = \\mathrm d\\omega/\\mathrm dk$, hastigheten til en bølgepakke og dermed til energi og signaler. For lange bølger er den lik fasehastigheten $\\omega/k$, som er lydhastigheten $a\\sqrt{C/M}$. På sonegrensen er den null: bølgen står stille og transporterer ingen energi."
+    section: Fasehastighet og gruppehastighet
+    definition: "$v_g = \\mathrm d\\omega/\\mathrm dk$, stigningen til dispersjonsrelasjonen og hastigheten til en bølgepakke og energien i den. For lange bølger er den lik fasehastigheten $\\omega/k$, som er lydhastigheten $a\\sqrt{C/M}$. På sonegrensen er den null og bølgen stående, mens fasehastigheten ikke er null."
   - term: Akustisk gren
-    section: Gittersvingninger
-    definition: "Grenen av dispersjonsrelasjonen der $\\omega \\to 0$ når $k \\to 0$, og atomene i cellen svinger i fase. For lange bølger er den lyd, $\\omega = vk$. Alle krystaller har tre akustiske grener, én longitudinal (LA) og to transversale (TA)."
+    section: To atomtyper i cellen
+    definition: "En gren der atomene i cellen svinger i takt og $\\omega \\to 0$ når $k \\to 0$. For lange bølger er den lyd, $\\omega = vk$. Alle krystaller har tre, én longitudinal (LA) og to transversale (TA)."
   - term: Optisk gren
-    section: Gittersvingninger
-    definition: "En gren med endelig $\\omega$ ved $k = 0$, der atomene i cellen svinger i motfase med massesenteret i ro, $u/v = -M_2/M_1$. Finnes bare med minst to atomer i den primitive cellen: $s$ atomer gir $3s - 3$ optiske grener (LO og TO). I ionekrystaller er svingningen et oscillerende dipolmoment som kobler til infrarødt lys, derav navnet."
+    section: To atomtyper i cellen
+    definition: "En gren der atomene i cellen svinger mot hverandre med massesenteret i ro, $u/v = -M_2/M_1$, og $\\omega$ er endelig ved $k = 0$. Finnes bare med minst to atomer i den primitive cellen: $s$ atomer gir $3s - 3$ optiske grener (LO og TO). I en ionekrystall er svingningen en svingende dipol, og infrarødt lys lager transversale optiske fononer med $k \\approx 0$."
   - term: Fonon
     section: Fononer
-    definition: "Ett kvant $\\hbar\\omega(k)$ av en gittersvingning, slik et foton er et kvant av det elektromagnetiske feltet. Svingningen med bølgevektor $k$ har energien $(n + \\tfrac12)\\hbar\\omega(k)$ med $n$ fononer, og $n$ har ingen øvre grense. Fononer er derfor bosoner og følger Bose-Einstein-statistikk. I isolatorer bærer de nesten all varmeledningen, og ved romtemperatur står de for nesten hele varmekapasiteten."
+    definition: "Ett kvant $\\hbar\\omega(k)$ av en gittersvingning, slik et foton er et kvant av lys. Svingningen med bølgevektor $k$ har energien $(n + \\tfrac12)\\hbar\\omega(k)$ med $n$ fononer, og $n$ har ingen øvre grense. Fononer er derfor bosoner og følger Bose-Einstein-statistikk. I spredning regnes et fonon med krystallimpulsen $\\hbar\\vec q$, men det har ingen fysisk impuls."
   - term: Krystallimpuls
-    section: Fononer
-    definition: "$\\hbar\\vec k$ for et fonon eller et elektron i en krystall. Krystallen er lik seg selv bare ved forskyvninger med en gittervektor $\\vec R$, og det som er bevart, er fasefaktoren $e^{i\\vec k\\cdot\\vec R}$, som bestemmer $\\vec k$ bare opp til en resiprok gittervektor. Krystallimpulsen inngår som impuls i bevaringslovene ved spredning, bevart opp til en resiprok gittervektor: $\\vec k + \\vec q = \\vec k' + \\vec G$ når et elektron tar opp et fonon. Den er ikke den fysiske impulsen. En gittersvingning med $k \\ne 0$ har fysisk impuls null, for atomene beveger seg bare i forhold til hverandre, og en Bloch-funksjon er ikke en egenfunksjon av impulsoperatoren."
+    section: Krystallimpuls
+    definition: "$\\hbar\\vec k$ for et fonon eller et elektron i en krystall. Krystallen er lik seg selv bare ved forskyvninger med en gittervektor $\\vec R$, og det som er bevart, er fasefaktoren $e^{i\\vec k\\cdot\\vec R}$, som bestemmer $\\vec k$ bare opp til en resiprok gittervektor. Krystallimpulsen inngår som impuls i bevaringslovene ved spredning, bevart opp til en resiprok gittervektor: $\\vec k + \\vec q = \\vec k' + \\vec G$ når et elektron tar opp et fonon. Den er ikke den fysiske impulsen. En gittersvingning med $\\vec q \\ne 0$ har fysisk impuls null, fordi atomene bare beveger seg i forhold til hverandre, og en Bloch-funksjon er ikke en egenfunksjon av impulsoperatoren."
+  - term: Uelastisk nøytronspredning
+    section: Slik måles dispersjonsrelasjonen
+    definition: "Spredning der nøytronet lager eller tar opp ett fonon, med $\\vec k_i + \\vec G = \\vec k_f \\pm \\vec q$ og $\\hbar^2k_i^2/2m_n = \\hbar^2k_f^2/2m_n \\pm \\hbar\\omega(\\vec q)$. Retningen og energien til nøytronet før og etter gir ett punkt $(\\vec q, \\omega)$ på en gren. Nøytroner passer fordi bølgelengden er noen ångström og energien noen meV til noen titalls meV, som for fononene."
 
   - term: Dulong-Petits lov
     section: Varmekapasitet
@@ -802,10 +817,12 @@ symbols:
   # ── Fononer og varmekapasitet ──
   - { tex: "u_n", meaning: "Utsvinget til atom $n$ fra likevekt", section: "Fononer og varmekapasitet", note: "Med to atomtyper er $u_n$ og $v_n$ utsvingene til de to atomene i celle $n$. $v_n$ er ikke en hastighet." }
   - { tex: "M", meaning: "Massen til et atom i kjeden", unit: "kg", section: "Fononer og varmekapasitet", formula: dispersjon-enatomig, note: "Med to atomtyper er $M_1 > M_2$. Ikke elektronmassen $m$." }
-  - { tex: "C", meaning: "Kraftkonstanten mellom nærmeste naboer, $U''(a)$", unit: "N/m", section: "Fononer og varmekapasitet", term: "Harmonisk tilnærming", formula: dispersjon-enatomig, id: c, note: "Ikke varmekapasiteten $C_V$, eller varmekapasiteten $C$ per volum i varmeledningsevnen $K = \\tfrac13 Cv\\ell$. Kraftkonstanten skrives også $K$ eller $\\gamma$." }
+  - { tex: "C", meaning: "Kraftkonstanten mellom nærmeste naboer, $U''(r_0)$", unit: "N/m", section: "Fononer og varmekapasitet", term: "Harmonisk tilnærming", formula: kraftkonstant, id: c, note: "Ikke varmekapasiteten $C_V$, eller varmekapasiteten $C$ per volum i varmeledningsevnen $K = \\tfrac13 Cv\\ell$. Kraftkonstanten skrives også $K$ eller $\\gamma$, og $C_p$ er kraftkonstanten til planet $p$ plan unna." }
   - { tex: "\\omega", meaning: "Frekvensen til en svingning", unit: "rad/s", section: "Fononer og varmekapasitet", term: "Dispersjonsrelasjon", formula: dispersjon-enatomig, id: omega, note: "Energien til ett fonon er $\\hbar\\omega$." }
-  - { tex: "v", meaning: "Lydhastigheten, lik fasehastigheten $\\omega/k$ for lange bølger", unit: "m/s", section: "Fononer og varmekapasitet", formula: lydhastighet, note: "Debye-modellen bruker $\\omega = vk$ for alle $k$. Ikke farten $\\vec v$ til et elektron." }
+  - { tex: "v", meaning: "Fasehastigheten $\\omega/k$; for lange bølger lydhastigheten", unit: "m/s", section: "Fononer og varmekapasitet", formula: lydhastighet, note: "Debye-modellen bruker $\\omega = vk$ for alle $k$. Ikke farten $\\vec v$ til et elektron." }
   - { tex: "v_g", meaning: "Gruppehastigheten, $\\mathrm d\\omega/\\mathrm dk$", unit: "m/s", section: "Fononer og varmekapasitet", term: "Gruppehastighet", formula: lydhastighet, note: "Null på sonegrensen, der bølgen står stille." }
+  - { tex: "s", meaning: "Antall atomer i den primitive cellen", section: "Fononer og varmekapasitet", term: "Optisk gren", note: "Gir $3s$ grener: 3 akustiske og $3s - 3$ optiske." }
+  - { tex: "\\vec q", meaning: "Bølgevektoren til et fonon i spredning", unit: "m⁻¹", section: "Fononer og varmekapasitet", term: "Krystallimpuls", formula: noytronspredning, id: q-fonon, note: "Krystallimpulsen er $\\hbar\\vec q$. Ikke ladningen $q$ til et ion." }
   - { tex: "n,\\ \\langle n\\rangle", meaning: "Antall fononer i en svingning, og middelet ved temperaturen $T$", section: "Fononer og varmekapasitet", term: "Fonon", formula: planck-fordeling, note: "Energien er $(n + \\tfrac12)\\hbar\\omega$. Ikke elektrontettheten $n$." }
   - { tex: "U", meaning: "Den indre energien", unit: "J", section: "Fononer og varmekapasitet", note: "$3Nk_BT$ for gitteret ved høy $T$, og $\\tfrac35 N\\varepsilon_F$ for elektrongassen ved $T = 0$. Ikke parpotensialet $U(r)$." }
   - { tex: "C_V", meaning: "Varmekapasiteten, $(\\partial U/\\partial T)_V$", unit: "J/K", section: "Fononer og varmekapasitet", term: "Dulong-Petits lov", formula: debye-t3, id: cv, note: "$3R = 24{,}9$ J/(mol·K) per mol ved høy $T$. Ikke kraftkonstanten $C$." }
@@ -863,4 +880,5 @@ symbols:
   - { tex: "\\hbar", meaning: "Redusert Plancks konstant, $h/2\\pi$", unit: "J·s", section: "Konstanter", note: "$1{,}05 \\cdot 10^{-34}$ J·s." }
   - { tex: "e", meaning: "Elementærladningen", unit: "C", section: "Konstanter", note: "$1{,}60 \\cdot 10^{-19}$ C. Elektronet har ladning $-e$." }
   - { tex: "m", meaning: "Elektronmassen", unit: "kg", section: "Konstanter", note: "$9{,}11 \\cdot 10^{-31}$ kg. I $k = 2\\pi m/L$, $2\\cos\\theta = m$, Laue-ligningene og $\\vec Q = m\\vec G$ er $m$ et heltall, og i $E = h^2/2m\\lambda^2$ er $m$ massen til elektronet eller nøytronet." }
+  - { tex: "m_n", meaning: "Massen til nøytronet", unit: "kg", section: "Konstanter", formula: noytronspredning, id: mn, note: "$1{,}675 \\cdot 10^{-27}$ kg." }
   - { tex: "R", meaning: "Gasskonstanten, $N_Ak_B$", unit: "J/(mol·K)", section: "Konstanter", note: "$8{,}31$ J/(mol·K). Ikke naboavstanden $R$." }

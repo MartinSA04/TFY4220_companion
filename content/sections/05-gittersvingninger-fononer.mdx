@@ -1,121 +1,350 @@
 ---
 order: 5
 title: "Gittersvingninger og fononer"
-summary: "Bølger på en atomkjede: dispersjonsrelasjonen for én og to atomtyper, akustisk og optisk gren, lydhastighet og stående bølger på sonegrensen, de 3s grenene i tre dimensjoner, og fononet som kvantet av gittersvingningene."
+summary: "Atomene i en krystall som kuler på fjærer: bølgene på en atomkjede og dispersjonsrelasjonen, første Brillouin-sone, fase- og gruppehastighet, akustiske og optiske grener, fononet som kvantet av en gittersvingning og hvordan lys og nøytroner lager fononer."
 importance: core
-tag: "Uke 37"
+tag: "Uke 37–38 · Kittel kap. 4"
 part: "Del II: Fononer"
-updated: 2026-09-20
+updated: 2026-11-30
 ---
 
 <LearningGoals>
 
-- Sette opp bevegelsesligningen for en atomkjede med fjærer mellom nærmeste naboer og utlede <Term name="Dispersjonsrelasjon">dispersjonsrelasjonen</Term> (<FormulaRef id="dispersjon-enatomig" />).
-- Forklare hvorfor bølgevektorer utenfor første Brillouin-sone ikke gir nye svingninger, og hva som skjer på sonegrensen.
-- Finne lydhastigheten fra grensen for lange bølger (<FormulaRef id="lydhastighet" />) og skille fasehastighet fra <Term name="Gruppehastighet">gruppehastighet</Term>.
-- Tegne de to grenene for en kjede med to atomtyper, gi frekvensene ved $k \to 0$ og $k = \pi/a$, og forklare hva som skiller <Term name="Akustisk gren">akustisk</Term> fra <Term name="Optisk gren">optisk</Term> gren.
-- Telle akustiske og optiske grener i en krystall med $s$ atomer i den primitive cellen.
-- Forklare hva et <Term name="Fonon">fonon</Term> er, hvorfor det er et boson, og hva <Term name="Krystallimpuls">krystallimpulsen</Term> $\hbar\vec k$ betyr.
+- Forklare hvorfor bindingen mellom to naboatomer virker som en fjær når utsvinget er lite, og finne kraftkonstanten $C$ fra parpotensialet.
+- Sette opp bevegelsesligningen for en kjede av like atomer og finne <Term name="Dispersjonsrelasjon">dispersjonsrelasjonen</Term> $\omega(k)$.
+- Forklare hvorfor $k$ og $k - 2\pi/a$ er samme svingning, og hvorfor alle svingningene har $k$ i første Brillouin-sone.
+- Skille fasehastigheten fra <Term name="Gruppehastighet">gruppehastigheten</Term>, finne lydhastigheten og forklare hvorfor bølgen er stående på sonegrensen.
+- Forklare den <Term name="Akustisk gren">akustiske</Term> og den <Term name="Optisk gren">optiske grenen</Term> i kjeden med to atomtyper, med frekvensene ved $k = 0$ og på sonegrensen.
+- Telle grenene i en krystall med $s$ atomer i den primitive cellen.
+- Forklare hva et <Term name="Fonon">fonon</Term> er, hvorfor det er et boson og hva som skiller <Term name="Krystallimpuls">krystallimpulsen</Term> fra den fysiske impulsen.
+- Forklare hvorfor lys bare lager optiske fononer med $k \approx 0$, og hvordan nøytroner måler $\omega(\vec q)$.
 
 </LearningGoals>
 
-## Den harmoniske tilnærmingen
+<ExamText>
 
-Atomene i en krystall står ikke stille. De svinger om likevektsposisjonene,
-og bindingene mellom dem virker som fjærer. Ta to naboatomer med
-parpotensialet $U(r)$, for eksempel <Term name="Lennard-Jones-potensialet">Lennard-Jones-potensialet</Term>.
-Rundt minimum i $r = a$ er
+Kjeden av atomer med fjærer forklarer natriummålingene: frekvensen er proporsjonal med $k$ for lange bølger, flater ut og stopper på sonegrensen, fordi en bølge på atomer ikke kan være kortere enn to atomavstander.
+
+</ExamText>
+
+Natrium er et bcc-metall med kubekanten $a = 4{,}2$ Å ved 90 K. Figur 1 viser
+frekvensen til svingningene langs en kubekant, målt med nøytroner for hver
+bølgevektor $k$. For lange bølger følger punktene den stiplede linja:
+frekvensen er proporsjonal med $k$, som for vanlig lyd. Kortere bølger har
+lavere frekvens enn linja gir, punktene flater ut, og de stopper på omtrent
+$3{,}6 \cdot 10^{12}$ Hz ved $k = 2\pi/a$, der bølgelengden er like lang som
+kubekanten. Ingen bølge langs kubekanten er kortere, og ingen har høyere
+frekvens. Lyd i en krystall har altså en øvre grense for frekvensen, og
+grensen kommer av at krystallen er bygd av atomer.
+
+<Figure
+  src="/figures/natrium-malt.svg"
+  alt="Frekvens i 10 i tolvte hertz mot bølgevektoren k fra 0 til 2 pi over a. Elleve målepunkter stiger nesten rett fra origo og flater ut mot 3,6 ved 2 pi over a. En stiplet rett linje gjennom origo og det første punktet går over punktene for kortere bølger. En prikket sinuskurve med samme topp ligger litt under punktene for lange bølger."
+  width={340}
+  height={250}
+  caption={"Frekvensen $f = \\omega/2\\pi$ til longitudinale svingninger langs en kubekant i natrium ved 90 K, målt med nøytroner av Woods, Brockhouse, March og Bowers (punktene), mot bølgevektoren $k$ fra 0 til sonegrensen $2\\pi/a$. Den stiplede linja er frekvensen proporsjonal med $k$, og den prikkede kurven er kjeden fra avsnittet «Dispersjonsrelasjonen» med samme topp."}
+  number={1}
+/>
+
+## Bindingene er fjærer
+
+<ExamText>
+
+Taylor-rekken for $U(r)$ rundt bunnen $r_0$ har ikke noe lineært ledd, fordi $U'(r_0) = 0$, så nær bunnen er potensialet en parabel og kraften en fjærkraft. For Lennard-Jones er $U''(r_0) = 72\varepsilon/r_0^2$, for argon $0{,}82$ N/m. Fjærbildet holder bare for små utsving: for argon skiller parabelen og Lennard-Jones-kurven seg med 10 % 0,05 Å fra bunnen.
+
+</ExamText>
+
+Et atom i en krystall sitter i bunnen av potensialet fra naboene. Figur 2 viser
+<Term name="Lennard-Jones-potensialet">Lennard-Jones-potensialet</Term> for to
+argonatomer, med bunnen i $r_0 = 2^{1/6}\sigma = 3{,}82$ Å. Nær bunnen følger
+kurven en parabel. Taylor-rekken rundt $r_0$ har ikke noe lineært ledd, fordi
+$U'(r_0) = 0$ i likevekt:
 
 $$
-U(r) \approx U(a) + \tfrac12 U''(a)\,(r - a)^2
+U(r) \approx U(r_0) + \tfrac12 U''(r_0)\,(r - r_0)^2
 $$
 
-Det lineære leddet er null, for $U'(a) = 0$ i likevekt. Kraften er
-$F = -\mathrm dU/\mathrm dr = -C(r - a)$ med $C = U''(a)$, altså Hookes lov.
-En krystall der alle kreftene følger Hookes lov, er et harmonisk gitter, og
-<Term name="Harmonisk tilnærming">tilnærmingen</Term> holder så lenge
-utsvingene er små mot $a$. Kraftkonstanten $C$ er krumningen i bunnen av
-brønnen. Stive bindinger gir stor $C$.
+Kraften er den deriverte med motsatt fortegn, $F = -\mathrm dU/\mathrm dr = -C(r - r_0)$
+med $C = U''(r_0)$. Kraften følger altså Hookes lov. Bindingen virker som en
+fjær, og kraftkonstanten $C$ er krumningen i bunnen av brønnen: en smal, dyp
+brønn gir en stiv fjær.
 
-## Bølger på et gitter
+<Figure
+  src="/figures/lj-parabel.svg"
+  alt="Energien U i meV mot avstanden r fra 3,25 til 5,6 ångström. Lennard-Jones-kurven for argon har bunnen minus 10,4 meV ved r null lik 3,82 ångström. En stiplet parabel har samme bunn og samme krumning. Nær bunnen faller kurvene sammen; på innsiden er Lennard-Jones brattere og på utsiden slakere enn parabelen."
+  width={340}
+  height={252}
+  caption={"Lennard-Jones-potensialet for to argonatomer ($\\varepsilon = 10{,}4$ meV, $\\sigma = 3{,}40$ Å) og parabelen med samme krumning i bunnen $r_0$."}
+  number={2}
+/>
 
-En bølge i et kontinuerlig medium, som lys i glass, er definert overalt:
-$\psi = Ae^{ikx}$. En bølge i gitteret er bare definert der atomene står, i
-$x_n = na$:
+For Lennard-Jones-potensialet er krumningen i bunnen $U''(r_0) = 72\varepsilon/r_0^2$
+(utledningen er under). For argon gir formelen $C = 51$ meV/Å² $= 0{,}82$ N/m.
 
-$$
-u_n = A\,e^{ikna}
-$$
+Parabelen er en tilnærming. På innsiden av bunnen er Lennard-Jones-kurven
+brattere enn parabelen, på utsiden slakere, og for argon skiller de to seg med
+10 % når avstanden er 0,05 Å fra bunnen, drøyt 1 % av $r_0$. Fjærbildet krever
+altså at utsvingene er små mot 0,05 Å.
 
-Så lenge $\lambda \gg a$, har naboatomer nesten samme utsving, og bølgen
-ser ut som i et kontinuerlig medium. Men den korteste bølgelengden som
-gir et nytt mønster, er $\lambda = 2a$: annethvert atom opp, annethvert ned.
-En bølge med $\lambda = 2a/3$ treffer nøyaktig de samme atomene med nøyaktig
-de samme utsvingene, så det er samme svingning. Generelt gir $k$ og
-$k + 2\pi/a$ samme $u_n$ for alle $n$, fordi $e^{i(2\pi/a)na} = 1$. Alle
-svingningene i kjeden er derfor beskrevet av $k$ i intervallet
+Et gitter der alle kreftene mellom atomene er slike fjærkrefter, er et
+<Term name="Harmonisk tilnærming">harmonisk gitter</Term>: kuler på fjærer.
 
-$$
--\frac{\pi}{a} < k \le \frac{\pi}{a}
-$$
-
-som er første <Term name="Brillouin-sone">Brillouin-sone</Term> i én dimensjon.
-
-<Callout title="Første Brillouin-sone">
-Bølgevektorene $k$ og $k + 2\pi/a$ gir samme utsving på hvert atom og er samme svingning. Alle svingningene i kjeden har derfor $k$ i $-\pi/a < k \le \pi/a$.
+<Callout title="Bindingen er en fjær">
+Nær likevekt er kraften mellom to naboatomer en fjærkraft $-C(r - r_0)$ med $C = U''(r_0)$, krumningen i bunnen av parpotensialet.
 </Callout>
 
-## Kjede med én atomtype
+<Derivation title="Krumningen i bunnen av Lennard-Jones-potensialet">
 
-Kjeden har atomer med masse $M$ i avstand $a$, fjærer med kraftkonstant $C$
-mellom nærmeste naboer, og atom $n$ har utsvinget $u_n$ fra likevekt. Fjæren
-til høyre drar med $C(u_{n+1} - u_n)$, fjæren til venstre med
-$-C(u_n - u_{n-1})$, så Newtons andre lov for atom $n$ er
+Den andrederiverte av $U(r) = 4\varepsilon\left[(\sigma/r)^{12} - (\sigma/r)^6\right]$ er
 
 $$
-M\ddot u_n = C\,(u_{n+1} + u_{n-1} - 2u_n)
+U''(r) = \frac{4\varepsilon}{r^2}\left[156\left(\frac{\sigma}{r}\right)^{12} - 42\left(\frac{\sigma}{r}\right)^{6}\right]
 $$
 
-Prøv en løpende bølge $u_n = u\,e^{i(kna - \omega t)}$. Da er
-$\ddot u_n = -\omega^2 u_n$ og $u_{n \pm 1} = u_n e^{\pm ika}$:
+I bunnen er $(\sigma/r_0)^6 = \tfrac12$ og $(\sigma/r_0)^{12} = \tfrac14$, så
 
 $$
-\begin{aligned}
--M\omega^2 &= C\left(e^{ika} + e^{-ika} - 2\right) \\
-&= -2C\,(1 - \cos ka) \\
-\omega^2 &= \frac{2C}{M}\,(1 - \cos ka) = \frac{4C}{M}\sin^2\frac{ka}{2}
-\end{aligned}
+U''(r_0) = \frac{4\varepsilon}{r_0^2}\,(39 - 21) = \frac{72\,\varepsilon}{r_0^2}
 $$
 
-Sammenhengen mellom $\omega$ og $k$ er <Term name="Dispersjonsrelasjon">dispersjonsrelasjonen</Term>:
+For argon er $72 \cdot 10{,}4$ meV$/(3{,}82$ Å$)^2 = 51$ meV/Å². Med
+1 meV/Å² $= 1{,}602 \cdot 10^{-22}$ J $/ 10^{-20}$ m² $= 0{,}0160$ N/m er
+$C = 0{,}82$ N/m.
 
-<Formula tex={"\\omega(k) = 2\\sqrt{\\frac{C}{M}}\\,\\left|\\sin\\frac{ka}{2}\\right|"} caption={"Dispersjonsrelasjonen for en kjede med én atomtype. $\\omega$ er periodisk i $k$ med periode $2\\pi/a$ og har maksimum $2\\sqrt{C/M}$ på sonegrensen."} />
+</Derivation>
 
-For lange bølger, $ka \ll 1$, er $\sin(ka/2) \approx ka/2$ og
-$\omega \approx a\sqrt{C/M}\;k$. Frekvensen er proporsjonal med $k$, og
-svingningene er lydbølger. Et signal beveger seg med gruppehastigheten
-$v_g = \mathrm d\omega/\mathrm dk$, og når $\omega$ er proporsjonal med $k$,
-er den lik fasehastigheten $\omega/k$. Begge er lydhastigheten:
+## Bølger på kjeden
 
-<Formula tex={"v = \\frac{\\omega}{k} = a\\sqrt{\\frac{C}{M}}"} caption={"Lydhastigheten i kjeden, fra grensen $ka \\ll 1$."} />
+<ExamText>
 
-På sonegrensen, $k = \pi/a$, er $\lambda = 2a$ og $\omega = 2\sqrt{C/M}$.
-Utsvinget er $u_n = u\,e^{i\pi n} = (-1)^n u$, så naboatomer svinger i
-motfase. Bølgen med $k = -\pi/a$ gir nøyaktig de samme utsvingene, så en
-bølge mot høyre og en bølge mot venstre er her samme svingning, og den går
-ingen vei. Gruppehastigheten bekrefter dette:
+Å trekke $2\pi/a$ fra $k$ endrer fasen $kna$ til atom $n$ med $2\pi n$, så utsvinget på hvert atom er det samme. Bølgene er forskjellige bare mellom atomene, der ingenting svinger. En $k$ utenfor sonen flyttes inn ved å trekke fra en resiprok gittervektor. For en lang bølge oppfører kjeden seg som et sammenhengende stoff.
+
+</ExamText>
+
+Ta en lang rekke like atomer med masse $M$ og avstand $a$, med en fjær $C$
+mellom hvert nabopar. Dytt ett atom, og fjærene sender dyttet videre fra atom
+til atom: en bølge går gjennom kjeden. Bølgen er utsvingene $u_n$, hvor langt
+atom $n$ er flyttet fra likevektsplassen sin. En bølge med bølgevektor $k$ og
+frekvens $\omega$ er
 
 $$
-v_g = \frac{\mathrm d\omega}{\mathrm dk} = a\sqrt{\frac{C}{M}}\,\cos\frac{ka}{2} = 0
+u_n = u\cos(kna - \omega t)
 $$
 
-Bølgen er stående, og ingen energi transporteres. Situasjonen er den samme
-som for diffraksjon: en bølge med $\vec k$ på sonegrensen oppfyller
-Bragg-betingelsen og reflekteres av gitteret, og summen av innfallende og
-reflektert bølge står stille.
+Forskjellen fra en bølge på en streng er at $x$ bare tar verdiene $na$. Bølgen
+finnes bare på atomene.
+
+<Simulation
+  src={"/sims/kjede-bolge.js"}
+  host={"dom"}
+  height={430}
+  title={"Bølger på kjeden"}
+  caption={"En kjede av like atomer med fjærer mellom naboene. Atomene svinger langs kjeden, og over kjeden er utsvinget til hvert atom tegnet på tvers, som en prikk over likevektsplassen. Den fargede kurven er bølgen med $k$ i første Brillouin-sone, og den grå bølgen med den valgte $k$ når den er en annen; på sonegrensen er bølgene med $\\pi/a$ og $-\\pi/a$ tegnet begge. Nederst er frekvensen $\\omega$ mot $k$, med første sone tonet. Utsvingene er overdrevet, og tiden går mye saktere enn i en krystall."}
+/>
+
+Begynn med en lang bølge, $k$ rundt $0{,}2\pi/a$. Naboatomene har nesten samme
+utsving, prikkene ligger langs en jevn kurve, og kjeden trykkes sammen og
+strekkes i lange partier, slik luft gjør når lyd går gjennom den. For en lang
+bølge oppfører kjeden seg som et sammenhengende stoff.
+
+Dra så mot $k = \pi/a$. Bølgen blir kortere, og ved $\pi/a$ er bølgelengden
+$2a$. Hvert atom svinger motsatt av naboene sine. Et mønster av atomer kan ikke
+bli kortere, fordi en topp og en bunn trenger hvert sitt atom, og to naboer er
+de nærmeste atomene som finnes.
+
+Dra videre forbi $\pi/a$. Den grå kurven er bølgen med den $k$ du har valgt,
+og den bølger seg tettere enn atomene står. Prikkene ligger
+likevel også på den fargede kurven, bølgen med $k - 2\pi/a$, der det hule
+merket nederst står. Atomene beveger seg helt likt i de to bølgene. Formelen
+viser hvorfor: å trekke $2\pi/a$ fra $k$ endrer fasen til atom $n$ med $2\pi n$,
+et helt antall omløp, og det endrer ikke cosinusen. Mellom atomene er de to
+bølgene forskjellige, men der er det ingenting som svinger.
+
+Det samme ser du i en film av et hjul som snurrer. Filmen viser hjulet i 24
+bilder i sekundet, slik kjeden viser bølgen på hvert atom. Snurrer hjulet
+nesten én eikeavstand mellom to bilder, ser det ut som om det går sakte
+baklengs, fordi bildene ikke skiller den raske bevegelsen fra den langsomme.
+For kjeden er bildene atomene, og en bølge med $k$ litt under $2\pi/a$ ser ut
+som en lang bølge som går den andre veien. Det trengs minst to punkter per
+bølgelengde for å vise en bølge, to bilder per eikeavstand for hjulet og to atomer
+per bølgelengde for kjeden.
+
+Alle bevegelsene kjeden kan ha, finnes derfor med $k$ mellom $-\pi/a$ og
+$\pi/a$. Det intervallet er første
+<Term name="Brillouin-sone">Brillouin-sone</Term> for kjeden, og $2\pi/a$ er
+den korteste resiproke gittervektoren for et gitter med avstand $a$. En $k$
+utenfor sonen flyttes inn ved å trekke fra en resiprok gittervektor $G$.
+
+<Callout title="Første Brillouin-sone">
+Bølgen finnes bare på atomene, så $k$ og $k - 2\pi/a$ er samme svingning. Alle svingningene i kjeden har $k$ i første Brillouin-sone, $-\pi/a < k \le \pi/a$, og den korteste bølgen er $\lambda = 2a$.
+</Callout>
+
+<Example label="Eksamensoppgave" title={"En bølge med $k > \pi/a$"}>
+<ExamRef id="2024-mai" task="19" />
+
+<Quiz
+  question={"If a 1D chain with repeat distance $a$ is prepared in a vibration mode with $k > \\pi/a$, what will be the consequence?"}
+  options={["The wave gets exponentially damped and dies out over a short distance.", "The heat capacity will increase.", "The crystal gets unstable because of anharmonic effects.", "The phonon will be imaginary, and thus not observable.", "The oscillation is equivalent with $k' = k - 2\\pi m/a$, where $m$ is an integer."]}
+  answer={4}
+  explanation={"Bølgen finnes bare på atomene, og å trekke $2\\pi m/a$ fra $k$ endrer fasen til atom $n$ med $2\\pi mn$, et helt antall omløp. Atomene beveger seg derfor nøyaktig som i bølgen med $k'$, og med riktig $m$ ligger $k'$ i første Brillouin-sone. Bølgen dempes ikke, og den har ingenting med varmekapasitet, anharmoniske ledd eller imaginære fononer å gjøre."}
+/>
+</Example>
+
+## Dispersjonsrelasjonen
+
+<ExamText>
+
+Newtons andre lov for atom $n$ er $M\ddot u_n = C(u_{n+1} + u_{n-1} - 2u_n)$, og $u_n = u\,e^{i(kna - \omega t)}$ gir $M\omega^2 = 4C\sin^2(ka/2)$. Frekvensen vokser med $k$ fordi naboene flytter seg mer forskjellig og fjærene strekkes mer, og den er størst når naboene går hver sin vei, ved $\lambda = 2a$.
+
+</ExamText>
+
+Kurven nederst i simuleringen «Bølger på kjeden» er frekvensen til hver
+bølge, og den har en topp. Fjærene viser hvorfor. I en lang bølge flytter
+naboatomene seg nesten like mye, så fjæren mellom dem strekkes lite og drar
+lite: frekvensen er lav. Jo kortere bølgen er, desto mer forskjellig flytter
+naboene seg, og desto hardere drar fjærene. Ved $\lambda = 2a$ går naboene hver
+sin vei, og hver fjær strekkes så mye den kan for et gitt utsving. Kortere
+bølger finnes ikke, så frekvensen kan ikke bli høyere.
+
+Regnestykket gir hele kurven. Atom $n$ har en fjær på hver side. Fjæren til
+høyre er strukket med $u_{n+1} - u_n$ og drar atomet mot høyre med
+$C(u_{n+1} - u_n)$. Fjæren til venstre er strukket med $u_n - u_{n-1}$ og drar
+det mot venstre med $C(u_n - u_{n-1})$. Newtons andre lov for atom $n$ er
+derfor
+
+$$
+M\ddot u_n = C(u_{n+1} - u_n) - C(u_n - u_{n-1}) \allowbreak = C\,(u_{n+1} + u_{n-1} - 2u_n)
+$$
+
+Prøv bølgen fra simuleringen, skrevet kompleks: $u_n = u\,e^{i(kna - \omega t)}$,
+med realdelen som det fysiske utsvinget. Å derivere to ganger med hensyn på
+tiden gir faktoren $-\omega^2$, så $\ddot u_n = -\omega^2 u_n$. Naboene har samme
+bølge med fasen forskjøvet $ka$, $u_{n\pm1} = u_n e^{\pm ika}$. Sett inn. Hvert
+ledd inneholder $u_n$, som forkortes:
+
+$$
+-M\omega^2 = C\left(e^{ika} + e^{-ika} - 2\right) \allowbreak = -2C\,(1 - \cos ka) \allowbreak = -4C\sin^2\frac{ka}{2}
+$$
+
+Bølgen er altså en løsning for hver $k$, når frekvensen er
+
+<Formula tex={"\\omega(k) = 2\\sqrt{\\frac{C}{M}}\\,\\left|\\sin\\frac{ka}{2}\\right|"} caption={"Dispersjonsrelasjonen for en kjede av like atomer med masse $M$ i avstand $a$ og kraftkonstant $C$ mellom nærmeste naboer."} />
+
+Sammenhengen $\omega(k)$ er
+<Term name="Dispersjonsrelasjon">dispersjonsrelasjonen</Term>, kurven
+nederst i simuleringen. Den er periodisk med $2\pi/a$, slik den må være når
+$k$ og $k - 2\pi/a$ er samme svingning. For lange bølger er $ka \ll 1$ og
+$\sin(ka/2) \approx ka/2$, så $\omega \approx a\sqrt{C/M}\,k$. Frekvensen er
+proporsjonal med $k$, som for lyd. Toppen er $2\sqrt{C/M}$, på sonegrensen.
+
+Natriummålingene i figur 1 har denne formen. Langs en kubekant står
+natriumatomene i plan med avstanden $d = a/2$, en halv kubekant: et plan
+gjennom hjørnene av bcc-kubene og et gjennom sentrene. Når en bølge går langs
+kanten, flytter hvert plan seg som én helhet, så planene er en kjede med
+avstanden $d$. Sonegrensen er da $\pi/d = 2\pi/a$, og den korteste bølgen er
+$2d = a$, én kubekant, der målepunktene flater ut. Toppen er
+$2\sqrt{C/M} = 2\pi f$ med $f = 3{,}6 \cdot 10^{12}$ Hz, og med natriummassen
+$M = 22{,}99$ u gir det $C = M(\pi f)^2 = 4{,}9$ N/m per atom i planet. Den
+prikkede kurven i figur 1 er kjeden med denne kraftkonstanten. For lange bølger
+ligger målepunktene over den, fordi også plan lenger unna drar i natrium.
 
 <Callout title="Lyd og sonegrense">
-For lange bølger er $\omega = vk$ med lydhastigheten $v = a\sqrt{C/M}$. På sonegrensen svinger naboatomene i motfase, $v_g = 0$, og bølgen står stille.
+For lange bølger er $\omega = vk$ med lydhastigheten $v = a\sqrt{C/M}$. Frekvensen har en topp, $2\sqrt{C/M}$, på sonegrensen $k = \pi/a$, der naboatomene svinger mot hverandre.
+</Callout>
+
+<Example title="Argonkjeden">
+
+Finn lydhastigheten og den høyeste frekvensen $f = \omega/2\pi$ for en kjede av
+argonatomer med kraftkonstanten $C = 0{,}82$ N/m fra Lennard-Jones-potensialet og avstanden
+$a = r_0 = 3{,}82$ Å. Massen til et argonatom er $39{,}95$ u.
+
+<Solution>
+
+Massen er $M = 39{,}95 \cdot 1{,}661 \cdot 10^{-27}$ kg $= 6{,}63 \cdot 10^{-26}$ kg, så
+
+$$
+\sqrt{\frac{C}{M}} = \sqrt{\frac{0{,}82}{6{,}63 \cdot 10^{-26}}}\ \text{s}^{-1} \allowbreak = 3{,}52 \cdot 10^{12}\ \text{s}^{-1}
+$$
+
+Lydhastigheten er
+
+$$
+v = a\sqrt{\frac{C}{M}} \allowbreak = 3{,}82 \cdot 10^{-10} \cdot 3{,}52 \cdot 10^{12}\ \text{m/s} \allowbreak = 1{,}3\ \text{km/s}
+$$
+
+Den høyeste frekvensen er på sonegrensen:
+
+$$
+f = \frac{2\sqrt{C/M}}{2\pi} \allowbreak = \frac{7{,}05 \cdot 10^{12}}{2\pi}\ \text{Hz} \allowbreak = 1{,}1 \cdot 10^{12}\ \text{Hz}
+$$
+
+<Answer>$v = 1{,}3$ km/s og $f = 1{,}1 \cdot 10^{12}$ Hz</Answer>
+
+</Solution>
+
+</Example>
+
+## Fasehastighet og gruppehastighet
+
+<ExamText>
+
+Bølgene i en pakke har litt forskjellige frekvenser, og stedet der de er i fase, flytter seg med $\Delta\omega/\Delta k$. For kjeden er $|v_g| = a\sqrt{C/M}\cos(ka/2)$, og på sonegrensen er $v = 2a\sqrt{C/M}/\pi$. Der er bølgene med $\pi/a$ og $-\pi/a$ samme bevegelse, $u_n = u\,(-1)^n\cos\omega t$, en stående bølge. Med $\lambda = 2a$ oppfyller den Braggs lov rett bakover.
+
+</ExamText>
+
+En bølge som fyller hele kjeden, har topper som går med fasehastigheten
+$v = \omega/k$. Den bærer likevel ikke noe signal, fordi den har ingen
+begynnelse og ingen slutt. Et signal er en avgrenset puls, en bølgepakke: en sum av
+bølger med $k$ nær en $k_0$, som forsterker hverandre på ett sted og slukker
+hverandre ellers. Bølgene i pakken har litt forskjellige frekvenser, og stedet
+der de er i fase, flytter seg med $\Delta\omega/\Delta k$.
+
+<Simulation
+  src={"/sims/bolgepakke.js"}
+  host={"dom"}
+  height={400}
+  title={"En bølgepakke på kjeden"}
+  caption={"En bølgepakke på en lang kjede av like atomer, med utsvinget til hvert atom tegnet på tvers som i «Bølger på kjeden». Den stiplede omhyllingen er pakken, trekantene merker toppene i bølgen, og ruten under merker midten av pakken. Nederst er $\\omega(k)$ i første Brillouin-sone med den valgte $k_0$, den stiplede linja fra origo til merket og tangenten i merket. Kjeden er lukket til en ring, så en pakke som går ut til høyre, kommer inn igjen til venstre. Utsvingene er overdrevet, og tiden går mye saktere enn i en krystall."}
+/>
+
+Pakken, og energien i den, går altså med
+<Term name="Gruppehastighet">gruppehastigheten</Term>
+
+$$
+v_g = \frac{\mathrm d\omega}{\mathrm dk}
+$$
+
+som er stigningen til dispersjonsrelasjonen. I simuleringen går trekantene med
+$v = \omega/k$, stigningen til den stiplede linja nederst, og ruten med $v_g$,
+stigningen til tangenten. Begynn med
+$k_0 = 0{,}3\pi/a$. Toppene og ruten følger nesten hverandre. For lange bølger
+er kurven nesten rett, linja og tangenten er nesten den samme, og begge
+hastighetene er lydhastigheten $a\sqrt{C/M}$.
+
+Dra merket mot $\pi/a$. Ruten går saktere, og tangenten blir flatere, mens
+toppene fortsatt går med omtrent to tredjedeler av lydhastigheten og vandrer
+gjennom pakken. Nær $\pi/a$ står pakken nesten stille. Dra merket til negative
+$k_0$, og pakken går mot venstre. For kjeden er
+
+$$
+v_g = a\sqrt{\frac{C}{M}}\,\cos\frac{ka}{2}, \qquad 0 \le k \le \frac{\pi}{a}
+$$
+
+lydhastigheten ved $k = 0$ og null på sonegrensen. Fasehastigheten er der
+$v = \omega/k = 2a\sqrt{C/M}/\pi$, ikke null.
+
+Velg $k = \pi/a$ i simuleringen «Bølger på kjeden». Kurvene med $\pi/a$ og
+$-\pi/a$ går hver sin vei, men prikkene ligger på begge og svinger bare opp og
+ned: $u_n = u\,(-1)^n\cos\omega t$. En bølge mot høyre og en like stor bølge mot
+venstre er her samme bevegelse, en stående bølge, og den frakter ingen energi.
+Den stående bølgen svarer til Bragg-refleksjon av røntgenstråler. En bølge med
+$\lambda = 2a$ langs kjeden oppfyller
+Braggs lov $2d\sin\theta = \lambda$ med $d = a$ og $\theta = 90^\circ$: hvert atom
+sender en liten del av bølgen tilbake, og de delene er i fase. Bølgen
+reflekteres fram og tilbake og blir stående.
+
+<Callout title="Gruppehastighet">
+Energien går med gruppehastigheten $v_g = \mathrm d\omega/\mathrm dk$. For lange bølger er den lik fasehastigheten $\omega/k$, lydhastigheten. På sonegrensen er $v_g = 0$ og bølgen stående, mens fasehastigheten ikke er null.
 </Callout>
 
 <Example label="Eksamensoppgave" title="Hastighetene på sonegrensen">
@@ -123,91 +352,81 @@ For lange bølger er $\omega = vk$ med lydhastigheten $v = a\sqrt{C/M}$. På son
 
 <Quiz
   question={"Given a 1D chain with lattice spacing $a$. For wave vector $k$ approaching $-\\pi/a$, the group velocity $v_g$ and the phase velocity $v$ of phonons will generally - (complete the sentence)"}
-  options={["have $v_g \\to 0$ and $v = 0$.", "be equal.", "have $v_g = -v$.", "have $v_g \\to 0$ and $v \\ne 0$.", "have $v_g \\ne 0$ and $v \\to \\infty$."]}
+  options={["have $v_g \\to 0$ and $v = 0$.", "be equal.", "have $v_g = -v$.", "have $v_g \\to 0$ and $v \\neq 0$.", "have $v_g \\neq 0$ and $v \\to \\infty$."]}
   answer={3}
-  explanation={"På sonegrensen er $\\omega = 2\\sqrt{C/M}$, maksimum av dispersjonsrelasjonen, så $v_g = \\mathrm d\\omega/\\mathrm dk = 0$ og bølgen står stille. Fasehastigheten $v = \\omega/k = 2a\\sqrt{C/M}/\\pi$ er endelig fordi $k \\ne 0$, og ikke null fordi $\\omega \\ne 0$. Fortegnet til $k$ endrer ikke noe av dette."}
+  explanation={"Kurven $\\omega(k)$ er flat på sonegrensen, så $v_g = \\mathrm d\\omega/\\mathrm dk \\to 0$; for kjeden er $|v_g| = a\\sqrt{C/M}\\cos(ka/2)$, som er null ved $k = -\\pi/a$. Fasehastigheten $v = \\omega/k$ går mot $2\\sqrt{C/M}/(-\\pi/a)$, som ikke er null, fordi både $\\omega$ og $k$ er endelige. De to er like bare for lange bølger."}
 />
 </Example>
 
-<Example title="kobberkjeden">
+## To atomtyper i cellen
 
-En kjede av kobberatomer har $M = 63{,}5$ u, $C = 50$ N/m og
-atomavstanden $a = 2{,}56$ Å, avstanden mellom nærmeste naboer i kobber.
-Finn lydhastigheten, den høyeste frekvensen kjeden kan svinge med, og
-energien $\hbar\omega_\text{maks}$.
+<ExamText>
 
-<Solution>
+$M_1 > M_2$ er massene, $u_n$ og $v_n$ utsvingene til det tunge og det lette atomet, og $a$ avstanden mellom like atomer. Den optiske frekvensen ved $k = 0$ kommer av at hvert atom har en nabo av den andre typen på hver side som går motsatt vei, så begge fjærene drar det tilbake. Med massesenteret i ro er $u/v = -M_2/M_1$. På sonegrensen står de lette atomene stille i den akustiske grenen, $\omega^2 = 2C/M_1$, og de tunge i den optiske, $\omega^2 = 2C/M_2$. I gapet blir $k$ kompleks, og utsvinget dør ut. Med $M_1 = M_2$ lukkes gapet.
 
-Massen er $M = 63{,}5 \cdot 1{,}66 \cdot 10^{-27}$ kg $= 1{,}05 \cdot 10^{-25}$ kg,
-så
+</ExamText>
 
-$$
-\begin{aligned}
-\sqrt{\frac{C}{M}} &= \sqrt{\frac{50}{1{,}05 \cdot 10^{-25}}}\ \text{s}^{-1} \\
-&= 2{,}18 \cdot 10^{13}\ \text{s}^{-1}
-\end{aligned}
-$$
-
-Lydhastigheten:
-
-$$
-\begin{aligned}
-v &= a\sqrt{\frac{C}{M}} \\
-&= 2{,}56 \cdot 10^{-10} \cdot 2{,}18 \cdot 10^{13}\ \text{m/s} \\
-&= 5{,}6\ \text{km/s}
-\end{aligned}
-$$
-
-Målt er lydhastigheten for longitudinale bølger i kobber omtrent 4,7 km/s,
-så kjeden med én fjær mellom nærmeste naboer gir riktig størrelsesorden.
-
-Den høyeste frekvensen er på sonegrensen:
-
-$$
-\begin{aligned}
-\omega_\text{maks} &= 2\sqrt{\frac{C}{M}} = 4{,}4 \cdot 10^{13}\ \text{rad/s} \\
-\hbar\omega_\text{maks} &= 1{,}05 \cdot 10^{-34} \cdot 4{,}4 \cdot 10^{13}\ \text{J} \\
-&= 4{,}6 \cdot 10^{-21}\ \text{J} = 29\ \text{meV}
-\end{aligned}
-$$
-
-Ved romtemperatur er $k_B T = 26$ meV, nesten like mye, så den termiske
-energien rekker til å sette i gang også de raskeste svingningene i kjeden.
-
-<Answer>$v = 5{,}6$ km/s, $\omega_\text{maks} = 4{,}4 \cdot 10^{13}$ rad/s og $\hbar\omega_\text{maks} = 29$ meV</Answer>
-
-</Solution>
-
-</Example>
+Salt, silisiumkarbid og galliumarsenid har to atomer i den primitive cellen.
+Den enkleste modellen er en kjede der tunge atomer med masse $M_1$ og lette
+atomer med masse $M_2$ står annethvert, med samme fjær $C$ mellom alle naboer.
+Avstanden $a$ er nå avstanden mellom to like atomer, så en celle har ett atom
+av hver. Utsvingene til de tunge atomene kalles $u_n$ og til de lette $v_n$.
 
 <Simulation
-  src={"/sims/kjede.js"}
+  src={"/sims/to-atomtyper.js"}
   host={"dom"}
-  title={"Bølger på kjeden"}
-  caption={"Øverst kjeden med den valgte $k$, med utsvinget tegnet på tvers for at det skal synes. Utenfor sonen er bølgen med $k$ tegnet grå og bølgen med $k - 2\\pi/a$ i farge. Nederst dispersjonsrelasjonen med første Brillouin-sone skravert og et merke på den valgte bølgen."}
-  height={420}
+  height={470}
+  title={"Kjeden med to atomtyper"}
+  caption={"En kjede med tunge (store, $M_1$) og lette (små, $M_2$) atomer annethvert og samme fjær mellom alle naboer, tegnet som ioner med motsatt ladning. Øverst er utsvingene tegnet på tvers, og strekene under kjeden står på massesenteret til hver celle. Nederst er de to grenene for $k$ fra 0 til $\\pi/a$, med gapet mellom dem tonet. Utsvingene er overdrevet, og tiden går mye saktere enn i en krystall."}
 />
 
-<Example label="Eksamensoppgave" title="Gitterkonstanten fra lydhastigheten">
-<ExamRef id="2022-mai" task="26" />
+Nederst i simuleringen er det nå to kurver: for hver $k$ har kjeden to bølger
+med hver sin frekvens. Velg den nederste kurven ved $k \approx 0{,}4\pi/a$. Tunge
+og lette atomer svinger nesten i takt, hele cellen flytter seg, og strekene under
+cellene, som står på massesenteret, går fram og tilbake. Dra mot $k = 0$:
+svingningen går saktere og saktere, og ved $k = 0$ flytter hele kjeden seg uten
+å svinge. Det er lyd igjen, og frekvensen går mot null når bølgen blir lang. Denne grenen er den
+<Term name="Akustisk gren">akustiske grenen</Term>.
 
-A monatomic linear chain has acoustic lattice vibrations with phase velocity
-$v_\mathrm p = 2200$ m/s, and the maximum frequency is
-$\omega_0 = 2 \cdot 10^{13}$ rad s$^{-1}$.
+Velg så den øverste kurven ved $k = 0$. Nå svinger atomene i hver celle mot
+hverandre, de lette med størst utsving, og massesenterstrekene står stille.
+Bølgen er uendelig lang, men fjærene strekkes likevel, fordi naboene går hver
+sin vei, så frekvensen er høy. Dette er den
+<Term name="Optisk gren">optiske grenen</Term>.
 
-<Quiz
-  question={"What is the lattice constant $a$?"}
-  options={["3.2 Å", "2.1 Å", "4.2 Å", "2.2 Å", "2.3 Å"]}
-  answer={3}
-  explanation={"For lange bølger er fasehastigheten $v_\\mathrm p = a\\sqrt{C/M}$, og den høyeste frekvensen er $\\omega_0 = 2\\sqrt{C/M}$ på sonegrensen. Forholdet gir gitterkonstanten uten at $C$ og $M$ trengs hver for seg: $a = 2v_\\mathrm p/\\omega_0 = 2 \\cdot 2200/(2 \\cdot 10^{13})$ m $= 2{,}2 \\cdot 10^{-10}$ m."}
-/>
-</Example>
+Frekvensen følger av fjærene. Hvert tungt atom har et lett atom på hver side,
+og ved $k = 0$ flytter alle de lette atomene seg likt. Når det tunge atomet har
+utsvinget $u$ og de lette $v$, strekkes fjæren på den ene siden og trykkes
+fjæren på den andre siden sammen, begge med $u - v$, og begge drar atomet
+tilbake. Kraften er $-2C(u - v)$. Med
+massesenteret i ro er $M_1u = -M_2v$, så $v = -(M_1/M_2)\,u$ og kraften er
+$-2C(1 + M_1/M_2)\,u$. Newtons andre lov gir
 
-## Kjede med to atomtyper
+$$
+\begin{aligned}
+\omega^2 &= 2C\left(\frac{1}{M_1} + \frac{1}{M_2}\right) \\
+\frac{u}{v} &= -\frac{M_2}{M_1}
+\end{aligned}
+$$
 
-La cellen ha to atomer, $M_1$ i $x = na$ og $M_2$ i $x = na + a/2$, med
-$M_1 > M_2$ og samme kraftkonstant $C$ mellom alle naboer. Gitterkonstanten
-$a$ er nå avstanden mellom like atomer. Kall utsvingene $u_n$ og $v_n$.
+Dra langs den akustiske grenen til $k = \pi/a$. De lette atomene står stille,
+og de tunge svinger annethvert ut og inn. Hvert tungt atom har da to naboer i
+ro og svinger alene mellom to fjærer, med $\omega^2 = 2C/M_1$. På den optiske
+grenen ved $\pi/a$ er det omvendt: de tunge står, og de lette svinger med
+$\omega^2 = 2C/M_2$. Fordi $M_1 > M_2$, ligger den optiske grenen høyest.
+
+Mellom $\sqrt{2C/M_1}$ og $\sqrt{2C/M_2}$ har kjeden ingen bølger for noen
+$k$. Driver du ett atom med en frekvens i gapet, gir ligningene en kompleks
+$k = k' + i\kappa$, og faktoren $e^{ikna}$ inneholder da $e^{-\kappa na}$:
+utsvinget dør ut eksponentielt i stedet for å gå videre, raskest midt i gapet. Det samme skjer
+over toppen $2\sqrt{C/M}$ i kjeden med én atomtype.
+
+Sett $M_1/M_2 = 1$ i simuleringen. Gapet lukker seg, og de to grenene møtes på
+sonegrensen. For fjærene og massene er kjeden da en kjede av like atomer med
+avstand $a/2$, og de to
+grenene er kurven fra «Bølger på kjeden» brettet inn i sonen $|k| \le \pi/a$,
+som er halvparten av sonen avstanden $a/2$ gir.
+
 Bevegelsesligningene er
 
 $$
@@ -217,8 +436,23 @@ M_2\ddot v_n &= C\,(u_{n+1} + u_n - 2v_n)
 \end{aligned}
 $$
 
-Prøv $u_n = u\,e^{i(nka - \omega t)}$ og $v_n = v\,e^{i(nka - \omega t)}$
-med hver sin amplitude:
+og bølgene $u_n = u\,e^{i(kna - \omega t)}$ og $v_n = v\,e^{i(kna - \omega t)}$
+med hver sin amplitude gir to ligninger for $u$ og $v$. De har en løsning
+bare for to verdier av $\omega^2$ for hver $k$ (utledningen er under):
+
+<Formula tex={"\\omega^2 = C\\,\\frac{M_1 + M_2}{M_1 M_2}\\left[1 \\pm \\sqrt{1 - \\frac{4M_1M_2}{(M_1 + M_2)^2}\\sin^2\\frac{ka}{2}}\\,\\right]"} caption={"Dispersjonsrelasjonen for kjeden med to atomtyper ($M_1 > M_2$) og samme kraftkonstant $C$. Plusstegnet gir den optiske grenen og minustegnet den akustiske."} />
+
+For $ka \ll 1$ gir minustegnet $\omega^2 \approx \tfrac12 C(ka)^2/(M_1 + M_2)$,
+lyd, og plusstegnet $\omega^2 = 2C(1/M_1 + 1/M_2)$, som fjærene ga over.
+
+<Callout title="Akustisk og optisk gren">
+I den akustiske grenen svinger atomene i cellen i takt, og $\omega \to 0$ når $k \to 0$. I den optiske svinger de mot hverandre med massesenteret i ro, og $\omega^2 = 2C(1/M_1 + 1/M_2)$ ved $k = 0$. Mellom $\sqrt{2C/M_1}$ og $\sqrt{2C/M_2}$ er det et gap uten bølger.
+</Callout>
+
+<Derivation title="Fra bevegelsesligningene til de to grenene">
+
+Med $u_n = u\,e^{i(kna - \omega t)}$ og $v_n = v\,e^{i(kna - \omega t)}$ er
+$v_{n-1} = v_n e^{-ika}$ og $u_{n+1} = u_n e^{ika}$, og bevegelsesligningene blir
 
 $$
 \begin{aligned}
@@ -227,244 +461,386 @@ $$
 \end{aligned}
 $$
 
-Ligningene har en løsning med $u, v \ne 0$ bare når determinanten er null:
-$(2C - M_1\omega^2)(2C - M_2\omega^2) = 2C^2(1 + \cos ka)$. Det er en
-andregradsligning i $\omega^2$, og den har to røtter.
-
-<Formula tex={"\\begin{aligned} &\\omega^2 = C\\frac{M_1 + M_2}{M_1 M_2}\\times \\\\ &\\bigl[1 \\pm \\sqrt{1 - \\tfrac{4M_1 M_2}{(M_1 + M_2)^2}\\sin^2\\!\\tfrac{ka}{2}}\\bigr] \\end{aligned}"} caption={"Dispersjonsrelasjonen for en kjede med to atomtyper."} />
-
-Dispersjonsrelasjonen har derfor to grener. Minustegnet gir den
-<Term name="Akustisk gren">akustiske grenen</Term>, som ligger lavest, og
-plusstegnet den <Term name="Optisk gren">optiske</Term>. For lange bølger,
-$ka \ll 1$, er
+Multipliser de to ligningene. Med $u, v \ne 0$ forkortes $uv$, og
+$(1 + e^{-ika})(1 + e^{ika}) = 2 + 2\cos ka$:
 
 $$
-\begin{aligned}
-\omega^2 &\approx \frac{C\,k^2 a^2}{2(M_1 + M_2)} && \text{(akustisk)} \\
-\omega^2 &= 2C\left(\frac{1}{M_1} + \frac{1}{M_2}\right) && \text{(optisk)}
-\end{aligned}
+(2C - M_1\omega^2)(2C - M_2\omega^2) \allowbreak = 2C^2(1 + \cos ka)
 $$
 
-og på sonegrensen $k = \pi/a$ er
+Ganget ut, og med $1 - \cos ka = 2\sin^2(ka/2)$, er dette en andregradsligning i
+$\omega^2$:
 
 $$
-\begin{aligned}
-\omega^2 &= \frac{2C}{M_1} && \text{(akustisk)} \\
-\omega^2 &= \frac{2C}{M_2} && \text{(optisk)}
-\end{aligned}
+M_1M_2\,\omega^4 - 2C(M_1 + M_2)\,\omega^2 \allowbreak + 4C^2\sin^2\frac{ka}{2} = 0
 $$
 
-Den akustiske grenen går mot null som $\omega \propto k$, og den er lyd, med
-lydhastigheten $a\sqrt{C/2(M_1 + M_2)}$. Den optiske grenen starter på sin
-høyeste frekvens ved $k = 0$ og faller svakt mot sonegrensen. Mellom
-$\sqrt{2C/M_1}$ og $\sqrt{2C/M_2}$ er det et gap uten løsninger. En bølge med
-frekvens i gapet krever $\sin^2(ka/2) > 1$, altså kompleks $k$, og
-$e^{ikx}$ dempes eksponentielt. Krystallen slipper ikke slike bølger gjennom.
+De to røttene er dispersjonsrelasjonen over.
 
-Amplitudeforholdet skiller grenene. Sett $k \to 0$ inn i den første
-amplitudeligningen, $(2C - M_1\omega^2)\,u = C\left(1 + e^{-ika}\right) v$. I den akustiske grenen er $\omega \to 0$ og $2Cu = 2Cv$, så
-$u = v$: de to atomene svinger i fase, og hele cellen flytter seg under ett.
-I den optiske grenen gir $\omega^2 = 2C(1/M_1 + 1/M_2)$
+Ved $k = 0$ er $1 + e^{\mp ika} = 2$. Med $\omega = 0$ gir den første ligningen
+$u = v$: atomene går i takt. Med $\omega^2 = 2C(1/M_1 + 1/M_2)$ gir den
+$-2CM_1u/M_2 = 2Cv$, altså $u/v = -M_2/M_1$.
 
-$$
--\frac{2CM_1}{M_2}\,u = 2C\,v
-\quad\Rightarrow\quad
-\frac{u}{v} = -\frac{M_2}{M_1}
-$$
+På sonegrensen er $1 + e^{\mp i\pi} = 0$, og ligningene kobles fra:
+$(2C - M_1\omega^2)\,u = 0$ og $(2C - M_2\omega^2)\,v = 0$. Enten er
+$\omega^2 = 2C/M_1$ og $v = 0$, eller $\omega^2 = 2C/M_2$ og $u = 0$.
 
-De to atomene svinger i motfase, og $M_1 u + M_2 v = 0$, så massesenteret i
-cellen står i ro. I en ionekrystall som NaCl har de to undergitrene motsatt
-ladning, så den optiske svingningen er et oscillerende dipolmoment som kobler
-til infrarødt lys, og navnet optisk kommer derfra.
-
-På sonegrensen står begge grenene stille. I den akustiske grenen,
-$\omega^2 = 2C/M_1$, gir den andre amplitudeligningen,
-$(2C - M_2\omega^2)\,v = C\left(1 + e^{ika}\right) u$, at $v = 0$: de lette atomene står i
-ro og de tunge svinger. I den optiske grenen er det omvendt, $u = 0$. Setter
-du $M_1 = M_2$, lukker gapet seg, og de to grenene er kurven for én atomtype
-brettet inn i den halvparten så store sonen, for den virkelige
-gitterkonstanten er da $a/2$.
-
-<Callout title="Akustisk og optisk gren">
-I den akustiske grenen svinger atomene i cellen i fase, og $\omega \to 0$ når $k \to 0$. I den optiske svinger de i motfase med massesenteret i ro, og $\omega$ er endelig ved $k = 0$.
-</Callout>
-
-<Derivation title="Optiske fononer og infrarødt lys">
-Frekvensen $\sqrt{2C(1/M_1 + 1/M_2)}$ ligger i det infrarøde. Lysets
-dispersjonsrelasjon $\omega = ck/n$ er så bratt at den krysser den optiske
-grenen praktisk talt ved $k = 0$: et foton med $\hbar\omega = 30$ meV har
-$k \approx 10^5$ m$^{-1}$, mens sonegrensen ligger ved $10^{10}$ m$^{-1}$.
-Lys eksiterer derfor bare optiske fononer med $k \approx 0$.
 </Derivation>
+
+<SelfCheck question={"En kjede har like atomer med masse $M$, men fjærene veksler mellom $C$ og $10C$, som i en krystall av toatomige molekyler. Hva er frekvensen i den optiske grenen ved $k = 0$?"}>
+
+I den optiske grenen ved $k = 0$ svinger de to atomene i hver celle mot
+hverandre med massesenteret i ro. Med like masser er utsvingene like store og
+motsatte, $v = -u$. Hvert atom har fjæren $C$ på den ene siden og $10C$ på den
+andre, og naboen på hver side svinger motsatt. Den ene fjæren strekkes og den
+andre trykkes sammen, begge med $2u$, og begge drar atomet tilbake. Kraften er
+$-2u(C + 10C) = -22Cu$, og
+
+$$
+\omega^2 = \frac{22C}{M}, \qquad \omega = 4{,}7\sqrt{\frac{C}{M}}
+$$
+
+Den akustiske grenen går fortsatt mot null ved $k = 0$, der hele molekylet
+flytter seg.
+
+</SelfCheck>
 
 ## Tre dimensjoner
 
-Kjeden beskriver én polarisasjon. I tre dimensjoner har hver bølgevektor
-$\vec k$ tre: én longitudinal, med utsving langs $\vec k$, og to
-transversale, med utsving på tvers. Hver har sin egen dispersjonsrelasjon,
-og den longitudinale ligger vanligvis høyest, for det koster mer å presse
-atomene sammen enn å skyve dem sidelengs. Lyd i luft er bare longitudinal,
-for en gass tåler ikke skjærkrefter. Lyd i et fast stoff har én
-longitudinal og to transversale bølger, med hver sin hastighet.
+<ExamText>
 
-Med $s$ atomer i den primitive cellen har bevegelsesligningene $3s$ ukjente
-amplituder, tre utsving per atom, så determinanten gir $3s$ grener. I tre
-av dem, én for hver retning, flytter hele cellen seg under ett, og
-$\omega \to 0$ når $k \to 0$. De er akustiske, og de andre $3s - 3$ er
-optiske. Grenene forkortes LA, TA, LO og TO.
+Hver $\vec k$ har tre bølger, én longitudinal med utsving langs $\vec k$ og to transversale, fordi et atom kan flytte seg i tre retninger. Med $s$ atomer i cellen gir $3s$ utsving $3s$ ligninger og $3s$ frekvenser. I tre av grenene går hele cellen i takt (LA og to TA), og resten er LO og TO. Tell atomene i den primitive cellen, ikke i den konvensjonelle. Lyd i luft er bare longitudinal, fordi en gass ikke drar et lag tilbake når det skyves sidelengs.
 
-Kobber har ett atom i den primitive cellen og bare tre akustiske grener.
-Silisium, diamant og NaCl har to atomer og tre optiske grener i tillegg.
-Jern er bcc med to atomer i den konvensjonelle kuben, men ett i den
-primitive cellen, og har ingen optiske grener.
+</ExamText>
+
+Kjeden har bare utsving langs seg selv. I en krystall kan et atom flytte seg
+i tre retninger, så for hver $\vec k$ er det tre bølger. I den longitudinale
+svinger atomene langs $\vec k$, som i kjeden. I de to transversale svinger de
+på tvers. Lyd i luft er bare longitudinal, fordi en gass ikke har noen kraft
+som drar et lag tilbake når det skyves sidelengs. I et fast stoff gjør bindingene
+det, og lyd går som én longitudinal og to transversale bølger. Når en bølge
+går langs en symmetriretning i en kubisk krystall, flytter hele atomplan seg
+sammen, og hver av de tre bølgene er en kjede av plan med sin egen
+kraftkonstant. Det koster vanligvis mer å presse planene sammen enn å skyve dem
+sidelengs, så den longitudinale bølgen har høyest frekvens.
+
+Antallet grener følger av antallet utsving. Med $s$ atomer i den primitive
+cellen har cellen $3s$ utsving, tre retninger for hvert atom. Bevegelsesligningene
+for én $\vec k$ er da $3s$ ligninger, og de har $3s$ frekvenser: $3s$ grener. I
+tre av dem flytter hele cellen seg i takt, én for hver retning, og frekvensen
+går mot null for lange bølger. De er akustiske: én longitudinal (LA) og to
+transversale (TA). De andre $3s - 3$ er optiske, longitudinale (LO) og
+transversale (TO). Figur 3 viser de seks grenene i en kubisk krystall med to
+atomer i den primitive cellen.
+
+<Figure
+  src="/figures/grener-3d.svg"
+  alt="Frekvensen omega mot k fra 0 til pi over a. Øverst en LO-gren som synker litt mot sonegrensen, under den en tykkere TO-gren merket ×2. Fra origo stiger en LA-gren og en tykkere TA-gren merket ×2, begge under TO."
+  width={340}
+  height={250}
+  caption={"Grenene langs én retning i en kubisk krystall med to atomer i den primitive cellen, regnet fra kjeden med to atomtyper ($M_1 = 3M_2$) med en svakere fjær for de transversale svingningene. Langs denne retningen har de to transversale bølgene samme frekvens og er tegnet som én tykk kurve."}
+  number={3}
+/>
+
+Grenene telles i den primitive cellen. Kobber er fcc med fire atomer i den
+konvensjonelle kuben, men ett i den primitive cellen, og har bare de tre
+akustiske grenene. Diamant og silisium har to atomer i den primitive cellen og
+derfor tre optiske grener i tillegg.
 
 <Callout title="Antall grener">
 En krystall med $s$ atomer i den primitive cellen har $3s$ grener: 3 akustiske og $3s - 3$ optiske.
 </Callout>
 
-<Example label="Eksamensoppgave" title="Fononer og grener">
-<ExamRef id="2018-mai" task="Introductory questions e" />
+<Example label="Eksamensoppgave" title="Atomer i cellen fra fononspekteret">
+<ExamRef id="2024-mai" task="11" />
 
-What is a phonon? What is the difference between optical and acoustical
-phonons? How many acoustical and how many optical phonon branches can be
-found in a cubic crystal with two atoms in the basis?
+The phonon spectrum for a 3D material is shown in the figure.
 
-<Solution>
-Et fonon er ett kvant $\hbar\omega(k)$ av en gittersvingning med
-bølgevektor $k$, på samme måte som et foton er et kvant av det
-elektromagnetiske feltet.
+<Figure
+  src="/figures/eksamen-2024-05-oppgave-11.png"
+  alt="Fononspekteret fra eksamensoppgaven: frekvens i inverse centimeter fra 0 til 1600 langs Gamma, K, X, Gamma og L. Tre grener starter i null ved Gamma, og tre starter nær 1600 inverse centimeter ved Gamma."
+  width={620}
+  height={362}
+/>
 
-I den akustiske grenen svinger atomene i cellen i fase, og $\omega \to 0$
-når $k \to 0$: for lange bølger er dette lyd med $\omega = vk$. I den
-optiske grenen svinger atomene i cellen i motfase med massesenteret i ro,
-og $\omega$ er endelig ved $k = 0$. I en ionekrystall gir motfasen et
-oscillerende dipolmoment, så grenen kobler til lys.
-
-Med $s = 2$ atomer i basis og tre polarisasjoner er det $3$ akustiske og
-$3s - 3 = 3$ optiske grener.
-
-<Answer>Kvantet av en gittersvingning; akustisk gren i fase med $\omega \to 0$, optisk gren i motfase med endelig $\omega$; 3 akustiske og 3 optiske grener.</Answer>
-</Solution>
+<Quiz
+  question={"How many atoms are there in the primitive unit cell?"}
+  options={["2", "4", "3", "6", "1"]}
+  answer={0}
+  explanation={"Spekteret har seks grener: tre går mot null ved $\\Gamma$, og tre starter høyt oppe ved $\\Gamma$. Seks grener er $3s$ med $s = 2$, så den primitive cellen har to atomer, med 3 akustiske og 3 optiske grener. 6 er antallet grener, ikke antallet atomer."}
+/>
 </Example>
 
 ## Fononer
 
-Energien til en harmonisk oscillator er kvantisert, $E = (n + \tfrac12)\hbar\omega$
-med heltallig $n$. Gittersvingningene er også kvantisert. Hver løpende bølge
-$u_n = u\,e^{i(kna - \omega t)}$ fra regningen over er en løsning for seg,
-med én frekvens $\omega(k)$. Bevegelsesligningene er lineære, så enhver
-bevegelse av kjeden er en sum av slike bølger som svinger uavhengig av
-hverandre. Hver bølge er altså en harmonisk oscillator med frekvensen
-$\omega(k)$, der alle atomene i kjeden er med. Energien i svingningen med bølgevektor $k$ er
+<ExamText>
 
-<Formula tex={"E_n(k) = \\left(n + \\tfrac12\\right)\\hbar\\omega(k)"} caption={"Energien i svingningen med bølgevektor $k$. $n$ er antall fononer i den, og $\\omega(k)$ er dispersjonsrelasjonen fra den klassiske regningen. Leddet $\\tfrac12\\hbar\\omega$ er nullpunktsenergien."} />
+Bevegelsesligningene er lineære, så hver bølge med én $k$ og én gren svinger for seg uten å gi energi til de andre: en harmonisk oscillator med frekvensen $\omega(k)$ der alle atomene er med. Kvantemekanikken gir den nivåene i formelen, og $n$ er antall fononer. Fononer følger Bose-Einstein-statistikk, og Pauli-prinsippet gjelder ikke for dem.
 
-Ett kvant $\hbar\omega(k)$ er et fonon. Tallet $n$ er antall fononer i
-svingningen, og leddet $\tfrac12\hbar\omega$ er nullpunktsenergien, som
-svingningen har også uten fononer. Oscillatoren har et nivå for hver
-$n = 0, 1, 2, \dots$, så én svingning kan ha hvor mange fononer som helst.
-Partikler som kan dele tilstand slik, er bosoner. Fononer er altså bosoner,
-som fotoner, og følger Bose-Einstein-statistikk. Pauli-prinsippet gjelder
-ikke. Dispersjonsrelasjonen $\omega(k)$ er den samme som den klassiske
-regningen ga, så alt som står over om grener, gruppehastighet og
+</ExamText>
+
+Hver bølge du har valgt i simuleringen «Bølger på kjeden», er en løsning for
+seg. Den har én frekvens, $\omega(k)$, og holder formen sin så lenge du ser på
+den. Bevegelsesligningene er lineære, så summen av to løsninger er også en
+løsning: to bølger på kjeden går gjennom hverandre uten å endre hverandre, og
+energien i den ene går aldri over i den andre. Enhver bevegelse av kjeden er en
+sum av slike bølger, og hver bølge svinger for seg som en harmonisk oscillator
+med frekvensen $\omega(k)$. En gitarstreng gjør det samme: grunntonen og
+overtonene svinger hver for seg, og hver har sin egen styrke. For kjeden er
+overtonene bølgene med hver sin $k$, og hver av dem er en svingning der alle
+atomene i kjeden er med. En kjede av $N$ atomer har $N$ slike svingninger, like
+mange som atomene har utsving.
+
+Energien til en harmonisk oscillator med frekvensen $\omega$ kan bare ha
+verdiene $(n + \tfrac12)\hbar\omega$, med $n = 0, 1, 2, \dots$ Det gjelder hver av
+disse svingningene:
+
+<Formula tex={"E_n(k) = \\left(n + \\tfrac12\\right)\\hbar\\omega(k)"} caption={"Energien i gittersvingningen med bølgevektor $k$, med $n$ fononer i den. $\\omega(k)$ er dispersjonsrelasjonen."} />
+
+Ett energikvant $\hbar\omega(k)$ i svingningen med bølgevektor $k$ er et
+<Term name="Fonon">fonon</Term>, og $n$ er antall fononer i svingningen. Leddet
+$\tfrac12\hbar\omega$ er nullpunktsenergien, som svingningen har også uten
+fononer. Et fonon er for gittersvingningene det fotonet er for lys: lys med
+frekvensen $\omega$ kommer i kvanter $\hbar\omega$. Dispersjonsrelasjonen, som
+er regnet ut klassisk, gir energien $\hbar\omega(k)$ til ett fonon med
+bølgevektor $k$, og det som er sagt over om grener, gruppehastighet og
 sonegrensen, gjelder fononene.
 
+En oscillator har et nivå for hver $n$, så én svingning kan ha så mange
+fononer som helst. Partikler som kan være mange i samme tilstand, er bosoner.
+Fononer følger derfor Bose-Einstein-statistikk, og Pauli-prinsippet gjelder
+ikke for dem. Elektroner er fermioner og kan ikke dele tilstand på denne måten.
+
 <Callout title="Fonon">
-Et fonon er ett kvant $\hbar\omega(k)$ av svingningen med bølgevektor $k$. Én svingning kan ha hvor mange fononer som helst, så fononer er bosoner.
+Et fonon er ett kvant $\hbar\omega(k)$ av gittersvingningen med bølgevektor $k$. Én svingning kan ha så mange fononer som helst, så fononer er bosoner.
 </Callout>
 
-Et nøytron som spres i krystallen, kan ta opp eller avgi ett fonon.
-Spredningsamplituden er summen over atomene av fasefaktoren
-$e^{-i\vec Q\cdot\vec r_n}$, som for diffraksjon, men nå står atom $n$ i
-$\vec r_n = \vec R_n + \vec u_n$. For små utsving er
+## Krystallimpuls
+
+<ExamText>
+
+En partikkel som spres fra $\vec k_i$ til $\vec k_f$ og lager et fonon $\vec q$, har $\vec k_i + \vec G = \vec k_f + \vec q$, som i diffraksjon. $\vec q$ er bare bestemt opp til en resiprok gittervektor, av samme grunn som $k$ og $k - 2\pi/a$ er samme svingning. Den fysiske impulsen er null fordi atomene bare beveger seg i forhold til hverandre, og krystallen som helhet tar opp forskjellen.
+
+</ExamText>
+
+Når et foton, et nøytron eller et elektron lager eller tar opp et fonon,
+regnes fononet med impulsen $\hbar$ ganger bølgevektoren. Den kalles
+<Term name="Krystallimpuls">krystallimpulsen</Term>. I spredning kalles
+bølgevektoren til fononet $\vec q$, så den ikke blandes med bølgevektorene
+$\vec k_i$ og $\vec k_f$ til partikkelen som spres. Regnskapet er det samme som
+i diffraksjon, der den spredte bølgen har $\vec k_f = \vec k_i + \vec G$ og
+krystallen som helhet tar opp forskjellen. Lages et fonon, er
 
 $$
-e^{-i\vec Q\cdot(\vec R_n + \vec u_n)} \approx e^{-i\vec Q\cdot\vec R_n}\left(1 - i\vec Q\cdot\vec u_n\right)
+\vec k_i + \vec G = \vec k_f + \vec q
 $$
 
-Det første leddet gir diffraksjonen fra gitteret i ro, med $\vec Q = \vec G$.
-I det andre leddet er $\vec u_n \propto e^{i(\vec k\cdot\vec R_n - \omega t)}$,
-så summen over atomene inneholder
+og tas et fonon opp, er $\vec k_i + \vec q + \vec G = \vec k_f$. Krystallimpulsen
+er bevart bare opp til en $\hbar\vec G$, av samme grunn som $k$ og $k - 2\pi/a$
+er samme svingning: $\vec q$ er bare bestemt opp til en resiprok gittervektor.
 
-$$
-\sum_n e^{-i(\vec Q - \vec k)\cdot\vec R_n}
-$$
-
-Den er null unntatt når $\vec Q - \vec k$ er en resiprok gittervektor, fordi
-fasene ellers fordeler seg rundt enhetssirkelen, som i diffraksjonssummen. Faktoren $e^{-i\omega t}$ øker
-frekvensen til den spredte bølgen med $\omega$. Nøytronet har altså tatt opp
-energien $\hbar\omega$ og impulsen $\hbar\vec Q = \hbar\vec k + \hbar\vec G$.
-Den andre halvdelen av det reelle utsvinget, med $e^{-i(\vec k\cdot\vec R_n - \omega t)}$,
-gir på samme måte et nøytron som avgir et fonon. Bortsett fra $\hbar\vec G$,
-som krystallen som helhet tar opp, oppfører fononet seg som om det har
-impulsen
-
-<Formula tex={"\\vec p = \\hbar\\vec k"} caption={"Krystallimpulsen til et fonon."} />
-
-Den kalles krystallimpuls, og den er bevart opp til en $\hbar\vec G$ når
-fononer lages eller tas opp i spredning av fotoner, nøytroner og elektroner. Den fysiske impulsen er noe annet. En
-bølge med $k \ne 0$ skyver like mange atomer hver vei, og summen av
-impulsene til atomene i en svingning med $u_n = u\,e^{i(kna - \omega t)}$ er
-
-$$
-p = \sum_n M\dot u_n = -i\omega M u\,e^{-i\omega t}\sum_n e^{ikna}
-$$
-
-Lukk kjeden til en ring av $N$ atomer, så er $k = 2\pi m/Na$ med heltallig
-$m$. Summen er en geometrisk rekke,
-$\sum_n e^{ikna} = (1 - e^{ikNa})/(1 - e^{ika})$. For $k \ne 0$ er
-$e^{ikNa} = 1$ og $e^{ika} \ne 1$, så summen er null. Atomene beveger seg
-altså bare i forhold til hverandre, og den fysiske impulsen er null.
+Den fysiske impulsen til svingningen er noe annet, og den er null når
+$\vec q \ne 0$. Atomene beveger seg bare i forhold til hverandre. I simuleringen
+«Bølger på kjeden» går atomene på den ene halvdelen av hver bølgelengde mot
+høyre mens atomene på den andre halvdelen går mot venstre, og over hele kjeden
+blir summen av impulsene null.
+Bare $\vec q = 0$, der alle atomene flytter seg likt, er bevegelse av hele
+krystallen og har impuls. Den fysiske impulsen er likevel bevart i spredningen,
+fordi krystallen som helhet tar opp det som mangler, som i diffraksjon.
 
 <Callout title="Krystallimpuls">
-I spredning teller et fonon med impulsen $\hbar\vec k$, bevart opp til en $\hbar\vec G$. Den fysiske impulsen i en svingning med $k \ne 0$ er null.
+I spredning teller et fonon med impulsen $\hbar\vec q$, bevart opp til en $\hbar\vec G$. Den fysiske impulsen til en gittersvingning med $\vec q \ne 0$ er null.
 </Callout>
 
-## Sjekk deg selv
+<Derivation title="Summen av impulsene i en svingning">
+
+Impulsen til kjeden er summen av $M\dot u_n$ over atomene. Med
+$u_n = u\,e^{i(kna - \omega t)}$ er
+
+$$
+p = \sum_n M\dot u_n \allowbreak = -i\omega M u\,e^{-i\omega t}\sum_{n=0}^{N-1} e^{ikna}
+$$
+
+Lukk kjeden til en ring av $N$ atomer, så atom $N$ er atom 0. Da må
+$e^{ikNa} = 1$. Summen er en geometrisk rekke:
+
+$$
+\sum_{n=0}^{N-1} e^{ikna} = \frac{1 - e^{ikNa}}{1 - e^{ika}} = 0
+$$
+
+når $e^{ika} \ne 1$, altså for alle $k$ i første Brillouin-sone unntatt $k = 0$.
+
+</Derivation>
+
+## Lys og optiske fononer
+
+<ExamText>
+
+I en ionekrystall går de positive og de negative ionene hver sin vei i den optiske svingningen, så cellen er en svingende dipol som feltet i lyset driver. Lys er transversalt og lager TO-fononer, og bølgelengden er $\lambda = hc/E$ med energien $E$ til fononet. Krystaller med like atomer i cellen, som silisium, får ingen dipol.
+
+</ExamText>
+
+I en ionekrystall som NaCl har de to atomene i cellen motsatt ladning, slik
+pluss og minus i simuleringen «Kjeden med to atomtyper» viser. I den optiske
+svingningen går de positive og de negative ionene hver sin vei, så hver celle
+er en dipol som svinger. Det elektriske feltet i en lysbølge drar de positive
+ionene én vei og de negative den andre, og driver altså den optiske bevegelsen. Et
+foton kan derfor bli tatt opp og bli til et optisk fonon. I den akustiske
+svingningen går ionene i takt, og feltet kan ikke drive den.
+
+Både energien og krystallimpulsen må stemme: energien $\hbar\omega$ til fotonet
+er energien til fononet, og bølgevektoren til fotonet er bølgevektoren til
+fononet. Optiske fononer har energier på noen titalls meV. Et foton med
+30 meV har bølgelengden $\lambda = hc/E = 41$ µm, infrarødt lys, og
+bølgevektoren $k = 2\pi n/\lambda$, under $10^6$ m⁻¹ også med brytningsindeksen
+$n$ i krystallen regnet med. Sonegrensen $\pi/a$ ligger rundt $10^{10}$ m⁻¹.
+Figur 4 tegner lysets dispersjonsrelasjon $\omega = ck/n$ i samme diagram som
+grenene. Over hele sonen faller lyslinjen sammen med $\omega$-aksen, og først
+når $k$-aksen er forstørret 10 000 ganger, ser du den krysse den optiske
+grenen.
+
+<Figure
+  src="/figures/lys-og-grener.svg"
+  alt="Øverst: den akustiske og den optiske grenen fra 0 til pi over a, og lyslinjen som faller sammen med omega-aksen. Nederst: k-aksen forstørret 10 000 ganger. Den optiske grenen er vannrett, den akustiske ligger langs k-aksen, og lyslinjen stiger fra origo og krysser den optiske grenen i et merket punkt."
+  width={340}
+  height={380}
+  caption={"Grenene til kjeden med to atomtyper ($M_1 = 2M_2$) og lyset $\\omega = ck/n$ i samme diagram, over hele sonen (øverst) og med $k$-aksen forstørret 10 000 ganger (nederst). Tallene er typiske: $a = 5$ Å, den optiske frekvensen ved $k = 0$ er $5 \\cdot 10^{13}$ rad/s og brytningsindeksen $n = 3$."}
+  number={4}
+/>
+
+Lys lager derfor bare fononer med $k \approx 0$, og en ionekrystall tar opp
+infrarødt lys ved én bestemt frekvens: frekvensen til den optiske grenen ved
+$k = 0$. Lys er en transversal bølge, med feltet på tvers av bølgevektoren, så
+det drar ionene på tvers og lager transversale optiske fononer, TO. Silisium og
+diamant har optiske grener, men de to atomene i cellen er like og uten
+ladning, så den optiske svingningen gir ingen dipol, og lyset driver den ikke
+på denne måten.
+
+<Callout title="Lys og optiske fononer">
+Lys lager bare optiske fononer med $k \approx 0$, fordi lysets bølgevektor er under $10^{-4}$ av sonen. En ionekrystall tar derfor opp infrarødt lys med frekvensen til den transversale optiske grenen ved $k = 0$.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Foton og fonon">
+<ExamRef id="2023-mai" task="15" />
+
+The phonon spectrum for a 3D material is shown in the figure.
+
+<Figure
+  src="/figures/eksamen-2023-05-oppgave-15.png"
+  alt="Fononspekteret fra eksamensoppgaven: energi i meV fra 0 til 40 langs L, Gamma, X, U og K og Gamma. Svarte LA- og TA-grener går mot null ved Gamma. Røde LO- og TO-grener ligger mellom 28 og 36 meV, med TO rundt 33 meV og LO rundt 36 meV ved Gamma."
+  width={560}
+  height={470}
+/>
+
+Consider a two-particle process where an incoming photon is absorbed and a
+phonon created.
 
 <Quiz
-  question={"En bølge på kjeden med én atomtype har $k = 3\\pi/2a$. Hvilken $k$ i første Brillouin-sone er samme svingning, og hvilken vei går energien?"}
-  options={["$k = -\\pi/2a$, og energien går mot $-x$", "$k = -\\pi/2a$, og energien går mot $+x$", "$k = \\pi/2a$, og energien går mot $+x$", "$k = \\pi/2a$, og energien går mot $-x$"]}
-  answer={0}
-  explanation={"$k$ og $k - 2\\pi/a$ gir samme utsving på hvert atom, så $3\\pi/2a$ er samme svingning som $-\\pi/2a$. Der synker $\\omega(k) = 2\\sqrt{C/M}\\,|\\sin(ka/2)|$ med økende $k$, så $v_g = \\mathrm d\\omega/\\mathrm dk < 0$ og energien går mot $-x$, selv om $e^{i(3\\pi x/2a - \\omega t)}$ tegnet mellom atomene ser ut til å gå mot $+x$. Speiler du $k$ om sonegrensen i stedet for å trekke fra $2\\pi/a$, får du $\\pi/2a$: samme frekvens, men bølgen går motsatt vei."}
+  question={"What is the photon wavelength that will give a high probability for such a two-particle process to take place with the transverse phonons?"}
+  options={["1.54 Å", "14 $\\mu$m", "42 $\\mu$m", "532 nm", "38 $\\mu$m"]}
+  answer={4}
+  explanation={"Fotonets bølgevektor er nesten null målt mot sonen, så fononet ligger ved $\\Gamma$. Den transversale grenen med energi der er TO, rundt 33 meV i figuren. Bølgelengden er $\\lambda = hc/E = 1{,}240$ eV µm$/0{,}033$ eV $= 38$ µm. 1,54 Å er røntgenstråling og 532 nm grønt lys, og 14 µm og 42 µm svarer til 89 meV og 30 meV, som ingen gren har ved $\\Gamma$."}
+/>
+</Example>
+
+## Slik måles dispersjonsrelasjonen
+
+<ExamText>
+
+Uten fonon ville spredningsvektoren $\vec Q = \vec k_f - \vec k_i$ ende i et resiprokt gitterpunkt $\vec G$. Med fonon bommer den med $\vec q$, og nøytronet har mistet eller fått $\hbar\omega$: spredningen må være uelastisk for at målingen skal gi $\omega$. Nøytroner passer fordi bølgelengden er noen ångström og energien noen meV til noen titalls meV, som for fononene, mens røntgen med samme bølgelengde har energi på keV. Hvert ledd i formelen for flere naboer har sin egen periode i $k$, så den målte kurven gir $C_p$.
+
+</ExamText>
+
+Grenene i et fononspekter måles oftest med nøytroner. Et nøytron som spres i
+krystallen, kan lage eller ta opp ett fonon. Da mister eller får nøytronet
+energi, og spredningen er
+<Term name="Uelastisk nøytronspredning">uelastisk</Term>. Uten en
+energiendring ville målingen ikke si noe om $\omega$. Krystallimpulsen og
+energien er bevart:
+
+<Formula tex={"\\begin{aligned} \\vec k_i + \\vec G &= \\vec k_f \\pm \\vec q \\\\ \\frac{\\hbar^2k_i^2}{2m_n} &= \\frac{\\hbar^2k_f^2}{2m_n} \\pm \\hbar\\omega(\\vec q) \\end{aligned}"} caption={"Uelastisk spredning av et nøytron med masse $m_n$ fra $\\vec k_i$ til $\\vec k_f$. Pluss når nøytronet lager fononet $\\vec q$, minus når det tar det opp. $\\vec G$ velges slik at $\\vec q$ ligger i første Brillouin-sone."} />
+
+Figur 5 tegner spredningen i det resiproke gitteret, med spissen av $\vec k_i$ i
+origo O slik som for diffraksjon. Uten fonon ville spredningsvektoren
+$\vec Q = \vec k_f - \vec k_i$ ende i et resiprokt gitterpunkt $\vec G$. Når
+nøytronet lager et fonon, bommer $\vec Q$ på $\vec G$, og det som mangler, er
+fononets $\vec q$. Nøytronet har også gitt fra seg energien $\hbar\omega(\vec q)$,
+så $\vec k_f$ er kortere enn $\vec k_i$. Måler du retningen og energien til
+nøytronet før og etter, får du både $\vec q$ og $\omega$: ett punkt på en gren.
+Mange slike målinger gir hele kurvene, også natriumkurven fra innledningen.
+
+<Figure
+  src="/figures/noytron-fonon.svg"
+  alt="Et kvadratisk resiprokt gitter med origo O. Vektoren k i ender i O, og k f, litt kortere, går fra samme hale til et punkt like ved gitterpunktet G. Spredningsvektoren Q går fra O til dette punktet, og en kort oransje vektor q går fra spissen av Q til G."
+  width={340}
+  height={270}
+  caption={"Et nøytron lager et fonon. $\\vec k_i$ har spissen i origo O i det resiproke gitteret, og $\\vec k_f$ er kortere fordi nøytronet har mistet energien til fononet. Spredningsvektoren $\\vec Q$ bommer på gitterpunktet $\\vec G$, og det som mangler, er fononets $\\vec q$."}
+  number={5}
+/>
+
+Nøytroner passer til dette fordi både bølgelengden og energien er av samme
+størrelse som for fononene. Et nøytron med bølgelengden 5 Å har
+$k = 2\pi/\lambda = 1{,}26$ Å⁻¹, på størrelse med en Brillouin-sone, og energien
+$E = \hbar^2k^2/2m_n = 3{,}3$ meV. Å lage et fonon på noen meV endrer energien
+til nøytronet merkbart. Et røntgenfoton med bølgelengden 1,54 Å har energien
+8 keV, og et fonon på 30 meV endrer den med fire milliondeler.
+
+Den målte kurven viser hvilke krefter som virker mellom planene. I kjeden drar
+hvert plan bare i naboplanene. Drar det også i planene to, tre og flere plan
+unna, med kraftkonstantene $C_p$, gir samme regning med bølgen $u\,e^{i(kna - \omega t)}$
+ett ledd for hvert plan:
+
+<Formula tex={"\\omega^2 = \\frac{2}{M}\\sum_{p \\ge 1} C_p\\,(1 - \\cos pka)"} caption={"Dispersjonsrelasjonen når hvert plan drar i planene $p$ plan unna med kraftkonstanten $C_p$. Med bare $C_1 = C$ er den $\\omega = 2\\sqrt{C/M}\\,|\\sin(ka/2)|$."} />
+
+Hvert ledd er en cosinus i $k$ med sin egen periode, så kraftkonstantene kan
+leses ut av en målt kurve, slik koeffisientene i en Fourier-rekke leses ut av
+funksjonen. I metaller drar kreftene gjennom elektronsjøen, og det er målt
+krefter mellom plan som ligger opptil 20 plan fra hverandre.
+
+<Callout title="Slik måles grenene">
+Et nøytron som lager eller tar opp et fonon, bevarer krystallimpuls og energi, så hver spredning gir ett punkt $(\vec q, \omega)$ på en gren. Den målte kurven gir kraftkonstantene mellom planene.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Nest nærmeste naboer">
+<ExamRef id="2024-mai" task="12" />
+
+It can be shown that the dispersion relation for phonons on a 1D string with
+next-nearest-neighbors included is given by
+
+$$
+\omega^2 = \frac{4}{M}\left(C_1 \sin^2 \frac{ka}{2} + C_2 \sin^2 ka\right).
+$$
+
+Here, $\omega$ is the angular frequency, $M$ is the mass of the atoms, $C_1$
+and $C_2$ are force constants, $a$ denotes the interatomic spacing and $k$ is
+the wave vector. The dispersion relation is plotted in the figure (red broken
+line), assuming $C_2$ = - $C_1$ / 5. For comparison, the standard nearest-neighbor
+dispersion releation with the same values for $C_1$ and $M$ is also given.
+
+<Figure
+  src="/figures/eksamen-2024-05-oppgave-12.svg"
+  alt="Figuren fra eksamensoppgaven: omega delt på kvadratroten av 4 C1 M mot k fra minus pi over a til 2 pi. En grå stiplet kurve for nærmeste naboer og en rød heltrukket kurve for nærmeste og nest nærmeste naboer når begge 1 ved pluss og minus pi over a. Den røde ligger under den grå mellom null og sonegrensen og stiger slakere fra null."
+  width={340}
+  height={300}
 />
 
 <Quiz
-  question={"Flusspat, CaF$_2$, har et fcc-gitter med ett Ca og to F i basisen, altså tolv atomer i den konvensjonelle kuben. Hvor mange grener har dispersjonsrelasjonen?"}
-  options={["3 akustiske og 6 optiske", "3 akustiske og 3 optiske", "3 akustiske og 33 optiske", "1 akustisk og 2 optiske"]}
+  question={"Which of the following statements is correct for this 2nd-nearest-neighbor dispersion relation, as compared to the standard nearest-neighbor model?"}
+  options={["The lattice vibrations are standing waves only at the Brillouin zone boundary.", "The standard dispersion relation for a monatomic 1D-chain is retrieved in the limit $C_2 \\to C_1$.", "The sound velocity has increased when including the 2nd nearest neighbors.", "The maximum frequency has increased when including the 2nd nearest neighbors.", "A qualitatively new feature is that there is now a region in the 1st Brillouin zone having $v_g$ < 0 for $k$ > 0."]}
   answer={0}
-  explanation={"Den primitive cellen til fcc har en fjerdedel av kubens volum og rommer $12/4 = 3$ atomer, det samme som basisen. Med $s = 3$ er det 3 akustiske og $3s - 3 = 6$ optiske grener. To atomslag gir ikke $s = 2$, for de to F-atomene svinger hver for seg. Regner du med alle tolv atomene i kuben, teller du hver gren fire ganger. Én akustisk gren og to optiske er tellingen for en kjede, uten de tre polarisasjonene."}
+  explanation={"Formelen er summen over $p = 1, 2$, med $1 - \\cos ka = 2\\sin^2(ka/2)$ og $1 - \\cos 2ka = 2\\sin^2 ka$. Med $x = \\sin^2(ka/2)$ er $\\sin^2 ka = 4x(1 - x)$, så $\\omega^2 = (4C_1/M)\\,x\\,(0{,}2 + 0{,}8x)$. Den vokser hele veien fra $k = 0$ til $\\pi/a$, så $v_g > 0$ inne i sonen og $v_g = 0$ bare på sonegrensen, der bølgene er stående. Det første utsagnet er altså riktig, og det siste, om $v_g < 0$, er feil. For små $k$ er $\\omega^2 \\approx (C_1/5M)(ka)^2$, så lydhastigheten er $a\\sqrt{C_1/5M}$, lavere enn $a\\sqrt{C_1/M}$. Ved $k = \\pi/a$ er $\\sin ka = 0$, så toppen er den samme. Kjeden med bare nærmeste naboer får du med $C_2 \\to 0$, ikke $C_2 \\to C_1$."}
 />
-
-<SelfCheck question={"Kjeden med to atomtyper har $M_1 = 2M_2$. Hvor mye høyere er den optiske frekvensen ved $k = 0$ enn den akustiske på sonegrensen?"}>
-
-Den optiske frekvensen ved $k = 0$ og den akustiske på sonegrensen er
-
-$$
-\begin{aligned}
-\omega_\text{op}^2(0) &= 2C\left(\frac{1}{M_1} + \frac{1}{M_2}\right) = \frac{3C}{M_2} \\
-\omega_\text{ak}^2(\pi/a) &= \frac{2C}{M_1} = \frac{C}{M_2}
-\end{aligned}
-$$
-
-Forholdet er
-
-$$
-\frac{\omega_\text{op}(0)}{\omega_\text{ak}(\pi/a)} = \sqrt{\frac{3C/M_2}{C/M_2}} = \sqrt3 = 1{,}73
-$$
-
-Gapet ligger mellom $\sqrt{C/M_2}$ og $\sqrt{2C/M_2}$, den optiske grenen
-på sonegrensen.
-
-</SelfCheck>
+</Example>
 
 <KeyTakeaways>
 
-- Rundt likevekt er parpotensialet en parabel, kreftene følger Hookes lov med $C = U''(a)$, og gitteret er harmonisk.
-- En bølge på et gitter er bare definert på atomene. $k$ og $k + 2\pi/a$ gir samme svingning, så alt ligger i første Brillouin-sone, $-\pi/a < k \le \pi/a$, og den korteste bølgelengden er $2a$.
-- Kjeden med én atomtype har $\omega = 2\sqrt{C/M}\,|\sin(ka/2)|$. For lange bølger er $\omega = vk$ med lydhastigheten $v = a\sqrt{C/M}$; på sonegrensen er $v_g = 0$ og bølgen står stille.
-- Kjeden med to atomtyper har en akustisk gren, der atomene svinger i fase og $\omega \to 0$, og en optisk gren, der de svinger i motfase med $u/v = -M_2/M_1$ og $\omega^2 = 2C(1/M_1 + 1/M_2)$ ved $k = 0$. Mellom $\sqrt{2C/M_1}$ og $\sqrt{2C/M_2}$ er det et gap.
-- I tre dimensjoner har hver $\vec k$ tre polarisasjoner, og $s$ atomer i den primitive cellen gir 3 akustiske og $3s - 3$ optiske grener.
-- Et fonon er kvantet $\hbar\omega(k)$ av en gittersvingning, $E_n = (n + \tfrac12)\hbar\omega$. Fononer er bosoner og bærer krystallimpulsen $\hbar\vec k$, som er bevart opp til $\hbar\vec G$ i spredning, mens den fysiske impulsen er null.
+- Nær likevekt er bindingen mellom naboatomer en fjær med $C = U''(r_0)$, og krystallen er et harmonisk gitter.
+- En bølge på kjeden finnes bare på atomene. $k$ og $k - 2\pi/a$ er samme svingning, så alle svingningene har $k$ i første Brillouin-sone, og den korteste bølgen er $\lambda = 2a$.
+- Kjeden med én atomtype har $\omega = 2\sqrt{C/M}\,|\sin(ka/2)|$: lyd med $v = a\sqrt{C/M}$ for lange bølger og en topp $2\sqrt{C/M}$ på sonegrensen.
+- Energien går med $v_g = \mathrm d\omega/\mathrm dk$. På sonegrensen er $v_g = 0$ og $v = \omega/k \ne 0$, og bølgen er stående.
+- To atomer i cellen gir en akustisk gren, der atomene går i takt og $\omega \to 0$, og en optisk, der de går mot hverandre med massesenteret i ro og $\omega^2 = 2C(1/M_1 + 1/M_2)$ ved $k = 0$. Mellom $\sqrt{2C/M_1}$ og $\sqrt{2C/M_2}$ er det et gap.
+- $s$ atomer i den primitive cellen gir $3s$ grener: 3 akustiske og $3s - 3$ optiske.
+- Et fonon er ett kvant $\hbar\omega(k)$ av én svingning. Fononer er bosoner og har krystallimpulsen $\hbar\vec q$, bevart opp til $\hbar\vec G$, men ingen fysisk impuls.
+- Lys lager bare optiske fononer med $k \approx 0$, og nøytroner måler $\omega(\vec q)$ i hele sonen.
 
 </KeyTakeaways>
