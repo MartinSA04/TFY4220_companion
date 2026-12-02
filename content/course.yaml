@@ -303,30 +303,38 @@ formulas:
     tex: "\\dfrac{1}{\\tau} = \\dfrac{1}{\\tau_L} + \\dfrac{1}{\\tau_i}, \\qquad \\rho = \\rho_L(T) + \\rho_i"
     label: "Matthiessens regel: kollisjonene med fononer og med urenheter skjer uavhengig av hverandre, så ratene og resistivitetene legger seg sammen. $\\rho_L$ går mot null nær 0 K og er proporsjonal med $T$ over $\\theta_D$. Restresistiviteten $\\rho_i$ avhenger ikke av $T$."
 
+  - id: baandgap
+    section: Energibånd
+    tex: "E_g = 2|U_G| \\quad \\text{ved } k = G/2"
+    label: "Båndgapet ved sonegrensen $k = G/2$ for nesten frie elektroner. De to stående bølgene der har tettheten $1 \\pm \\cos Gx$, og middelverdien av potensialet der elektronet er, er $U_0 \\pm U_G$. Gapet ved $\\pi/a$ kommer fra $U_1$ og gapet ved $2\\pi/a$ fra $U_2$."
   - id: bloch-funksjon
     section: Energibånd
     tex: "\\begin{aligned} &\\psi_{\\vec k}(\\vec r) = e^{i\\vec k\\cdot\\vec r}\\,u_{\\vec k}(\\vec r) \\\\ &u_{\\vec k}(\\vec r + \\vec R) = u_{\\vec k}(\\vec r) \\end{aligned}"
-    label: "Blochs teorem: løsningene av Schrödinger-ligningen i et periodisk potensial er planbølger ganger en funksjon med gitterets periodisitet. Ved en gittervektor får $\\psi_{\\vec k}$ fasefaktoren $e^{i\\vec k\\cdot\\vec R}$, men $|\\psi_{\\vec k}|^2$ er periodisk. $\\hbar\\vec k$ er krystallimpulsen, ikke impulsen til elektronet."
+    label: "Blochs teorem: løsningene av Schrödinger-ligningen i et periodisk potensial er en planbølge ganger en funksjon med gitterets periode. Ved en gittervektor $\\vec R$ får $\\psi_{\\vec k}$ fasefaktoren $e^{i\\vec k\\cdot\\vec R}$, så $|\\psi_{\\vec k}|^2$ er den samme i alle cellene. $\\hbar\\vec k$ er krystallimpulsen, ikke impulsen til elektronet."
   - id: sentralligningen
     section: Energibånd
     tex: "(\\lambda_k - \\varepsilon)\\,C_k + \\sum_G U_G\\,C_{k-G} = 0"
-    label: "Sentralligningen: Schrödinger-ligningen for potensialet $U(x) = \\sum_G U_G e^{iGx}$, skrevet for koeffisientene i $\\psi = \\sum_k C_k e^{ikx}$, med fri-elektronenergien $\\lambda_k = \\hbar^2k^2/2m$. Den kobler $C_k$ bare til $C_{k-G}$, så en løsning inneholder bølgevektorene $k$, $k \\pm g$, $k \\pm 2g$, … med $g = 2\\pi/a$. $U_0$ er middelverdien av potensialet."
+    label: "Sentralligningen: Schrödinger-ligningen for potensialet $U(x) = \\sum_G U_G e^{iGx}$, skrevet for koeffisientene i $\\psi = \\sum_k C_k e^{ikx}$, med fri-elektronenergien $\\lambda_k = \\hbar^2k^2/2m$. Den kobler $C_k$ bare til $C_{k-G}$, så en tilstand inneholder bølgevektorene $k$, $k \\pm g$, $k \\pm 2g$, … med $g = 2\\pi/a$. Middelverdien $U_0$ flytter alle energiene like mye."
+  - id: to-planbolger
+    section: Energibånd
+    tex: "\\varepsilon = \\tfrac12(\\lambda_k + \\lambda_{k-g}) \\allowbreak \\pm \\sqrt{\\tfrac14(\\lambda_k - \\lambda_{k-g})^2 + U^2}"
+    label: "Energiene nær sonegrensen $k = \\pi/a$, fra sentralligningen med bare $C_k$ og $C_{k-g}$ og potensialet $U(x) = 2U\\cos gx$. På sonegrensen er $\\lambda_{k-g} = \\lambda_k$, så $\\varepsilon = \\lambda_k \\pm |U|$, og $C_{k-g}/C_k = \\pm 1$ gir de to stående bølgene. Langt fra grensen er energiene de frie $\\lambda_k$ og $\\lambda_{k-g}$."
   - id: ekvivalente-k
     section: Energibånd
     tex: "\\varepsilon_n(\\vec k + \\vec G) = \\varepsilon_n(\\vec k)"
-    label: "Bølgevektorer som skiller seg med en resiprok gittervektor, gir samme tilstand. Alle tilstander kan derfor merkes med $\\vec k$ i første Brillouin-sone og båndindeksen $n = 1, 2, 3, \\dots$"
+    label: "Bølgevektorer som skiller seg med en resiprok gittervektor, gir samme tilstand. Alle tilstandene kan derfor merkes med $\\vec k$ i første Brillouin-sone og båndnummeret $n = 1, 2, 3, \\dots$"
   - id: tomt-gitter
     section: Energibånd
     tex: "\\varepsilon(\\vec k) = \\frac{\\hbar^2}{2m}\\,|\\vec k + \\vec G|^2"
-    label: "Båndene i det tomme gitteret, grensen $U \\to 0$: frie parabler sentrert i hver resiprok gittervektor, med $\\vec k$ i første Brillouin-sone. Der to parabler krysser, åpner et svakt potensial et båndgap."
-  - id: to-planbolger
+    label: "Båndene i det tomme gitteret, grensen $U \\to 0$: én fri parabel for hver resiprok gittervektor $\\vec G$, med $\\vec k$ i første Brillouin-sone. Der to parabler krysser, åpner et svakt potensial et båndgap."
+  - id: kronig-penney
     section: Energibånd
-    tex: "\\varepsilon = \\tfrac12(\\lambda_{k-g} + \\lambda_k) \\allowbreak \\pm \\sqrt{\\tfrac14(\\lambda_{k-g} - \\lambda_k)^2 + U^2}"
-    label: "Energiene nær sonegrensen $k = \\pi/a$, fra sentralligningen med bare $C_k$ og $C_{k-g}$ og potensialet $U(x) = 2U\\cos(2\\pi x/a)$. På sonegrensen er $\\lambda_{k-g} = \\lambda_k$, så $\\varepsilon = \\lambda_k \\pm |U|$. Langt fra grensen er løsningene de frie energiene $\\lambda_k$ og $\\lambda_{k-g}$."
-  - id: baandgap
+    tex: "\\frac{P}{Ka}\\sin Ka + \\cos Ka = \\cos ka"
+    label: "Kronig-Penney-modellen med en tynn, høy barriere i hver celle. $\\varepsilon = \\hbar^2K^2/2m$, $k$ er bølgevektoren i Blochs teorem, og $P$ måler hvor sterke barrierene er. Høyresiden ligger mellom −1 og 1, så energier der venstresiden er utenfor, har ingen tilstand. Gapene begynner ved $ka = n\\pi$."
+  - id: baand-fart
     section: Energibånd
-    tex: "E_g = 2|U_G|"
-    label: "Båndgapet ved sonegrensen $k = G/2$ med nesten frie elektroner. Gapet ved $\\pi/a$ kommer fra $U_1$ og gapet ved $2\\pi/a$ fra $U_2$. For $U(x) = 2U\\cos(2\\pi x/a)$ er $E_g = 2|U|$ lik amplituden til cosinusen."
+    tex: "v = \\frac{1}{\\hbar}\\frac{\\mathrm d\\varepsilon}{\\mathrm dk}"
+    label: "Farten til et elektron i et bånd, gruppehastigheten $\\mathrm d\\omega/\\mathrm dk$ med $\\varepsilon = \\hbar\\omega$. $\\hbar k/m$ for et fritt elektron og null der båndet er vannrett, som på sonegrensen. Fordi $\\varepsilon(-k) = \\varepsilon(k)$, er $v(-k) = -v(k)$, og et fullt bånd fører ingen strøm, også i et felt, fordi alle tilstandene er tatt."
 
   # ── Laboratorieøvingene ──
   - id: fotonenergi
@@ -646,28 +654,34 @@ glossary:
 
   - term: Energibånd
     section: Energibånd
-    definition: "Et område av energier der elektronene i en krystall har tilstander, $\\varepsilon_n(\\vec k)$ med båndindeksen $n$. Hvert bånd har én tilstand per tillatt $\\vec k$ i første Brillouin-sone og spinnretning, altså $2N$ tilstander i en krystall med $N$ primitive celler: to elektroner per celle."
+    definition: "Et område av energier der elektronene i en krystall har tilstander, $\\varepsilon_n(\\vec k)$ med båndnummeret $n$. Hvert bånd har én tillatt $\\vec k$ per primitiv celle i første Brillouin-sone og to spinnretninger, altså plass til $2N$ elektroner i en krystall med $N$ primitive celler: to per celle."
   - term: Båndgap
     section: Energibånd
-    definition: "Et område av energier uten tilstander mellom to bånd, med bredden $E_g$. Med nesten frie elektroner åpner gapene seg ved sonegrensene, der elektronbølgene Bragg-reflekteres, og ved $k = G/2$ er $E_g = 2|U_G|$. 1,1 eV i silisium og 5,4 eV i diamant."
+    definition: "Et område av energier uten tilstander mellom to bånd, med bredden $E_g$. Med nesten frie elektroner åpner gapene seg ved sonegrensene, der elektronbølgen Bragg-reflekteres og tilstandene blir stående bølger med forskjellig potensiell energi. Ved $k = G/2$ er $E_g = 2|U_G|$. 1,1 eV i silisium og 5,4 eV i diamant."
   - term: Nesten frie elektroner
     section: Energibånd
-    definition: "Modellen der ledningselektronene er frie elektroner med et svakt periodisk potensial fra ionene. Båndene følger de frie parablene $\\hbar^2k^2/2m$ unntatt nær sonegrensene, der potensialet åpner båndgap. Passer for metaller som natrium og aluminium."
+    definition: "Modellen der ledningselektronene er frie elektroner i et svakt periodisk potensial fra ionene. Båndene følger de frie parablene $\\hbar^2k^2/2m$ unntatt nær sonegrensene, der potensialet åpner båndgap."
   - term: Bloch-funksjon
     section: Energibånd
-    definition: "En løsning $\\psi_{\\vec k}(\\vec r) = e^{i\\vec k\\cdot\\vec r}u_{\\vec k}(\\vec r)$ av Schrödinger-ligningen med et periodisk potensial, der $u_{\\vec k}$ har gitterets periodisitet. Blochs teorem sier at alle løsningene kan skrives slik. $\\psi_{\\vec k}$ selv er ikke periodisk, men sannsynlighetstettheten $|\\psi_{\\vec k}|^2$ er det."
+    definition: "En løsning $\\psi_{\\vec k}(\\vec r) = e^{i\\vec k\\cdot\\vec r}u_{\\vec k}(\\vec r)$ av Schrödinger-ligningen med et periodisk potensial, der $u_{\\vec k}$ har gitterets periode. Blochs teorem sier at alle løsningene kan skrives slik. $\\psi_{\\vec k}$ selv har ikke gitterets periode, men sannsynlighetstettheten $|\\psi_{\\vec k}|^2$ har det."
   - term: Sentralligningen
     section: Energibånd
     definition: "Schrödinger-ligningen for et periodisk potensial skrevet for koeffisientene $C_k$ i en sum av planbølger, $(\\lambda_k - \\varepsilon)C_k + \\sum_G U_G C_{k-G} = 0$. Den er eksakt. Den kobler $C_k$ bare til koeffisientene med $k - G$, så løsningene har formen i Blochs teorem."
   - term: Redusert soneskjema
     section: Energibånd
-    definition: "Båndene $\\varepsilon_n(\\vec k)$ tegnet med $\\vec k$ bare i første Brillouin-sone, ett bånd for hver $n$. Tegningen er fullstendig fordi $\\vec k$ og $\\vec k + \\vec G$ gir samme tilstand. I det utvidede soneskjemaet ligger bånd $n$ i Brillouin-sone nummer $n$ og følger den frie parabelen."
+    definition: "Båndene $\\varepsilon_n(\\vec k)$ tegnet med $\\vec k$ bare i første Brillouin-sone, ett bånd for hver $n$. Tegningen er fullstendig fordi $\\vec k$ og $\\vec k + \\vec G$ gir samme tilstand. Gjentatt med perioden $G$ er båndene periodisk soneskjema, og med bånd $n$ i Brillouin-sone nummer $n$, langs den frie parabelen, utvidet soneskjema."
   - term: Tomt gitter
     section: Energibånd
-    definition: "Grensen $U \\to 0$ av modellen med nesten frie elektroner. Båndene er de frie parablene $\\hbar^2|\\vec k + \\vec G|^2/2m$ med $\\vec k$ i første Brillouin-sone. Grensen viser hvor de laveste båndene ligger og hvor mange som har samme energi, før potensialet åpner gapene."
+    definition: "Grensen $U \\to 0$ av modellen med nesten frie elektroner, med tilstandene merket med $\\vec k$ i første Brillouin-sone. Båndene er de frie parablene $\\hbar^2|\\vec k + \\vec G|^2/2m$, én for hver $\\vec G$. Grensen viser hvor de laveste båndene ligger og hvor mange som har samme energi, før potensialet åpner gapene der parablene krysser."
+  - term: Kronig-Penney-modellen
+    section: Energibånd
+    definition: "En rad med like brønner og barrierer der Schrödinger-ligningen kan løses eksakt. Med tynne barrierer har en energi en tilstand bare når $(P/Ka)\\sin Ka + \\cos Ka$ ligger mellom −1 og 1, fordi den er lik $\\cos ka$. Gapene begynner ved $ka = n\\pi$ og blir bredere med sterkere barrierer."
   - term: Isolator
     section: Energibånd
-    definition: "Et stoff der hvert bånd er enten fullt eller tomt, med et stort båndgap over det øverste fulle båndet, som 5,4 eV i diamant. Er gapet så lite at noen elektroner eksiteres over det ved romtemperatur, som 1,1 eV i silisium, er stoffet en halvleder. Et metall har minst ett bånd som er delvis fylt."
+    definition: "Et stoff der hvert bånd er enten fullt eller tomt, med et stort båndgap over det øverste fulle båndet, som 5,4 eV i diamant. Er gapet under omtrent 3 eV, som 1,1 eV i silisium, eksiteres noen elektroner over gapet ved romtemperatur, og stoffet er en halvleder. Et metall har minst ett bånd som er delvis fullt."
+  - term: Halvmetall
+    section: Energibånd
+    definition: "Et stoff der to bånd overlapper litt i energi, så det ene er nesten fullt og det andre nesten tomt. Det leder, men har langt færre elektroner som kan bevege seg, enn et metall. Vismut er et halvmetall."
 
   # ── Laboratorieøvingene ──
   - term: Karakteristisk røntgenstråling
@@ -895,14 +909,19 @@ symbols:
   - { tex: "\\gamma", meaning: "Koeffisienten til elektronleddet i $C = \\gamma T + AT^3$", unit: "mJ/(mol·K²)", section: "Frie elektroner", formula: metall-varmekapasitet, note: "$0{,}695$ mJ/(mol·K²) målt for kobber og $2{,}08$ for kalium. Ikke cellevinkelen $\\gamma$." }
   - { tex: "A", meaning: "Koeffisienten til gitterleddet i $C = \\gamma T + AT^3$", unit: "mJ/(mol·K⁴)", section: "Frie elektroner", formula: metall-varmekapasitet, id: a-gitterledd, note: "$1944\\ \\text{J/(mol·K)}/\\theta_D^3$ fra Debyes $T^3$-lov. Ikke arealet $A$." }
   # ── Energibånd ──
-  - { tex: "U(\\vec r),\\ U_G", meaning: "Det periodiske potensialet elektronene beveger seg i, og Fourier-komponentene", unit: "eV", section: "Energibånd", formula: sentralligningen, id: u-g, note: "$U(x) = \\sum_G U_G e^{iGx}$. $U_1$ og $U_2$ er komponentene for $G = \\pm g$ og $\\pm 2g$, like fordi potensialet er symmetrisk om et ion. Ikke parpotensialet $U(r)$ eller den indre energien $U$." }
+  - { tex: "U(\\vec r),\\ U_G", meaning: "Det periodiske potensialet elektronene beveger seg i, og Fourier-komponentene", unit: "eV", section: "Energibånd", formula: sentralligningen, id: u-g, note: "$U(x) = \\sum_G U_G e^{iGx}$. $U_0$ er middelverdien, og $U_1$ og $U_2$ er komponentene for $G = \\pm g$ og $\\pm 2g$, like fordi potensialet er symmetrisk om et ion. Ikke parpotensialet $U(r)$ eller energien $U_0$ til elektrongassen." }
   - { tex: "\\psi_{\\vec k}", meaning: "Bloch-funksjonen med bølgevektor $\\vec k$", section: "Energibånd", term: "Bloch-funksjon", formula: bloch-funksjon, note: "Skrives $\\psi_{n\\vec k}$ når båndet må skilles ut." }
-  - { tex: "u_{\\vec k}(\\vec r)", meaning: "Den periodiske delen av Bloch-funksjonen", section: "Energibånd", formula: bloch-funksjon, note: "Har gitterets periodisitet. Ikke utsvinget $u_n$ i atomkjeden." }
+  - { tex: "u_{\\vec k}(\\vec r)", meaning: "Den periodiske delen av Bloch-funksjonen", section: "Energibånd", formula: bloch-funksjon, note: "Har gitterets periode. Ikke utsvinget $u_n$ i atomkjeden." }
   - { tex: "C_k", meaning: "Koeffisienten til planbølgen $e^{ikx}$ i bølgefunksjonen", section: "Energibånd", term: "Sentralligningen", formula: sentralligningen, note: "Ikke kraftkonstanten $C$ eller varmekapasiteten $C_V$." }
   - { tex: "\\lambda_k", meaning: "Energien til et fritt elektron, $\\hbar^2k^2/2m$", unit: "eV", section: "Energibånd", formula: sentralligningen, note: "Ikke bølgelengden $\\lambda$." }
   - { tex: "g", meaning: "Den korteste resiproke gittervektoren i én dimensjon, $2\\pi/a$", unit: "m⁻¹", section: "Energibånd", formula: to-planbolger, note: "Ikke refleksen $\\vec g$ i elektrondiffraksjon." }
-  - { tex: "\\varepsilon_n(\\vec k)", meaning: "Energien i bånd $n$ ved bølgevektoren $\\vec k$", unit: "eV", section: "Energibånd", term: "Energibånd", formula: ekvivalente-k, note: "$n = 1, 2, 3, \\dots$ er båndindeksen. Ikke elektrontettheten $n$." }
+  - { tex: "\\varepsilon_n(\\vec k)", meaning: "Energien i bånd $n$ ved bølgevektoren $\\vec k$", unit: "eV", section: "Energibånd", term: "Energibånd", formula: ekvivalente-k, note: "$n = 1, 2, 3, \\dots$ er båndnummeret. Ikke elektrontettheten $n$." }
   - { tex: "E_g", meaning: "Båndgapet", unit: "eV", section: "Energibånd", term: "Båndgap", formula: baandgap, id: eg, note: "1,1 eV i silisium og 5,4 eV i diamant. Ikke det elektriske feltet $\\vec E$." }
+  - { tex: "\\psi_\\pm", meaning: "De to stående bølgene ved sonegrensen, $2\\cos(\\pi x/a)$ og $2i\\sin(\\pi x/a)$", section: "Energibånd", term: "Båndgap", formula: baandgap, id: psi-pluss-minus, note: "$\\psi_+$ har elektronet på ionene og $\\psi_-$ mellom dem." }
+  - { tex: "P", meaning: "Styrken til barrierene i Kronig-Penney-modellen", section: "Energibånd", term: "Kronig-Penney-modellen", formula: kronig-penney, id: p-kronig, note: "Uten enhet, $P = Q^2ba/2$ med $U_b - \\varepsilon = \\hbar^2Q^2/2m$, der $U_b$ er høyden og $b$ bredden av barrieren. $P = 0$ gir frie elektroner. Ikke trykket $p$." }
+  - { tex: "f(\\varepsilon)", meaning: "Venstresiden $(P/Ka)\\sin Ka + \\cos Ka$ i Kronig-Penney-modellen", section: "Energibånd", term: "Kronig-Penney-modellen", formula: kronig-penney, id: f-kronig, note: "Energien har en tilstand bare når $-1 \\le f(\\varepsilon) \\le 1$. Ikke Fermi-Dirac-fordelingen $f(\\varepsilon)$." }
+  - { tex: "K", meaning: "Bølgetallet til elektronet mellom barrierene i Kronig-Penney-modellen", unit: "m⁻¹", section: "Energibånd", term: "Kronig-Penney-modellen", formula: kronig-penney, id: k-kronig, note: "$\\varepsilon = \\hbar^2K^2/2m$. Ikke varmeledningsevnen $K$ eller bølgevektoren $k$ i Blochs teorem." }
+  - { tex: "v", meaning: "Farten til et elektron i et bånd, $(1/\\hbar)\\,\\mathrm d\\varepsilon/\\mathrm dk$", unit: "m/s", section: "Energibånd", formula: baand-fart, id: v-baand, note: "Null der båndet er vannrett. Ikke lydhastigheten $v$." }
   # ── Laboratorieøvingene ──
   - { tex: "E", meaning: "Energien til et røntgenfoton, $hc/\\lambda$", unit: "keV", section: "Laboratorieøvingene", formula: fotonenergi, note: "Ikke det elektriske feltet $\\vec E$." }
   - { tex: "t", meaning: "Krystallittstørrelsen i Scherrer-formelen", unit: "Å", section: "Laboratorieøvingene", formula: scherrer }

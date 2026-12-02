@@ -1,153 +1,355 @@
 ---
 order: 8
 title: "Energibånd"
-summary: "Et svakt periodisk potensial fra ionene åpner båndgap ved sonegrensene. Blochs teorem og sentralligningen gir båndene og størrelsen på gapene, og antallet valenselektroner per primitiv celle avgjør om et stoff er metall eller isolator."
+summary: "Hvorfor noen krystaller leder strøm og andre ikke: elektronbølgene Bragg-reflekteres ved sonegrensene, og refleksjonen åpner båndgap. Blochs teorem og sentralligningen gir båndene, og antallet valenselektroner per primitiv celle avgjør om båndene er fulle."
 importance: core
-tag: "Uke 40"
+tag: "Uke 40 og 43 · Kittel kap. 7"
 part: "Del III: Elektroniske egenskaper"
-updated: 2026-10-04
+updated: 2026-12-02
 ---
 
 <LearningGoals>
 
-- Forklare hvorfor et periodisk potensial åpner <Term name="Båndgap">båndgap</Term> ved sonegrensene, fra Bragg-refleksjon og de to stående bølgene.
-- Sette opp <Term name="Sentralligningen">sentralligningen</Term> og løse den med to planbølger nær en sonegrense, som gir <FormulaRef id="baandgap" />.
-- Bruke <Term name="Bloch-funksjon">Blochs teorem</Term> og forklare hvorfor $\hbar\vec k$ ikke er impulsen til elektronet.
-- Tegne båndene i det <Term name="Tomt gitter">tomme gitteret</Term> i redusert soneskjema.
-- Telle tilstandene i et bånd og avgjøre om et stoff er metall eller isolator ut fra antallet valenselektroner per primitiv celle.
+- Forklare hvorfor Bragg-refleksjon av elektronbølgen åpner et <Term name="Båndgap">båndgap</Term> ved sonegrensene, og finne gapet fra Fourier-komponentene av potensialet.
+- Bruke <Term name="Bloch-funksjon">Blochs teorem</Term> og forklare hvorfor $\hbar\vec k$ er <Term name="Krystallimpuls">krystallimpulsen</Term> og ikke impulsen til elektronet.
+- Sette opp <Term name="Sentralligningen">sentralligningen</Term> og løse den med to planbølger nær en sonegrense.
+- Tegne båndene i det <Term name="Tomt gitter">tomme gitteret</Term> i utvidet, redusert og periodisk soneskjema.
+- Finne båndene i <Term name="Kronig-Penney-modellen">Kronig-Penney-modellen</Term> fra kravet ${-1 \le f(\varepsilon) \le 1}$.
+- Telle tilstandene i et bånd og avgjøre om et stoff er et metall, en halvleder eller en <Term name="Isolator">isolator</Term>.
 
 </LearningGoals>
 
-## Fra frie elektroner til energibånd
+<ExamText>
 
-Fri-elektronmodellen gir en god første beskrivelse av metaller, men den kan
-ikke forklare at noen stoffer er isolatorer. Resistiviteten til et rent metall
-kan være $10^{-12}$ Ω m ved 1 K, og til en god isolator opptil $10^{20}$ Ω m.
-Forskjellen kommer av ionene. Et ledningselektron beveger seg i potensialet
-fra ionene og de andre elektronene, og dette potensialet har gitterets
-periodisitet, $U(x + a) = U(x)$.
+Ionene gir elektronene et periodisk potensial, og det deler energiene i bånd med gap mellom. Hvert bånd har plass til to elektroner per primitiv celle. Fyller elektronene båndene helt, med et gap over, er stoffet en isolator eller en halvleder. Er et bånd delvis fullt, er stoffet et metall.
 
-Selv et svakt periodisk potensial bryter opp den frie parabelen
-$\varepsilon = \hbar^2k^2/2m$ ved sonegrensene $k = \pm n\pi/a$. Der oppstår
-områder av energier som ingen tilstand har. Disse områdene er
-<Term name="Båndgap">båndgap</Term>, og områdene med tilstander mellom dem er
-<Term name="Energibånd">energibånd</Term>. Denne beskrivelsen, frie elektroner
-med et svakt periodisk potensial, er
-<Term name="Nesten frie elektroner">modellen med nesten frie elektroner</Term>.
+</ExamText>
 
-## Bragg-refleksjon ved sonegrensen
+Et natriumatom har ett valenselektron, og natrium er et metall. Et karbonatom har
+fire, og diamant er en isolator som i tillegg er gjennomsiktig. I den frie
+elektrongassen er alle valenselektronene frie. Diamant har ${7{,}0 \cdot 10^{23}}$
+valenselektroner per cm³, åtte ganger så mange som kobber har ledningselektroner, og
+skulle etter den modellen lede strøm bedre enn kobber.
 
-En planbølge $e^{ikx}$ Bragg-reflekteres av gitteret når $2a\sin\theta = n\lambda$.
-I én dimensjon kan bølgen bare reflekteres rett tilbake, så $\theta = 90^\circ$ og
+## Gapet ved sonegrensen
 
-$$
-n\lambda = 2a \quad\Rightarrow\quad k = \frac{2\pi}{\lambda} = \pm\frac{n\pi}{a}
-$$
+<ExamText>
 
-Disse $k$-verdiene er nettopp grensene til Brillouin-sonene. Ved $k = \pi/a$ reflekteres
-bølgen $e^{i\pi x/a}$ til $e^{-i\pi x/a}$, som reflekteres tilbake igjen.
-Tilstandene der er stående bølger satt sammen av de to:
+Ved ${k = \pi/a}$ er tilstandene ${\psi_+ = 2\cos(\pi x/a)}$, med elektronet på ionene, der potensialet er lavest, og ${\psi_- = 2i\sin(\pi x/a)}$, med elektronet mellom dem. Begge er bygget av bølgene med ${k = \pm\pi/a}$ og har samme kinetiske energi, så gapet er forskjellen i potensiell energi. Potensialet er en Fourier-rekke ${U(x) = \sum_G U_Ge^{iGx}}$ over ${G = 0, \pm g, \pm 2g, \dots}$ med ${g = 2\pi/a}$, og $U_0$ er middelverdien av $U(x)$. Ved ${k = G/2}$ har de to stående bølgene tettheten ${1 \pm \cos Gx}$, så middelverdien av potensialet der elektronet er, blir ${U_0 \pm U_G}$.
 
-$$
-\begin{aligned}
-\psi(+) &= e^{i\pi x/a} + e^{-i\pi x/a} = 2\cos\frac{\pi x}{a} \\
-\psi(-) &= e^{i\pi x/a} - e^{-i\pi x/a} = 2i\sin\frac{\pi x}{a}
-\end{aligned}
-$$
+</ExamText>
 
-En løpende bølge har $|e^{ikx}|^2 = 1$, så elektronet er like sannsynlig
-overalt. De stående bølgene har sannsynlighetstetthetene
+Et fritt elektron er en planbølge $e^{ikx}$ med energien ${\hbar^2k^2/2m}$, og alle
+energier fra null og oppover er tillatt. I en krystall beveger elektronet seg i
+potensialet $U(x)$ fra ionene. Potensialet er periodisk, ${U(x + a) = U(x)}$, og
+lavest ved ionene, som er positive. Når potensialet er svakt, er elektronene
+<Term name="Nesten frie elektroner">nesten frie</Term>.
+
+Hvert ion sprer litt av elektronbølgen. Som røntgenstrålene i diffraksjon er de
+spredte bølgene i fase bare når bølgevektoren ender på grensen av en Brillouin-sone.
+I én dimensjon ligger sonegrensene ved ${k = \pm n\pi/a}$, der $n$ bølgelengder ${2\pi/k}$ er
+like lange som veien fram og tilbake mellom to ioner, $2a$: Braggs lov for refleksjon rett
+bakover. Ved alle andre $k$ opphever
+de spredte bølgene hverandre, og elektronet går gjennom krystallen nesten som en fri
+planbølge.
+
+Ved ${k = \pi/a}$ reflekteres en bølge mot høyre til en bølge mot venstre, og den
+reflekteres tilbake igjen. Tilstandene er stående bølger med like mye av begge:
 
 $$
-\begin{aligned}
-|\psi(+)|^2 &\propto \cos^2\frac{\pi x}{a} \\
-|\psi(-)|^2 &\propto \sin^2\frac{\pi x}{a}
-\end{aligned}
+\psi_+ = e^{i\pi x/a} + e^{-i\pi x/a} = 2\cos\frac{\pi x}{a}, \qquad
+\psi_- = e^{i\pi x/a} - e^{-i\pi x/a} = 2i\sin\frac{\pi x}{a}
 $$
 
-Med ionene i $x = 0, a, 2a, \dots$ samler $\psi(+)$ elektronet ved ionene og
-$\psi(-)$ midt mellom dem. Ionene er positive, så den potensielle energien til
-elektronet er lavest ved ionene. $\psi(+)$ har derfor lavere energi enn en
-løpende bølge, og $\psi(-)$ har høyere. Begge har $k = \pi/a$, og ingen tilstand
-har en energi mellom dem. Forskjellen er båndgapet $E_g$.
+<Simulation
+  src={"/sims/elektronbolge.js"}
+  host={"dom"}
+  title={"Elektronbølgen i gitteret"}
+  caption={"En endimensjonal krystall med $a$ = 3 Å og ionene som plusstegn, og potensialet ${U(x) = 2U_1\\cos gx + 2U_2\\cos 2gx}$ med ${U_1, U_2 \\le 0}$. Linja er bølgefunksjonen (realdelen) i tilstanden som er merket på båndene, det skyggelagte området er $\\pm|\\psi|$, og den stiplede linja ved $U(x)$ er middelverdien $\\langle U\\rangle$ der elektronet er. Den tynne linja ved $U(x)$ er null, middelverdien av potensialet. Båndene er regnet ut med elleve planbølger, og første Brillouin-sone er skyggelagt. Bølgen svinger mye raskere enn den er tegnet."}
+  height={400}
+/>
 
-<Callout title="Stående bølger ved sonegrensen">
+Dra prikken på båndene i simuleringen til ${k \approx 0{,}5\pi/a}$. Bølgen løper mot
+høyre, og $|\psi|$ varierer lite fra sted til sted. Dra prikken mot sonegrensen $\pi/a$. Den reflekterte bølgen blandes inn,
+og $|\psi|$ varierer mer og mer fra sted til sted. Ved $\pi/a$ står bølgen stille og
+svinger på stedet. Øverst i bånd 1 er $|\psi|$ størst ved ionene, og $\langle U\rangle$
+ligger under null. Gå over gapet til bunnen av bånd 2. Nå er $|\psi|$ størst mellom
+ionene, og $\langle U\rangle$ ligger over null.
 
-Ved $k = \pi/a$ er tilstandene stående bølger. $\psi(+)$ samler elektronet ved
-ionene og ligger lavest, $\psi(-)$ samler det mellom ionene og ligger høyest,
-og forskjellen er båndgapet.
+De to stående bølgene har elektronet på forskjellige steder. ${|\psi_+|^2 = 4\cos^2(\pi x/a)}$
+er størst på ionene, der potensialet er lavest, og ${|\psi_-|^2 = 4\sin^2(\pi x/a)}$ er
+størst midt mellom dem. Begge er bygget av bølger med ${k = \pm\pi/a}$, så de har samme
+kinetiske energi. Den potensielle energien er lavere for $\psi_+$ enn for $\psi_-$. Ved
+${k = \pi/a}$ er det derfor to energier og ingen tilstand mellom dem, og avstanden
+mellom dem er et <Term name="Båndgap">båndgap</Term>.
 
+Hvor stort gapet er, avhenger av potensialet. $U(x)$ er periodisk, så det kan skrives
+som en Fourier-rekke over de resiproke gittervektorene, slik elektrontettheten i
+diffraksjon kan. Jo glattere potensialet er, jo mindre er komponentene med stor $G$.
+
+$$
+U(x) = \sum_G U_G\,e^{iGx}, \qquad G = 0, \pm g, \pm 2g, \dots, \qquad g = \frac{2\pi}{a}
+$$
+
+$U_0$ er middelverdien av $U(x)$, og $U_1$ og $U_2$ er komponentene med ${G = \pm g}$ og
+${G = \pm 2g}$. Potensialet er symmetrisk om hvert ion, så ${U_{-G} = U_G}$, og med
+brønnene ved ionene er $U_1$ negativ. Når potensialet er svakt, endrer det de stående
+bølgene lite, og energien til hver av dem er den kinetiske energien pluss middelverdien
+$\langle U\rangle$ av potensialet der elektronet er. Normert så middeltettheten er 1, er
+tettheten ${|\psi_\pm|^2 = 1 \pm \cos gx}$. Leddet $U_0$ gir $U_0$. Av de andre leddene
+er det bare ${U_1e^{\pm igx}}$ som svinger i takt med ${\cos gx}$, og resten gir null i
+middel, så
+
+$$
+\langle U\rangle_\pm = U_0 \pm U_1.
+$$
+
+Forskjellen er $2|U_1|$. Ved ${k = 2\pi/a}$ er de stående bølgene ${\cos gx}$ og ${\sin gx}$,
+tettheten er ${1 \pm \cos 2gx}$, og gapet er $2|U_2|$. Hvert gap kommer fra sin egen
+Fourier-komponent:
+
+<Formula tex={"E_g = 2|U_G| \\quad \\text{ved } k = G/2"} caption={"Båndgapet ved sonegrensen ${k = G/2}$ for nesten frie elektroner. Gapet ved $\\pi/a$ kommer fra $U_1$, gapet ved $2\\pi/a$ fra $U_2$."} />
+
+Med $|U_2|$ på null er gapet ved $2\pi/a$ i simuleringen nesten borte. Øk $|U_2|$, og gapet
+vokser til omtrent ${2|U_2|}$, mens gapet ved $\pi/a$ bare endres litt.
+
+<Callout title="Gapet ved sonegrensen">
+Ved sonegrensene Bragg-reflekteres elektronbølgen, og tilstandene blir stående bølger. Ved $\pi/a$ har den ene elektronet på ionene og den andre mellom dem. Forskjellen i potensiell energi er gapet, ${E_g = 2|U_G|}$ ved ${k = G/2}$.
+</Callout>
+
+<Quiz
+  question={"I en tenkt krystall er potensialet høyest ved ionene, med ${U_1 = +0{,}4}$ eV. Hvilken stående bølge har lavest energi ved ${k = \\pi/a}$, og hvor stort er gapet?"}
+  options={["$\\psi_+$, med elektronet på ionene, og gapet er 0,8 eV", "$\\psi_-$, med elektronet mellom ionene, og gapet er 0,8 eV", "$\\psi_-$, med elektronet mellom ionene, og gapet er 0,4 eV", "Ingen av dem, fordi gapet lukker seg når $U_1$ er positiv"]}
+  answer={1}
+  explanation={"Potensialet er nå lavest mellom ionene, der $\\psi_-$ har elektronet, så ${\\langle U\\rangle_- = U_0 - U_1}$ er den laveste. Gapet er ${2|U_1| = 0{,}8}$ eV uansett fortegn. Fortegnet avgjør bare hvilken av de to stående bølgene som ligger nederst, og 0,4 eV er bare halve forskjellen."}
+/>
+
+## Blochs teorem
+
+<ExamText>
+
+Potensialet kan bare endre bølgevektoren til elektronet med en resiprok gittervektor, så en tilstand er en sum av planbølger med $k$, ${k \pm g}$, ${k \pm 2g}$, …. Å trekke ut $e^{ikx}$ gir Blochs teorem, fordi resten er en Fourier-rekke over $G$ og har gitterets periode. Tilstanden inneholder impulsene ${\hbar(\vec k - \vec G)}$ og er ikke en egenfunksjon av impulsoperatoren. Krystallimpulsen $\hbar\vec k$ er bevart opp til en resiprok gittervektor: et elektron som tar opp et fonon med bølgevektor $\vec q$, går fra $\vec k$ til $\vec k'$ med ${\vec k + \vec q = \vec k' + \vec G}$.
+
+</ExamText>
+
+Nær sonegrensen er tilstanden en blanding av bølgen $e^{ikx}$ og den reflekterte bølgen.
+Ved refleksjonen endres bølgevektoren med en resiprok gittervektor, slik
+spredningsvektoren i diffraksjon er en resiprok gittervektor. Den reflekterte bølgen er
+derfor $e^{i(k-g)x}$, og
+
+$$
+\psi = C_ke^{ikx} + C_{k-g}e^{i(k-g)x} = e^{ikx}\left(C_k + C_{k-g}e^{-igx}\right).
+$$
+
+Parentesen har perioden $a$, fordi ${e^{-iga} = 1}$. Bølgefunksjonen er en planbølge
+ganger en funksjon med samme periode som gitteret.
+
+Det samme gjelder alle tilstandene i et periodisk potensial. Ionene kan sende bølgen
+videre fra ${k - g}$ til ${k - 2g}$ og fra $k$ til ${k + g}$, men alltid i steg på en
+resiprok gittervektor. En tilstand er derfor en sum av planbølger med $k$, ${k \pm g}$,
+${k \pm 2g}$, …, og når $e^{ikx}$ trekkes ut, står det igjen en Fourier-rekke over $G$,
+som har gitterets periode. Felix Bloch viste det i 1928:
+
+<Statement kind="theorem" name="Blochs teorem" id="blochs-teorem-setning">
+Løsningene av Schrödinger-ligningen i et periodisk potensial kan skrives som en planbølge ganger en funksjon med gitterets periode:
+
+$$
+\psi_{\vec k}(\vec r) = e^{i\vec k\cdot\vec r}\,u_{\vec k}(\vec r), \qquad u_{\vec k}(\vec r + \vec R) = u_{\vec k}(\vec r)
+$$
+
+for alle gittervektorer $\vec R$. $\psi_{\vec k}$ er en Bloch-funksjon.
+</Statement>
+
+Flytt bølgefunksjonen med en gittervektor $\vec R$: ${\psi_{\vec k}(\vec r + \vec R) = e^{i\vec k\cdot\vec R}\,\psi_{\vec k}(\vec r)}$.
+Fra celle til celle endrer den bare fasen, så sannsynlighetstettheten $|\psi_{\vec k}|^2$
+er den samme i alle cellene. Selve bølgefunksjonen har gitterets periode bare når $\vec k$
+er null eller en resiprok gittervektor. I simuleringen «Elektronbølgen i gitteret» har det
+skyggelagte området samme form rundt hvert ion for alle $k$, mens bølgen ser forskjellig
+ut fra celle til celle, unntatt ved ${k = 0}$ og ${k = \pm 2\pi/a}$.
+
+For et fritt elektron er $\hbar\vec k$ impulsen. For et elektron i en Bloch-tilstand er
+den ikke det. Impulsoperatoren gir
+
+$$
+-i\hbar\nabla\psi_{\vec k} = \hbar\vec k\,\psi_{\vec k} - i\hbar\,e^{i\vec k\cdot\vec r}\,\nabla u_{\vec k},
+$$
+
+og det siste leddet er ikke proporsjonalt med $\psi_{\vec k}$ når $u_{\vec k}$ varierer.
+Tilstanden er en sum av planbølger med impulsene ${\hbar(\vec k - \vec G)}$, og en måling
+av impulsen gir én av dem. $\hbar\vec k$ er derfor ikke impulsen. Den heter
+<Term name="Krystallimpuls">krystallimpulsen</Term>, fordi den er bevart i kollisjoner opp
+til en resiprok gittervektor, som krystallimpulsen til fononer: et elektron som tar opp et
+fonon med bølgevektor $\vec q$, går fra $\vec k$ til $\vec k'$ med
+${\vec k + \vec q = \vec k' + \vec G}$.
+
+<Callout title="Bloch-funksjoner">
+Tettheten $|\psi_{\vec k}|^2$ er den samme i alle cellene, men $\psi_{\vec k}$ selv endrer fasen med $e^{i\vec k\cdot\vec R}$. $\hbar\vec k$ er krystallimpulsen, ikke impulsen til elektronet.
 </Callout>
 
 ## Sentralligningen
 
-Bragg-bildet sier hvor gapene ligger, men ikke hvor store de er eller hvordan
-båndene går mellom sonegrensene. Begge deler krever energiene fra
-Schrödinger-ligningen. Regn hvert elektron for seg, i et effektivt potensial
-fra ionene og de andre elektronene. I én dimensjon er potensialet periodisk, $U(x + a) = U(x)$, og
-Schrödinger-ligningen er
+<ExamText>
+
+Sentralligningen er Schrödinger-ligningen skrevet for koeffisientene i ${\psi = \sum_k C_ke^{ikx}}$, med fri-elektronenergien ${\lambda_k = \hbar^2k^2/2m}$. Potensialet ${U_Ge^{iGx}}$ flytter en planbølge fra $k$ til ${k + G}$. Ligningene har en løsning når determinanten er null, og det gir båndene $\varepsilon_n(k)$. $U_0$ flytter alle energiene like mye. Nær ${k = \pi/a}$ er $\lambda_k$ og $\lambda_{k-g}$ nesten like og alle andre $\lambda_{k-G}$ langt unna, så bare $C_k$ og $C_{k-g}$ er store. To ligninger gir da ${\varepsilon = \lambda_k \pm |U|}$ på sonegrensen og ${C_{k-g}/C_k = \pm 1}$. Langt fra sonegrensen er båndene de frie parablene.
+
+</ExamText>
+
+Blochs teorem sier hvilken form tilstandene har. Koeffisientene og energiene følger av
+Schrödinger-ligningen,
 
 $$
-\left[-\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + U(x)\right]\psi(x) = \varepsilon\,\psi(x)
+-\frac{\hbar^2}{2m}\frac{\mathrm d^2\psi}{\mathrm dx^2} + U(x)\,\psi = \varepsilon\,\psi.
 $$
 
-For å finne energiene skriver du både $U$ og $\psi$ som summer av planbølger.
-Da blir Schrödinger-ligningen et sett algebraiske ligninger for koeffisientene.
-Fordi $U$ er periodisk med perioden $a$, kan den skrives som en Fourier-rekke
-over de resiproke gittervektorene $G$, som er heltall ganger $g = 2\pi/a$:
+Skriv bølgefunksjonen som en sum av planbølger, ${\psi = \sum_k C_ke^{ikx}}$, med de $k$
+som periodiske grensebetingelser over krystallen tillater, ${k = 2\pi n/L}$. Den
+kinetiske energien ganger hver planbølge med ${\lambda_k = \hbar^2k^2/2m}$, energien til et
+fritt elektron. Potensialet ganger $e^{ikx}$ med ${U_Ge^{iGx}}$, og produktet er en planbølge
+med ${k + G}$: potensialet flytter bølgen et steg $G$. Koeffisienten til $e^{ikx}$ i ${U\psi}$
+samler derfor bidrag fra alle $C_{k-G}$. Hver planbølge må ha samme koeffisient på begge
+sider av ligningen, og det gir
+
+<Formula tex={"(\\lambda_k - \\varepsilon)\\,C_k + \\sum_G U_G\\,C_{k-G} = 0"} caption={"Sentralligningen, med ${\\lambda_k = \\hbar^2k^2/2m}$. Det er én ligning for hver $k$."} />
+
+Sentralligningen er Schrödinger-ligningen uten tilnærming. Hver ligning kobler $C_k$ bare
+til $C_{k-G}$, så en tilstand inneholder bare $k$, ${k \pm g}$, ${k \pm 2g}$, …, som
+Blochs teorem sier. Leddet med ${G = 0}$ er ${U_0C_k}$: middelverdien $U_0$ flytter alle
+energiene like mye, og den kan settes til null ved å velge nullpunktet for energien.
+Uten potensial er alle ${U_G = 0}$, og ligningen gir ${\varepsilon = \lambda_k}$, det frie
+elektronet.
+
+Med bare ${U_1 = U}$ og ${U_0 = 0}$ er fem av ligningene
 
 $$
-U(x) = \sum_G U_G\,e^{iGx}
+\begin{pmatrix}
+\lambda_{k-2g} - \varepsilon & U & 0 & 0 & 0 \\
+U & \lambda_{k-g} - \varepsilon & U & 0 & 0 \\
+0 & U & \lambda_k - \varepsilon & U & 0 \\
+0 & 0 & U & \lambda_{k+g} - \varepsilon & U \\
+0 & 0 & 0 & U & \lambda_{k+2g} - \varepsilon
+\end{pmatrix}
+\begin{pmatrix} C_{k-2g} \\ C_{k-g} \\ C_k \\ C_{k+g} \\ C_{k+2g} \end{pmatrix} = 0,
 $$
 
-Hvert ledd har perioden $a$ fordi $e^{iGa} = 1$. $U_0$ er middelverdien av
-potensialet. Med origo i et ion er potensialet symmetrisk, $U(-x) = U(x)$, så
-$U_{-G} = U_G$. Komponentene med
-$G = \pm g$ er da like og kalles $U_1$, og komponentene med $G = \pm 2g$ kalles
-$U_2$. Bølgefunksjonen er en sum av alle planbølger som de periodiske
-grensebetingelsene tillater:
+og matrisen fortsetter på samme måte i begge retninger. Ligningene har en løsning bare
+når determinanten er null. For hver $k$ gir det én energi $\varepsilon_n(k)$ for hvert bånd
+$n$. Simuleringen «Elektronbølgen i gitteret» løser ligningene med elleve planbølger.
+
+Nær sonegrensen ${k = \pi/a}$ er $\lambda_k$ og $\lambda_{k-g}$ nesten like, mens de andre
+$\lambda_{k-G}$ ligger mye høyere: på sonegrensen er $\lambda_{k+g}$ og $\lambda_{k-2g}$ ni
+ganger $\lambda_k$. Når $|U|$ er liten mot den avstanden, er bare $C_k$ og $C_{k-g}$ store,
+og to av ligningene er nok:
 
 $$
-\psi(x) = \sum_k C_k\,e^{ikx}
+\begin{aligned}
+(\lambda_k - \varepsilon)\,C_k + U\,C_{k-g} &= 0 \\
+U\,C_k + (\lambda_{k-g} - \varepsilon)\,C_{k-g} &= 0
+\end{aligned}
 $$
 
-Sett begge summene inn i Schrödinger-ligningen. Den kinetiske energien gjør
-hver $e^{ikx}$ til $\lambda_k e^{ikx}$, med fri-elektronenergien
-$\lambda_k = \hbar^2k^2/2m$, og produktet $U\psi$ blir en dobbeltsum:
+Determinanten er null når ${(\lambda_k - \varepsilon)(\lambda_{k-g} - \varepsilon) = U^2}$, og det
+gir to bånd:
 
-$$
-\sum_k \lambda_k C_k\,e^{ikx} + \sum_G\sum_k U_G C_k\,e^{i(k+G)x} \allowbreak = \varepsilon\sum_k C_k\,e^{ikx}
-$$
+<Formula tex={"\\varepsilon = \\tfrac12(\\lambda_k + \\lambda_{k-g}) \\allowbreak \\pm \\sqrt{\\tfrac14(\\lambda_k - \\lambda_{k-g})^2 + U^2}"} caption={"Energiene nær sonegrensen ${k = \\pi/a}$ med to planbølger, for potensialet ${U(x) = 2U\\cos gx}$."} />
 
-Med $k$ i stedet for
-$k + G$ som summeindeks blir dobbeltsummen
-$\sum_G\sum_k U_G C_{k-G}\,e^{ikx}$. Planbølgene er uavhengige, så
-koeffisienten foran hver $e^{ikx}$ må være null:
+På sonegrensen er ${\lambda_k = \lambda_{k-g}}$, og ${\varepsilon = \lambda_k \pm |U|}$. Gapet er $2|U|$,
+det samme som middelverdien av potensialet ga. Den første ligningen gir da
+${C_{k-g}/C_k = \pm 1}$, altså de stående bølgene $\psi_+$ og $\psi_-$, og med $U$ negativ
+hører $\psi_+$ til den nedre energien. Langt fra sonegrensen er
+${|\lambda_k - \lambda_{k-g}| \gg |U|}$, og de to energiene går mot $\lambda_k$ og
+$\lambda_{k-g}$, de frie parablene. Mellom de to grensene bøyer båndene av fra parablene,
+og på sonegrensen er de vannrette, der tilstandene er stående bølger. Dra $|U_1|$ i
+simuleringen: jo større $|U_1|$, jo lenger fra sonegrensen bøyer båndene av.
 
-<Formula tex={"(\\lambda_k - \\varepsilon)\\,C_k + \\sum_G U_G\\,C_{k-G} = 0"} caption={"Sentralligningen for koeffisientene $C_k$ til planbølgene i $\\psi$."} />
+<Callout title="Sentralligningen">
+Sentralligningen kobler $C_k$ bare til $C_{k-G}$. Nær en sonegrense er to planbølger nok, og de gir gapet $2|U|$ og de stående bølgene.
+</Callout>
 
-Ingen tilnærming er gjort på veien, så sentralligningen inneholder det samme
-som Schrödinger-ligningen. Leddet med $G = 0$ er $U_0C_k$, så $U_0$ legger seg
-til hver $\lambda_k$ og flytter alle energiene like mye.
+<Example label="Eksamensoppgave" title="Påstander om Bloch-funksjoner">
+<ExamRef id="2024-mai" task="18" />
 
-<Term name="Sentralligningen">Sentralligningen</Term> kobler $C_k$ bare til
-koeffisientene $C_{k-G}$. En løsning inneholder derfor bare bølgevektorene
-$k$, $k \pm g$, $k \pm 2g$ og så videre:
+<Quiz
+  question={"Which of the following statements is correct for Bloch functions?"}
+  options={["Bloch functions have the periodicity of the crystal lattice.", "A Bloch wave consists of a plane wave which must have the periodicity of the lattice, multiplied by a periodic function which is invariant under lattice translations.", "Bloch functions are an alternative to solving the Central Equation.", "The physical momentum of Bloch waves is ${\\mathbf p = \\hbar\\mathbf k}$.", "A Bloch function is the general solution of the Schrödinger equation for a periodic potential."]}
+  answer={4}
+  explanation={"Blochs teorem sier at alle løsningene i et periodisk potensial har formen $e^{i\\vec k\\cdot\\vec r}u_{\\vec k}(\\vec r)$. Bare $u_{\\vec k}$ og $|\\psi_{\\vec k}|^2$ har gitterets periode, ikke $\\psi_{\\vec k}$ selv og ikke planbølgen. Teoremet gir formen, og sentralligningen gir koeffisientene, så de er ikke alternativer. $\\hbar\\vec k$ er krystallimpulsen."}
+/>
+</Example>
 
-$$
-\psi_k(x) = \sum_G C_{k-G}\,e^{i(k-G)x} \allowbreak = e^{ikx}\sum_G C_{k-G}\,e^{-iGx}
-$$
+## Soneskjemaer og det tomme gitteret
 
-Summen til høyre er en funksjon $u_k(x)$ med $u_k(x + a) = u_k(x)$, fordi
-$e^{-iGa} = 1$. Løsningen har altså formen $\psi_k(x) = e^{ikx}u_k(x)$ med
-periodisk $u_k$.
+<ExamText>
 
-For en valgt $k$ er sentralligningen et uendelig sett av lineære ligninger i
-koeffisientene $C_k, C_{k \pm g}, C_{k \pm 2g}, \dots$ De har en løsning der ikke alle
-koeffisientene er null bare når determinanten er null, og nullpunktene er
-energiene $\varepsilon$ ved denne $k$.
+$\vec k$ og ${\vec k + \vec G}$ gir samme fasefaktor og samme sum av planbølger, så de er samme tilstand, og ${\varepsilon_n(\vec k + \vec G) = \varepsilon_n(\vec k)}$. Båndene kan tegnes i første Brillouin-sone (redusert soneskjema), gjentatt med perioden $G$ (periodisk) eller med bånd $n$ i sone $n$ (utvidet). I det tomme gitteret, grensen ${U \to 0}$, er båndene de frie parablene ${(\hbar^2/2m)|\vec k + \vec G|^2}$ med $\vec k$ i første sone. Der parablene krysser, åpner et svakt potensial gap. Vektorer $\vec G$ med samme komponent langs $\vec k$ og like lange på tvers gir bånd med samme energi.
 
-<Example label="Eksamensoppgave" title="Determinanten fra sentralligningen">
+</ExamText>
+
+Bølgevektoren til en Bloch-tilstand er bare bestemt opp til en resiprok gittervektor.
+Med ${\vec k + \vec G}$ i stedet for $\vec k$ er fasefaktoren den samme,
+${e^{i(\vec k + \vec G)\cdot\vec R} = e^{i\vec k\cdot\vec R}}$, og summen av planbølger med
+${\vec k + \vec G - \vec G'}$ er den samme summen. Tilstandene er de samme, og
+energiene også:
+
+<Formula tex={"\\varepsilon_n(\\vec k + \\vec G) = \\varepsilon_n(\\vec k)"} caption={"Bølgevektorer som skiller seg med en resiprok gittervektor, gir samme tilstand. $n$ nummererer båndene."} />
+
+Alle tilstandene kan derfor merkes med en $\vec k$ i første Brillouin-sone og et nummer
+$n$ for båndet. Båndene tegnet slik er
+<Term name="Redusert soneskjema">redusert soneskjema</Term>. Gjentatt med perioden $G$
+er de periodisk soneskjema, og med bånd $n$ i sone nummer $n$, langs den frie parabelen,
+er de utvidet soneskjema. Velg «Redusert» i simuleringen «Elektronbølgen i gitteret».
+Bånd 2 er bitene av parabelen mellom $\pi/a$ og $2\pi/a$ og mellom $-2\pi/a$ og $-\pi/a$,
+flyttet $g$ inn i sonen. Velg «Periodisk». Den samme tilstanden står også én $g$ til venstre eller høyre for
+prikken, merket med ringer.
+
+Hvor båndene ligger i redusert soneskjema, ser du enklest i grensen der potensialet går
+mot null mens gitteret fortsatt er der, det <Term name="Tomt gitter">tomme gitteret</Term>.
+Hver tilstand er da én planbølge med ${\vec k + \vec G}$ og energien
+${(\hbar^2/2m)|\vec k + \vec G|^2}$, så første sone har én parabel for hver $G$. Sett $|U_1|$
+og $|U_2|$ til null og velg «Redusert». Parablene krysser ved ${k = 0}$ og ${k = \pm\pi/a}$.
+Skru opp $|U_1|$ igjen. Gapene åpner seg der parablene krysser, fordi to planbølger der har
+samme energi, og potensialet blander dem.
+
+I tre dimensjoner gir hver $\vec G$ et bånd ${(\hbar^2/2m)|\vec k + \vec G|^2}$. For et enkelt
+kubisk gitter langs ${\vec k = (k_x, 0, 0)}$, med enheter der ${\hbar^2/2m = 1}$, gir
+de korteste $\vec G$ disse båndene:
+
+<Table
+  columns={["$\\vec G a/2\\pi$", "$\\varepsilon(k_x, 0, 0)$", "Antall bånd"]}
+  rows={[
+    ["$000$", "${k_x^2}$", "1"],
+    ["$100$, $\\bar100$", "${(k_x \\pm 2\\pi/a)^2}$", "2"],
+    ["$010$, $0\\bar10$, $001$, $00\\bar1$", "${k_x^2 + (2\\pi/a)^2}$", "4"],
+    ["$110$, $1\\bar10$, $101$, $10\\bar1$", "${(k_x + 2\\pi/a)^2 + (2\\pi/a)^2}$", "4"],
+    ["$\\bar110$, $\\bar1\\bar10$, $\\bar101$, $\\bar10\\bar1$", "${(k_x - 2\\pi/a)^2 + (2\\pi/a)^2}$", "4"],
+    ["$011$, $0\\bar11$, $01\\bar1$, $0\\bar1\\bar1$", "${k_x^2 + 2(2\\pi/a)^2}$", "4"]
+  ]}
+  caption={"Båndene i det tomme gitteret for et enkelt kubisk gitter langs $k_x$ fra alle $\\vec G$ med ${|\\vec G|^2 \\le 2(2\\pi/a)^2}$, i enheter der ${\\hbar^2/2m = 1}$."}
+/>
+
+De fire vektorene ${(0, \pm 1, 0)}$ og ${(0, 0, \pm 1)}$ står vinkelrett på $\vec k$ og er
+like lange, så de gir fire bånd med samme energi. Ved ${k_x = 0}$ har både
+${(k_x \pm 2\pi/a)^2}$ og ${k_x^2 + (2\pi/a)^2}$ energien ${(2\pi/a)^2}$, men på sonegrensen
+${k_x = \pi/a}$ er den første ${(\pi/a)^2}$ eller ${(3\pi/a)^2}$ og den andre ${5(\pi/a)^2}$.
+
+<Example label="Eksamensoppgave" title="Det tomme gitteret for et kubisk gitter">
+<ExamRef id="2025-mai" task="25" />
+
+An illustration of the "empty lattice approximation (ELA)" for the simple cubic
+lattice is given in the figure, showing the plane $(k_x, 0, 0)$:
+
+<Figure src="/figures/eksamen-2025-05-oppgave-25.png" alt="Fire grener av frie parabler mellom −π/a og π/a langs k_x, merket A nederst, B, C og D øverst, med energien ε oppover." width={300} height={501} caption="Figuren fra oppgavesettet." number={1} />
+
+(Units are chosen such that ${\hbar^2/2m = 1.}$ The second axis denotes energy $\varepsilon$.)
+
+<Quiz
+  question={"Which statement is correct?"}
+  options={["Electronic bandgaps are caused by diffraction of X-rays.", "The figure shows that ELA gives a series of electronic bandgaps.", "The band marked \"B\" is the solution $k_x^2 + (2\\pi/a)^2$.", "The ELA is a solution of the Central Equation in the limit of a hard-wall potential.", "Electronic bandgaps are caused by diffraction of electrons."]}
+  answer={4}
+  explanation={"Gapene kommer av at elektronbølgene Bragg-reflekteres ved sonegrensene. Det tomme gitteret er grensen $U \\to 0$ og har ingen gap, fordi parablene der bare krysser. A er $k_x^2$, B er $(k_x \\pm 2\\pi/a)^2$, som går fra $(2\\pi/a)^2$ ved ${k_x = 0}$ ned til $(\\pi/a)^2$ på sonegrensen, og C er $k_x^2 + (2\\pi/a)^2$, som går opp til $5(\\pi/a)^2$. Påstanden om B gjelder altså C."}
+/>
+</Example>
+
+<Example label="Eksamensoppgave" title="Sentralligningen som matrise">
 <ExamRef id="2022-mai" task="28" />
 
 $$
@@ -160,345 +362,312 @@ U_2 & U_1 & \lambda_{k-2g} + U_0 - \varepsilon & U_1 & U_2 & 0 & 0 & 0 & 0 \\
 \end{matrix}
 $$
 
-Here, $U_i$ are Fourier coefficients of the potential, and $\lambda_k = \hbar k/2m$.
+Here, $U_i$ are Fourier coefficients of the potential, and ${\lambda_k = \hbar k/2m}$.
 
 <Quiz
   question={"Which statement relating to the central equation is <em>incorrect</em>?"}
   options={["$U_2$ and higher order terms of the potential can be omitted for sufficiently weak and smoothly varying electron-lattice potentials.", "$U_0$ is half the spatially averaged value of the potential", "It is always sufficient to solve for the $k$ values within the 1st Brillouin zone.", "The given block is a determinant whose solutions give the energy eigenvalues for the chosen value of $k$.", "The central equation is an algebraic equation containing exactly the same information as the Schrödinger equation for a periodic potential."]}
   answer={1}
-  explanation={"$U_0$ er Fourier-komponenten med $G = 0$, altså middelverdien av $U(x)$, ikke halvparten av den. Den flytter alle energiene like mye. De andre påstandene stemmer: et glatt, svakt potensial har små høyere komponenter, $k$ og $k + G$ gir samme tilstand, og sentralligningen er Schrödinger-ligningen uten tilnærming."}
+  explanation={"$U_0$ er Fourier-komponenten med ${G = 0}$, altså middelverdien av $U(x)$, og ikke halvparten av den. De andre påstandene stemmer. Et glatt, svakt potensial har små komponenter med stor $G$, $k$ og $k + G$ gir samme tilstand, determinanten gir energiene ved den valgte $k$, og sentralligningen er Schrödinger-ligningen uten tilnærming."}
 />
 </Example>
 
-## Blochs teorem
+## Kronig-Penney-modellen
 
-I tre dimensjoner er $U(\vec r + \vec R) = U(\vec r)$ for alle gittervektorer
-$\vec R$ i krystallen. Sentralligningen kobler da $\vec k$ bare til
-$\vec k - \vec G$, så løsningene har formen i Blochs teorem, som Bloch viste i
-1928:
+<ExamText>
 
-<Formula tex={"\\begin{aligned} &\\psi_{\\vec k}(\\vec r) = e^{i\\vec k\\cdot\\vec r}\\,u_{\\vec k}(\\vec r) \\\\ &u_{\\vec k}(\\vec r + \\vec R) = u_{\\vec k}(\\vec r) \\end{aligned}"} caption={"Blochs teorem. Løsningene i et periodisk potensial er planbølger ganger en funksjon med samme periodisitet som potensialet."} />
+Kronig og Penney løste Schrödinger-ligningen eksakt for en rad med like brønner og barrierer. Mellom barrierene er elektronet fritt, med ${\varepsilon = \hbar^2K^2/2m}$, og Blochs teorem og kontinuitet ved hver kant gir én ligning mellom $K$ og $k$. Med tynne, høye barrierer er den ${f(\varepsilon) = \cos ka}$, med ${f(\varepsilon) = (P/Ka)\sin Ka + \cos Ka}$, der $P$ måler hvor sterke barrierene er. Ved ${Ka = n\pi}$ er ${f = \pm 1}$, og like over er ${|f| > 1}$, så hvert bånd slutter ved ${ka = n\pi}$. Med ${P = 0}$ er elektronene frie.
 
-En slik løsning er en <Term name="Bloch-funksjon">Bloch-funksjon</Term>. Den er
-ikke selv periodisk, for ved en gittervektor får den en fasefaktor:
+</ExamText>
 
-$$
-\psi_{\vec k}(\vec r + \vec R) = e^{i\vec k\cdot\vec R}\,\psi_{\vec k}(\vec r)
-$$
+Kronig og Penney fant et periodisk potensial der Schrödinger-ligningen kan løses
+eksakt: en rad med like brønner, der potensialet er null over en lengde $a$ og $U_b$ over
+en barriere med bredden $b$. Mellom barrierene er elektronet fritt, med
+${\psi = Ae^{iKx} + Be^{-iKx}}$ og ${\varepsilon = \hbar^2K^2/2m}$. Inne i en barriere vokser
+og avtar bølgefunksjonen eksponentielt. Blochs teorem sier at bølgefunksjonen i neste
+celle er den samme ganger ${e^{ik(a+b)}}$. Sammen med kravet om at $\psi$ og
+${\mathrm d\psi/\mathrm dx}$ er kontinuerlige ved hver kant gir det én ligning mellom
+$K$ og $k$. Med tynne, høye barrierer, ${b \to 0}$ og ${U_b \to \infty}$ slik at styrken $P$
+av hver barriere er fast, er ligningen
 
-Sannsynlighetstettheten $|\psi_{\vec k}|^2 = |u_{\vec k}|^2$ er periodisk, slik
-den må være når alle cellene er like.
+<Formula tex={"\\frac{P}{Ka}\\sin Ka + \\cos Ka = \\cos ka"} caption={"Kronig-Penney-modellen med tynne barrierer, der ${\\varepsilon = \\hbar^2K^2/2m}$ og ${P = Q^2ba/2}$ med ${U_b - \\varepsilon = \\hbar^2Q^2/2m}$, der $U_b$ er høyden og $b$ bredden av hver barriere. $k$ er bølgevektoren i Blochs teorem."} />
 
-Impulsoperatoren gir
+<Derivation title="Fra brønner og barrierer til Kronig-Penney-ligningen">
 
-$$
--i\hbar\nabla\psi_{\vec k} = \hbar\vec k\,\psi_{\vec k} - i\hbar\,e^{i\vec k\cdot\vec r}\,\nabla u_{\vec k}
-$$
+Ta en celle med brønnen i ${0 < x < a}$ og barrieren i ${-b < x < 0}$. I brønnen er
+${\psi = Ae^{iKx} + Be^{-iKx}}$ med ${\varepsilon = \hbar^2K^2/2m}$, og i barrieren er
+${\psi = Ce^{Qx} + De^{-Qx}}$ med ${U_b - \varepsilon = \hbar^2Q^2/2m}$. Blochs teorem gir
+bølgefunksjonen i barrieren til høyre for brønnen, ${a < x < a + b}$, som bølgefunksjonen
+i ${-b < x < 0}$ ganger ${e^{ik(a+b)}}$.
 
-Det siste leddet er null bare når $u_{\vec k}$ er konstant, altså for frie
-elektroner. En Bloch-funksjon er derfor ikke en egenfunksjon av impulsen, og
-$\hbar\vec k$ er ikke impulsen til elektronet. Den er
-<Term name="Krystallimpuls">krystallimpulsen</Term>, som for fononene.
-Krystallen er lik seg selv bare ved forskyvninger med en gittervektor
-$\vec R$, og ved en slik forskyvning får $\psi_{\vec k}$ fasefaktoren
-$e^{i\vec k\cdot\vec R}$. Det er denne fasefaktoren som er bevart, og den
-bestemmer $\vec k$ bare opp til en resiprok gittervektor, ettersom
-$e^{i\vec G\cdot\vec R} = 1$. Når et elektron tar opp et fonon med
-bølgevektor $\vec q$, har elektronet og fononet sammen fasefaktoren
-$e^{i(\vec k + \vec q)\cdot\vec R}$ før støtet, og elektronet alene har
-$e^{i\vec k'\cdot\vec R}$ etter. De to er like for alle $\vec R$ bare når
-
-$$
-\vec k + \vec q = \vec k' + \vec G
-$$
-
-Med $\vec G = 0$ har ligningen formen til vanlig impulsbevaring.
-
-<Callout title="Krystallimpuls">
-
-$\hbar\vec k$ i en Bloch-funksjon er krystallimpulsen og ikke impulsen til
-elektronet. Den er bevart opp til en resiprok gittervektor,
-$\vec k + \vec q = \vec k' + \vec G$.
-
-</Callout>
-
-<Example label="Eksamensoppgave" title="Impulsoperatoren på en Bloch-tilstand">
-<ExamRef id="2023-mai" task="20" />
-
-<Quiz
-  question={"If the quantum mechanical momentum operator $\\hat{\\mathbf p} = -i\\hbar\\nabla$ is applied to a Bloch state $\\psi_k$, what is the corresponding eigenvalue?"}
-  options={["$\\exp(i\\mathbf k\\cdot\\mathbf r)$", "1", "0", "$\\hbar\\mathbf k$", "The eigenvalue does not exist"]}
-  answer={4}
-  explanation={"$-i\\hbar\\nabla\\psi_{\\vec k} = \\hbar\\vec k\\,\\psi_{\\vec k} - i\\hbar\\,e^{i\\vec k\\cdot\\vec r}\\nabla u_{\\vec k}$. Det siste leddet er ikke proporsjonalt med $\\psi_{\\vec k}$ når $u_{\\vec k}$ varierer, så $\\psi_{\\vec k}$ er ikke en egenfunksjon av impulsen. $\\hbar\\vec k$ er krystallimpulsen."}
-/>
-</Example>
-
-## Ekvivalente bølgevektorer og det tomme gitteret
-
-Sentralligningen har mange løsninger for hver $\vec k$, og båndindeksen
-$n = 1, 2, 3, \dots$ skiller dem. Løsningen med $k + G$ inneholder nøyaktig de
-samme planbølgene som løsningen med $k$, så de er samme tilstand og har samme
-energi:
-
-<Formula tex={"\\varepsilon_n(\\vec k + \\vec G) = \\varepsilon_n(\\vec k)"} caption={"Bølgevektorer som skiller seg med en resiprok gittervektor, er ekvivalente."} />
-
-Alle tilstandene kan derfor merkes med
-$\vec k$ i første Brillouin-sone og $n$. Denne merkingen er
-<Term name="Redusert soneskjema">redusert soneskjema</Term>.
-Gittersvingningene merkes på samme måte, men av en annen grunn. En
-gittersvingning har bare utsving i atomene, så en $k$ utenfor sonen gir de
-samme utsvingene som en $k$ inne i den og ingen ny svingning. Bølgefunksjonen
-finnes også mellom atomene, og der er $e^{ikx}$ og $e^{i(k+G)x}$ forskjellige
-funksjoner. For elektronene er $k$ og $k + G$ ekvivalente fordi begge
-løsningene er summer over de samme planbølgene. En fri planbølge med $k$ langt
-utenfor sonen havner derfor i et høyere bånd ved en $k$ inne i sonen.
-
-I grensen $U \to 0$, det <Term name="Tomt gitter">tomme gitteret</Term>, er
-hver planbølge en løsning for seg. En $\vec k$ i første sone er ekvivalent med
-alle $\vec k + \vec G$, så den har alle energiene
-
-<Formula tex={"\\varepsilon(\\vec k) = \\frac{\\hbar^2}{2m}\\,|\\vec k + \\vec G|^2"} caption={"Båndene i det tomme gitteret. I redusert soneskjema er de frie parabler sentrert i hver resiprok gittervektor."} />
-
-I én dimensjon er bånd 1 parabelen $\hbar^2k^2/2m$ fra $-\pi/a$ til $\pi/a$.
-Parablene sentrert i $\pm g$ møter bånd 1 på sonegrensene og krysser
-hverandre ved $k = 0$, med energien $\hbar^2g^2/2m$. Delene under krysset er
-bånd 2, og delene over er bånd 3. Bånd 2 er altså den frie parabelen for
-$\pi/a < |k| < 2\pi/a$ flyttet med $g$ inn i første sone, og bånd 3 er den
-frie parabelen for $2\pi/a < |k| < 3\pi/a$. Krysset ved $k = 0$ er grensen
-$k = \pm 2\pi/a$ mellom andre og tredje Brillouin-sone, flyttet inn på samme
-måte. Der to parabler møtes, har to planbølger samme energi. I det tomme
-gitteret krysser parablene der uten gap, og et svakt potensial åpner et gap
-på samme sted.
-
-<Callout title="Redusert soneskjema">
-
-$\vec k$ og $\vec k + \vec G$ er samme tilstand, så alle båndene kan tegnes med
-$\vec k$ i første Brillouin-sone. De frie energiene fra $k$ utenfor sonen blir
-bånd 2, 3 og så videre.
-
-</Callout>
-
-I tre dimensjoner har flere $\vec G$ samme lengde, og mange bånd faller
-sammen. For et enkelt kubisk gitter langs $[100]$, med $\vec k = (k_x, 0, 0)$,
-gir de minste $\vec G$ disse båndene:
-
-<Table
-  columns={["Bånd", "$\\vec G a/2\\pi$", "$\\varepsilon$"]}
-  rows={[
-    ["1", "$000$", "$k_x^2$"],
-    ["2, 3", "$100,$ $\\bar100$", "$(k_x \\pm g)^2$"],
-    ["4–7", "$010,$ $0\\bar10,$ $001,$ $00\\bar1$", "${k_x^2 + g^2}$"],
-    ["8–11", "$110,$ $1\\bar10,$ $101,$ $10\\bar1$", "${(k_x + g)^2 + g^2}$"],
-    ["12–15", "$\\bar110,$ $\\bar1\\bar10,$ $\\bar101,$ $\\bar10\\bar1$", "${(k_x - g)^2 + g^2}$"],
-  ]}
-  rowHeader={false}
-  caption="De laveste båndene i det tomme gitteret for enkel kubisk langs $[100]$, med energien i enheter av $\hbar^2/2m$ og $g = 2\pi/a$."
-/>
-
-De fire $\vec G$ som står vinkelrett på $[100]$, gir samme $|\vec k + \vec G|$,
-så bånd 4–7 har samme energi for alle $k_x$.
-
-<Example label="Eksamensoppgave" title="Det tomme gitteret for enkel kubisk">
-<ExamRef id="2025-mai" task="25" />
-
-An illustration of the "empty lattice approximation (ELA)" for the simple cubic
-lattice is given in the figure, showing the plane $(k_x, 0, 0)$:
-
-<Figure src="/figures/eksamen-2025-05-oppgave-25.png" alt="Fire grener av frie parabler mellom −π/a og π/a langs k_x, merket A nederst, B, C og D øverst, med energien ε oppover." width={300} height={501} caption="Figuren fra oppgavesettet." />
-
-(Units are chosen such that $\hbar^2/2m = 1.$ The second axis denotes energy $\varepsilon$.)
-
-<Quiz
-  question={"Which statement is correct?"}
-  options={["Electronic bandgaps are caused by diffraction of X-rays.", "The figure shows that ELA gives a series of electronic bandgaps.", "The band marked \"B\" is the solution $k_x^2 + (2\\pi/a)^2$.", "The ELA is a solution of the Central Equation in the limit of a hard-wall potential.", "Electronic bandgaps are caused by diffraction of electrons."]}
-  answer={4}
-  explanation={"Gapene kommer av at elektronbølgene Bragg-reflekteres ved sonegrensene. Det tomme gitteret er grensen $U \\to 0$ og har ingen gap, for parablene krysser bare. A er $k_x^2$, B er $(k_x \\pm 2\\pi/a)^2$ og C er $k_x^2 + (2\\pi/a)^2$, så påstanden om B gjelder C."}
-/>
-</Example>
-
-## Båndgapet
-
-Nær sonegrensen $k = \pi/a$ er $\lambda_k$ og $\lambda_{k-g}$ nesten like,
-mens alle andre $\lambda_{k-G}$ ligger langt unna. Ta et potensial med bare
-én Fourier-komponent:
-
-$$
-U(x) = 2U\cos\frac{2\pi x}{a} \allowbreak = U e^{igx} + U e^{-igx}
-$$
-
-Da er $U_1 = U$. For å finne de to energiene nær sonegrensen holder det å
-beholde $C_k$ og $C_{k-g}$, så lenge $|U|$ er mye mindre enn avstanden fra
-$\lambda_k$ til de øvrige $\lambda_{k-G}$. På sonegrensen er de nærmeste av dem,
-$\lambda_{k+g}$ og $\lambda_{k-2g}$, lik $9\lambda_k$, så avstanden er
-$8\lambda_k$. For $a = 3$ Å er $\lambda_k = 4{,}2$ eV ved $k = \pi/a$, og
-avstanden er 33 eV, langt over et $|U|$ på under 1 eV. Er potensialet
-sterkere, blander de andre planbølgene seg inn. Sentralligningen blir to
-ligninger:
+$\psi$ og ${\mathrm d\psi/\mathrm dx}$ er kontinuerlige ved ${x = 0}$ og ved ${x = a}$:
 
 $$
 \begin{aligned}
-(\lambda_k - \varepsilon)\,C_k + U\,C_{k-g} &= 0 \\
-U\,C_k + (\lambda_{k-g} - \varepsilon)\,C_{k-g} &= 0
+A + B &= C + D \\
+iK(A - B) &= Q(C - D) \\
+Ae^{iKa} + Be^{-iKa} &= \left(Ce^{-Qb} + De^{Qb}\right)e^{ik(a+b)} \\
+iK\left(Ae^{iKa} - Be^{-iKa}\right) &= Q\left(Ce^{-Qb} - De^{Qb}\right)e^{ik(a+b)}
 \end{aligned}
 $$
 
-Determinanten er null når
+De fire ligningene for $A$, $B$, $C$ og $D$ har en løsning bare når determinanten er
+null, og det gir
 
 $$
-(\lambda_k - \varepsilon)(\lambda_{k-g} - \varepsilon) = U^2
+\frac{Q^2 - K^2}{2QK}\sinh Qb\,\sin Ka + \cosh Qb\,\cos Ka = \cos k(a + b).
 $$
 
-som gir
-
-<Formula tex={"\\varepsilon = \\tfrac12(\\lambda_{k-g} + \\lambda_k) \\allowbreak \\pm \\sqrt{\\tfrac14(\\lambda_{k-g} - \\lambda_k)^2 + U^2}"} caption={"De to båndene nær sonegrensen."} />
-
-Langt fra grensen er $|\lambda_{k-g} - \lambda_k| \gg |U|$, kvadratroten blir
-$\tfrac12|\lambda_{k-g} - \lambda_k|$, og løsningene er de frie energiene
-$\lambda_k$ og $\lambda_{k-g}$. På sonegrensen er $k - g = -\pi/a$, så de to
-frie energiene er like, og løsningene er
-
-$$
-\varepsilon = \lambda_k \pm |U|
-$$
-
-Gapet er dobbelt så stort som Fourier-komponenten, og i det tomme gitteret,
-der $U = 0$, lukker gapet seg. Ved $k = G/2$ for en vilkårlig $G$ har planbølgene $k$ og $k - G$ samme frie energi, og regningen
-over, med $U_G$ i stedet for $U$, gir
-
-<Formula tex={"E_g = 2|U_G|"} caption={"Båndgapet ved sonegrensen $k = G/2$. For $U(x) = 2U\\cos(2\\pi x/a)$ er gapet lik amplituden $2|U|$ til cosinusen."} />
-
-Den første av de to ligningene, $(\lambda_k - \varepsilon)\,C_k + U\,C_{k-g} = 0$,
-gir forholdet $C_{k-g}/C_k = (\varepsilon - \lambda_k)/U$,
-som er $\pm 1$ på sonegrensen. Tilstandene på kantene av gapet er de to
-stående bølgene fra Bragg-bildet. Med brønnene ved ionene er $U < 0$. På den
-nederste kanten er da $C_{k-g}$ og $C_k$ like, som gir $\psi(+) \propto \cos(\pi x/a)$.
-Skriv $k = \pi/a + K$. Da er
-$\tfrac12(\lambda_{k-g} + \lambda_k) = (\hbar^2/2m)(\pi^2/a^2 + K^2)$ og
-$\lambda_k - \lambda_{k-g} = (\hbar^2/2m)(4\pi/a)K$, så både middelverdien og
-$(\lambda_{k-g} - \lambda_k)^2$ under kvadratroten i formelen for de to båndene
-inneholder bare $K^2$. Begge båndene går derfor som parabler i
-$K$ nær grensen og møter den med horisontal tangent.
-
-For $G = 2g$ gir formelen for $E_g$ gapet ved $k = 2\pi/a$, som er gitt av
-$U_2$ og i redusert soneskjema ligger ved $k = 0$. Hvert gap er altså bestemt
-av sin egen Fourier-komponent. Et glatt potensial har små høyere komponenter
-og gir små gap høyt oppe.
-
-<Callout title="Størrelsen på gapet">
-
-Gapet ved $k = G/2$ er $E_g = 2|U_G|$. Hvert gap har sin egen
-Fourier-komponent, $U_1$ ved $\pi/a$ og $U_2$ ved $2\pi/a$.
-
-</Callout>
-
-<Simulation
-  src={"/sims/energibaand.js"}
-  host={"dom"}
-  title={"Bånd og stående bølger i en kjede"}
-  caption={"Elektroner i en kjede med $a = 3$ Å og $U(x) = 2U_1\\cos(2\\pi x/a) + 2U_2\\cos(4\\pi x/a)$, med $U_1, U_2 \\le 0$ så brønnene ligger ved ionene. Nederst båndene fra sentralligningen, gjentatt med perioden $2\\pi/a$, de frie parablene stiplet og båndgapene oransje. De åpne prikkene er samme tilstand ved $k \\pm 2\\pi/a$. Øverst sannsynlighetstettheten $|\\psi|^2$ for den merkede tilstanden, der den stiplede linja er en planbølge."}
-  height={500}
-/>
-
-## Antall tilstander i et bånd
-
-Potensialet har perioden $a$, mens bølgefunksjonen oppfyller
-<Term name="Periodiske grensebetingelser">periodiske grensebetingelser</Term>
-over hele krystallen, $\psi(x + L) = \psi(x)$ med $L = Na$ for $N$ primitive
-celler. De tillatte bølgevektorene er de samme som for gittersvingningene,
-$k = 2\pi m/L$ med heltallig $m$. Første Brillouin-sone har lengden $2\pi/a$,
-som er $N$ ganger avstanden $2\pi/L$ mellom to tillatte $k$, så den rommer $N$
-av dem.
-
-Hver $k$ i hvert bånd har plass til to elektroner, ett med hvert spinn. Et bånd
-rommer altså $2N$ elektroner, to per primitiv celle, også i tre dimensjoner.
-Krystallen har volumet $V = NV_c$, der $V_c$ er volumet av den
-primitive cellen, så hver tillatt $\vec k$ tar
-volumet $(2\pi)^3/V$, og første sone, med volumet $(2\pi)^3/V_c$, rommer $N$ av
-dem.
-
-## Metaller og isolatorer
-
-Ved $T = 0$ fyller elektronene båndene nedenfra, og antallet valenselektroner
-per primitiv celle avgjør om det øverste båndet blir fullt:
-
-- Et oddetall gir et halvfylt bånd øverst, så stoffet er et metall. Inne i
-  dette båndet skiller Fermi-flaten de fylte tilstandene fra de tomme. Natrium
-  og kobber har ett valenselektron per primitiv celle, aluminium har tre.
-- Et partall kan fylle et helt antall bånd. Er det et gap over det øverste
-  fulle båndet, er stoffet en isolator eller en halvleder. Hvert bånd er da
-  fullt eller tomt, og stoffet har ingen Fermi-flate. Diamant har to atomer og
-  åtte valenselektroner i den primitive cellen, som fyller fire bånd.
-
-I to og tre dimensjoner kan to bånd overlappe i energi. I et kvadratisk gitter
-har et fritt elektron i hjørnet av første sone $k^2 = 2(\pi/a)^2$, dobbelt så
-mye som midt på en sideflate, der $k^2 = (\pi/a)^2$, så energien er dobbelt så
-høy. Et svakt potensial flytter energiene med størrelser som $|U_G|$, langt
-mindre enn denne forskjellen. Toppen av bånd 1 i hjørnet ligger da over bunnen
-av bånd 2 midt på sideflaten, og begge båndene blir delvis fylt. De toverdige
-jordalkalimetallene, som magnesium og kalsium, er metaller av denne grunnen.
-
-<Callout title="Metall eller isolator">
-
-Hvert bånd rommer to elektroner per primitiv celle. Et oddetall
-valenselektroner per primitiv celle gir et metall, og et partall gir en
-isolator eller en halvleder bare når båndene ikke overlapper.
-
-</Callout>
-
-<Example label="Eksamensoppgave" title="Valenselektroner i en isolator">
-<ExamRef id="2025-mai" task="31" />
-
-<Quiz
-  question={"Which statement is generally true for insulators?"}
-  options={["Elements with two valence electrons in the primitive unit cell can be insulators.", "Elements with three valence electrons in the primitive unit cell can be insulators.", "At least one band is exactly half-filled.", "Insulators cannot have any energy gaps in their band structure.", "All insulators have a Fermi surface."]}
-  answer={0}
-  explanation={"Hvert bånd rommer to elektroner per primitiv celle. To valenselektroner kan fylle ett bånd helt, og med et gap over det er stoffet en isolator. Tre gir alltid et halvfylt bånd og et metall. En isolator har bare fulle og tomme bånd, et gap over det øverste fulle og dermed ingen Fermi-flate."}
-/>
-</Example>
-
-Ved $T = 0$ har både halvledere og isolatorer bare fulle og tomme bånd.
-Forskjellen er hvor stort gapet er. Andelen elektroner som eksiteres over
-gapet, faller eksponentielt når $E_g/k_BT$ øker. Ved romtemperatur er
-$k_BT = 26$ meV, så $E_g/k_BT$ er omtrent 40 i silisium, med $E_g = 1{,}1$ eV,
-og omtrent 200 i diamant, med $E_g = 5{,}4$ eV. Silisium har derfor nok
-eksiterte elektroner til å lede litt, og diamant leder nesten ikke.
-
-<Derivation title="Hvorfor diamant er gjennomsiktig og silisium ikke">
-
-Gapet avgjør også hvilket lys elektronene tar opp. I en isolator eller
-halvleder kan et elektron bare ta opp et foton som løfter det fra et fullt bånd
-til et tomt, altså når $h\nu \ge E_g$. Synlig lys har fotonenergier fra 1,6 til
-3,3 eV, så diamant er gjennomsiktig og silisium ikke.
+La ${b \to 0}$ og ${U_b \to \infty}$ med ${P = Q^2ba/2}$ fast. Da er ${Q \gg K}$ og ${Qb \ll 1}$,
+så ${\sinh Qb \approx Qb}$, ${\cosh Qb \approx 1}$ og ${(Q^2 - K^2)/2QK \approx Q/2K}$. Første
+ledd blir ${(Q^2b/2K)\sin Ka = (P/Ka)\sin Ka}$, og ${a + b \to a}$.
 
 </Derivation>
 
-## Sjekk deg selv
+Høyresiden er ${\cos ka}$, og den ligger mellom −1 og 1 for alle reelle $k$. Kall
+venstresiden $f(\varepsilon)$. En energi der ${|f(\varepsilon)| > 1}$, har ingen $k$ og
+dermed ingen Bloch-tilstand, så der er et gap.
 
-<Quiz
-  question={"I et svakt potensial er Fourier-komponenten $U_1$ lik −0,5 eV og $U_2$ lik −0,1 eV. Hvor stort er båndgapet ved $k = 2\\pi/a$?"}
-  options={["Omtrent 0,1 eV", "Omtrent 0,2 eV", "Omtrent 1,0 eV", "Omtrent 1,2 eV"]}
-  answer={1}
-  explanation={"Ved $k = 2\\pi/a$ har planbølgene $k$ og $k - 2g$ samme frie energi, og de kobles av $U_2$. Gapet er derfor omtrent $2|U_2| = 0{,}2$ eV. Uten faktoren 2 får du 0,1 eV. Med $U_1$ får du 1,0 eV, men $U_1$ bestemmer gapet ved $\\pi/a$. Summen 1,2 eV blander to gap som hver har sin egen Fourier-komponent."}
+<Simulation
+  src={"/sims/kronig-penney.js"}
+  host={"dom"}
+  title={"Kronig-Penney-modellen"}
+  caption={"Kronig-Penney-modellen med tynne barrierer og $a$ = 3 Å. Barrierene er tegnet med høyde etter $P$. Grafen med $f(\\varepsilon)$ har energien oppover og stripa ${-1 \\le f \\le 1}$ skyggelagt, og grafen med båndene $\\varepsilon(k)$ viser dem i utvidet soneskjema med den frie parabelen stiplet. Oransje er energier uten tilstander."}
+  height={420}
 />
 
-<SelfCheck question={"I et kvadratisk gitter har et fritt elektron i hjørnet av første Brillouin-sone dobbelt så høy energi som midt på en sideflate. Hvor mange ganger høyere er energien i hjørnet i et enkelt kubisk gitter, og hva betyr forskjellen for overlappen mellom bånd 1 og 2?"}>
+Dra energilinja i simuleringen opp gjennom de laveste 20 eV med ${P = 3\pi/2 \approx 4{,}71}$.
+Så lenge punktet på $f(\varepsilon)$ ligger innenfor stripa, finner ligningen en $k$, og
+prikken står på et bånd. Der kurven går ut av stripa, forsvinner prikken, og energien
+ligger i et gap. Kurven går ut av stripa rett over 4,2 og 16,7 eV, der ${Ka = \pi}$ og
+$2\pi$. Der er ${\sin Ka = 0}$ og ${f = \cos Ka = \pm 1}$. Like over har ${(P/Ka)\sin Ka}$
+samme fortegn som ${\cos Ka}$, så ${|f| > 1}$. På toppen av hvert bånd er ${\cos ka = \pm 1}$,
+altså ${ka = n\pi}$, på sonegrensene. Gapene begynner der, som for nesten frie elektroner. Sett $P$ til null.
+Da er ${f = \cos Ka}$, ${k = K}$, og elektronene er frie. Øk $P$, og gapene blir bredere.
 
-Midt på en sideflate er $\vec k = (\pi/a, 0, 0)$, så $k^2 = (\pi/a)^2$. I
-hjørnet er $\vec k = (\pi/a, \pi/a, \pi/a)$, så $k^2 = 3(\pi/a)^2$. Energien til
-et fritt elektron er proporsjonal med $k^2$, så den er 3 ganger høyere i
-hjørnet. Toppen av bånd 1 ligger da enda lenger over bunnen av bånd 2 enn i det
-kvadratiske gitteret, og et svakt potensial hindrer overlappen enda mindre.
+<Derivation title="Samme ligning fra sentralligningen">
 
-</SelfCheck>
+En rad med tynne barrierer, ${U(x) = Aa\sum_s\delta(x - sa)}$, har alle Fourier-komponentene
+like store, ${U_G = A}$. Sentralligningen blir
+
+$$
+(\lambda_k - \varepsilon)\,C_k + A\sum_n C_{k-ng} = 0.
+$$
+
+Summen ${S(k) = \sum_n C_{k-ng}}$ er den samme for $k$ og for alle ${k - ng}$, så hver
+koeffisient er ${C_{k-ng} = -(2mA/\hbar^2)\,S(k)/\left((k - ng)^2 - K^2\right)}$, med
+${K^2 = 2m\varepsilon/\hbar^2}$. Summer over alle $n$ og del på $S(k)$:
+
+$$
+\frac{\hbar^2}{2mA} = -\sum_n \frac{1}{(k - 2\pi n/a)^2 - K^2}.
+$$
+
+Summen kan regnes ut med ${\sum_n 1/(n\pi + x) = \cot x}$, og resultatet er
+Kronig-Penney-ligningen med ${P = mAa^2/\hbar^2}$. Det er det samme som ${P = Q^2ba/2}$, fordi
+høyden ganger bredden av hver barriere, ${U_bb}$, er $Aa$.
+
+</Derivation>
+
+<Callout title="Kronig-Penney-modellen">
+En energi har en tilstand bare når ${-1 \le f(\varepsilon) \le 1}$, fordi $f(\varepsilon)$ må være lik ${\cos ka}$. Gapene begynner ved ${ka = n\pi}$ og blir bredere jo sterkere barrierene er.
+</Callout>
+
+## Hvor mange elektroner et bånd har plass til
+
+<ExamText>
+
+Med $N$ primitive celler og periodiske grensebetingelser har første Brillouin-sone $N$ tillatte $\vec k$, så hvert bånd har plass til $2N$ elektroner, to per primitiv celle. Et elektron i et bånd beveger seg med gruppehastigheten ${v = (1/\hbar)\,\mathrm d\varepsilon/\mathrm dk}$, og siden ${\varepsilon(-k) = \varepsilon(k)}$ er ${v(-k) = -v(k)}$. Et felt flytter alle $k$ like fort, ${\hbar\,\mathrm dk/\mathrm dt = -eE}$. I et delvis fullt bånd forskyves de fylte tilstandene, som Fermi-kula, og båndet fører strøm.
+
+</ExamText>
+
+Med $N$ primitive celler på en linje med lengden ${L = Na}$ og periodiske
+grensebetingelser er de tillatte bølgevektorene ${k = 2\pi n/L}$, med avstanden
+${2\pi/L}$. Første Brillouin-sone, fra $-\pi/a$ til $\pi/a$, er ${2\pi/a}$ lang og har plass
+til ${(2\pi/a)/(2\pi/L) = N}$ av dem. Endepunktene $-\pi/a$ og $\pi/a$ er samme tilstand og
+teller én gang. Hver $k$ i hvert bånd gir to tilstander, én for hver spinnretning, så
+hvert bånd har plass til $2N$ elektroner, to per primitiv celle. I tre dimensjoner er
+første sone et volum ${(2\pi)^3/V_c}$, der $V_c$ er volumet av den primitive cellen, og hver
+$\vec k$ tar ${(2\pi)^3/V}$. Antallet er ${V/V_c = N}$ også der.
+
+Et elektron i et bånd beveger seg med gruppehastigheten til bølgen, ${v = \mathrm d\omega/\mathrm dk}$,
+som en gittersvingning gjør. Med ${\varepsilon = \hbar\omega}$ er
+
+$$
+v = \frac{1}{\hbar}\frac{\mathrm d\varepsilon}{\mathrm dk}.
+$$
+
+For et fritt elektron gir det ${\hbar k/m}$. På sonegrensen, der båndet er vannrett, er
+${v = 0}$.
+
+<Simulation
+  src={"/sims/fylte-baand.js"}
+  host={"dom"}
+  title={"Fulle og halvfulle bånd"}
+  caption={"En endimensjonal krystall med ti celler og periodiske grensebetingelser, og de to laveste båndene for et svakt periodisk potensial. Ringene er de tillatte $k$, hver prikk er to elektroner med motsatt spinn, og pilen over prikken er farten $v$. Krystallen er tegnet med feltet $\\vec E$ og strømmen $j$, en kollisjon er merket med en oransje ring, og gapet mellom båndene er oransje. Forskyvningen i feltet er sterkt overdrevet."}
+  height={400}
+/>
+
+Tell ringene i simuleringen: hvert bånd har ti tillatte $k$, like mange som cellene.
+Velg 2 elektroner per celle og slå av feltet. Bånd 1 er fullt. Båndet er symmetrisk,
+${\varepsilon(-k) = \varepsilon(k)}$, så ${v(-k) = -v(k)}$, og hvert elektron har en partner med
+motsatt fart. Strømmen, ${j = -e\sum v}$ over alle elektronene, er null. Slå på feltet.
+Feltet peker mot høyre, og det flytter alle elektronene i $k$ like fort, ${\hbar\,\mathrm dk/\mathrm dt = -eE}$, som det
+flytter Fermi-kula. Et elektron som går ut av sonen ved $-\pi/a$, kommer inn igjen ved
+$\pi/a$, og det er samme tilstand. Båndet er like fullt hele tiden, og det går fortsatt
+ingen strøm. Fordelingen endres ikke, fordi alle tilstandene elektronene kunne flyttet
+til, er tatt.
+
+Velg 1 elektron per celle. Bånd 1 er halvfullt. Med feltet på forskyves de fylte
+tilstandene mot negativ $k$, kollisjonene flytter elektroner fra den ene enden av de fylte
+tilstandene til den andre, og forskyvningen blir stående, som for Fermi-kula. Nå har
+flere elektroner negativ fart enn positiv, og strømmen går i samme retning som feltet. Med
+3 elektroner per celle er bånd 1 fullt og bånd 2 halvfullt, og bare bånd 2 fører strøm.
+
+<Callout title="Fulle og delvis fulle bånd">
+Hvert bånd har plass til to elektroner per primitiv celle. Et fullt bånd fører ingen strøm, fordi hvert elektron har en partner med motsatt fart og feltet ikke kan flytte noen av dem til en tom tilstand. Bare delvis fulle bånd leder.
+</Callout>
+
+## Metaller, halvledere og isolatorer
+
+<ExamText>
+
+Et odde antall valenselektroner per primitiv celle lar alltid ett bånd være delvis fullt. Med et like antall og et gap over det øverste fulle båndet er stoffet en isolator. Er gapet under omtrent 3 eV, som 1,1 eV i silisium, eksiteres noen elektroner over gapet ved romtemperatur, og stoffet er en halvleder. I to og tre dimensjoner kan båndene overlappe, fordi energien til et fritt elektron i hjørnet av sonen er to ganger energien midt på en side i et kvadratisk gitter og tre ganger i et enkelt kubisk, og et svakt potensial flytter energiene bare omtrent $|U_G|$. I en båndstruktur langs en vei gjennom sonen er stoffet et metall når det høyeste fylte nivået $\varepsilon_F$ ligger inne i et bånd.
+
+</ExamText>
+
+Elektronene fyller tilstandene nedenfra, to per $\vec k$. Med ett valenselektron per
+primitiv celle, som i natrium, er det øverste båndet halvfullt, og stoffet er et metall.
+Det gjelder alle odde antall: et bånd har plass til to elektroner per celle, så et odde
+antall lar alltid ett bånd være delvis fullt. Alkalimetallene og kobber, sølv og gull
+har ett valenselektron per primitiv celle og er metaller.
+
+Et like antall per celle kan fylle båndene akkurat. Er det et gap over det øverste fulle
+båndet i hele sonen, er krystallen en <Term name="Isolator">isolator</Term>. Diamant har to
+atomer i den primitive cellen og fire valenselektroner per atom, altså åtte per celle.
+De fyller fire bånd, og bunnen av det neste båndet ligger 5,4 eV over toppen av det fjerde. Et felt kan ikke flytte
+elektronene, og et foton i synlig lys, med 1,8 til 3,1 eV, har for lite energi til å
+løfte et elektron over gapet. Derfor leder ikke diamant strøm, og lyset slipper gjennom.
+
+Silisium har samme struktur og også åtte valenselektroner per celle, men gapet er bare
+1,1 eV. Ved romtemperatur er ${k_BT = 0{,}026}$ eV, langt mindre enn gapet, men elektronene er
+så mange at noen få likevel eksiteres over gapet, og de kan lede. Synlig lys tas opp. Et stoff som har bare fulle og tomme bånd ved
+${T = 0}$, men et lite gap, er en halvleder. Grensen trekkes ved omtrent 3 eV: diamant er
+en isolator og silisium en halvleder.
+
+Et like antall valenselektroner gir likevel ofte et metall. Kalsium har fcc-gitter med
+ett atom og to valenselektroner per primitiv celle, og kalsium er et metall. I to og tre dimensjoner kan båndene overlappe i
+energi: toppen av ett bånd ligger høyere enn bunnen av det neste, på et annet sted i
+sonen. Da fyller elektronene bunnen av det neste båndet før det første er fullt, og
+begge båndene er delvis fulle.
+
+<Example title="Hjørnet og siden av sonen">
+
+Første Brillouin-sone i et kvadratisk gitter med gitterkonstant $a$ er et kvadrat med
+sider ved ${k_x, k_y = \pm\pi/a}$. Hvor mye høyere er energien til et fritt elektron i et
+hjørne enn midt på en side? Og i et enkelt kubisk gitter?
+
+<Solution>
+
+Midt på en side er ${\vec k = (\pi/a, 0)}$, i hjørnet ${(\pi/a, \pi/a)}$. Energien er
+${\hbar^2k^2/2m}$, så forholdet er
+
+$$
+\frac{(\pi/a)^2 + (\pi/a)^2}{(\pi/a)^2} = 2.
+$$
+
+I et enkelt kubisk gitter er hjørnet ${(\pi/a, \pi/a, \pi/a)}$ og midten av en flate
+${(\pi/a, 0, 0)}$, så forholdet er 3. Et svakt potensial endrer energiene nær sonegrensen
+med omtrent $|U_G|$. Toppen av bånd 1, i hjørnet, blir da liggende langt over bunnen av
+bånd 2, midt på en side.
+
+<Answer>2 i et kvadratisk gitter og 3 i et enkelt kubisk gitter.</Answer>
+</Solution>
+</Example>
+
+<Figure
+  src="/figures/kvadratisk-overlapp.svg"
+  alt="Til venstre et kvadrat, første Brillouin-sone, med Γ i midten, X midt på høyre side og M i hjørnet oppe til høyre. Nesten hele kvadratet er blågrønt, fylt i bånd 1, unntatt små områder i de fire hjørnene. Midt på hver side er en fiolett linse, fylt i bånd 2. En stiplet sirkel med sentrum i Γ stikker ut midt på sidene og når ikke hjørnene. Til høyre båndene langs Γ, X, M og tilbake til Γ med en stiplet linje for Fermi-energien. Bånd 1 er tykt blågrønt under linja og går over den nær M. Bånd 2 har bunnen ved X under linja og er tykt fiolett der."
+  width={600}
+  height={300}
+  caption={"To elektroner per primitiv celle i et kvadratisk gitter med $a$ = 3 Å og et svakt potensial, regnet ut med sentralligningen. Til venstre første Brillouin-sone med de fylte tilstandene i bånd 1 (blågrønt) og bånd 2 (fiolett) og den frie Fermi-sirkelen stiplet. Til høyre båndene langs veien Γ–X–M–Γ, med de fylte delene tykke. Γ er midten av sonen, X midt på en side og M et hjørne."}
+  number={2}
+/>
+
+Figur 2 viser overlappen for to elektroner per celle i et kvadratisk gitter. Den frie
+Fermi-sirkelen har samme areal som sonen, så den stikker ut midt på sidene og når ikke
+hjørnene. Med et svakt potensial fyller elektronene nesten det samme området: bånd 1 er
+fylt unntatt i hjørnene, og bånd 2 midt på sidene. Fermi-energien $\varepsilon_F$ er det
+høyeste fylte nivået, og bunnen av bånd 2 ved X ligger under den, mens toppen av bånd 1
+ved M ligger over. Begge båndene er delvis fulle. Grensen mellom fylte og tomme
+tilstander i $k$‑rommet er Fermi-flaten, og den finnes bare når et bånd er delvis fullt.
+Er overlappen liten, med få elektroner i det øverste båndet og få tomme tilstander i det
+nederste, er stoffet et <Term name="Halvmetall">halvmetall</Term>, som vismut.
+
+Båndene i en virkelig krystall tegnes som i figur 2, langs en vei gjennom første
+Brillouin-sone mellom punkter med navn. Γ er midten av sonen, og de andre bokstavene er
+bestemte punkter på overflaten av den, som X og M. Hver kurve er ett bånd, og
+mange bånd kan krysse hverandre. Ligger det høyeste fylte nivået inne i et bånd, har
+elektronene tomme tilstander rett over seg, og stoffet er et metall. Er det toppen av et
+fullt bånd med et gap over, er stoffet en halvleder eller en isolator.
+
+Om et stoff er et metall, et halvmetall, en halvleder eller en isolator, kan også leses av
+<Term name="Tilstandstetthet">tilstandstettheten</Term> $D(\varepsilon)$, antallet tilstander per
+energi. For frie elektroner i tre dimensjoner vokser den som $\sqrt{\varepsilon}$. Med et periodisk
+potensial har hvert bånd $2N$ tilstander fordelt over energiene i båndet, og i et gap, der
+ingen $\vec k$ har en tilstand, er ${D(\varepsilon) = 0}$. Figur 3 viser $D(\varepsilon)$ med de fylte
+tilstandene. I et metall ligger $\varepsilon_F$ inne i et bånd. I et halvmetall ligger $\varepsilon_F$
+der to bånd så vidt overlapper, og ${D(\varepsilon_F)}$ er liten. I en halvleder og en isolator
+ender de fylte tilstandene ved et gap.
+
+<Figure
+  src="/figures/tilstandstetthet-fire-stoffer.svg"
+  alt="Fire grafer av tilstandstettheten mot energien, hver med to pukler for to bånd. Metall: den første pukkelen er fylt et stykke opp, til en stiplet linje merket εF. Halvmetall: puklene overlapper litt, og alt under εF er fylt, også bunnen av den andre pukkelen. Halvleder: den første pukkelen er helt fylt, med et smalt gap til den neste. Isolator: den første pukkelen er helt fylt, med et bredt gap til den neste."
+  width={600}
+  height={214}
+  caption={"Skjematisk tilstandstetthet $D(\\varepsilon)$ for et metall, et halvmetall, en halvleder og en isolator, med de fylte tilstandene ved ${T = 0}$ i blågrønt. Hver pukkel er ett bånd med $2N$ tilstander."}
+  number={3}
+/>
+
+<Callout title="Metall eller isolator">
+Et odde antall valenselektroner per primitiv celle gir et metall. Et like antall gir en isolator eller en halvleder bare når det er et gap over de fulle båndene i hele sonen. Overlapper båndene, er stoffet et metall eller et halvmetall.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Påstander om metaller">
+<ExamRef id="2024-mai" task="14" />
+
+<Quiz
+  question={"Which statement is generally true for metals?"}
+  options={["Elements with two valence electrons in the primitive unit cell can be metals.", "All electrons contribute to the electrical conductivity.", "Not all metals have a Fermi surface.", "There cannot be any energy gaps in the band structure.", "A band is exactly half-filled."]}
+  answer={0}
+  explanation={"To valenselektroner per primitiv celle kan fylle ett bånd, men når båndene overlapper, er begge delvis fulle, og stoffet er et metall, som kalsium. Elektronene i fulle bånd fører ingen strøm, et metall har gap, bare ikke ved Fermi-energien, og et delvis fullt bånd har alltid en Fermi-flate. Et bånd er halvfullt bare med et odde antall elektroner per celle og uten overlapp."}
+/>
+</Example>
+
+<Example label="Eksamensoppgave" title="Hvilket stoff er dette?">
+<ExamRef id="2025-mai" task="16" />
+
+The electronic structure of an element is shown in the figure:
+
+<Figure src="/figures/eksamen-2025-05-oppgave-16.svg" alt="Båndstruktur langs P, H, Γ, N og Γ med energien fra −4 til 8 eV. Det laveste båndet går fra omtrent 0,5 eV ved P opp til 0,9 eV ved H, ned til −2 eV ved Γ, opp til −0,3 eV ved N og ned til −2 eV ved Γ. Det krysser den blå stiplede linja ved 0 mellom H og Γ. De neste båndene ligger fra omtrent 1,5 eV og oppover." width={520} height={280} caption="Figuren fra oppgavesettet, tegnet på nytt." number={4} />
+
+Energy = 0 (broken blue line) defines the highest-energy occupied electron states at $T$ = 0 K.
+
+<Quiz
+  question={"Which kind of material is this?"}
+  options={["A metal", "A semimetal", "A direct bandgap semiconductor", "An indirect bandgap semiconductor", "An insulator"]}
+  answer={0}
+  explanation={"Den blå linja går gjennom det laveste båndet: det er fylt nær Γ og N og tomt nær P og H, så elektronene har tomme tilstander rett over seg. Det er et metall. Det er ikke et halvmetall, fordi bare ett bånd når linja, og det neste begynner omtrent 1,5 eV høyere. En halvleder og en isolator har et gap rett over linja, og her er det ikke noe gap."}
+/>
+</Example>
 
 <KeyTakeaways>
 
-- Et periodisk potensial åpner båndgap ved sonegrensene, der elektronbølgene Bragg-reflekteres.
-- På kantene av gapet er tilstandene stående bølger. $\psi(+) \propto \cos(\pi x/a)$ samler elektronene ved ionene og ligger lavest, $\psi(-) \propto \sin(\pi x/a)$ samler dem mellom ionene.
-- Sentralligningen er Schrödinger-ligningen for et periodisk potensial, skrevet for koeffisientene til planbølgene. Den kobler $k$ bare til $k - G$.
-- Blochs teorem: $\psi_{\vec k} = e^{i\vec k\cdot\vec r}u_{\vec k}$, der $u_{\vec k}$ er periodisk i gitteret. $\hbar\vec k$ er krystallimpulsen og ikke impulsen til elektronet.
-- $\vec k$ og $\vec k + \vec G$ er samme tilstand, så alle bånd kan tegnes i første Brillouin-sone. I det tomme gitteret er båndene de frie parablene $\hbar^2|\vec k + \vec G|^2/2m$.
-- Nær sonegrensen gir to planbølger båndgapet $E_g = 2|U_G|$.
-- Hvert bånd rommer $2N$ elektroner, to per primitiv celle. Et oddetall valenselektroner per primitiv celle gir et metall. Et partall gir en isolator eller en halvleder, hvis ikke båndene overlapper.
+- Ved sonegrensene ${k = n\pi/a}$ Bragg-reflekteres elektronbølgen. De to stående bølgene har elektronet på ionene eller mellom dem, og gapet er ${E_g = 2|U_G|}$ ved ${k = G/2}$.
+- Blochs teorem: ${\psi_{\vec k} = e^{i\vec k\cdot\vec r}u_{\vec k}(\vec r)}$ med $u_{\vec k}$ periodisk. $|\psi_{\vec k}|^2$ er den samme i alle cellene, og $\hbar\vec k$ er krystallimpulsen.
+- Sentralligningen ${(\lambda_k - \varepsilon)C_k + \sum_G U_GC_{k-G} = 0}$ er Schrödinger-ligningen for koeffisientene. Med to planbølger gir den ${\varepsilon = \lambda_k \pm |U|}$ på sonegrensen.
+- $\vec k$ og ${\vec k + \vec G}$ er samme tilstand, så båndene kan tegnes i redusert, periodisk eller utvidet soneskjema. Det tomme gitteret er parablene ${(\hbar^2/2m)|\vec k + \vec G|^2}$ flyttet inn i første sone.
+- I Kronig-Penney-modellen har en energi en tilstand bare når ${-1 \le f(\varepsilon) \le 1}$.
+- Hvert bånd har plass til to elektroner per primitiv celle, og et fullt bånd fører ingen strøm, fordi ${v(-k) = -v(k)}$ og alle tilstandene er tatt.
+- Et odde antall valenselektroner per primitiv celle gir et metall. Et like antall gir en isolator eller halvleder, eller et metall eller halvmetall når båndene overlapper.
 
 </KeyTakeaways>
