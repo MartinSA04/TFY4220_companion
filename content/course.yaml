@@ -336,6 +336,68 @@ formulas:
     tex: "v = \\frac{1}{\\hbar}\\frac{\\mathrm d\\varepsilon}{\\mathrm dk}"
     label: "Farten til et elektron i et bånd, gruppehastigheten $\\mathrm d\\omega/\\mathrm dk$ med $\\varepsilon = \\hbar\\omega$. $\\hbar k/m$ for et fritt elektron og null der båndet er vannrett, som på sonegrensen. Fordi $\\varepsilon(-k) = \\varepsilon(k)$, er $v(-k) = -v(k)$, og et fullt bånd fører ingen strøm, også i et felt, fordi alle tilstandene er tatt."
 
+  # ── Halvledere ──
+  - id: kraft-baand
+    section: Halvledere
+    tex: "\\hbar\\frac{\\mathrm dk}{\\mathrm dt} = F"
+    label: "En ytre kraft $F$ på et elektron i et bånd endrer bølgevektoren. Kreftene fra gitteret er med i $\\varepsilon(k)$. I et elektrisk felt er $F = -eE$, og i et magnetfelt er $\\hbar\\,\\mathrm d\\vec k/\\mathrm dt = -e\\vec v \\times \\vec B$, så elektronet beveger seg langs en flate med konstant energi."
+  - id: effektiv-masse
+    section: Halvledere
+    tex: "\\frac{1}{m^*} = \\frac{1}{\\hbar^2}\\frac{\\mathrm d^2\\varepsilon}{\\mathrm dk^2}"
+    label: "Den effektive massen er gitt av krumningen av båndet: akselerasjonen er $F/m^*$. $m^* = m$ for et fritt elektron, liten i et bredt bånd og negativ nær toppen av et bånd. Nær bunnen av ledningsbåndet er $\\varepsilon = E_c + \\hbar^2k^2/2m_e^*$."
+  - id: syklotronfrekvens
+    section: Halvledere
+    tex: "\\omega_c = \\frac{|q|B}{m^*}"
+    label: "Omløpsfrekvensen til en bærer med ladning $q$ og effektiv masse $m^*$ i et magnetfelt $B$. Mikrobølger med denne frekvensen tas opp, og resonansen måler $m^*$."
+  - id: hull
+    section: Halvledere
+    tex: "k_h = -k_e , \\quad \\varepsilon_h = -\\varepsilon_e , \\quad v_h = v_e , \\quad m_h^* = -m_e^*"
+    label: "Et hull er en tom tilstand med bølgevektor $k_e$ i et ellers fullt bånd. Det har ladning $+e$, og energien er målt fra toppen av valensbåndet. Nær toppen er $m_e^* < 0$, så $m_h^* > 0$, og $\\varepsilon = E_v - \\hbar^2k^2/2m_h^*$. Bevegelsesligningen er $\\hbar\\,\\mathrm d\\vec k_h/\\mathrm dt = e(\\vec E + \\vec v_h \\times \\vec B)$."
+  - id: baererkonsentrasjon
+    section: Halvledere
+    tex: "n = N_\\text{eff}^c\\,e^{-(E_c-\\mu)/k_BT} , \\qquad p = N_\\text{eff}^v\\,e^{-(\\mu-E_v)/k_BT}"
+    label: "Elektroner i ledningsbåndet og hull i valensbåndet per volum, når båndkantene ligger mange $k_BT$ fra $\\mu$. Med $E_v = 0$ og $E_c = E_g$ er $n = N_\\text{eff}^c e^{-(E_g-\\mu)/k_BT}$ og $p = N_\\text{eff}^v e^{-\\mu/k_BT}$."
+  - id: effektiv-tilstandstetthet
+    section: Halvledere
+    tex: "N_\\text{eff} = 2\\left(\\frac{m^*k_BT}{2\\pi\\hbar^2}\\right)^{3/2}"
+    label: "Den effektive tilstandstettheten, omtrent antallet tilstander innenfor $k_BT$ fra båndkanten. $m_e^*$ for ledningsbåndet og $m_h^*$ for valensbåndet. $2{,}5 \\cdot 10^{19}$ cm⁻³ ganger $(m^*/m)^{3/2}$ ved 300 K."
+  - id: massevirkningsloven
+    section: Halvledere
+    tex: "np = n_i^2 = 4\\left(\\frac{k_BT}{2\\pi\\hbar^2}\\right)^3(m_e^*m_h^*)^{3/2}\\,e^{-E_g/k_BT}"
+    label: "Massevirkningsloven. Produktet avhenger ikke av $\\mu$, så det gjelder også i en dopet krystall, så lenge $\\mu$ ligger mange $k_BT$ fra båndkantene."
+  - id: intrinsikk-konsentrasjon
+    section: Halvledere
+    tex: "n_i = 2\\left(\\frac{k_BT}{2\\pi\\hbar^2}\\right)^{3/2}(m_e^*m_h^*)^{3/4}\\,e^{-E_g/2k_BT}"
+    label: "Elektroner og hull per volum i en intrinsikk halvleder, der $n = p = n_i$. $2 \\cdot 10^{13}$ cm⁻³ i germanium ved 300 K. Eksponenten er halve gapet fordi $\\mu$ ligger nær midten av gapet."
+  - id: kjemisk-potensial-intrinsikk
+    section: Halvledere
+    tex: "\\mu = \\frac{E_g}{2} + \\frac34k_BT\\ln\\frac{m_h^*}{m_e^*}"
+    label: "Det kjemiske potensialet i en intrinsikk halvleder, målt fra toppen av valensbåndet, fra kravet $n = p$. Midt i gapet med like masser, litt mot ledningsbåndet når hullene er tyngre."
+  - id: ledningsevne-halvleder
+    section: Halvledere
+    tex: "\\sigma = e\\,(n\\mu_e + p\\mu_h)"
+    label: "Ledningsevnen med både elektroner og hull. Mobilitetene $\\mu_e = |v_e|/E$ og $\\mu_h = |v_h|/E$ er positive, og Drude-modellen gir $\\mu_e = e\\tau_e/m_e^*$ og $\\mu_h = e\\tau_h/m_h^*$. I en intrinsikk halvleder er $\\sigma = n_ie(\\mu_e + \\mu_h)$, som øker med temperaturen."
+  - id: hall-to-baerere
+    section: Halvledere
+    tex: "R_H = \\frac{p\\mu_h^2 - n\\mu_e^2}{e\\,(p\\mu_h + n\\mu_e)^2}"
+    label: "Hall-koeffisienten med elektroner og hull. Magnetfeltet skyver begge mot samme kant, så bidragene motvirker hverandre. Med bare hull er $R_H = 1/pe$, med bare elektroner $-1/ne$."
+  - id: donor-hydrogen
+    section: Halvledere
+    tex: "E_\\text{ion} = 13{,}6\\ \\text{eV}\\cdot\\frac{m^*/m}{\\varepsilon_r^2} , \\qquad a_d = 0{,}53\\ \\text{Å}\\cdot\\frac{\\varepsilon_r}{m^*/m}"
+    label: "Hydrogenmodellen for elektronet på en donor: $e^2/4\\pi\\varepsilon_0$ blir $e^2/4\\pi\\varepsilon_r\\varepsilon_0$ og $m$ blir $m^*$. Modellen gjelder fordi banen $a_d$ er mange atomavstander. Donornivået er $E_d = E_c - E_\\text{ion}$, og et akseptornivå $E_a = E_v + E_\\text{ion}$."
+  - id: ioniserte-donorer
+    section: Halvledere
+    tex: "\\frac{n_d}{N_d} = \\frac{1}{1 + 2e^{(\\mu-E_d)/k_BT}}"
+    label: "Andelen ioniserte donorer. Faktoren 2 er de to spinnretningene det bundne elektronet kan ha. Nøytraliteten er $n = p + n_d$."
+  - id: elektroner-dopet
+    section: Halvledere
+    tex: "n = \\frac{N_d}{2} + \\sqrt{\\frac{N_d^2}{4} + n_i^2}"
+    label: "Elektroner per volum med $N_d$ ioniserte donorer, fra $n = p + N_d$ og $np = n_i^2$. $n \\approx N_d$ i det ekstrinsikke området, der $N_d \\gg n_i$, og $n \\approx n_i$ i det intrinsikke, der $N_d \\ll n_i$."
+  - id: peltier
+    section: Halvledere
+    tex: "\\Pi_e = -\\frac{E_c - \\mu + \\tfrac32k_BT}{e} , \\qquad \\Pi_h = \\frac{\\mu - E_v + \\tfrac32k_BT}{e}"
+    label: "Peltier-koeffisienten, energistrømmen per ladningsstrøm, $j_U = \\Pi j_q$, for elektroner og for hull. Den absolutte termokraften er $Q = \\Pi/T$, med feltet $E = Q\\,\\nabla T$. Fortegnet viser hvilken bærer som leder."
+
   # ── Laboratorieøvingene ──
   - id: fotonenergi
     section: Røntgendiffraksjon i laben
@@ -683,6 +745,56 @@ glossary:
     section: Energibånd
     definition: "Et stoff der to bånd overlapper litt i energi, så det ene er nesten fullt og det andre nesten tomt. Det leder, men har langt færre elektroner som kan bevege seg, enn et metall. Vismut er et halvmetall."
 
+  # ── Halvledere ──
+  - term: Halvleder
+    section: Halvledere
+    definition: "Et stoff med et fullt valensbånd og et tomt ledningsbånd ved $T = 0$ og et gap på under omtrent 3 eV mellom. Ved romtemperatur er noen elektroner løftet over gapet, og antallet øker sterkt med temperaturen. Germanium, silisium og galliumarsenid har gap på 0,66, 1,11 og 1,43 eV."
+  - term: Valensbånd
+    section: Halvledere
+    definition: "Det øverste båndet som er fullt ved $T = 0$ i en halvleder eller isolator. Toppen ligger ved energien $E_v$. Tomme tilstander i valensbåndet er hull."
+  - term: Ledningsbånd
+    section: Halvledere
+    definition: "Det laveste båndet som er tomt ved $T = 0$ i en halvleder eller isolator. Bunnen ligger ved energien $E_c$, og elektronene som er løftet dit, kan lede strøm."
+  - term: Direkte båndgap
+    section: Halvledere
+    definition: "Et båndgap der toppen av valensbåndet og bunnen av ledningsbåndet ligger ved samme $\\vec k$. Et foton kan løfte et elektron rett over gapet, så absorpsjonen starter bratt ved $\\hbar\\omega = E_g$. Galliumarsenid har et direkte gap."
+  - term: Indirekte båndgap
+    section: Halvledere
+    definition: "Et båndgap der toppen av valensbåndet og bunnen av ledningsbåndet ligger ved ulik $\\vec k$. Et foton har nesten ingen bølgevektor, så et fonon må gi elektronet den nye $\\vec k$, og absorpsjonen starter svakt ved $E_g + \\hbar\\Omega$. Silisium og germanium har indirekte gap."
+  - term: Effektiv masse
+    section: Halvledere
+    definition: "Massen $m^*$ som gjør at et elektron i et bånd følger Newtons andre lov med bare den ytre kraften, $1/m^* = (1/\\hbar^2)\\,\\mathrm d^2\\varepsilon/\\mathrm dk^2$. Kreftene fra gitteret er tatt med i den. Den er liten i et bredt bånd og negativ nær toppen av et bånd."
+  - term: Hull
+    section: Halvledere
+    definition: "En tom tilstand i et ellers fullt bånd. Båndet fører samme strøm som én partikkel med ladning $+e$, bølgevektor $\\vec k_h = -\\vec k_e$, fart $\\vec v_h = \\vec v_e$ og masse $m_h^* = -m_e^*$, der $\\vec k_e$ og $\\vec v_e$ hører til elektronet som mangler. Nær toppen av valensbåndet er massen positiv."
+  - term: Intrinsikk halvleder
+    section: Halvledere
+    definition: "En halvleder uten fremmedatomer, der alle elektronene i ledningsbåndet kommer fra valensbåndet, så $n = p = n_i$. $n_i$ øker som $T^{3/2}e^{-E_g/2k_BT}$, og det kjemiske potensialet ligger nær midten av gapet."
+  - term: Ekstrinsikk halvleder
+    section: Halvledere
+    definition: "En halvleder der donorer eller akseptorer bestemmer antallet bærere: n-type med donorer, der elektronene er flest, og p-type med akseptorer, der hullene er flest. I det ekstrinsikke området er $n \\approx N_d$ uavhengig av temperaturen."
+  - term: Massevirkningsloven
+    section: Halvledere
+    definition: "Produktet av elektroner og hull per volum er $np = n_i^2$, som bare avhenger av temperaturen og stoffet, ikke av det kjemiske potensialet. Den gjelder også i en dopet krystall: flere elektroner gir færre hull."
+  - term: Mobilitet
+    section: Halvledere
+    definition: "Driftfarten per elektrisk felt, $\\mu_e = |v_e|/E$ for elektroner og $\\mu_h = |v_h|/E$ for hull, positiv for begge. Drude-modellen gir $\\mu_e = e\\tau_e/m_e^*$ og $\\mu_h = e\\tau_h/m_h^*$, og ledningsevnen er $\\sigma = e(n\\mu_e + p\\mu_h)$."
+  - term: Donor
+    section: Halvledere
+    definition: "Et fremmedatom som gir et elektron til ledningsbåndet, som arsen i germanium. Elektronet er bundet med ioniseringsenergien $E_\\text{ion} = 13{,}6\\ \\text{eV} \\cdot (m^*/m)/\\varepsilon_r^2$ fra hydrogenmodellen, og donornivået $E_d = E_c - E_\\text{ion}$ ligger like under ledningsbåndet."
+  - term: Akseptor
+    section: Halvledere
+    definition: "Et fremmedatom som tar et elektron fra valensbåndet og etterlater et hull, som gallium i germanium. Akseptornivået $E_a = E_v + E_\\text{ion}$ ligger like over valensbåndet."
+  - term: Syklotronresonans
+    section: Halvledere
+    definition: "Opptak av mikrobølger med syklotronfrekvensen $\\omega_c = |q|B/m^*$, frekvensen en bærer går rundt med i et magnetfelt. Frekvensen avhenger ikke av farten, så resonansen måler den effektive massen."
+  - term: Termokraft
+    section: Halvledere
+    definition: "Den absolutte termokraften $Q$: i en krystall med en temperaturgradient og ingen strøm er det elektriske feltet $E = Q\\,\\nabla T$. $Q = \\Pi/T$, negativ når elektroner leder og positiv når hull leder."
+  - term: Peltier-koeffisient
+    section: Halvledere
+    definition: "Energistrømmen per ladningsstrøm, $j_U = \\Pi j_q$. For elektroner er $\\Pi_e = -(E_c - \\mu + \\tfrac32k_BT)/e$, negativ fordi elektronene driver mot strømmen, og for hull er den positiv."
+
   # ── Laboratorieøvingene ──
   - term: Karakteristisk røntgenstråling
     section: Røntgendiffraksjon i laben
@@ -897,7 +1009,7 @@ symbols:
   - { tex: "\\ell", meaning: "Den frie veilengden, strekningen mellom to kollisjoner", unit: "m", section: "Frie elektroner", term: "Fri veilengde", formula: fermi-kula-forskyvning, note: "$v_F\\tau = 39$ nm i kobber ved romtemperatur. For fononene teller bare kollisjonene som bremser varmestrømmen." }
   - { tex: "\\varepsilon", meaning: "Energien til en elektrontilstand", unit: "eV", section: "Frie elektroner", formula: elektron-tilstandstetthet, note: "$\\hbar^2k^2/2m$ for frie elektroner. Eksamensoppgavene skriver ofte $E$. Ikke dybden $\\varepsilon$ av brønnen i Lennard-Jones-potensialet." }
   - { tex: "f(\\varepsilon)", meaning: "Fermi-Dirac-fordelingen, sannsynligheten for at en tilstand er besatt", section: "Frie elektroner", term: "Fermi-Dirac-fordelingen", formula: fermi-dirac }
-  - { tex: "\\mu", meaning: "Det kjemiske potensialet, energien det koster å legge til ett elektron", unit: "eV", section: "Frie elektroner", formula: fermi-dirac, id: mu-kjemisk, note: "Lik $\\varepsilon_F$ ved $T = 0$ og nesten like stort ved alle temperaturer et metall kan ha. Ikke den reduserte massen $\\mu$ i laben." }
+  - { tex: "\\mu", meaning: "Det kjemiske potensialet, energien det koster å legge til ett elektron", unit: "eV", section: "Frie elektroner", formula: fermi-dirac, id: mu-kjemisk, note: "Lik $\\varepsilon_F$ ved $T = 0$ og nesten like stort ved alle temperaturer et metall kan ha. I en halvleder ligger den i gapet. Ikke mobilitetene $\\mu_e$ og $\\mu_h$ eller den reduserte massen $\\mu$ i laben." }
   - { tex: "\\varepsilon_F", meaning: "Fermi-energien", unit: "eV", section: "Frie elektroner", term: "Fermi-energi", formula: fermi-energi, id: ef, note: "$7{,}0$ eV i kobber. Skrives også $E_F$." }
   - { tex: "k_F", meaning: "Fermi-bølgevektoren, radien i Fermi-kula", unit: "m⁻¹", section: "Frie elektroner", term: "Fermi-kule", formula: fermi-bolgevektor, id: kf, note: "$1{,}36$ Å⁻¹ i kobber." }
   - { tex: "v_F", meaning: "Fermi-hastigheten, $\\hbar k_F/m$", unit: "m/s", section: "Frie elektroner", formula: fermi-hastighet, note: "$1{,}57 \\cdot 10^6$ m/s i kobber." }
@@ -922,6 +1034,23 @@ symbols:
   - { tex: "f(\\varepsilon)", meaning: "Venstresiden $(P/Ka)\\sin Ka + \\cos Ka$ i Kronig-Penney-modellen", section: "Energibånd", term: "Kronig-Penney-modellen", formula: kronig-penney, id: f-kronig, note: "Energien har en tilstand bare når $-1 \\le f(\\varepsilon) \\le 1$. Ikke Fermi-Dirac-fordelingen $f(\\varepsilon)$." }
   - { tex: "K", meaning: "Bølgetallet til elektronet mellom barrierene i Kronig-Penney-modellen", unit: "m⁻¹", section: "Energibånd", term: "Kronig-Penney-modellen", formula: kronig-penney, id: k-kronig, note: "$\\varepsilon = \\hbar^2K^2/2m$. Ikke varmeledningsevnen $K$ eller bølgevektoren $k$ i Blochs teorem." }
   - { tex: "v", meaning: "Farten til et elektron i et bånd, $(1/\\hbar)\\,\\mathrm d\\varepsilon/\\mathrm dk$", unit: "m/s", section: "Energibånd", formula: baand-fart, id: v-baand, note: "Null der båndet er vannrett. Ikke lydhastigheten $v$." }
+  # ── Halvledere ──
+  - { tex: "E_c,\\ E_v", meaning: "Bunnen av ledningsbåndet og toppen av valensbåndet", unit: "eV", section: "Halvledere", term: "Ledningsbånd", formula: baererkonsentrasjon, id: ec-ev, note: "$E_g = E_c - E_v$. Forelesningen setter ofte $E_v = 0$ og $E_c = E_g$." }
+  - { tex: "m^*,\\ m_e^*,\\ m_h^*", meaning: "Effektiv masse, for elektronene i ledningsbåndet og for hullene i valensbåndet", unit: "kg", section: "Halvledere", term: "Effektiv masse", formula: effektiv-masse, id: m-effektiv, note: "Oppgis ofte i enheter av elektronmassen $m$. Kittel og noen eksamensoppgaver skriver $m_e$ og $m_h$ for de effektive massene og $m$ for den frie massen, andre skriver $m_e$ for den frie massen." }
+  - { tex: "k_e,\\ k_h", meaning: "Bølgevektoren til elektronet som mangler, og til hullet", unit: "m⁻¹", section: "Halvledere", term: "Hull", formula: hull, id: kh, note: "$k_h = -k_e$." }
+  - { tex: "p", meaning: "Hull per volum i valensbåndet", unit: "cm⁻³", section: "Halvledere", formula: baererkonsentrasjon, id: p-hull, note: "$n$ er elektroner per volum i ledningsbåndet. Ikke trykket $p$." }
+  - { tex: "n_i", meaning: "Elektroner og hull per volum i en intrinsikk halvleder", unit: "cm⁻³", section: "Halvledere", term: "Intrinsikk halvleder", formula: intrinsikk-konsentrasjon, id: ni, note: "$2 \\cdot 10^{13}$ cm⁻³ i germanium ved 300 K. Eksamensoppgavene skriver også $p_i$ for hullene." }
+  - { tex: "N_\\text{eff}^c,\\ N_\\text{eff}^v", meaning: "Den effektive tilstandstettheten i ledningsbåndet og valensbåndet", unit: "cm⁻³", section: "Halvledere", formula: effektiv-tilstandstetthet, id: n-eff, note: "$2{,}5 \\cdot 10^{19}$ cm⁻³ ganger $(m^*/m)^{3/2}$ ved 300 K. Skrives også $N_c$ og $N_v$." }
+  - { tex: "\\mu_e,\\ \\mu_h", meaning: "Mobiliteten til elektronene og hullene", unit: "m²/(V·s)", section: "Halvledere", term: "Mobilitet", formula: ledningsevne-halvleder, id: mobilitet, note: "Positiv for begge. Forelesningen skriver $\\mu_-$ og $\\mu_+$. $\\mu$ alene er det kjemiske potensialet." }
+  - { tex: "E_d,\\ E_a", meaning: "Donornivået og akseptornivået", unit: "eV", section: "Halvledere", term: "Donor", formula: donor-hydrogen, id: ed-ea, note: "$E_d = E_c - E_\\text{ion}$ og $E_a = E_v + E_\\text{ion}$. Kittel bruker $E_d$ og $E_a$ om ioniseringsenergiene selv." }
+  - { tex: "E_\\text{ion}", meaning: "Ioniseringsenergien til en donor eller en akseptor", unit: "eV", section: "Halvledere", term: "Donor", formula: donor-hydrogen, id: e-ion, note: "12,7 meV for arsen og 10,8 meV for gallium i germanium." }
+  - { tex: "\\varepsilon_r", meaning: "Den relative permittiviteten til krystallen", section: "Halvledere", formula: donor-hydrogen, id: eps-r, note: "15,8 i germanium. Forelesningen og eksamensoppgavene skriver $\\varepsilon$ for $\\varepsilon_r\\varepsilon_0$. Ikke energien $\\varepsilon$." }
+  - { tex: "a_d", meaning: "Radien til banen for elektronet på en donor", unit: "Å", section: "Halvledere", term: "Donor", formula: donor-hydrogen, id: a-d, note: "Omtrent 80 Å i germanium, mange atomavstander." }
+  - { tex: "N_d,\\ n_d", meaning: "Donorer per volum og ioniserte donorer per volum", unit: "cm⁻³", section: "Halvledere", term: "Donor", formula: ioniserte-donorer, id: nd, note: "Nøytraliteten er $n = p + n_d$." }
+  - { tex: "\\hbar\\omega,\\ \\hbar\\Omega", meaning: "Energien til fotonet og til fononet i en indirekte overgang", unit: "eV", section: "Halvledere", term: "Indirekte båndgap", id: omega-foton, note: "$\\hbar\\Omega$ er 0,01 til 0,03 eV. I fononkapitlene er $\\omega$ frekvensen til en svingning." }
+  - { tex: "\\omega_c", meaning: "Syklotronfrekvensen", unit: "s⁻¹", section: "Halvledere", formula: syklotronfrekvens, id: omega-c }
+  - { tex: "\\Pi", meaning: "Peltier-koeffisienten", unit: "V", section: "Halvledere", term: "Peltier-koeffisient", formula: peltier, id: pi-peltier }
+  - { tex: "Q", meaning: "Den absolutte termokraften", term: "Termokraft", unit: "V/K", section: "Halvledere", formula: peltier, id: q-termo, note: "$Q = \\Pi/T$. Ikke ladningen $q$." }
   # ── Laboratorieøvingene ──
   - { tex: "E", meaning: "Energien til et røntgenfoton, $hc/\\lambda$", unit: "keV", section: "Laboratorieøvingene", formula: fotonenergi, note: "Ikke det elektriske feltet $\\vec E$." }
   - { tex: "t", meaning: "Krystallittstørrelsen i Scherrer-formelen", unit: "Å", section: "Laboratorieøvingene", formula: scherrer }

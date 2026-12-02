@@ -1,0 +1,803 @@
+---
+order: 9
+title: "Halvledere"
+summary: "Hvordan elektroner og hull beveger seg i båndene, hvor mange det er av dem i en intrinsikk halvleder, og hvordan noen få donorer eller akseptorer bestemmer antallet. Effektiv masse, massevirkningsloven og de tre temperaturområdene i en dopet halvleder."
+importance: core
+tag: "Uke 43–44 · Kittel kap. 8"
+part: "Del III: Elektroniske egenskaper"
+updated: 2026-12-02
+---
+
+<LearningGoals>
+
+- Forklare hvorfor lys over et direkte gap tas opp straks fotonenergien når $E_g$, og hvorfor et indirekte gap trenger et fonon i tillegg.
+- Bruke ${\hbar\,\mathrm dk/\mathrm dt = F}$ og finne den <Term name="Effektiv masse">effektive massen</Term> fra krumningen av et bånd, med fortegn.
+- Forklare hvorfor en tom tilstand i valensbåndet oppfører seg som en positiv partikkel, et <Term name="Hull">hull</Term>.
+- Regne ut $n$, $p$, $n_i$ og $\mu$ i en <Term name="Intrinsikk halvleder">intrinsikk halvleder</Term> og bruke <Term name="Massevirkningsloven">massevirkningsloven</Term> ${np = n_i^2}$.
+- Finne ledningsevnen og Hall-koeffisienten når både elektroner og hull leder.
+- Forklare <Term name="Donor">donorer</Term> og <Term name="Akseptor">akseptorer</Term> med hydrogenmodellen, og hvordan antallet elektroner i en dopet halvleder endrer seg med temperaturen.
+
+</LearningGoals>
+
+<ExamText>
+
+En halvleder har et fullt valensbånd og et tomt ledningsbånd med et gap på under omtrent 3 eV mellom. Elektroner som løftes over gapet, og de tomme tilstandene de etterlater, hullene, fører strøm. Antallet avhenger sterkt av temperaturen og av noen få fremmedatomer i krystallen.
+
+</ExamText>
+
+Ren germanium har ved romtemperatur omtrent ${2 \cdot 10^{13}}$ ledningselektroner per cm³.
+Kobber har ${8{,}5 \cdot 10^{22}}$. Ved 200 K har germanium bare omtrent ${10^{10}}$, mens
+kobber leder bedre jo kaldere det blir. Tilsett ett arsenatom per million
+germaniumatomer, og ledningselektronene blir to tusen ganger flere og nesten like mange
+ved 100 K som ved 400 K. Med gallium i stedet for arsen skifter Hall-spenningen fortegn,
+som om strømmen ble båret av positive ladninger.
+
+## Båndgapet
+
+<ExamText>
+
+Gapet ${E_g = E_c - E_v}$ regnes fra toppen av valensbåndet til bunnen av ledningsbåndet, også når de ligger ved ulike $k$. Et foton har en bølgevektor som er rundt to tusen ganger mindre enn avstanden fra midten av sonen til kanten, så det kan nesten ikke endre $k$. I et indirekte gap må et fonon være med, tre partikler må møtes, og terskelen er ${E_g + \hbar\Omega}$, der $\hbar\Omega$ er energien til fononet. Synlig lys har 1,8 til 3,1 eV. Et gap over 3,1 eV gir et gjennomsiktig stoff, et gap inne i det synlige gir farge, og et mindre gap tar opp alt synlig lys. Når et elektron faller tilbake, sendes energien ut som lys i et direkte gap og som varme i et indirekte.
+
+</ExamText>
+
+Germanium har fire valenselektroner per atom og to atomer i den primitive cellen. De åtte
+elektronene fyller de fire laveste båndene, og over dem er det et gap. Det øverste fulle
+båndet er <Term name="Valensbånd">valensbåndet</Term>, og det laveste tomme er
+<Term name="Ledningsbånd">ledningsbåndet</Term>. <Term name="Båndgap">Båndgapet</Term> er avstanden
+fra toppen av valensbåndet, $E_v$, til bunnen av ledningsbåndet, $E_c$:
+
+$$
+E_g = E_c - E_v .
+$$
+
+Toppen og bunnen trenger ikke ligge ved samme $k$. Ved romtemperatur er gapet 0,66 eV i
+germanium, 1,11 eV i silisium og 1,43 eV i galliumarsenid. Et stoff med et gap under omtrent
+3 eV er en <Term name="Halvleder">halvleder</Term>. Ved ${T = 0}$ er den en isolator, men
+ved romtemperatur er noen elektroner løftet over gapet. Elektronene i ledningsbåndet og de
+tomme tilstandene de etterlater i valensbåndet, fører begge strøm.
+
+Et elektron kan løftes over gapet på tre måter: av et foton, av varmen i krystallen eller
+av et fremmedatom som gir det fra seg. Lys er den enkleste, og den som brukes til å måle
+gapet.
+
+Et foton med energien ${\hbar\omega = 1\ \text{eV}}$ har bølgelengden 1,24 µm og bølgevektoren
+${2\pi/\lambda = 5 \cdot 10^6\ \text{m}^{-1}}$. Fra midten av første Brillouin-sone til kanten er det
+i germanium omtrent ${2\pi/a = 1{,}1 \cdot 10^{10}\ \text{m}^{-1}}$. Fotonet har altså bare en totusendel
+av den avstanden å gi bort, og elektronet som tar opp fotonet, beholder nesten samme $k$. I en tegning
+av båndene går spranget rett opp.
+
+<Simulation
+  src={"/sims/lys-gap.js"}
+  host={"dom"}
+  title={"Lys inn i halvlederen"}
+  caption={"Skjematiske bånd med de målte gapene for hvert stoff, og en graf av hvor mye lys krystallen tar opp, uten enhet. Den bølgete pila er fotonet, i lysets farge når det er synlig, og den rette pila er spranget det gir elektronet. Den grønne bølgen er et fonon, og fargestripa langs aksen er det synlige lyset."}
+  height={420}
+/>
+
+Velg galliumarsenid og skru fotonenergien ned under 1,43 eV. Den rette pila når ikke
+ledningsbåndet, og ingenting tas opp. Over 1,43 eV løfter fotonet et elektron rett opp,
+og kurven stiger bratt. Toppen av valensbåndet og bunnen av ledningsbåndet ligger ved
+samme $k$, så det loddrette spranget er mulig fra første stund. Galliumarsenid har et
+<Term name="Direkte båndgap">direkte båndgap</Term>.
+
+Velg silisium. Bunnen av ledningsbåndet ligger nær kanten av sonen, langt fra toppen av
+valensbåndet ved ${k = 0}$. Over 1,11 eV kan fotonet løfte elektronet bare hvis et
+<Term name="Fonon">fonon</Term> samtidig gir det den nye bølgevektoren. Et fonon kan ha
+en $k$ like stor som sonen, men energien $\hbar\Omega$ er bare 0,01 til 0,03 eV, så
+terskelen blir ${E_g + \hbar\Omega}$ når fononet sendes ut. Tre partikler må møtes, og
+kurven stiger bare svakt. Først ved 3,4 eV, der ledningsbåndet ligger rett over toppen av
+valensbåndet, kan elektronet løftes rett opp, og kurven stiger bratt. Silisium har et
+<Term name="Indirekte båndgap">indirekte båndgap</Term>, og den svake foten under den bratte
+stigningen er det som skiller det fra et direkte gap i en måling.
+
+Synlig lys har fotonenergier fra 1,8 til 3,1 eV. Galliumnitrid, med et gap på 3,4 eV, tar
+ikke opp noe synlig lys og er gjennomsiktig. Kadmiumsulfid, med 2,42 eV, tar opp fiolett,
+blått og en del av det grønne og slipper gjennom gult, oransje og rødt, så det ser gult ut.
+Silisium og galliumarsenid tar opp alt synlig lys.
+
+Når et elektron i ledningsbåndet faller ned i en tom tilstand i valensbåndet, frigjøres
+omtrent $E_g$, og også da må $k$ være nesten den samme før og etter. I et direkte gap kan energien sendes ut som
+et foton, og lysdioder lages derfor av stoffer som galliumarsenid. I et indirekte gap må et
+fonon ta bølgevektoren, og energien går nesten alltid over til varme.
+
+<Callout title="Direkte og indirekte gap">
+Et foton løfter et elektron rett opp, med samme $k$. I et direkte gap starter absorpsjonen bratt ved ${\hbar\omega = E_g}$. I et indirekte gap må et fonon gi elektronet den nye $k$, og absorpsjonen er svak til fotonet kan løfte elektronet rett opp.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Hva slags stoff er dette?">
+<ExamRef id="2023-mai" task="18" />
+
+The electronic structure of a diatomic compound is shown in the figure:
+
+<Figure src="/figures/eksamen-2023-05-oppgave-18.svg" alt="Båndstruktur langs L, G, X, W, K og G med energien fra −9 til 9 eV. De grå valensbåndene har toppen ved 0 i G. De røde ledningsbåndene ligger over omtrent 2 eV, med det laveste punktet like før X, ved omtrent 2 eV, mens de er 4,1 eV over 0 i G." width={520} height={400} caption="Figuren fra oppgavesettet, tegnet på nytt." number={1} />
+
+Energy = 0 defines the highest-energy occupied electron states at $T$ = 0 K. G denotes the Gamma point.
+
+<Quiz
+  question={"Which kind of material is this?"}
+  options={["An insulator", "An indirect bandgap semiconductor", "A direct bandgap semiconductor", "A metal", "A semimetal"]}
+  answer={1}
+  explanation={"Over de fylte tilstandene ved 0 er det et gap. Valensbåndene har toppen ved 0 i G, og ledningsbåndene ligger over omtrent 2 eV. Gapet er under 3 eV, så stoffet er en halvleder. Toppen av valensbåndet er i G, men bunnen av ledningsbåndet er nær X, så gapet er indirekte. I G er det direkte gapet 4,1 eV, og det er ikke det minste gapet."}
+/>
+</Example>
+
+## Kraft og effektiv masse
+
+<ExamText>
+
+Et elektron i et bånd beveger seg med ${v = (1/\hbar)\,\mathrm d\varepsilon/\mathrm dk}$. En ytre kraft $F$ gjør arbeidet ${F v\,\mathrm dt}$, og energien endres med ${\hbar v\,\mathrm dk}$. De to er like, og kreftene fra gitteret er tatt med i $\varepsilon(k)$. Den effektive massen følger av ${\mathrm dv/\mathrm dt = (1/\hbar)(\mathrm d^2\varepsilon/\mathrm dk^2)\,\mathrm dk/\mathrm dt}$. Der båndet skifter krumning, er massen uendelig. Nær toppen av et bånd Bragg-reflekteres elektronbølgen sterkere jo lenger kraften skyver den, og gitteret skyver tilbake hardere enn kraften skyver fram. Nær bunnen av ledningsbåndet er båndet en parabel ${\varepsilon = E_c + \hbar^2k^2/2m_e^*}$. I et magnetfelt går en bærer rundt med syklotronfrekvensen ${\omega_c = |q|B/m^*}$, og resonansen måler $m^*$.
+
+</ExamText>
+
+Et elektron i et bånd beveger seg med gruppehastigheten ${v = (1/\hbar)\,\mathrm d\varepsilon/\mathrm dk}$,
+og et elektrisk felt flytter alle elektronene i $k$ like fort. Det gjelder for enhver ytre
+kraft $F$. I tiden $\delta t$ gjør kraften arbeidet ${F v\,\delta t}$ på elektronet. Arbeidet øker
+energien, og energien endres med $k$ som ${\delta\varepsilon = (\mathrm d\varepsilon/\mathrm dk)\,\delta k = \hbar v\,\delta k}$. De to
+uttrykkene er like:
+
+$$
+F v\,\delta t = \hbar v\,\delta k
+\quad\Rightarrow\quad
+\hbar\frac{\mathrm dk}{\mathrm dt} = F .
+$$
+
+$F$ er bare den ytre kraften. Kreftene fra ionene virker også på elektronet, men de er
+allerede med i båndet $\varepsilon(k)$. For et elektron i et elektrisk felt er
+${F = -eE}$. I et magnetfelt er kraften ${-e\vec v \times \vec B}$, så ${\hbar\,\mathrm d\vec k/\mathrm dt = -e\vec v \times \vec B}$.
+Den står normalt på farten og gjør ikke arbeid, så elektronet beveger seg i $\vec k$‑rommet
+langs en flate med konstant energi.
+
+<Simulation
+  src={"/sims/elektron-i-baand.js"}
+  host={"dom"}
+  title={"Et elektron i et bånd"}
+  caption={"Ett bånd ${\\varepsilon(k) = (W/2)(1 - \\cos ka)}$ i en endimensjonal krystall med ${a = 4}$ Å, med bredden ${W = 4}$ eV eller 1 eV, og en graf av den effektive massen $m^*$ i enheter av elektronmassen $m$ mot den samme $k$. Krystallen viser elektronet som en bølgepakke med farten $v$ og et spor av prikker med like lange tidsmellomrom, og pila $F$ er kraften mens den virker. Det er ingen kollisjoner."}
+  height={420}
+/>
+
+Trykk «Til bunnen» og så «Skyv →» to ganger. Hvert trykk flytter $k$ like langt, som
+${\hbar\,\mathrm dk/\mathrm dt = F}$ sier, og farten øker i kraftens retning. Velg det smale båndet
+og gjør det samme. Farten øker mindre for hvert trykk, så elektronet i det smale båndet
+oppfører seg som en tyngre partikkel. Dra så elektronet nær toppen av båndet, med $k$ like
+under $\pi/a$, og skyv mot høyre. Farten mot høyre avtar, så kraften bremser elektronet den
+skyver.
+
+Akselerasjonen følger av ${v = (1/\hbar)\,\mathrm d\varepsilon/\mathrm dk}$ og ${\hbar\,\mathrm dk/\mathrm dt = F}$:
+
+$$
+\frac{\mathrm dv}{\mathrm dt}
+= \frac{1}{\hbar}\frac{\mathrm d^2\varepsilon}{\mathrm dk^2}\frac{\mathrm dk}{\mathrm dt}
+= \frac{1}{\hbar^2}\frac{\mathrm d^2\varepsilon}{\mathrm dk^2}\,F .
+$$
+
+Det er Newtons andre lov med en <Term name="Effektiv masse">effektiv masse</Term> $m^*$:
+
+<Formula tex={"\\frac{1}{m^*} = \\frac{1}{\\hbar^2}\\frac{\\mathrm d^2\\varepsilon}{\\mathrm dk^2}"} caption={"Den effektive massen er gitt av krumningen av båndet."} />
+
+For et fritt elektron gir formelen ${m^* = m}$. I det brede båndet i simuleringen er
+krumningen i bunnen stor og ${m^* = 0{,}24m}$, i det smale er den liten og
+${m^* = 0{,}95m}$. Der båndet går over fra å bue oppover til å bue nedover, er krumningen
+null og $m^*$ uendelig, og et lite skyv endrer ikke farten. Nær toppen buer båndet nedover,
+og $m^*$ er negativ. I båndet i simuleringen ligger toppen ved sonegrensen, der elektronbølgen
+Bragg-reflekteres.
+Når kraften skyver elektronet nærmere grensen, reflekteres mer av bølgen, og gitteret
+skyver tilbake hardere enn kraften skyver fram. Den effektive massen
+tar med kreftene fra gitteret, så bare den ytre kraften står igjen i Newtons lov.
+
+Nær bunnen av ledningsbåndet er et bånd nesten alltid en parabel, og da er
+
+$$
+\varepsilon(k) = E_c + \frac{\hbar^2k^2}{2m_e^*} ,
+$$
+
+med $k$ målt fra bunnen. Elektronet oppfører seg som et fritt elektron med massen $m_e^*$,
+og alt fra den frie elektrongassen kan brukes med $m_e^*$ i stedet for $m$.
+
+I et magnetfelt går en bærer nær bunnen av et parabolsk bånd i en sirkel med
+syklotronfrekvensen
+
+$$
+\omega_c = \frac{|q|B}{m^*} ,
+$$
+
+uavhengig av farten. Mikrobølger med denne frekvensen tas opp kraftig, og
+<Term name="Syklotronresonans">syklotronresonansen</Term> måler den effektive massen.
+
+<Derivation title="Syklotronfrekvensen">
+
+I et magnetfelt $B$ normalt på farten er bevegelsesligningen ${m^*\,\mathrm d\vec v/\mathrm dt = q\vec v \times \vec B}$
+for en bærer med ladning $q$ nær bunnen av et parabolsk bånd. Kraften står normalt på
+farten, så bæreren går i en sirkel med radius $r$. Sentripetalkraften ${m^*v^2/r = |q|vB}$
+gir ${\omega_c = v/r = |q|B/m^*}$, og radien faller ut.
+
+</Derivation>
+
+<Callout title="Effektiv masse">
+En kraft endrer $k$ med ${\hbar\,\mathrm dk/\mathrm dt = F}$, og akselerasjonen er ${F/m^*}$ med ${1/m^* = (1/\hbar^2)\,\mathrm d^2\varepsilon/\mathrm dk^2}$. Et bredt bånd gir en lett masse, og nær toppen av et bånd er massen negativ.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Effektiv masse fra en tilpasset parabel">
+<ExamRef id="2023-mai" task="24" />
+
+The electronic band structure of a compound having the zinc blende structure (fcc)  with $a$ = 4.78 Å is given below.
+
+<Figure src="/figures/eksamen-2023-05-oppgave-24.svg" alt="Den samme båndstrukturen som i figur 1, med Γ i stedet for den første G. En blå stiplet parabel starter på ledningsbåndene i Γ ved 4,1 eV og bøyer nedover til −7,9 eV ved X." width={520} height={400} caption="Figuren fra oppgavesettet, tegnet på nytt." number={2} />
+
+The blue broken line is a parabola fitted to the lowest-energy conduction branch near the $\Gamma$‑point along the $\Gamma X$‑path. The energy is defined to be zero at the top of the valence band. The direct bandgap at $\Gamma$ is 4.1 eV. For fcc structures, the X-point is at $2\pi/a$.
+
+The fitted parabola intersects the Brillouin zone at the X-point with an energy of -7.9 eV.
+
+<Quiz
+  question={"For the fitted band, what is the approximate effective electron mass near the $\\Gamma$‑point ?"}
+  options={["0.55 $m_e$", "-1.05 $m_e$", "-0.95 $m_e$", "0.95 $m_e$", "-0.55 $m_e$"]}
+  answer={4}
+  explanation={"Parabelen er ${E = 4{,}1\\ \\text{eV} + \\hbar^2k^2/2m^*}$, og ved X er ${k = 2\\pi/a = 1{,}31}$ Å⁻¹. Den faller 12,0 eV fra Γ til X, så ${\\hbar^2k_X^2/2m^* = -12{,}0}$ eV. For den frie elektronmassen er ${\\hbar^2k_X^2/2m_e = 6{,}6}$ eV, så ${m^*/m_e = 6{,}6/(-12{,}0) = -0{,}55}$. Parabelen buer nedover, og da er massen negativ. 0,55 har feil fortegn."}
+/>
+</Example>
+
+## Hull
+
+<ExamText>
+
+Et fullt bånd fører ingen strøm. Mangler ett elektron med farten $v_e$, er summen av farten til de andre ${-v_e}$, og strømmen er ${-e(-v_e) = +ev_e}$, som fra én positiv ladning med farten $v_e$. I et fullt bånd er summen av bølgevektorene null, så elektronene som er igjen, har summen ${-k_e}$. Å ta bort et elektron koster mer jo lenger ned i båndet det sitter, så ${\varepsilon_h = -\varepsilon_e}$ med null på toppen av valensbåndet. Hullmassen ${m_h^* = -m_e^*}$ er negativ nær bunnen av et bånd, men hullene samler seg på toppen. Bevegelsesligningen er ${\hbar\,\mathrm d\vec k_h/\mathrm dt = e(\vec E + \vec v_h \times \vec B)}$.
+
+</ExamText>
+
+Et fullt bånd fører ingen strøm: for hvert elektron med farten $v$ er det et annet med
+farten $-v$. Løft ett elektron fra valensbåndet til ledningsbåndet. Valensbåndet har nå én
+tom tilstand, og alle de andre elektronene i båndet kan flytte seg. Simuleringen viser hva
+den tomme tilstanden gjør.
+
+<Simulation
+  src={"/sims/hull.js"}
+  host={"dom"}
+  title={"Elektronet og hullet"}
+  caption={"Et valensbånd og et ledningsbånd i en endimensjonal krystall med tolv celler, der ringene er de tillatte $k$. Ett elektron er løftet fra valensbåndet til ledningsbåndet med samme $k$, og den tomme tilstanden er den røde ringen. Pilene over elektronene er farten, og krystallen viser hullet og elektronet med farten og strømmen hver av dem fører. Kollisjoner trekker elektronet mot bunnen av ledningsbåndet og den tomme tilstanden mot toppen av valensbåndet, og forskyvningen i feltet er sterkt overdrevet."}
+  height={420}
+/>
+
+Feltet er av, og det løftede elektronet sitter i bunnen av ledningsbåndet, rett over den
+tomme tilstanden på toppen av valensbåndet. Ingen av dem beveger seg, og det går ingen
+strøm. Slå på feltet. Alle elektronene i begge båndene flytter seg mot negativ $k$, også
+de i valensbåndet, og den tomme tilstanden flytter seg med dem. I krystallen går
+elektronet mot venstre, mot feltet, og hullet mot høyre, med feltet. Strømmen fra begge
+går mot høyre.
+
+Strømmen fra valensbåndet er summen over elektronene som er igjen. Uten det manglende
+elektronet med farten $v_e$ er summen av farten ${-v_e}$, og strømmen blir
+${-e \cdot (-v_e) = +e v_e}$. Det er strømmen fra én partikkel med ladning $+e$ og farten
+$v_e$. Den tomme tilstanden oppfører seg altså som en positiv partikkel, et
+<Term name="Hull">hull</Term>, med farten
+
+$$
+v_h = v_e .
+$$
+
+Bølgevektoren til hullet er summen av bølgevektorene til elektronene som er igjen. I et
+fullt bånd er summen null, fordi hver $k$ har en partner ${-k}$, så
+
+$$
+k_h = -k_e .
+$$
+
+Trykk på et elektron nede i valensbåndet. Det løftes rett opp, og simuleringen merker $k_e$
+og $k_h$ på aksen. Den tomme tilstanden står ved $k_e$, men bølgevektoren til hullet er
+speilbildet.
+
+Energien til hullet er energien det koster å ta elektronet bort. Med null på toppen av
+valensbåndet koster det mer jo lenger ned elektronet mangler, så ${\varepsilon_h(k_h) = -\varepsilon_e(k_e)}$,
+og hullet har lavest energi på toppen av båndet. Kollisjonene i simuleringen fører den
+tomme tilstanden dit. Farten følger også av energien og bølgevektoren:
+
+$$
+v_h = \frac{1}{\hbar}\frac{\mathrm d\varepsilon_h}{\mathrm dk_h} = \frac{1}{\hbar}\frac{\mathrm d(-\varepsilon_e)}{\mathrm d(-k_e)} = v_e .
+$$
+
+Massen er ${m_h^* = -m_e^*}$. Nær toppen av valensbåndet buer båndet nedover, så
+${m_e^* < 0}$ og ${m_h^* > 0}$. Et hull der akselereres langs feltet, som en positiv
+partikkel med positiv masse. Et hull nær bunnen av et bånd, der ${m_e^* > 0}$, ville hatt
+negativ masse, men hullene samler seg på toppen. Nær toppen av valensbåndet er båndet derfor
+
+$$
+\varepsilon(k) = E_v - \frac{\hbar^2k^2}{2m_h^*} ,
+$$
+
+med ${m_h^* > 0}$.
+
+Bevegelsesligningen for hullet følger av den for elektronet som mangler,
+${\hbar\,\mathrm d\vec k_e/\mathrm dt = -e(\vec E + \vec v_e \times \vec B)}$. Sett inn
+${\vec k_e = -\vec k_h}$ og ${\vec v_e = \vec v_h}$:
+
+$$
+-\hbar\frac{\mathrm d\vec k_h}{\mathrm dt} = -e\left(\vec E + \vec v_h \times \vec B\right)
+\quad\Rightarrow\quad
+\hbar\frac{\mathrm d\vec k_h}{\mathrm dt} = e\left(\vec E + \vec v_h \times \vec B\right) .
+$$
+
+Det er bevegelsesligningen for en partikkel med ladning $+e$.
+
+<Callout title="Hull">
+En tom tilstand i et ellers fullt bånd er et hull med ladning $+e$, ${k_h = -k_e}$, ${v_h = v_e}$ og ${m_h^* = -m_e^*}$, positiv nær toppen av valensbåndet. I et felt driver elektroner og hull hver sin vei, men strømmene går samme vei.
+</Callout>
+
+## Elektroner og hull i en intrinsikk halvleder
+
+<ExamText>
+
+Ved temperaturen $T$ når halen av Fermi-Dirac-fordelingen $f$ over gapet. Antallet elektroner i ledningsbåndet er tilstandstettheten der ganget med $f$, og antallet hull i valensbåndet tilstandstettheten der ganget med ${1 - f}$. Når båndkantene ligger mange $k_BT$ fra $\mu$, er $f$ en Boltzmann-hale, og med parabolske bånd gir integralene $n$ og $p$ som $N_\text{eff}$, omtrent ${10^{19}}$ cm⁻³, ganget med sannsynligheten for at en tilstand ved kanten er fylt eller tom. I produktet $np$ faller $\mu$ ut, fordi avstandene ${E_c - \mu}$ og ${\mu - E_v}$ til sammen er $E_g$ uansett hvor $\mu$ ligger. I en intrinsikk halvleder er eksponenten i $n_i$ halve gapet fordi $\mu$ ligger nær midten, og kravet ${n = p}$ gir ${\mu = E_g/2 + \tfrac34k_BT\ln(m_h^*/m_e^*)}$ målt fra $E_v$, litt mot ledningsbåndet når hullene er tyngre.
+
+</ExamText>
+
+I en krystall uten fremmedatomer kommer alle ledningselektronene fra valensbåndet, så det er
+like mange hull som elektroner. En slik krystall er en <Term name="Intrinsikk halvleder">intrinsikk halvleder</Term>.
+Antallet elektroner per volum i ledningsbåndet kalles $n$, antallet hull i valensbåndet $p$,
+og i en intrinsikk halvleder er ${n = p = n_i}$.
+
+<Simulation
+  src={"/sims/egenledning.js"}
+  host={"dom"}
+  title={"Elektroner og hull i en intrinsikk halvleder"}
+  caption={"Tilstandstettheten i valensbåndet og ledningsbåndet med energien oppover, ${E_v = 0}$, og de fylte tilstandene. Elektronene i ledningsbåndet og hullene i valensbåndet er forstørret med faktoren som står ved dem. Grafen viser $n_i$ mot temperaturen for de tre stoffene; gapet krymper litt når temperaturen øker."}
+  height={420}
+/>
+
+Velg germanium ved 300 K. Valensbåndet er fullt, ledningsbåndet tomt, og bare en liten
+hale av elektroner har kommet over gapet. Den må forstørres mange størrelsesordener for å synes.
+Halen av elektroner i ledningsbåndet og halen av hull i valensbåndet har samme areal, og
+$\mu$ ligger midt i gapet. Skru temperaturen ned til 200 K. Halene må forstørres mer for å
+synes, og grafen viser at $n_i$ faller med mer enn tre størrelsesordener. Velg silisium og
+galliumarsenid. Jo større gap, desto færre bærere.
+
+Antallet elektroner er antallet tilstander i ledningsbåndet ganger sannsynligheten for at
+de er fylt. Med tilstandstettheten $D_c(\varepsilon)$ per volum og Fermi-Dirac-fordelingen
+$f(\varepsilon)$ er
+
+$$
+n = \int_{E_c}^{\infty} D_c(\varepsilon)\,f(\varepsilon)\,\mathrm d\varepsilon ,
+\qquad
+p = \int_{-\infty}^{E_v} D_v(\varepsilon)\,\bigl(1 - f(\varepsilon)\bigr)\,\mathrm d\varepsilon .
+$$
+
+Hullene teller de tomme tilstandene, derfor ${1 - f}$. Bare tilstandene nær båndkantene er
+med, så båndene kan tas som parabler med de effektive massene. Da er $D_c$ tilstandstettheten
+for frie elektroner med $m_e^*$ og regnet fra $E_c$, og $D_v$ den samme med $m_h^*$ og regnet
+nedover fra $E_v$.
+
+Gapet er mye større enn ${k_BT = 0{,}026}$ eV, og $\mu$ ligger langt fra begge kantene.
+I ledningsbåndet er da ${\varepsilon - \mu \gg k_BT}$, og Fermi-Dirac-fordelingen er en
+Boltzmann-hale, ${f \approx e^{-(\varepsilon-\mu)/k_BT}}$. På samme måte er
+${1 - f \approx e^{-(\mu-\varepsilon)/k_BT}}$ i valensbåndet. Integralene gir
+
+<Formula tex={"n = N_\\text{eff}^c\\,e^{-(E_c-\\mu)/k_BT} , \\qquad p = N_\\text{eff}^v\\,e^{-(\\mu-E_v)/k_BT}"} caption={"Elektroner og hull når båndkantene ligger mange $k_BT$ fra $\\mu$. ${N_\\text{eff} = 2(m^*k_BT/2\\pi\\hbar^2)^{3/2}}$ med $m_e^*$ for ledningsbåndet og $m_h^*$ for valensbåndet."} />
+
+med den effektive tilstandstettheten
+
+$$
+N_\text{eff} = 2\left(\frac{m^*k_BT}{2\pi\hbar^2}\right)^{3/2}
+= 2{,}5 \cdot 10^{19}\ \text{cm}^{-3}\,\Bigl(\frac{m^*}{m}\Bigr)^{3/2}\Bigl(\frac{T}{300\ \text{K}}\Bigr)^{3/2} .
+$$
+
+$N_\text{eff}^c$ er omtrent antallet tilstander innenfor $k_BT$ fra bunnen av ledningsbåndet, og
+eksponentialfaktoren er sannsynligheten for at én av dem er fylt.
+
+<Derivation title="Integralet for n">
+
+Med ${D_c(\varepsilon) = \frac{1}{2\pi^2}\left(\frac{2m_e^*}{\hbar^2}\right)^{3/2}(\varepsilon - E_c)^{1/2}}$ og
+${f = e^{-(\varepsilon-\mu)/k_BT}}$ er
+
+$$
+n = \frac{1}{2\pi^2}\left(\frac{2m_e^*}{\hbar^2}\right)^{3/2} e^{-(E_c-\mu)/k_BT}
+\int_0^\infty x^{1/2}e^{-x/k_BT}\,\mathrm dx ,
+$$
+
+med ${x = \varepsilon - E_c}$. Integralet er ${\tfrac{\sqrt\pi}{2}(k_BT)^{3/2}}$, og
+
+$$
+n = \frac{1}{2\pi^2}\left(\frac{2m_e^*k_BT}{\hbar^2}\right)^{3/2}\frac{\sqrt\pi}{2}\,e^{-(E_c-\mu)/k_BT}
+= 2\left(\frac{m_e^*k_BT}{2\pi\hbar^2}\right)^{3/2} e^{-(E_c-\mu)/k_BT} .
+$$
+
+For hullene går integralet nedover fra $E_v$ med $m_h^*$ og ${1 - f}$.
+
+</Derivation>
+
+I produktet av $n$ og $p$ faller $\mu$ ut:
+
+<Formula tex={"np = n_i^2 = N_\\text{eff}^cN_\\text{eff}^v\\,e^{-E_g/k_BT} = 4\\left(\\frac{k_BT}{2\\pi\\hbar^2}\\right)^3(m_e^*m_h^*)^{3/2}\\,e^{-E_g/k_BT}"} caption={"Massevirkningsloven. Produktet avhenger bare av temperaturen og stoffet, ikke av $\\mu$, så den gjelder også i en dopet krystall."} />
+
+Dette er <Term name="Massevirkningsloven">massevirkningsloven</Term>. Utledningen brukte ikke
+at halvlederen er intrinsikk, bare at $\mu$ ligger mange $k_BT$ fra begge båndkantene. Loven gjelder
+derfor også når fremmedatomer har gjort $n$ og $p$ ulike. Flere elektroner betyr da færre hull.
+
+I en intrinsikk halvleder er ${n = p}$, og
+
+$$
+n_i = \sqrt{N_\text{eff}^cN_\text{eff}^v}\,e^{-E_g/2k_BT} \propto T^{3/2}e^{-E_g/2k_BT} .
+$$
+
+Eksponenten er halve gapet. Hvert elektron i ledningsbåndet etterlater et hull, og $\mu$
+ligger omtrent midt i gapet, så elektronene er ${E_g/2}$ over $\mu$ og hullene ${E_g/2}$ under.
+
+Kravet ${n = p}$ bestemmer også $\mu$. Med null på toppen av valensbåndet, ${E_v = 0}$ og
+${E_c = E_g}$, gir ${N_\text{eff}^c e^{-(E_g-\mu)/k_BT} = N_\text{eff}^v e^{-\mu/k_BT}}$
+
+$$
+e^{(2\mu-E_g)/k_BT} = \frac{N_\text{eff}^v}{N_\text{eff}^c} = \Bigl(\frac{m_h^*}{m_e^*}\Bigr)^{3/2}
+\quad\Rightarrow\quad
+\mu = \frac{E_g}{2} + \frac34k_BT\ln\frac{m_h^*}{m_e^*} .
+$$
+
+Med like masser ligger $\mu$ midt i gapet. Er hullene tyngre, har valensbåndet flere
+tilstander nær kanten, og $\mu$ flytter seg mot ledningsbåndet for å holde ${n = p}$. Det er
+derfor $\mu$ i simuleringen ligger litt over midten for galliumarsenid, der
+${m_h^* = 0{,}50m}$ og ${m_e^* = 0{,}066m}$.
+
+Nå kan tallene for germanium leses av. Med ${m_e^* = 0{,}55m}$ og ${m_h^* = 0{,}35m}$ er
+${\sqrt{N_\text{eff}^cN_\text{eff}^v} = 7 \cdot 10^{18}}$ cm⁻³ ved 300 K. Gapet er 0,66 eV, så
+${e^{-E_g/2k_BT} = e^{-12{,}8} = 3 \cdot 10^{-6}}$, og ${n_i = 2 \cdot 10^{13}}$ cm⁻³. Av
+tilstandene nær kanten av ledningsbåndet er bare tre av en million fylt. Gapet krymper litt
+når temperaturen øker, fra 0,74 eV ved 0 K til 0,66 eV ved 300 K. Ved 200 K er det omtrent
+0,69 eV, eksponenten er ${-20}$, og $n_i$ faller til omtrent ${10^{10}}$ cm⁻³. I et metall er antallet
+ledningselektroner det samme ved alle temperaturer. I en halvleder øker det eksponentielt,
+og derfor leder en halvleder bedre når den blir varmere.
+
+<Callout title="Massevirkningsloven">
+${n = N_\text{eff}^ce^{-(E_c-\mu)/k_BT}}$ og ${p = N_\text{eff}^ve^{-(\mu-E_v)/k_BT}}$, så ${np = n_i^2}$ avhenger bare av $T$ og $E_g$. I en intrinsikk halvleder er ${n = p = n_i \propto T^{3/2}e^{-E_g/2k_BT}}$, og $\mu$ ligger nær midten av gapet.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Påstander om halvledere">
+<ExamRef id="2024-mai" task="17" />
+
+<Quiz
+  question={"Which of the following statements is *incorrect* for semiconductors?"}
+  options={["Additional energy gaps far below the Fermi level have negligible influence on the electronic properties.", "The effective mass of holes cannot be negative.", "To describe the valence band near the valence band maximum, a starting point is to use the energy dispersion of free electrons, modified with an effective mass.", "The chemical potential of an intrinsic semiconductor is in the middle of the bandgap, independent of the effective masses ${m_h^* = m_e^*}$, when $T \\to 0$.", "The density of states in the bandgap of an intrinsic semiconductor is zero."]}
+  answer={1}
+  explanation={"Hullet har massen ${m_h^* = -m_e^*}$. Nær toppen av valensbåndet er ${m_e^* < 0}$ og hullmassen positiv, men en tom tilstand nær bunnen av et bånd, der ${m_e^* > 0}$, har negativ hullmasse. Påstanden er altså gal. Fulle bånd langt under $\\mu$ fører ingen strøm og løftes ikke, nær toppen er valensbåndet en parabel ${E_v - \\hbar^2k^2/2m_h^*}$, leddet ${\\tfrac34k_BT\\ln(m_h^*/m_e^*)}$ går mot null når ${T \\to 0}$, og i gapet er det ingen tilstander."}
+/>
+</Example>
+
+## Ledningsevne og Hall-effekten
+
+<ExamText>
+
+Mobiliteten er driftfarten per felt, ${\mu_e = |v_e|/E}$ og ${\mu_h = |v_h|/E}$, positiv for begge, og Drude-modellen gir ${\mu_e = e\tau_e/m_e^*}$ med kollisjonstiden $\tau_e$. Elektroner og hull driver hver sin vei, men begge strømmene går langs feltet. I ${q\vec v \times \vec B}$ skifter både $q$ og $\vec v$ fortegn mellom elektroner og hull, så magnetkraften skyver begge mot samme kant, og ladningene deres motvirker hverandre i Hall-feltet. Hver bærer teller med tettheten ganget med mobiliteten i annen.
+
+</ExamText>
+
+I et felt $E$ driver elektronene med en fart som er proporsjonal med feltet. Forholdet er
+<Term name="Mobilitet">mobiliteten</Term>, ${\mu_e = |v_e|/E}$ for elektronene og
+${\mu_h = |v_h|/E}$ for hullene. Begge er positive, og fra Drude-modellen er
+${\mu_e = e\tau_e/m_e^*}$ og ${\mu_h = e\tau_h/m_h^*}$, med kollisjonstidene $\tau_e$ og $\tau_h$.
+Bokstaven $\mu$ alene er fortsatt det kjemiske potensialet. Elektronene og hullene driver
+hver sin vei, men strømmene går samme vei, så de legges sammen:
+
+<Formula tex={"\\sigma = e\\,(n\\mu_e + p\\mu_h)"} caption={"Ledningsevnen når både elektroner og hull leder. $\\mu_e$ og $\\mu_h$ er mobilitetene, ikke det kjemiske potensialet."} />
+
+I en intrinsikk halvleder er ${\sigma = n_ie(\mu_e + \mu_h)}$, og den øker som $n_i$ med
+temperaturen.
+
+Hall-effekten måler hvilken bærer som fører strømmen. Med bare elektroner er
+${R_H = -1/ne}$, som for den frie elektrongassen, og med bare hull er ${R_H = +1/pe}$. Fortegnet
+skifter, og det er derfor germanium med gallium gir motsatt Hall-spenning av germanium med
+arsen. Når begge bærerne er med, viser figur 3 hva som skjer.
+
+<Figure
+  src="/figures/hall-to-baerere.svg"
+  alt="En plate sett ovenfra med strømmen inn fra venstre og magnetfeltet B ut av planet. Røde ringer, hull, starter til venstre og går mot høyre i buer som bøyer nedover. Blågrønne prikker, elektroner, starter til høyre og går mot venstre i buer som også bøyer nedover. Langs nedre kant står plusser og minuser om hverandre, og teksten under sier at begge samles ved samme kant."
+  width={600}
+  height={300}
+  caption={"Hall-effekten med to bærere, sett ovenfra med $\\vec B$ ut av planet og strømmen mot høyre. Hullene driver med strømmen og elektronene mot den, og magnetkraften skyver begge mot samme kant."}
+  number={3}
+/>
+
+Hullene driver mot høyre med ladning $+e$, elektronene mot venstre med ladning $-e$. I
+${q\vec v \times \vec B}$ skifter både $q$ og $\vec v$ fortegn, så kraften er den samme, og begge
+samles ved samme kant. Ladningene deres motvirker hverandre, og Hall-feltet bestemmes av
+hvem som har størst strøm og mobilitet:
+
+<Formula tex={"R_H = \\frac{p\\mu_h^2 - n\\mu_e^2}{e\\,(p\\mu_h + n\\mu_e)^2}"} caption={"Hall-koeffisienten med elektroner og hull. Med ${n = 0}$ er den $1/pe$, med ${p = 0}$ er den ${-1/ne}$."} />
+
+<Derivation title="Hall-koeffisienten med to bærere">
+
+Strømmen går langs $x$, og $\vec B$ langs $z$. Driftfartene langs $x$ er ${v_{h} = \mu_hE_x}$ og
+${v_{e} = -\mu_eE_x}$. Langs $y$ virker Hall-feltet $E_y$ og magnetkraften. Hver bærer driver
+langs $y$ med mobiliteten ganger kraften per ladning, ${E_y - v_xB}$, og i likevekt går det
+ingen strøm langs $y$:
+
+$$
+0 = j_y = pe\mu_h\left(E_y - v_hB\right) + ne\mu_e\left(E_y - v_eB\right) .
+$$
+
+Sett inn driftfartene og løs for $E_y$:
+
+$$
+E_y = \frac{p\mu_h^2 - n\mu_e^2}{p\mu_h + n\mu_e}\,E_xB .
+$$
+
+Med ${j_x = e(p\mu_h + n\mu_e)E_x}$ er ${R_H = E_y/j_xB}$ uttrykket over.
+
+</Derivation>
+
+<Quiz
+  question={"En intrinsikk halvleder har ${\\mu_e = 3\\mu_h}$. Hvilket fortegn har Hall-koeffisienten?"}
+  options={["Negativt, fordi elektronene har størst mobilitet", "Positivt, fordi hullene driver med strømmen", "Null, fordi det er like mange elektroner som hull", "Positivt, fordi hullene er tyngre"]}
+  answer={0}
+  explanation={"Med ${n = p}$ er telleren ${p(\\mu_h^2 - \\mu_e^2) = p\\mu_h^2(1 - 9) < 0}$, så $R_H$ er negativ. Like mange bærere gir ikke null, fordi bidraget til hver er vektet med mobiliteten i annen. Hullene driver med strømmen i alle halvledere, så det avgjør ikke fortegnet, og massen teller bare gjennom mobiliteten."}
+/>
+
+<Callout title="To bærere">
+${\sigma = e(n\mu_e + p\mu_h)}$. Elektroner og hull samles ved samme kant i et magnetfelt, så bidragene til Hall-spenningen motvirker hverandre, og fortegnet til $R_H$ viser hvilken bærer som dominerer.
+</Callout>
+
+## Donorer og akseptorer
+
+<ExamText>
+
+Et atom fra gruppe V, som arsen i germanium, bruker fire elektroner i bindingene og har ett til overs, bundet til ${\text{As}^+}$. Krystallen skjermer tiltrekningen med den relative permittiviteten $\varepsilon_r$, og elektronet beveger seg med $m^*$, så hydrogenmodellen gjelder med disse to byttet inn. Banen ${a_d = 0{,}53\ \text{Å} \cdot \varepsilon_r\,m/m^*}$ er mange atomavstander, og derfor gjelder modellen. Donorene gir elektroner til ledningsbåndet, og krystallen er n-type. Et atom fra gruppe III, som gallium, mangler et elektron og tar ett fra valensbåndet, og krystallen er p-type.
+
+</ExamText>
+
+Arsen står i gruppe V. Et arsenatom på en germaniumplass bruker fire av sine fem
+valenselektroner i de fire bindingene til naboene, og det femte blir til overs.
+Arsenionet ${\text{As}^+}$ holder på det med Coulomb-kraften, som et proton holder på
+elektronet i hydrogen. To ting er annerledes i krystallen. Atomene rundt polariseres og
+skjermer tiltrekningen med den relative permittiviteten $\varepsilon_r$, 15,8 i germanium.
+Og elektronet beveger seg i ledningsbåndet med den effektive massen $m^*$. Bytt
+${e^2/4\pi\varepsilon_0}$ med ${e^2/4\pi\varepsilon_r\varepsilon_0}$ og $m$ med $m^*$ i
+energien og radien til hydrogen:
+
+<Formula tex={"E_\\text{ion} = \\frac{m^*e^4}{2(4\\pi\\varepsilon_r\\varepsilon_0\\hbar)^2} = 13{,}6\\ \\text{eV}\\cdot\\frac{m^*/m}{\\varepsilon_r^2} , \\qquad a_d = 0{,}53\\ \\text{Å}\\cdot\\frac{\\varepsilon_r}{m^*/m}"} caption={"Ioniseringsenergien og radien til banen for elektronet på en donor, fra hydrogenmodellen."} />
+
+Ledningsbåndet i germanium krummer ulikt i ulike retninger, og tellingen av tilstander og
+hydrogenmodellen trenger hver sin effektive masse. I $N_\text{eff}$ er den ${0{,}55m}$, og
+i modellen er den omtrent ${0{,}1m}$. Da er ${E_\text{ion} = 13{,}6\ \text{eV} \cdot 0{,}1/15{,}8^2 = 5\ \text{meV}}$
+og ${a_d = 0{,}53\ \text{Å} \cdot 15{,}8/0{,}1 = 80\ \text{Å}}$. Målt for arsen er ioniseringsenergien
+12,7 meV, så modellen gir riktig størrelsesorden. Modellen gjelder fordi banen er stor. Banen på
+80 Å er omtrent fjorten gitterkonstanter, så banen omslutter omtrent hundre tusen atomer, og krystallen
+virker på elektronet som et sammenhengende stoff med $\varepsilon_r$ og $m^*$. Figur 4 viser
+banen, sterkt forminsket.
+
+<Figure
+  src="/figures/donor-akseptor.svg"
+  alt="To rader. Øverst arsen i germanium: et kvadratisk nett av grå atomer bundet med doble streker, med et blågrønt atom med pluss i midten og en stor stiplet sirkel rundt det, med et blågrønt elektron på sirkelen. Til høyre ledningsbåndet og valensbåndet med gapet mellom, og en rad korte streker merket E d like under ledningsbåndet, med et elektron over hver, og en pil merket E ion opp til ledningsbåndet. Nederst gallium i germanium: samme nett med et rødt atom med minus i midten, en binding med bare én strek, og en stor stiplet rød sirkel med et hull på. Til høyre en stiplet rød linje merket E a like over valensbåndet, med en pil merket E ion ned til valensbåndet."
+  width={600}
+  height={504}
+  caption={"Arsen og gallium i germanium, i bindingsbildet til venstre og båndbildet til høyre. Hver dobbeltstrek er en binding med to elektroner. Banen er tegnet med en radius på drøyt to atomavstander; i germanium er den omtrent fjorten gitterkonstanter. Avstanden fra $E_d$ og $E_a$ til båndkantene er overdrevet."}
+  number={4}
+/>
+
+I båndbildet er det bundne elektronet en tilstand i gapet, ${E_\text{ion}}$ under ledningsbåndet:
+
+$$
+E_d = E_c - E_\text{ion} .
+$$
+
+Et atom som gir fra seg et elektron på denne måten, er en <Term name="Donor">donor</Term>, og når
+elektronet har forlatt den, er donoren ionisert. Ledningsbåndet har mange flere tilstander
+nær kanten enn det er donorer, ${N_\text{eff}^c \approx 10^{19}}$ cm⁻³, så ved romtemperatur er
+nesten alle donorene ionisert. Fosfor, arsen og antimon er donorer i silisium og germanium.
+
+Gallium står i gruppe III og har bare tre valenselektroner. Den fjerde bindingen tar et
+elektron fra valensbåndet, og det etterlater et hull som ${\text{Ga}^-}$ holder på, på samme
+måte. Gallium er en <Term name="Akseptor">akseptor</Term>, med et nivå like over valensbåndet,
+
+$$
+E_a = E_v + E_\text{ion} ,
+$$
+
+10,8 meV for gallium i germanium. Bor, aluminium, gallium og indium er akseptorer.
+Et elektron fra valensbåndet som går opp til $E_a$, etterlater et hull som kan bevege seg.
+
+En krystall der donorene bestemmer antallet bærere, er en n-type halvleder, og en med
+akseptorer en p-type. Begge er <Term name="Ekstrinsikk halvleder">ekstrinsikke</Term>.
+Germanium har ${4{,}4 \cdot 10^{22}}$ atomer per cm³, så ett arsenatom per million gir
+${N_d = 4{,}4 \cdot 10^{16}}$ donorer per cm³. Når alle er ionisert, er
+${n = 4{,}4 \cdot 10^{16}}$ cm⁻³, to tusen ganger $n_i$. Massevirkningsloven gjelder fortsatt,
+så antallet hull faller til ${p = n_i^2/n = (2 \cdot 10^{13})^2/4{,}4 \cdot 10^{16} = 10^{10}}$
+cm⁻³.
+
+<Callout title="Donorer og akseptorer">
+En donor fra gruppe V har et elektron til overs, bundet med ${E_\text{ion} = 13{,}6\ \text{eV} \cdot (m^*/m)/\varepsilon_r^2}$, og nivået ${E_d = E_c - E_\text{ion}}$ ligger like under ledningsbåndet. En akseptor fra gruppe III har nivået ${E_a = E_v + E_\text{ion}}$ like over valensbåndet. ${np = n_i^2}$ gjelder også i en dopet krystall.
+</Callout>
+
+<Quiz
+  question={"Silisium med ${n_i = 10^{10}}$ cm⁻³ ved romtemperatur dopes med ${10^{16}}$ boratomer per cm³. Hvor mange ledningselektroner er det per cm³?"}
+  options={["${10^{4}}$", "${10^{10}}$", "${10^{16}}$", "${10^{6}}$"]}
+  answer={0}
+  explanation={"Bor er en akseptor, så ${p = 10^{16}}$ cm⁻³. Massevirkningsloven gir ${n = n_i^2/p = 10^{20}/10^{16} = 10^4}$ cm⁻³. $10^{10}$ er antallet i intrinsikk silisium, men dopingen flytter $\\mu$ mot valensbåndet og fjerner nesten alle elektronene. $10^{16}$ er antallet hull, og $10^6$ er ${p/n_i}$, ikke ${n_i^2/p}$."}
+/>
+
+<Example label="Eksamensoppgave" title="Massevirkningsloven etter doping">
+<ExamRef id="2024-mai" task="9" />
+
+The electron and hole concentrations in an intrinsic semiconductor are $n_\text{i}$ and $p_\text{i}$, respectively.
+
+<Quiz
+  question={"When doped to a $p$‑type material, these change to $n$ and $p$, respectively. Then:"}
+  options={["${n = p(1 - \\exp(-E_g/k_BT))}$", "${n = n_i, p \\neq p_i}$", "${n/n_i = p_i/p}$", "${n = p}$", "${n + p = n_i + p_i}$"]}
+  answer={2}
+  explanation={"Produktet ${np = n_i^2 = n_ip_i}$ avhenger ikke av $\\mu$, så det er det samme før og etter dopingen, og ${n/n_i = p_i/p}$. Dopingen flytter $\\mu$ mot valensbåndet, så $n$ endrer seg også, og ${n = n_i}$ er galt. ${n = p}$ gjelder bare uten doping, og summen $n + p$ er ikke bevart."}
+/>
+</Example>
+
+## Temperaturen i en dopet halvleder
+
+<ExamText>
+
+Med $N_d$ donorer, hvorav $n_d$ er ionisert, krever nøytralitet ${n = p + n_d}$. Det bundne elektronet kan ha to spinnretninger, men en donor kan ikke holde to elektroner, og det gir faktoren 2 i andelen ioniserte donorer. Med alle donorene ionisert og ${p = n_i^2/n}$ er ${n = \tfrac12N_d + \sqrt{\tfrac14N_d^2 + n_i^2}}$, som gir $N_d$ når ${N_d \gg n_i}$ og $n_i$ når ${N_d \ll n_i}$. Ved ${T = 0}$ er donornivåene fulle og ledningsbåndet tomt, som valensbåndet og ledningsbåndet i en intrinsikk halvleder, så $\mu$ ligger midt mellom $E_d$ og $E_c$. Mot $1/T$ er $\ln n$ en rett linje med stigningstall ${-E_g/2k_B}$ i det intrinsikke området.
+
+</ExamText>
+
+Ved romtemperatur er nesten alle donorene i germanium ionisert, og ved høy
+temperatur blir $n_i$ større enn antallet donorer. Hvor mange elektroner det er, avhenger
+av hvilken av de to som vinner.
+
+<Simulation
+  src={"/sims/donorer.js"}
+  host={"dom"}
+  title={"Donorer i germanium"}
+  caption={"Germanium med arsen. Båndkantene $E_c$ og $E_v$ og donornivået $E_d$ med tjue donorer: en donor med elektronet på er en prikk på streken, en ionisert donor et pluss. Prikkene i ledningsbåndet og ringene i valensbåndet er elektroner og hull i samme skala som donorene. Grafen viser $n$, $p$ og $n_i$ mot temperaturen på en logaritmisk akse, med $N_d$ stiplet. Avstanden fra $E_d$ til $E_c$ er sterkt overdrevet."}
+  height={420}
+/>
+
+Ved 10 K sitter elektronene på donorene, og $\mu$ ligger mellom donornivået og
+ledningsbåndet. Skru temperaturen opp. Mellom omtrent 50 og 350 K er alle donorene ionisert,
+og $n$ er lik $N_d$ uansett temperatur. Over omtrent 400 K blir elektronene som løftes
+over gapet, flere enn donorene, og $\mu$ går mot midten av gapet. Med ${10^{16}}$ donorer per
+cm³ begynner det intrinsikke området ved høyere temperatur. Velg ${4{,}4 \cdot 10^{16}}$, ett
+arsenatom per million germaniumatomer. Ved 100 K er 17 av de 20 donorene ionisert, og først
+rundt 560 K blir $n_i$ like stor som $N_d$. Derfor er antallet elektroner nesten det samme fra 100
+til 400 K.
+
+Regnskapet holdes med fire tall per volum: donorene $N_d$, de ioniserte donorene $n_d$,
+elektronene $n$ og hullene $p$. Hvert elektron i ledningsbåndet kommer enten fra en donor
+eller fra valensbåndet, så krystallen er nøytral når
+
+$$
+n = p + n_d .
+$$
+
+Det bundne elektronet kan ha spinn opp eller ned, men en donor kan ikke holde to elektroner.
+Derfor står det en faktor 2 i sannsynligheten for at en donor er ionisert:
+
+<Formula tex={"\\frac{n_d}{N_d} = \\frac{1}{1 + 2e^{(\\mu-E_d)/k_BT}}"} caption={"Andelen ioniserte donorer. Den samme andelen skrives også ${1 - 1/(1 + \\tfrac12e^{(E_d-\\mu)/k_BT})}$."} />
+
+<Derivation title="Faktoren 2 i andelen ioniserte donorer">
+
+En donor kan være tom, eller holde ett elektron med spinn opp eller ned. To elektroner på
+samme donor frastøter hverandre så sterkt at den tilstanden ikke teller. Med Gibbs-faktoren
+${e^{-(\varepsilon - \mu)/k_BT}}$ for hver fylt tilstand er vektene ${1}$ for tom og
+${2e^{-(E_d-\mu)/k_BT}}$ for fylt. Sannsynligheten for tom er
+
+$$
+\frac{n_d}{N_d} = \frac{1}{1 + 2e^{-(E_d-\mu)/k_BT}} = \frac{1}{1 + 2e^{(\mu-E_d)/k_BT}} .
+$$
+
+Uten faktoren 2 ville det vært Fermi-Dirac-fordelingen for én tilstand.
+
+</Derivation>
+
+Når $\mu$ ligger flere $k_BT$ under $E_d$, er nesten alle donorene ionisert, ${n_d = N_d}$. Da gir
+massevirkningsloven ${p = n_i^2/n}$, og nøytraliteten blir ${n = n_i^2/n + N_d}$, en andregradsligning med løsningen
+
+$$
+n = \frac{N_d}{2} + \sqrt{\frac{N_d^2}{4} + n_i^2} .
+$$
+
+Med ${N_d \gg n_i}$ er ${n \approx N_d}$ og ${p \approx n_i^2/N_d}$. Hullene kan glemmes, og
+temperaturen spiller ingen rolle. Dette er det <Term name="Ekstrinsikk halvleder">ekstrinsikke</Term>
+området. Med ${N_d \ll n_i}$ er ${n \approx n_i}$, og krystallen oppfører seg som en intrinsikk
+halvleder. Dette er det intrinsikke området. For germanium med ${10^{15}}$ donorer per cm³ skjer
+overgangen der ${n_i = 10^{15}}$, rundt 400 K.
+
+Når $k_BT$ blir liten mot $E_\text{ion}$, fryser elektronene ut. De faller tilbake på
+donorene, $n_d$ blir mindre enn $N_d$, og $\mu$ ligger mellom $E_d$ og $E_c$. Ved ${T = 0}$
+er alle donorene fylt og ledningsbåndet tomt. De fylte donornivåene spiller da rollen
+valensbåndet har i en intrinsikk halvleder, så $\mu$ ligger midt mellom $E_d$ og $E_c$.
+
+Måleresultater tegnes ofte som $\ln n$ mot $1/T$, med høy temperatur til venstre. I det
+intrinsikke området er ${\ln n \approx \ln n_i \approx \text{konstant} - E_g/2k_BT}$, en rett
+linje med stigningstallet ${-E_g/2k_B}$ mot $1/T$. Det ekstrinsikke området er et flatt
+platå, og utfrysingen er et fall mot høyre.
+
+<Callout title="Tre temperaturområder">
+Ved lav temperatur sitter elektronene på donorene, og $\mu$ ligger mellom $E_d$ og $E_c$. I det ekstrinsikke området er alle donorene ionisert, og ${n = N_d}$. I det intrinsikke området er ${n_i > N_d}$, ${n \approx n_i}$, og $\mu$ ligger nær midten av gapet.
+</Callout>
+
+<Example label="Eksamensoppgave" title="En halvleder fra intrinsikk til dopet">
+<ExamRef id="2018-mai" task="4 b–f" />
+
+b) The figure below is a schematic of the energy levels in an intrinsic semiconductor
+
+<Figure src="/figures/eksamen-2018-05-oppgave-4b.svg" alt="En pil merket E oppover. Tre vannrette linjer: E c øverst, en prikket linje merket μ midt mellom, og E v nederst." width={520} height={210} caption="Figuren fra oppgavesettet, tegnet på nytt." number={5} />
+
+Find the concentration of holes at 300K in the above semiconductor if the band gap is 1,4 eV and the effective mass for holes is 40% of the free electron mass.
+
+c) Find an expression for the hole concentration that is independent of the chemical potential $\mu$.
+
+d) How will the energy schematic from question b) change if we introduce n-dopants? Make a sketch of the modified energy schematic (assume that ${T = 0}$) and briefly explain the changes in comparison to the intrinsic case.
+
+e) Find the position of the donor level in relation to the conduction band if the effective mass for electrons is ${m^* = 0.1\,m_e}$ and the dielectric constant is ${\varepsilon = 10\,\varepsilon_0}$.
+
+f) The figure below shows the temperature dependence of the electron concentration of a n-doped semiconductor. Name and describe the different regions.
+
+<Figure src="/figures/eksamen-2018-05-oppgave-4f.svg" alt="ln n av T mot 1 over T. Kurven faller bratt helt til venstre, går over i et flatt platå og faller så slakere mot høyre." width={520} height={330} caption="Figuren fra oppgavesettet, tegnet på nytt." number={6} />
+
+<Solution>
+
+b) $\mu$ ligger midt i gapet, ${\mu - E_v = 0{,}7}$ eV. Med ${m_h^* = 0{,}4m}$ er
+${N_\text{eff}^v = 2{,}5 \cdot 10^{19}\ \text{cm}^{-3} \cdot 0{,}4^{3/2} = 6{,}3 \cdot 10^{18}}$ cm⁻³, og
+
+$$
+p = N_\text{eff}^v\,e^{-(\mu-E_v)/k_BT} = 6{,}3 \cdot 10^{18}\ \text{cm}^{-3} \cdot e^{-0{,}7/0{,}0259} = 1{,}1 \cdot 10^{7}\ \text{cm}^{-3} .
+$$
+
+Massen til elektronene er ikke gitt, så $\mu$ er tatt midt i gapet. Leddet
+${\tfrac34k_BT\ln(m_h^*/m_e^*)}$ ville flyttet $\mu$ noen hundredels eV.
+
+c) Massevirkningsloven gir ${np = n_i^2}$, og med ${n = p}$ er
+
+$$
+p = n_i = 2\left(\frac{k_BT}{2\pi\hbar^2}\right)^{3/2}(m_e^*m_h^*)^{3/4}\,e^{-E_g/2k_BT} .
+$$
+
+d) Donorene gir et nivå $E_d$ like under $E_c$, med et elektron på hver donor ved ${T = 0}$.
+Valensbåndet er fullt og ledningsbåndet tomt, så $\mu$ ligger mellom de fylte donornivåene
+og det tomme ledningsbåndet, midt mellom $E_d$ og $E_c$, ikke lenger midt i gapet. Figur 4
+viser donornivåene, og simuleringen «Donorer i germanium» viser $\mu$ mellom $E_d$ og $E_c$ ved 10 K.
+
+e) Hydrogenmodellen gir ${E_\text{ion} = 13{,}6\ \text{eV} \cdot 0{,}1/10^2 = 13{,}6}$ meV, så
+donornivået ligger 13,6 meV under bunnen av ledningsbåndet.
+
+f) Høy temperatur er til venstre. Det bratte fallet der er det intrinsikke området, der $n_i$
+er større enn antallet donorer og stigningstallet er ${-E_g/2k_B}$. Platået er det
+ekstrinsikke området, der alle donorene er ionisert, ${n = N_d}$, og $\mu$ flytter seg mot midten
+av gapet når temperaturen øker. Fallet til høyre er utfrysingen, der elektronene sitter på
+donorene og $\mu$ ligger mellom $E_d$ og $E_c$.
+
+<Answer>b) ${p = 1{,}1 \cdot 10^7}$ cm⁻³ ${= 1{,}1 \cdot 10^{13}}$ m⁻³. e) 13,6 meV under ledningsbåndet. f) Intrinsikt, ekstrinsikt og utfrysing, fra venstre.</Answer>
+</Solution>
+</Example>
+
+## Termoelektriske effekter
+
+<ExamText>
+
+Et elektron i ledningsbåndet har energien ${E_c - \mu}$ over det kjemiske potensialet og i tillegg ${\tfrac32k_BT}$ i kinetisk energi. Energien regnes fra $\mu$, fordi to ledere i kontakt har samme $\mu$. Elektronene driver mot strømmen, så energien går motsatt vei av ladningsstrømmen, og Peltier-koeffisienten $\Pi$ er negativ. Hullene driver med strømmen, og for dem er den positiv. I en krystall med en temperaturgradient og ingen strøm er det et felt ${E = Q\,\nabla T}$.
+
+</ExamText>
+
+En strøm av elektroner fører også energi. Et elektron i ledningsbåndet har energien
+${E_c - \mu}$ over det kjemiske potensialet, og i tillegg en kinetisk energi på
+${\tfrac32k_BT}$ i middel. Energien regnes fra $\mu$, fordi $\mu$ er den samme i to ledere som
+er i kontakt. Elektronene driver mot den elektriske strømmen, så energien går
+motsatt vei av ladningsstrømmen. Energistrømmen er proporsjonal med ladningsstrømmen,
+${j_U = \Pi j_q}$, med <Term name="Peltier-koeffisient">Peltier-koeffisienten</Term>
+
+<Formula tex={"\\Pi_e = -\\frac{E_c - \\mu + \\tfrac32k_BT}{e} , \\qquad \\Pi_h = \\frac{\\mu - E_v + \\tfrac32k_BT}{e}"} caption={"Peltier-koeffisienten for elektroner og for hull: energien hver bærer fører over $\\mu$, per ladning."} />
+
+For hullene er den positiv, fordi de driver med strømmen. I germanium med
+${4{,}4 \cdot 10^{16}}$ arsenatomer per cm³ ved 300 K er ${n = N_d}$, og
+${n = N_\text{eff}^ce^{-(E_c-\mu)/k_BT}}$ gir ${E_c - \mu = k_BT\ln(N_\text{eff}^c/N_d) = 0{,}14}$ eV.
+Hvert elektron bærer da ${0{,}14 + 0{,}04 = 0{,}18}$ eV, og ${\Pi_e = -0{,}18}$ V.
+
+I en krystall der den ene enden er varmere enn den andre, og det ikke går strøm, er det et
+elektrisk felt ${E = Q\,\nabla T}$ med den absolutte <Term name="Termokraft">termokraften</Term>
+${Q = \Pi/T}$. Som i Hall-effekten viser fortegnet om elektroner eller hull leder.
+
+<Callout title="Energien bærerne fører med seg">
+En ladningsstrøm fører en energistrøm ${j_U = \Pi j_q}$. $\Pi$ og termokraften ${Q = \Pi/T}$ er negative når elektroner leder og positive når hull leder.
+</Callout>
+
+<KeyTakeaways>
+
+- ${E_g = E_c - E_v}$. Et foton løfter et elektron rett opp, så et direkte gap tar opp lys bratt fra ${\hbar\omega = E_g}$, mens et indirekte gap trenger et fonon og tar opp svakt til et loddrett sprang blir mulig.
+- ${\hbar\,\mathrm dk/\mathrm dt = F}$ og ${1/m^* = (1/\hbar^2)\,\mathrm d^2\varepsilon/\mathrm dk^2}$. Nær toppen av et bånd er $m^*$ negativ.
+- Et hull er en tom tilstand i et ellers fullt bånd, med ladning $+e$, ${k_h = -k_e}$, ${v_h = v_e}$ og ${m_h^* = -m_e^*}$.
+- ${n = N_\text{eff}^ce^{-(E_c-\mu)/k_BT}}$, ${p = N_\text{eff}^ve^{-(\mu-E_v)/k_BT}}$ og ${np = n_i^2}$, også i en dopet krystall. I en intrinsikk halvleder er ${n_i \propto T^{3/2}e^{-E_g/2k_BT}}$ og ${\mu = E_g/2 + \tfrac34k_BT\ln(m_h^*/m_e^*)}$.
+- ${\sigma = e(n\mu_e + p\mu_h)}$, og fortegnet til Hall-koeffisienten viser hvilken bærer som dominerer.
+- Donorer fra gruppe V gir nivåer ${E_\text{ion} = 13{,}6\ \text{eV} \cdot (m^*/m)/\varepsilon_r^2}$ under ledningsbåndet, akseptorer fra gruppe III like over valensbåndet.
+- En dopet halvleder har tre temperaturområder: utfrysing, det ekstrinsikke området med ${n = N_d}$ og det intrinsikke området med ${n \approx n_i}$.
+- En ladningsstrøm fører energi med Peltier-koeffisienten $\Pi$, og fortegnet til $\Pi$ og termokraften ${Q = \Pi/T}$ viser hvilken bærer som leder.
+
+</KeyTakeaways>
