@@ -241,43 +241,67 @@ formulas:
   - id: drude-ledningsevne
     section: Drude-modellen
     tex: "\\sigma = \\dfrac{ne^2\\tau}{m}"
-    label: "Ledningsevnen i Drude-modellen, fra drifthastigheten $\\langle\\vec v\\rangle = -e\\tau\\vec E/m$ og $\\vec j = -ne\\langle\\vec v\\rangle = \\sigma\\vec E$. $n$ er tettheten av ledningselektroner og $\\tau$ relaksasjonstiden, middeltiden mellom to kollisjoner. Gjelder også i fri-elektronmodellen."
+    label: "Ledningsevnen i Drude-modellen, med $n$ ledningselektroner per volum og relaksasjonstiden $\\tau$, middeltiden mellom to kollisjoner. Fra drifthastigheten $v_d = -eE\\tau/m$ og $j = -nev_d = \\sigma E$. Gjelder uendret i fri-elektronmodellen."
   - id: hall-koeffisient
     section: Hall-effekten
     tex: "R_H = \\dfrac{E_y}{j_xB_z} = -\\dfrac{1}{ne}"
     label: "Hall-koeffisienten, fra likevekten der Hall-feltet $E_y$ opphever den magnetiske kraften på bærerne. Negativ for elektroner, positiv for positive bærere. Gir tettheten $n$ uten å kjenne $\\tau$."
   - id: varmeledningsevne
-    section: Varmeledning
+    section: Varmeledning i gitteret
     tex: "K = \\tfrac13\\,Cv\\ell, \\qquad \\ell = v\\tau"
-    label: "Varmeledningsevnen fra kinetisk gassteori, med varmestrømmen $-K\\,\\mathrm dT/\\mathrm dx$. $C$ er varmekapasiteten per volum, $v$ farten og $\\ell$ den frie veilengden. For fononene er $v$ lydhastigheten, og bare Umklapp-prosesser, defekter og overflaten begrenser $\\ell$. For ledningselektronene er $v = v_F$, fordi bare elektronene nær Fermi-energien tar opp varme."
+    label: "Varmeledningsevnen til en gass av partikler, med varmestrømmen $-K\\,\\mathrm dT/\\mathrm dx$. $C$ er varmekapasiteten per volum, $v$ farten og $\\ell$ den frie veilengden. For fononene er $v$ lydhastigheten. For ledningselektronene er $C = C_\\text{el}/V$ og $v = v_F$, fordi bare elektronene ved overflaten av Fermi-kula tar opp energi og kolliderer."
+  - id: fermi-energi-1d
+    section: Fermi-kula
+    tex: "\\varepsilon_F = \\dfrac{\\hbar^2}{2m}\\left(\\dfrac{\\pi N}{2L}\\right)^2"
+    label: "Fermi-energien for $N$ frie elektroner på en linje med lengde $L$, med to elektroner per tillatt $k$ og $k_F = \\pi N/2L$."
+  - id: fermi-bolgevektor
+    section: Fermi-kula
+    tex: "k_F = \\left(3\\pi^2 n\\right)^{1/3}"
+    label: "Fermi-bølgevektoren, radien i Fermi-kula, fra $N = 2\\cdot\\tfrac43\\pi k_F^3\\cdot V/(2\\pi)^3$: to elektroner per tillatt $\\vec k$, og hver tillatt $\\vec k$ tar volumet $(2\\pi)^3/V$. Avhenger bare av elektrontettheten $n = N/V$, ikke av størrelsen på krystallen."
+  - id: fermi-energi
+    section: Fermi-kula
+    tex: "\\varepsilon_F = \\dfrac{\\hbar^2 k_F^2}{2m} = \\dfrac{\\hbar^2}{2m}\\left(3\\pi^2 n\\right)^{2/3}"
+    label: "Fermi-energien for frie elektroner i tre dimensjoner, skrives også $E_F$. Noen få eV i metaller: 2,1 eV i kalium, 7,0 eV i kobber og 11,6 eV i aluminium."
+  - id: fermi-hastighet
+    section: Fermi-kula
+    tex: "v_F = \\dfrac{\\hbar k_F}{m}, \\qquad T_F = \\dfrac{\\varepsilon_F}{k_B}"
+    label: "Fermi-hastigheten og Fermi-temperaturen. $v_F$ er rundt $10^6$ m/s og $T_F$ $10^4$ til $10^5$ K i metaller, langt over smeltepunktet. Kobber: $v_F = 1{,}57 \\cdot 10^6$ m/s og $T_F = 81\\,000$ K."
+  - id: elektron-tilstandstetthet
+    section: Tilstandstettheten
+    tex: "D(\\varepsilon) = \\dfrac{V}{2\\pi^2}\\left(\\dfrac{2m}{\\hbar^2}\\right)^{3/2}\\sqrt{\\varepsilon} \\allowbreak = \\dfrac{3N}{2\\varepsilon_F}\\sqrt{\\dfrac{\\varepsilon}{\\varepsilon_F}}"
+    label: "Tilstandstettheten for frie elektroner i tre dimensjoner, med begge spinnretningene, fra $N(\\varepsilon) = N(\\varepsilon/\\varepsilon_F)^{3/2}$. Ved Fermi-energien er $D(\\varepsilon_F) = 3N/2\\varepsilon_F$. I to dimensjoner er $D$ konstant."
+  - id: elektrongass-energi
+    section: Tilstandstettheten
+    tex: "U_0 = \\int_0^{\\varepsilon_F}\\varepsilon\\,D(\\varepsilon)\\,\\mathrm d\\varepsilon = \\tfrac35 N\\varepsilon_F"
+    label: "Energien til elektrongassen ved $T = 0$. Middelenergien per elektron er $\\tfrac35\\varepsilon_F$, 4,2 eV i kobber."
+  - id: elektrongass-trykk
+    section: Tilstandstettheten
+    tex: "p = \\tfrac23\\,\\dfrac{U_0}{V} = \\tfrac25\\,n\\varepsilon_F, \\qquad B = \\tfrac53\\,p = \\tfrac23\\,n\\varepsilon_F"
+    label: "Trykket og kompresjonsmodulen til elektrongassen ved $T = 0$, fra $U_0 \\propto V^{-2/3}$, så $p \\propto V^{-5/3}$. Kalium: $B = 3{,}2$ GPa, som målt."
+  - id: fermi-dirac
+    section: Fermi-Dirac-fordelingen
+    tex: "f(\\varepsilon) = \\dfrac{1}{e^{(\\varepsilon - \\mu)/k_BT} + 1}"
+    label: "Fermi-Dirac-fordelingen: sannsynligheten for at en tilstand med energien $\\varepsilon$ er besatt. $\\mu$ er det kjemiske potensialet, lik $\\varepsilon_F$ ved $T = 0$ og nesten like stort ved alle temperaturer et metall kan ha. $f$ går fra 0,9 til 0,1 over $4{,}4\\,k_BT$ rundt $\\mu$."
+  - id: elektron-varmekapasitet
+    section: Varmekapasiteten til elektrongassen
+    tex: "C_\\text{el} = \\dfrac{\\pi^2}{2}\\,Nk_B\\,\\dfrac{T}{T_F}"
+    label: "Varmekapasiteten til elektrongassen for $T \\ll T_F$. Bare elektronene innenfor omtrent $k_BT$ fra $\\varepsilon_F$, andelen omtrent $T/T_F$, tar opp energi, hvert omtrent $k_BT$. Rundt én prosent av den klassiske verdien $\\tfrac32 Nk_B$ ved romtemperatur."
+  - id: metall-varmekapasitet
+    section: Varmekapasiteten til elektrongassen
+    tex: "C = \\gamma T + AT^3, \\qquad \\dfrac{C}{T} = \\gamma + AT^2"
+    label: "Varmekapasiteten til et metall ved $T \\ll \\theta_D$: elektronene gir $\\gamma T$ og gittersvingningene Debyes $T^3$-lov, med $A = 1944\\ \\text{J/(mol·K)}/\\theta_D^3$ per mol. $C/T$ mot $T^2$ er en rett linje med skjæringen $\\gamma$. Ved høy temperatur er $C = 3R + \\gamma T$ per mol."
+  - id: fermi-kula-forskyvning
+    section: Strømmen i Fermi-kula
+    tex: "\\hbar\\,\\delta\\vec k = -e\\vec E\\tau, \\qquad \\ell = v_F\\tau"
+    label: "Forskyvningen av Fermi-kula i feltet $\\vec E$. Feltet flytter alle $\\vec k$ like fort, $\\hbar\\,\\mathrm d\\vec k/\\mathrm dt = -e\\vec E$, og kollisjonene stopper kula. Driften $\\hbar\\,\\delta\\vec k/m$ er Drudes, men bare elektronene ved overflaten kolliderer, så den frie veilengden er $v_F\\tau$: 39 nm i kobber ved romtemperatur."
   - id: wiedemann-franz
-    section: Varmeledning
+    section: Strømmen i Fermi-kula
     tex: "\\dfrac{K}{\\sigma T} = L = \\dfrac{\\pi^2}{3}\\left(\\dfrac{k_B}{e}\\right)^2"
     label: "Wiedemann-Franz’ lov med Lorenz-tallet fra fri-elektronmodellen, $L = 2{,}44 \\cdot 10^{-8}$ W Ω/K². Både $n$ og $\\tau$ faller bort. Drude-modellen gir $(4/\\pi)(k_B/e)^2 = 0{,}95 \\cdot 10^{-8}$ W Ω/K²."
-  - id: fermi-dirac
-    section: Fri elektrongass
-    tex: "f(\\varepsilon) = \\dfrac{1}{e^{(\\varepsilon - \\mu)/k_BT} + 1}"
-    label: "Fermi-Dirac-fordelingen: sannsynligheten for at en tilstand med energi $\\varepsilon$ er besatt. $\\mu$ er det kjemiske potensialet, lik $\\varepsilon_F$ ved $T = 0$. Ved $T = 0$ er $f$ et trappetrinn, og ved $T > 0$ rundes det av over noen få $k_BT$."
-  - id: fermi-bolgevektor
-    section: Fri elektrongass
-    tex: "k_F = \\left(3\\pi^2 n\\right)^{1/3}"
-    label: "Fermi-bølgevektoren, radien i Fermi-kula, fra $N = 2\\cdot(L/2\\pi)^3\\cdot\\tfrac43\\pi k_F^3$: to spinn per tillatt $\\vec k$ i en kube med volum $V = L^3$. Avhenger bare av elektrontettheten $n = N/V$."
-  - id: fermi-energi
-    section: Fri elektrongass
-    tex: "\\varepsilon_F = \\dfrac{\\hbar^2 k_F^2}{2m} = \\dfrac{\\hbar^2}{2m}\\left(3\\pi^2 n\\right)^{2/3}"
-    label: "Fermi-energien for frie elektroner, skrives også $E_F$. Noen få eV i metaller: 3,2 eV i natrium, 7,0 eV i kobber og 11,7 eV i aluminium."
-  - id: fermi-hastighet
-    section: Fri elektrongass
-    tex: "v_F = \\dfrac{\\hbar k_F}{m}, \\qquad T_F = \\dfrac{\\varepsilon_F}{k_B}"
-    label: "Fermi-hastigheten og Fermi-temperaturen. $v_F$ er rundt $10^6$ m/s og $T_F$ $10^4$ til $10^5$ K i metaller, så $T \\ll T_F$ ved alle temperaturer et metall kan ha. Kobber: $v_F = 1{,}57 \\cdot 10^6$ m/s og $T_F = 82\\,000$ K."
-  - id: elektron-tilstandstetthet
-    section: Fri elektrongass
-    tex: "D(\\varepsilon) = \\dfrac{V}{2\\pi^2}\\left(\\dfrac{2m}{\\hbar^2}\\right)^{3/2}\\sqrt{\\varepsilon} \\allowbreak = \\dfrac{3N}{2\\varepsilon_F}\\sqrt{\\dfrac{\\varepsilon}{\\varepsilon_F}}"
-    label: "Tilstandstettheten for frie elektroner i tre dimensjoner, med begge spinnretninger, fra $N(\\varepsilon) = N(\\varepsilon/\\varepsilon_F)^{3/2}$. Antallet elektroner i $\\mathrm d\\varepsilon$ er $D(\\varepsilon)f(\\varepsilon)\\,\\mathrm d\\varepsilon$. I to dimensjoner er $D$ konstant."
-  - id: elektron-varmekapasitet
-    section: Elektronenes varmekapasitet
-    tex: "C_\\text{el} = \\dfrac{\\pi^2}{2}\\,Nk_B\\,\\dfrac{T}{T_F}"
-    label: "Varmekapasiteten til elektrongassen for $T \\ll T_F$. Bare elektronene innenfor omtrent $k_BT$ fra $\\varepsilon_F$ tar opp energi, rundt én prosent av den klassiske verdien $\\tfrac32 Nk_B$ ved romtemperatur. I et metall ved lav temperatur er $C = \\gamma T + AT^3$, med gitterleddet fra Debyes $T^3$-lov."
+  - id: matthiessen
+    section: Hva elektronene kolliderer med
+    tex: "\\dfrac{1}{\\tau} = \\dfrac{1}{\\tau_L} + \\dfrac{1}{\\tau_i}, \\qquad \\rho = \\rho_L(T) + \\rho_i"
+    label: "Matthiessens regel: kollisjonene med fononer og med urenheter skjer uavhengig av hverandre, så ratene og resistivitetene legger seg sammen. $\\rho_L$ går mot null nær 0 K og er proporsjonal med $T$ over $\\theta_D$. Restresistiviteten $\\rho_i$ avhenger ikke av $T$."
 
   - id: bloch-funksjon
     section: Energibånd
@@ -591,31 +615,34 @@ glossary:
 
   - term: Drude-modellen
     section: Drude-modellen
-    definition: "Den klassiske modellen fra 1900 for ledningselektronene i et metall. Elektronene er en gass av frie partikler som ikke vekselvirker med hverandre og kolliderer med ionene, med relaksasjonstiden $\\tau$ mellom kollisjonene. Den gir Ohms lov med $\\sigma = ne^2\\tau/m$ og Hall-koeffisienten $-1/ne$, men en varmekapasitet for elektronene som er rundt hundre ganger for stor."
+    definition: "Den klassiske modellen fra 1900 for ledningselektronene i et metall. Elektronene er en gass av frie partikler som ikke vekselvirker med hverandre og kolliderer med gitteret, med middeltiden $\\tau$ mellom to kollisjoner. Den gir Ohms lov med $\\sigma = ne^2\\tau/m$ og Hall-koeffisienten $-1/ne$, men en varmekapasitet for elektronene som er rundt 60 ganger for stor."
   - term: Relaksasjonstid
     section: Drude-modellen
-    definition: "Middeltiden $\\tau$ mellom to kollisjoner for et ledningselektron. Den bestemmer ledningsevnen $\\sigma = ne^2\\tau/m$, og i kobber ved romtemperatur er den $2{,}5 \\cdot 10^{-14}$ s."
-  - term: Fri veilengde
-    section: Drude-modellen
-    definition: "Strekningen $\\ell$ et fonon eller et elektron går mellom to kollisjoner. For fononene teller bare kollisjonene som bremser varmestrømmen: Umklapp-prosesser og spredning på defekter, urenheter og overflaten. I fri-elektronmodellen er $\\ell = v_F\\tau$, som er 39 nm i kobber ved romtemperatur og rundt 0,2 cm i svært rent kobber ved 4 K. Elektronene spres av fononer, urenheter og defekter, ikke av ionene i et perfekt gitter."
+    definition: "Middeltiden $\\tau$ mellom to kollisjoner for et ledningselektron. Den bestemmer ledningsevnen $\\sigma = ne^2\\tau/m$. I kobber er den $2{,}5 \\cdot 10^{-14}$ s ved romtemperatur og rundt $2 \\cdot 10^{-9}$ s ved 4 K i svært rent kobber."
   - term: Hall-effekten
     section: Hall-effekten
-    definition: "Et magnetfelt $B_z$ normalt på en strøm $j_x$ bøyer bærerne av mot én kant av lederen (elektronene mot $-y$ når strømmen går i $+x$ og feltet i $+z$), og ladningen som hoper seg opp, gir et elektrisk felt $E_y$ på tvers av strømmen. Hall-koeffisienten $R_H = E_y/j_xB_z = -1/ne$ gir tettheten av bærere, og fortegnet viser om de er negative eller positive."
-  - term: Wiedemann-Franz’ lov
-    section: Varmeledning
-    definition: "Forholdet $K/\\sigma$ mellom varmeledningsevnen og den elektriske ledningsevnen er omtrent det samme for alle metaller og proporsjonalt med $T$, $K/\\sigma = LT$. Fri-elektronmodellen gir Lorenz-tallet $L = (\\pi^2/3)(k_B/e)^2 = 2{,}44 \\cdot 10^{-8}$ W Ω/K²."
-  - term: Fermi-Dirac-fordelingen
-    section: Fri elektrongass
-    definition: "Sannsynligheten $f(\\varepsilon) = 1/(e^{(\\varepsilon - \\mu)/k_BT} + 1)$ for at en tilstand med energi $\\varepsilon$ er besatt av et fermion, som et elektron. Ved $T = 0$ er den 1 under det kjemiske potensialet $\\mu$ og 0 over, og ved $T > 0$ rundes trinnet av over noen få $k_BT$."
-  - term: Fermi-energi
-    section: Fri elektrongass
-    definition: "Energien $\\varepsilon_F$ til de høyest besatte tilstandene ved $T = 0$, lik det kjemiske potensialet ved $T = 0$. For frie elektroner er $\\varepsilon_F = (\\hbar^2/2m)(3\\pi^2n)^{2/3}$, noen få eV i metaller: 3,2 eV i natrium og 7,0 eV i kobber. Skrives også $E_F$."
+    definition: "Et magnetfelt $B_z$ normalt på en strøm $j_x$ skyver bærerne mot én kant av lederen, og ladningen som hoper seg opp der, gir et elektrisk felt $E_y$ på tvers av strømmen. Hall-koeffisienten $R_H = E_y/j_xB_z = -1/ne$ gir tettheten av bærere, og fortegnet viser om de er negative eller positive."
   - term: Fermi-kule
-    section: Fri elektrongass
-    definition: "Kula med radius $k_F = (3\\pi^2n)^{1/3}$ i $k$-rommet som de besatte tilstandene fyller ved $T = 0$ i fri-elektronmodellen. Overflaten er Fermi-flaten. Radien avhenger bare av elektrontettheten $n$, ikke av størrelsen på krystallen."
+    section: Fermi-kula
+    definition: "Kula med radius $k_F = (3\\pi^2n)^{1/3}$ i $k$-rommet som elektronene fyller ved $T = 0$ i fri-elektronmodellen, to per tillatt $\\vec k$. Radien avhenger bare av elektrontettheten $n$, ikke av størrelsen på krystallen. Et felt forskyver hele kula."
+  - term: Fermi-energi
+    section: Fermi-kula
+    definition: "Energien $\\varepsilon_F$ til de høyest besatte tilstandene ved $T = 0$, lik det kjemiske potensialet ved $T = 0$. For frie elektroner er $\\varepsilon_F = (\\hbar^2/2m)(3\\pi^2n)^{2/3}$, noen få eV i metaller: 2,1 eV i kalium og 7,0 eV i kobber. Skrives også $E_F$."
   - term: Fermi-temperatur
-    section: Fri elektrongass
-    definition: "$T_F = \\varepsilon_F/k_B$, $10^4$ til $10^5$ K i metaller og langt over smeltepunktet. Fordi $T \\ll T_F$, er bare andelen omtrent $T/T_F$ av elektronene løftet over $\\varepsilon_F$, og elektronenes varmekapasitet er $C_\\text{el} = (\\pi^2/2)Nk_B\\,T/T_F$."
+    section: Fermi-kula
+    definition: "$T_F = \\varepsilon_F/k_B$, $10^4$ til $10^5$ K i metaller og langt over smeltepunktet. Fordi $T \\ll T_F$, tar bare andelen omtrent $T/T_F$ av elektronene opp energi, og elektronenes varmekapasitet er $C_\\text{el} = (\\pi^2/2)Nk_B\\,T/T_F$."
+  - term: Fermi-Dirac-fordelingen
+    section: Fermi-Dirac-fordelingen
+    definition: "Sannsynligheten $f(\\varepsilon) = 1/(e^{(\\varepsilon - \\mu)/k_BT} + 1)$ for at en tilstand med energien $\\varepsilon$ er besatt av et fermion, som et elektron. Ved $T = 0$ er den 1 under det kjemiske potensialet $\\mu$ og 0 over, og ved $T > 0$ går den fra 0,9 til 0,1 over $4{,}4\\,k_BT$."
+  - term: Fri veilengde
+    section: Strømmen i Fermi-kula
+    definition: "Strekningen $\\ell$ et fonon eller et elektron går mellom to kollisjoner. For fononene teller bare kollisjonene som bremser varmestrømmen: Umklapp-prosesser og spredning på defekter, urenheter og overflaten. For ledningselektronene er $\\ell = v_F\\tau$, fordi bare elektronene ved overflaten av Fermi-kula kolliderer: 39 nm i kobber ved romtemperatur og rundt 0,3 cm i svært rent kobber ved 4 K."
+  - term: Wiedemann-Franz’ lov
+    section: Strømmen i Fermi-kula
+    definition: "Forholdet $K/\\sigma$ mellom varmeledningsevnen og den elektriske ledningsevnen er nesten det samme for alle metaller og proporsjonalt med $T$, $K/\\sigma = LT$. Fri-elektronmodellen gir Lorenz-tallet $L = (\\pi^2/3)(k_B/e)^2 = 2{,}44 \\cdot 10^{-8}$ W Ω/K², og målt er det rundt $2{,}3 \\cdot 10^{-8}$ W Ω/K²."
+  - term: Matthiessens regel
+    section: Hva elektronene kolliderer med
+    definition: "Resistiviteten i et metall er en sum, $\\rho = \\rho_L(T) + \\rho_i$, fordi elektronene kolliderer med fononer og med urenheter uavhengig av hverandre. Gitterdelen $\\rho_L$ går mot null nær 0 K og er den samme i alle prøver av metallet. Restresistiviteten $\\rho_i$ kommer av urenheter og feil i krystallen og avhenger ikke av temperaturen."
 
   - term: Energibånd
     section: Energibånd
@@ -843,25 +870,30 @@ symbols:
   - { tex: "L", meaning: "Lengden av kjeden eller kanten av krystallen", unit: "m", section: "Fononer og varmekapasitet", formula: tillatte-k, note: "$L = Na$ for en kjede av $N$ atomer. Ikke Lorenz-tallet $L$." }
   - { tex: "\\vec k_1,\\ \\vec k_2,\\ \\vec k_3", meaning: "Bølgevektorene når to fononer blir til ett", unit: "m⁻¹", section: "Fononer og varmekapasitet", term: "Umklapp-prosess", formula: umklapp, note: "$\\vec k_3 = \\vec k_1 + \\vec k_2 - \\vec G$ ligger i første Brillouin-sone." }
   # ── Frie elektroner ──
-  - { tex: "n", meaning: "Elektrontettheten, $N/V$", unit: "m⁻³", section: "Frie elektroner", formula: fermi-bolgevektor, id: n, note: "$8{,}47 \\cdot 10^{28}$ m⁻³ i kobber. Ikke refleksjonsordenen $n$ i Braggs lov." }
-  - { tex: "\\tau", meaning: "Relaksasjonstiden, middeltiden mellom to kollisjoner", unit: "s", section: "Frie elektroner", term: "Relaksasjonstid", formula: drude-ledningsevne, id: tau, note: "$2{,}5 \\cdot 10^{-14}$ s i kobber ved romtemperatur." }
-  - { tex: "\\vec E", meaning: "Elektrisk felt", unit: "V/m", section: "Frie elektroner", formula: drude-ledningsevne, note: "$E_y$ er Hall-feltet. Ikke energien $E$ til et foton eller en svingning." }
-  - { tex: "\\langle\\vec v\\rangle", meaning: "Drifthastigheten, $-e\\tau\\vec E/m$", unit: "m/s", section: "Frie elektroner", formula: drude-ledningsevne, note: "I varmeledningen er $\\langle v\\rangle$ middelfarten i en klassisk gass, $\\sqrt{8k_BT/\\pi m}$." }
-  - { tex: "\\sigma", meaning: "Ledningsevnen, $ne^2\\tau/m$", unit: "(Ω m)⁻¹", section: "Frie elektroner", formula: drude-ledningsevne, id: sigma, note: "Ikke avstanden $\\sigma$ i Lennard-Jones-potensialet." }
-  - { tex: "\\rho", meaning: "Resistiviteten, $1/\\sigma$", unit: "Ω m", section: "Frie elektroner", note: "$1{,}7 \\cdot 10^{-8}$ Ω m i kobber ved romtemperatur. Ikke spredningstettheten $\\rho(\\vec r)$." }
+  - { tex: "n", meaning: "Elektrontettheten, $N/V$", unit: "m⁻³", section: "Frie elektroner", formula: fermi-bolgevektor, id: n, note: "$8{,}45 \\cdot 10^{28}$ m⁻³ i kobber, ett ledningselektron per atom. Ikke refleksjonsordenen $n$ i Braggs lov." }
+  - { tex: "\\tau", meaning: "Relaksasjonstiden, middeltiden mellom to kollisjoner", unit: "s", section: "Frie elektroner", term: "Relaksasjonstid", formula: drude-ledningsevne, id: tau, note: "$2{,}5 \\cdot 10^{-14}$ s i kobber ved romtemperatur. $\\tau_L$ og $\\tau_i$ er tidene mellom kollisjoner med fononer og med urenheter." }
+  - { tex: "\\vec E", meaning: "Elektrisk felt", unit: "V/m", section: "Frie elektroner", formula: drude-ledningsevne, note: "$E_y$ er Hall-feltet. Ikke energien $E$ til et foton eller en svingning, eller $E$ for energien i eksamensoppgavene." }
+  - { tex: "v_d", meaning: "Drifthastigheten, $-eE\\tau/m$", unit: "m/s", section: "Frie elektroner", formula: drude-ledningsevne, id: vd, note: "0,07 mm/s for 1 A gjennom 1 mm² kobber." }
+  - { tex: "\\langle v\\rangle", meaning: "Middelfarten i en klassisk gass av elektroner, $\\sqrt{8k_BT/\\pi m}$", unit: "m/s", section: "Frie elektroner", id: v-klassisk, note: "$1{,}1 \\cdot 10^5$ m/s ved romtemperatur. Brukt i Drude-modellens varmeledningsevne." }
+  - { tex: "\\sigma", meaning: "Ledningsevnen, $ne^2\\tau/m$", unit: "(Ω m)⁻¹", section: "Frie elektroner", formula: drude-ledningsevne, id: sigma, note: "$5{,}88 \\cdot 10^7$ (Ω m)⁻¹ i kobber ved romtemperatur. Ikke avstanden $\\sigma$ i Lennard-Jones-potensialet." }
+  - { tex: "\\rho", meaning: "Resistiviteten, $1/\\sigma$", unit: "Ω m", section: "Frie elektroner", formula: matthiessen, note: "$1{,}7 \\cdot 10^{-8}$ Ω m i kobber ved romtemperatur. $\\rho_L$ kommer fra fononene og $\\rho_i$ fra urenhetene. Ikke spredningstettheten $\\rho(\\vec r)$." }
   - { tex: "R_H", meaning: "Hall-koeffisienten, $E_y/j_xB_z$", unit: "m³/C", section: "Frie elektroner", term: "Hall-effekten", formula: hall-koeffisient, id: rh, note: "$-1/ne$ for elektroner. $B_z$ er magnetfeltet og $j_x$ strømtettheten." }
-  - { tex: "K", meaning: "Varmeledningsevnen", unit: "W/(m·K)", section: "Frie elektroner", term: "Varmeledningsevne", formula: varmeledningsevne, note: "$K = \\tfrac13 Cv\\ell$, med $C$ varmekapasiteten per volum. For fononene er $v$ lydhastigheten. Eksamensoppgavene skriver også $k$." }
-  - { tex: "L", meaning: "Lorenz-tallet, $K/\\sigma T$", unit: "W Ω/K²", section: "Frie elektroner", term: "Wiedemann-Franz’ lov", formula: wiedemann-franz, note: "$2{,}44 \\cdot 10^{-8}$ W Ω/K² fra fri-elektronmodellen. Ikke lengden $L$." }
-  - { tex: "\\ell", meaning: "Den frie veilengden, strekningen mellom to kollisjoner", unit: "m", section: "Frie elektroner", term: "Fri veilengde", formula: varmeledningsevne, note: "$v_F\\tau = 39$ nm i kobber ved romtemperatur. For fononene teller bare kollisjonene som bremser varmestrømmen." }
+  - { tex: "K", meaning: "Varmeledningsevnen", unit: "W/(m·K)", section: "Frie elektroner", term: "Varmeledningsevne", formula: varmeledningsevne, note: "$K = \\tfrac13 Cv\\ell$, med $C$ varmekapasiteten per volum. For fononene er $v$ lydhastigheten, for elektronene $v_F$. Eksamensoppgavene skriver også $k$." }
+  - { tex: "L", meaning: "Lorenz-tallet, $K/\\sigma T$", unit: "W Ω/K²", section: "Frie elektroner", term: "Wiedemann-Franz’ lov", formula: wiedemann-franz, note: "$2{,}44 \\cdot 10^{-8}$ W Ω/K² fra fri-elektronmodellen. Ikke sidekanten $L$ av krystallen." }
+  - { tex: "\\ell", meaning: "Den frie veilengden, strekningen mellom to kollisjoner", unit: "m", section: "Frie elektroner", term: "Fri veilengde", formula: fermi-kula-forskyvning, note: "$v_F\\tau = 39$ nm i kobber ved romtemperatur. For fononene teller bare kollisjonene som bremser varmestrømmen." }
   - { tex: "\\varepsilon", meaning: "Energien til en elektrontilstand", unit: "eV", section: "Frie elektroner", formula: elektron-tilstandstetthet, note: "$\\hbar^2k^2/2m$ for frie elektroner. Eksamensoppgavene skriver ofte $E$. Ikke dybden $\\varepsilon$ av brønnen i Lennard-Jones-potensialet." }
-  - { tex: "f(\\varepsilon)", meaning: "Fermi-Dirac-fordelingen, sannsynligheten for at en tilstand er besatt", section: "Frie elektroner", term: "Fermi-Dirac-fordelingen", formula: fermi-dirac, note: "$\\mu$ er det kjemiske potensialet, lik $\\varepsilon_F$ ved $T = 0$." }
+  - { tex: "f(\\varepsilon)", meaning: "Fermi-Dirac-fordelingen, sannsynligheten for at en tilstand er besatt", section: "Frie elektroner", term: "Fermi-Dirac-fordelingen", formula: fermi-dirac }
+  - { tex: "\\mu", meaning: "Det kjemiske potensialet, energien det koster å legge til ett elektron", unit: "eV", section: "Frie elektroner", formula: fermi-dirac, id: mu-kjemisk, note: "Lik $\\varepsilon_F$ ved $T = 0$ og nesten like stort ved alle temperaturer et metall kan ha. Ikke den reduserte massen $\\mu$ i laben." }
   - { tex: "\\varepsilon_F", meaning: "Fermi-energien", unit: "eV", section: "Frie elektroner", term: "Fermi-energi", formula: fermi-energi, id: ef, note: "$7{,}0$ eV i kobber. Skrives også $E_F$." }
-  - { tex: "k_F", meaning: "Fermi-bølgevektoren, radien i Fermi-kula", unit: "m⁻¹", section: "Frie elektroner", term: "Fermi-kule", formula: fermi-bolgevektor, id: kf }
+  - { tex: "k_F", meaning: "Fermi-bølgevektoren, radien i Fermi-kula", unit: "m⁻¹", section: "Frie elektroner", term: "Fermi-kule", formula: fermi-bolgevektor, id: kf, note: "$1{,}36$ Å⁻¹ i kobber." }
   - { tex: "v_F", meaning: "Fermi-hastigheten, $\\hbar k_F/m$", unit: "m/s", section: "Frie elektroner", formula: fermi-hastighet, note: "$1{,}57 \\cdot 10^6$ m/s i kobber." }
-  - { tex: "T_F", meaning: "Fermi-temperaturen, $\\varepsilon_F/k_B$", unit: "K", section: "Frie elektroner", term: "Fermi-temperatur", formula: fermi-hastighet, note: "$82\\,000$ K i kobber." }
-  - { tex: "D(\\varepsilon)", meaning: "Tilstandstettheten for elektronene, antall tilstander per energienhet", unit: "eV⁻¹", section: "Frie elektroner", term: "Tilstandstetthet", formula: elektron-tilstandstetthet, note: "$3N/2\\varepsilon_F$ ved Fermi-energien, med begge spinnretninger." }
+  - { tex: "T_F", meaning: "Fermi-temperaturen, $\\varepsilon_F/k_B$", unit: "K", section: "Frie elektroner", term: "Fermi-temperatur", formula: fermi-hastighet, note: "$81\\,000$ K i kobber." }
+  - { tex: "D(\\varepsilon)", meaning: "Tilstandstettheten for elektronene, antall tilstander per energi", unit: "eV⁻¹", section: "Frie elektroner", term: "Tilstandstetthet", formula: elektron-tilstandstetthet, note: "$3N/2\\varepsilon_F$ ved Fermi-energien, med begge spinnretningene." }
+  - { tex: "U_0", meaning: "Energien til elektrongassen ved $T = 0$", unit: "J", section: "Frie elektroner", formula: elektrongass-energi, note: "$\\tfrac35 N\\varepsilon_F$." }
+  - { tex: "\\delta\\vec k", meaning: "Forskyvningen av Fermi-kula i et felt", unit: "m⁻¹", section: "Frie elektroner", formula: fermi-kula-forskyvning, id: delta-k, note: "$-e\\vec E\\tau/\\hbar$, $5 \\cdot 10^{-11}$ av $k_F$ for 1 A gjennom 1 mm² kobber." }
   - { tex: "C_\\text{el}", meaning: "Varmekapasiteten til elektrongassen", unit: "J/K", section: "Frie elektroner", formula: elektron-varmekapasitet, note: "Rundt én prosent av den klassiske verdien $\\tfrac32 Nk_B$ ved romtemperatur." }
-  - { tex: "\\gamma", meaning: "Koeffisienten til elektronleddet i $C = \\gamma T + AT^3$", unit: "mJ/(mol·K²)", section: "Frie elektroner", formula: elektron-varmekapasitet, note: "$0{,}695$ mJ/(mol·K²) målt for kobber. $AT^3$ er gitterleddet. Ikke cellevinkelen $\\gamma$." }
+  - { tex: "\\gamma", meaning: "Koeffisienten til elektronleddet i $C = \\gamma T + AT^3$", unit: "mJ/(mol·K²)", section: "Frie elektroner", formula: metall-varmekapasitet, note: "$0{,}695$ mJ/(mol·K²) målt for kobber og $2{,}08$ for kalium. Ikke cellevinkelen $\\gamma$." }
+  - { tex: "A", meaning: "Koeffisienten til gitterleddet i $C = \\gamma T + AT^3$", unit: "mJ/(mol·K⁴)", section: "Frie elektroner", formula: metall-varmekapasitet, id: a-gitterledd, note: "$1944\\ \\text{J/(mol·K)}/\\theta_D^3$ fra Debyes $T^3$-lov. Ikke arealet $A$." }
   # ── Energibånd ──
   - { tex: "U(\\vec r),\\ U_G", meaning: "Det periodiske potensialet elektronene beveger seg i, og Fourier-komponentene", unit: "eV", section: "Energibånd", formula: sentralligningen, id: u-g, note: "$U(x) = \\sum_G U_G e^{iGx}$. $U_1$ og $U_2$ er komponentene for $G = \\pm g$ og $\\pm 2g$, like fordi potensialet er symmetrisk om et ion. Ikke parpotensialet $U(r)$ eller den indre energien $U$." }
   - { tex: "\\psi_{\\vec k}", meaning: "Bloch-funksjonen med bølgevektor $\\vec k$", section: "Energibånd", term: "Bloch-funksjon", formula: bloch-funksjon, note: "Skrives $\\psi_{n\\vec k}$ når båndet må skilles ut." }

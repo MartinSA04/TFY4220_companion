@@ -1,597 +1,763 @@
 ---
 order: 7
 title: "Den frie elektrongassen"
-summary: "Drude-modellen for ledningselektronene i et metall gir Ohms lov, Hall-effekten og Wiedemann-Franz’ lov, og fri-elektronmodellen gir Fermi-energien, tilstandstettheten og elektronenes bidrag til varmekapasiteten."
+summary: "Hvorfor ledningselektronene i et metall leder strøm og varme, men nesten ikke tar opp varme: Drude-modellen med Ohms lov, Hall-effekten og Wiedemann-Franz’ lov, og fri-elektronmodellen med Fermi-kula, tilstandstettheten, Fermi-Dirac-fordelingen og hva elektronene kolliderer med."
 importance: core
-tag: "Uke 39"
+tag: "Uke 39 · Kittel kap. 6"
 part: "Del III: Elektroniske egenskaper"
-updated: 2026-09-27
+updated: 2026-12-02
 ---
 
 <LearningGoals>
 
-- Sette opp <Term name="Drude-modellen">Drude-modellen</Term> og utlede ledningsevnen <FormulaRef id="drude-ledningsevne" /> fra drifthastigheten.
-- Utlede Hall-koeffisienten <FormulaRef id="hall-koeffisient" /> og bruke den til å finne elektrontettheten og fortegnet til ladningen.
-- Forklare <Term name="Wiedemann-Franz’ lov">Wiedemann-Franz’ lov</Term> og hvorfor Drude-modellen omtrent treffer den.
-- Telle elektrontilstandene i $k$-rommet og regne ut $k_F$, $\varepsilon_F$, $v_F$ og $T_F$ fra elektrontettheten $n$.
-- Utlede tilstandstettheten $D(\varepsilon) \propto \sqrt{\varepsilon}$ og bruke den til å telle elektroner.
-- Forklare hvorfor bare elektronene nær Fermi-energien bidrar til varmekapasiteten, og bruke <FormulaRef id="elektron-varmekapasitet" />.
+- Utlede ${\sigma = ne^2\tau/m}$ i <Term name="Drude-modellen">Drude-modellen</Term> og finne <Term name="Relaksasjonstid">relaksasjonstiden</Term> fra en målt ledningsevne.
+- Forklare <Term name="Hall-effekten">Hall-effekten</Term> og bruke ${R_H = -1/ne}$ til å finne tettheten og fortegnet til bærerne.
+- Fylle de tillatte $\vec k$ med Pauli-prinsippet og regne ut $k_F$, <Term name="Fermi-energi">$\varepsilon_F$</Term>, $v_F$ og <Term name="Fermi-temperatur">$T_F$</Term> fra elektrontettheten.
+- Bruke <Term name="Tilstandstetthet">tilstandstettheten</Term> ${D(\varepsilon) \propto \sqrt{\varepsilon}}$ til å telle elektroner og regne ut energien deres.
+- Forklare med <Term name="Fermi-Dirac-fordelingen">Fermi-Dirac-fordelingen</Term> hvorfor bare elektronene nær $\varepsilon_F$ tar opp varme, og bruke ${C = \gamma T + AT^3}$.
+- Beskrive en strøm som en forskyvning av Fermi-kula, og forklare hvorfor <Term name="Wiedemann-Franz’ lov">Wiedemann-Franz’ lov</Term> holder.
+- Skille kollisjoner med fononer fra kollisjoner med urenheter, og bruke <Term name="Matthiessens regel">Matthiessens regel</Term>.
 
 </LearningGoals>
 
+<ExamText>
+
+Ledningselektronene i et metall leder strøm og varme, men tar nesten ikke opp varme: i kobber ved romtemperatur 0,2 J per mol og kelvin, mot 12,5 J for en klassisk gass. Elektronene er fermioner og fyller tilstandene opp til ${\varepsilon_F \gg k_BT}$, så bare de øverste kan ta opp energi.
+
+</ExamText>
+
+Hvert kobberatom gir fra seg ett elektron som kan bevege seg gjennom hele
+metallet. Det er disse ledningselektronene som leder strømmen og det meste av
+varmen i kobber. Hvis de oppførte seg som atomene i en edelgass, ville hvert av dem
+tatt opp ${\tfrac32 k_B}$ for hver kelvin, og elektronene i et mol kobber ville trengt
+12,5 J for å bli én kelvin varmere. Målt trenger de 0,2 J, 60 ganger mindre.
+Elektronene leder altså varmen godt, men tar nesten ikke opp varme selv.
+
 ## Drude-modellen
 
-I et metall gir hvert atom fra seg ett eller flere valenselektroner. Ionene
-blir sittende i gitteret, mens valenselektronene kan bevege seg gjennom hele
-krystallen. De kalles ledningselektroner. I 1900, tre år etter at elektronet
-ble oppdaget, beskrev Drude dem som en klassisk gass:
+<ExamText>
 
-- Det er $N$ ledningselektroner i volumet $V$, og elektrontettheten er $n = N/V$.
+Drude-modellen ser ledningselektronene som en klassisk gass som ikke vekselvirker og bare kolliderer med ionene. Etter en kollisjon er farten tilfeldig, med middelverdi null, så bare tiden siden forrige kollisjon teller, og i middel er den $\tau$. Strømtettheten er ${j = -nev_d}$. Kollisjonene virker i middel som en friksjon, ${m\,\mathrm dv_d/\mathrm dt = -eE - mv_d/\tau}$, så driften når likevekt etter noen få $\tau$. En målt $\sigma$ og $n$ gir ${\tau = m\sigma/ne^2}$.
+
+</ExamText>
+
+I 1900, tre år etter at elektronet ble oppdaget, beskrev Paul Drude
+ledningselektronene som en gass. Ionene står fast i gitteret, og elektronene
+beveger seg fritt mellom dem. Modellen har tre antakelser:
+
 - Elektronene vekselvirker ikke med hverandre.
-- Mellom to kollisjoner beveger et elektron seg fritt, og det kolliderer bare med ionene.
-- Etter en kollisjon går elektronet i en tilfeldig retning.
+- Det eneste som hindrer dem, er kollisjoner med ionene. Etter en kollisjon får elektronet en ny fart i en tilfeldig retning.
+- Tiden mellom to kollisjoner er tilfeldig. Middelverdien $\tau$ er <Term name="Relaksasjonstid">relaksasjonstiden</Term>.
 
-Middeltiden mellom to kollisjoner er
-<Term name="Relaksasjonstid">relaksasjonstiden</Term> $\tau$.
+<Simulation
+  src={"/sims/drude-gass.js"}
+  host={"dom"}
+  title={"Elektronene i et felt"}
+  caption={"Et stykke metall med ionene som plusstegn og ledningselektronene som prikker. Ett elektron er tegnet med sporet sitt, og kollisjonene dets er merket med en ring. Grafen viser middelverdien $\\langle v_x\\rangle$ mot tiden. Farten og driften er overdrevet og ikke i skala."}
+  height={400}
+/>
 
-Et elektrisk felt $\vec E$ virker på elektronet med kraften $-e\vec E$, og
-Newtons andre lov gir farten en tid $t$ etter forrige kollisjon:
+Velg «Av» for feltet i simuleringen. Elektronene farer i alle retninger, og
+middelverdien $\langle v_x\rangle$ svinger rundt null. Velg «Sterkt». Feltet $\vec E$
+peker mot høyre, så kraften $-e\vec E$ på hvert elektron peker mot venstre.
+$\langle v_x\rangle$ synker til den stiplede linja og blir liggende der: elektronene
+driver mot venstre, og strømmen går mot høyre. Velg lang $\tau$. Elektronene går da
+dobbelt så lenge mellom kollisjonene, og driften blir dobbelt så stor.
 
-$$
-\vec v = \vec v_0 - \frac{e\vec E}{m}\,t
-$$
-
-Farten $\vec v_0$ rett etter kollisjonen har tilfeldig retning, så middelet
-av den er null. Kollisjonene kommer tilfeldig: sannsynligheten for en
-kollisjon i et kort tidsrom $\mathrm dt$ er $\mathrm dt/\tau$, uansett hvor
-lenge det er siden forrige. Da er middelet av tiden $t$ siden forrige
-kollisjon også $\tau$, og middelfarten er derfor drifthastigheten
-
-$$
-\langle \vec v \rangle = -\frac{e\tau}{m}\,\vec E
-$$
-
-og strømtettheten $\vec j = -ne\langle \vec v \rangle$ er proporsjonal med
-feltet:
-
-<Formula tex={"\\vec j = \\frac{ne^2\\tau}{m}\\,\\vec E = \\sigma\\vec E"} caption={"Ohms lov i Drude-modellen, med ledningsevnen $\\sigma$."} />
-
-Ledningsevnen $\sigma = ne^2\tau/m$ er stor når det er mange ledningselektroner
-og lang tid mellom kollisjonene. Drude-modellen ga den første mikroskopiske
-forklaringen på Ohms lov. Modellen
-gir ingen verdi for $\tau$, så du må finne $\tau$ fra den målte ledningsevnen.
-
-## Hall-effekten
-
-Legg et magnetfelt $B_z$ normalt på en plate der strømmen $j_x$ går.
-Elektronene driver mot $-x$, og Lorentz-kraften $-e\,\vec v \times \vec B$
-bøyer dem av mot kanten ved $-y$. Der hoper de seg opp, og ladningen
-gir et elektrisk felt $E_y$ på tvers av strømmen. Feltet vokser til den
-elektriske kraften opphever den magnetiske. Da er kraften i $y$-retningen
-null, og med $v_x = -j_x/ne$ er
+Driften stopper ved en bestemt verdi fordi kollisjonene hele tiden nullstiller den.
+Rett etter en kollisjon har elektronet en tilfeldig fart, og over mange elektroner er
+middelverdien av den null. Deretter gir feltet elektronet den ekstra farten
+$-eEt/m$, der $t$ er tiden siden forrige kollisjon. Kollisjonene kommer tilfeldig, og
+i middel er denne tiden $\tau$. Middelverdien av $v_x$ er derfor drifthastigheten
 
 $$
-F_y = -e\left(E_y - v_xB_z\right) \allowbreak = -e\left(E_y + \frac{j_xB_z}{ne}\right) = 0
+v_d = -\frac{eE\tau}{m}.
 $$
 
-Løst for $E_y$ er $E_y = -j_xB_z/ne$, og Hall-koeffisienten
-$R_H = E_y/j_xB_z$ blir for ledningselektronene
+Kurven i simuleringen bruker noen få $\tau$ på å nå linja. I tiden $\mathrm dt$ kolliderer
+andelen $\mathrm dt/\tau$ av elektronene, og de mister driften sin. Kollisjonene virker
+altså i middel som en friksjon:
 
-<Formula tex={"R_H = \\frac{E_y}{j_xB_z} = -\\frac{1}{ne}"} caption={"Hall-koeffisienten for ledningselektroner med tetthet $n$ og ladning $-e$. For positive bærere er den positiv."} />
+$$
+m\,\frac{\mathrm dv_d}{\mathrm dt} = -eE - \frac{m v_d}{\tau}.
+$$
 
-Feltet $E_y$ er negativt og peker mot kanten der elektronene har hopet seg
-opp. Alle tre størrelsene i $R_H$ kan måles, så
-<Term name="Hall-effekten">Hall-effekten</Term> gir elektrontettheten $n$
-direkte, uten at du trenger $\tau$. Fortegnet viser om bærerne er negative
-eller positive. For alkalimetallene gir målt $R_H$ omtrent ett elektron per
-atom, som ventet med ett valenselektron. Noen metaller, blant dem aluminium,
-har positiv $R_H$, og et positivt fortegn kan ikke forklares med negative
-ledningselektroner.
+I likevekt er ${\mathrm dv_d/\mathrm dt = 0}$, som gir $v_d$ over. Slås feltet av, faller
+driften som $e^{-t/\tau}$, og derfor heter $\tau$ relaksasjonstiden.
 
-<Callout title="Hall-koeffisienten">
+Elektronene har ladningen $-e$, så strømtettheten er ${\vec j = -ne\vec v_d}$, der $n$ er
+antallet ledningselektroner per volum. Det gir Ohms lov, ${\vec j = \sigma\vec E}$, med
 
-Hall-koeffisienten $R_H = -1/ne$ gir elektrontettheten $n$ uten at du kjenner
-$\tau$, og fortegnet viser om bærerne er negative eller positive.
+<Formula tex={"\\sigma = \\frac{ne^2\\tau}{m}"} caption={"Ledningsevnen i Drude-modellen, med $n$ ledningselektroner per volum og relaksasjonstiden $\\tau$."} />
 
+Ledningsevnen er stor når det er mange elektroner, når de går lenge mellom
+kollisjonene og når massen er liten, så feltet akselererer dem raskt. Kobber har
+ett ledningselektron per atom, ${n = 8{,}45 \cdot 10^{28}\ \text{m}^{-3}}$, og ledningsevnen
+${\sigma = 5{,}88 \cdot 10^7\ (\Omega\,\text{m})^{-1}}$ ved romtemperatur. Det gir
+${\tau = m\sigma/ne^2 = 2{,}5 \cdot 10^{-14}\ \text{s}}$.
+
+<Callout title="Drude-modellen">
+Mellom to kollisjoner akselererer feltet hvert elektron, og i middel har det hatt tiden $\tau$ på seg. Det gir drifthastigheten ${v_d = -eE\tau/m}$ og ledningsevnen ${\sigma = ne^2\tau/m}$.
 </Callout>
 
-## Varmeledning og Wiedemann-Franz’ lov
+<Derivation title="Ledningsevnen i et vekselfelt">
 
-Ledningselektronene frakter også varme. Målinger viser at forholdet mellom
-varmeledningsevnen $K$ og den elektriske ledningsevnen $\sigma$ er
-proporsjonalt med temperaturen, med nesten samme konstant for alle metaller:
-
-<Formula tex={"\\frac{K}{\\sigma} = LT"} caption={"Wiedemann-Franz’ lov, med Lorenz-tallet $L$."} />
-
-Konstanten $L$ er Lorenz-tallet. For kobber er det målt til
-$2{,}23 \cdot 10^{-8}$ W Ω/K² ved 0 °C.
-
-Drude-modellen gir både $K$ og $\sigma$, så du kan regne ut forholdet. Fra
-kinetisk gassteori er varmeledningsevnen
+I et vekselfelt ${E = E_0e^{-i\omega t}}$ svinger driften med samme frekvens,
+${v_d = v_0e^{-i\omega t}}$. Da er ${\mathrm dv_d/\mathrm dt = -i\omega v_d}$, og ligningen for
+driften blir ${-i\omega m v_d = -eE - mv_d/\tau}$, altså
 
 $$
-K = \tfrac13\,C\langle v \rangle\,\ell = \tfrac13\,C\langle v \rangle^2\tau
+v_d = -\frac{eE\tau/m}{1 - i\omega\tau}.
 $$
 
-der $\langle v \rangle$ er middelfarten til den termiske bevegelsen, ikke
-drifthastigheten $\langle \vec v \rangle$ fra Ohms lov, $C$ er
-varmekapasiteten per volum og $\ell = \langle v \rangle\tau$ er
-den <Term name="Fri veilengde">frie veilengden</Term>, strekningen et elektron
-går mellom to kollisjoner. Med verdiene for en klassisk ideell gass,
-$C = \tfrac32 nk_B$ og $\langle v \rangle^2 = 8k_BT/\pi m$ fra
-Maxwell-Boltzmann-fordelingen, blir varmeledningsevnen
+Strømtettheten ${j = -nev_d}$ gir
 
 $$
-K = \frac13\cdot\frac32 nk_B\cdot\frac{8k_BT}{\pi m}\,\tau \allowbreak = \frac{4}{\pi}\,\frac{nk_B^2T\tau}{m}
+\sigma(\omega) = \frac{\sigma_0}{1 - i\omega\tau} = \sigma_0\,\frac{1 + i\omega\tau}{1 + (\omega\tau)^2}, \qquad \sigma_0 = \frac{ne^2\tau}{m}.
 $$
 
-I Drude-modellen forsvinner både $n$ og $\tau$ fra forholdet:
-
-$$
-\frac{K}{\sigma T} = \frac{4}{\pi}\left(\frac{k_B}{e}\right)^2 \allowbreak = 0{,}95 \cdot 10^{-8}\ \mathrm{W\,\Omega/K^2}
-$$
-
-Modellen forklarer altså hvorfor forholdet er det samme for alle metaller,
-og tallet er under halvparten av Lorenz-tallet målt for kobber,
-$2{,}23 \cdot 10^{-8}$ W Ω/K². Varmekapasiteten stemmer derimot ikke i det hele tatt. Hvis hvert elektron bidro med $\tfrac32 k_B$ til varmekapasiteten, skulle et metall
-med ett valenselektron ha $\tfrac32 R$ per mol i tillegg til gitterets $3R$ fra
-<Term name="Dulong-Petits lov">Dulong-Petits lov</Term>. Målt ligger metaller
-på omtrent $3R$ ved romtemperatur, akkurat som isolatorer. Elektronenes bidrag
-er rundt hundre ganger mindre enn Drude-modellen sier.
-
-## Elektronene er fermioner
-
-Drude-modellen tar ikke hensyn til Pauli-prinsippet, som sier at to elektroner
-ikke kan være i samme kvantetilstand. Sommerfeld la dette inn i modellen i
-1927 og beholdt resten, altså frie elektroner uten vekselvirkning. Denne
-modellen er fri-elektronmodellen. Hvert elektron oppfyller da Schrödinger-ligningen for en fri partikkel i en boks med volum $V = L^3$:
-
-$$
--\frac{\hbar^2}{2m}\nabla^2\psi = \varepsilon\psi
-$$
-
-Med <Term name="Periodiske grensebetingelser">periodiske grensebetingelser</Term>
-er løsningene plane bølger $\psi = e^{i\vec k\cdot\vec r}$ med energien
-$\varepsilon = \hbar^2k^2/2m$. Grensebetingelsen er
-$\psi(x + L, y, z) = \psi(x, y, z)$, og tilsvarende i $y$ og $z$. For en
-planbølge gir den $e^{ik_xL} = 1$, så $k_x = 2\pi n_x/L$ med heltallig $n_x$,
-slik som for gittersvingningene. Hver tillatt $\vec k$ tar derfor volumet
-$(2\pi/L)^3$ i $k$-rommet. Hver $\vec k$
-har plass til to elektroner, ett med hvert spinn.
-
-Ved temperaturen $T$ er sannsynligheten for at en tilstand med energi
-$\varepsilon$ er besatt, gitt ved
-<Term name="Fermi-Dirac-fordelingen">Fermi-Dirac-fordelingen</Term>:
-
-<Formula tex={"f(\\varepsilon) = \\frac{1}{e^{(\\varepsilon - \\mu)/k_BT} + 1}"} caption={"Fermi-Dirac-fordelingen, med det kjemiske potensialet $\\mu$."} />
-
-Det kjemiske potensialet $\mu$ er energien det koster å legge til ett
-elektron i metallet. En tilstand med $\varepsilon = \mu$ er besatt med
-sannsynligheten $\tfrac12$. Siden en tilstand har ingen eller ett elektron,
-blir $f$ aldri større enn 1. Ved $T = 0$ er $f$ et trappetrinn. Alle
-tilstander under $\mu$ er fylt, og alle over er tomme. Energien der trinnet står ved $T = 0$, er
-<Term name="Fermi-energi">Fermi-energien</Term> $\varepsilon_F$. Ved $T > 0$
-rundes trinnet av over noen få $k_BT$.
-
-<Derivation title="Hvorfor +1 i nevneren">
-
-Pauli-prinsippet tillater ingen eller ett elektron i en tilstand. Elektroner
-kan flytte mellom tilstanden og resten av metallet, så sannsynligheten for $n$
-elektroner i tilstanden er proporsjonal med $e^{-n(\varepsilon - \mu)/k_BT}$,
-der $\mu$ er energien det koster å legge til ett elektron. Med
-$x = (\varepsilon - \mu)/k_BT$ og $n = 0$ eller $1$ er
-
-$$
-f = \frac{0 + 1 \cdot e^{-x}}{1 + e^{-x}} = \frac{1}{e^{x} + 1}
-$$
-
-For fononer kan $n$ være $0, 1, 2, \dots$ uten grense, og den geometriske
-rekken gir $-1$ i nevneren.
+Når ${\omega\tau \ll 1}$, er ${\sigma = \sigma_0}$: kollisjonene kommer så ofte at driften følger
+feltet. I kobber er ${1/\tau = 4 \cdot 10^{13}\ \text{s}^{-1}}$, så ledningsevnen er den samme som
+for likestrøm helt opp til infrarødt lys.
 
 </Derivation>
 
-## Fermi-kula
+## Hall-effekten
 
-Ved $T = 0$ fyller de $N$ elektronene tilstandene med lavest energi, to per
-$\vec k$. Energien avhenger bare av $|\vec k|$, så de fylte tilstandene ligger
-i en kule i $k$-rommet, <Term name="Fermi-kule">Fermi-kula</Term>, med radius
-$k_F$. Overflaten av kula er Fermi-flaten. Antallet elektroner er to spinn ganger antall tillatte $\vec k$ per
-volum i $k$-rommet ganger volumet av kula:
+<ExamText>
 
-$$
-N = 2\cdot\left(\frac{L}{2\pi}\right)^3\cdot\frac{4\pi k_F^3}{3} = \frac{Vk_F^3}{3\pi^2}
-$$
+Med $B_z$ normalt på strømmen $j_x$ skyves både elektroner og positive bærere mot den samme kanten, men kanten får fortegnet til bærerne, så $E_y$ peker motsatt vei for de to. I likevekt er kraften i $y$‑retningen null, ${E_y = v_xB_z}$, og ${v_x = -j_x/ne}$. Over bredden av en plate med tykkelse $d$ er Hall-spenningen ${|V_H| = IB_z/ned}$. Natrium og kalium passer med $-1/ne$. Aluminium har positiv $R_H$, og fri-elektronmodellen kan ikke forklare det.
 
-Løst for $k_F$ gir dette Fermi-bølgevektoren, og derfra følger
-Fermi-energien, Fermi-hastigheten og
-<Term name="Fermi-temperatur">Fermi-temperaturen</Term>:
+</ExamText>
 
-<Formula tex={"k_F = \\left(3\\pi^2 n\\right)^{1/3}"} caption={"Fermi-bølgevektoren, radien i Fermi-kula. Den avhenger bare av elektrontettheten $n$."} />
+En måling av $\sigma$ gir bare produktet $n\tau$. Hall-effekten gir $n$ alene, og
+fortegnet til ladningen på bærerne. Send en strøm $j_x$ gjennom en metallplate og legg
+på et magnetfelt $B_z$ normalt på platen, som i figur 1.
 
-<Formula tex={"\\varepsilon_F = \\frac{\\hbar^2k_F^2}{2m}, \\allowbreak\\quad v_F = \\frac{\\hbar k_F}{m}, \\allowbreak\\quad T_F = \\frac{\\varepsilon_F}{k_B}"} caption={"Fermi-energien, Fermi-hastigheten og Fermi-temperaturen."} />
-
-Eksamensoppgavene skriver ofte $E_F$ for $\varepsilon_F$. Alle fire
-størrelsene avhenger bare av elektrontettheten $n$. En større krystall har
-tettere $\vec k$-punkter, men også flere elektroner, og kula får samme radius.
-For vanlige metaller er $\varepsilon_F$ noen få eV:
-
-<Table
-  columns={["Metall", "$\\varepsilon_F$", "$T_F$"]}
-  rows={[
-    ["natrium", "3,2 eV", "38 000 K"],
-    ["kobber", "7,0 eV", "82 000 K"],
-    ["aluminium", "11,7 eV", "135 000 K"],
-  ]}
-  rowHeader={false}
-  caption="Fermi-energien og Fermi-temperaturen fra fri-elektronmodellen, med ett ledningselektron per atom i natrium og kobber og tre i aluminium."
+<Figure
+  src="/figures/hall-effekt.svg"
+  alt="To like metallplater med strømmen j mot høyre og magnetfeltet B ut av arket. Til venstre er bærerne elektroner som driver mot venstre. Den magnetiske kraften F skyver dem mot den nedre kanten, som blir negativ, mens den øvre blir positiv, og Hall-feltet Ey peker nedover. Til høyre er bærerne positive og driver mot høyre. Kraften skyver dem også mot den nedre kanten, som nå blir positiv, og Ey peker oppover."
+  width={600}
+  height={300}
+  caption={"En metallplate med strømmen $j$ mot høyre og magnetfeltet $B$ ut av arket, med elektroner som bærere og med positive bærere. $\\vec v$ er driften til bærerne og $\\vec F$ den magnetiske kraften på dem."}
+  number={1}
 />
 
-Fermi-temperaturen er langt over smeltepunktet for alle metaller. Ved enhver
-temperatur et metall kan ha, er $T \ll T_F$, og Fermi-Dirac-fordelingen er
-nesten et trappetrinn, med $\mu$ nesten lik $\varepsilon_F$. Elektronene ved
-Fermi-flaten beveger seg fort selv ved $T = 0$. I kobber er
-$v_F = 1{,}57 \cdot 10^6$ m/s, rundt 15 ganger den klassiske middelfarten
-$\langle v \rangle = 1{,}1 \cdot 10^5$ m/s ved romtemperatur.
+Elektronene driver mot venstre, mot strømmen. Den magnetiske kraften
+${-e\vec v \times \vec B}$ skyver dem mot den nedre kanten av platen i figur 1. Der hoper
+de seg opp, og den øvre kanten får for få elektroner og blir positiv. Ladningene gir et
+elektrisk felt $E_y$ på tvers av strømmen, og det vokser til den elektriske kraften
+opphever den magnetiske. Etter det går elektronene rett fram.
+
+I likevekt er kraften i $y$‑retningen null. Med $\vec v$ langs $x$ og $\vec B$ langs
+$z$ er ${(\vec v \times \vec B)_y = -v_xB_z}$, så ${-e(E_y - v_xB_z) = 0}$, altså
+${E_y = v_xB_z}$. Sett inn ${v_x = -j_x/ne}$ fra strømtettheten:
+
+<Formula tex={"R_H = \\frac{E_y}{j_xB_z} = -\\frac{1}{ne}"} caption={"Hall-koeffisienten for ledningselektroner. Den avhenger av tettheten $n$, men ikke av $\\tau$."} />
+
+Positive bærere som driver mot høyre, skyves mot den samme kanten, men nå blir
+kanten positiv og $E_y$ peker motsatt vei. Da er ${R_H = +1/ne}$. I en plate med bredden
+$w$ og tykkelsen $d$ går strømmen ${I = j_xwd}$, og spenningen over bredden, Hall-spenningen,
+er ${|V_H| = E_yw = IB_z/ned}$. Tabellen viser målte verdier av $R_H$ og $-1/ne$ med
+ett ledningselektron per atom, tre for aluminium.
+
+<Table
+  columns={["Metall", "$R_H$ målt", "$-1/ne$"]}
+  rows={[
+    ["natrium", "$-2{,}35$", "$-2{,}36$"],
+    ["kalium", "$-4{,}45$", "$-4{,}46$"],
+    ["kobber", "$-0{,}54$", "$-0{,}74$"],
+    ["aluminium", "$+1{,}02$", "$-0{,}35$"]
+  ]}
+  caption={"Hall-koeffisienter i $10^{-10}$ m³/C, målt og regnet ut med fri-elektronmodellen, fra Kittel."}
+/>
+
+Natrium og kalium passer nesten perfekt, og kobber innen 30 %. Aluminium har positiv $R_H$,
+som om bærerne var positive. Fri-elektronmodellen kan ikke forklare det. Forklaringen
+krever energibåndene.
+
+<Callout title="Hall-effekten">
+Hall-feltet $E_y$ vokser til det opphever den magnetiske kraften på bærerne. Det gir ${R_H = -1/ne}$ for elektroner: tettheten og fortegnet til bærerne, uten $\tau$.
+</Callout>
+
+## Varmeledningen i Drude-modellen
+
+<ExamText>
+
+Wiedemann-Franz’ lov: ${K/\sigma T}$ er nesten det samme for alle metaller, rundt $2{,}3 \cdot 10^{-8}$ W Ω/K². Drude brukte ${K = \tfrac13 Cv\ell}$ med en klassisk gass, ${C = \tfrac32 nk_B}$, ${\langle v\rangle^2 = 8k_BT/\pi m}$ og ${\ell = \langle v\rangle\tau}$, og fikk ${K = (4/\pi)nk_B^2T\tau/m}$. Delt på $\sigma T$ faller $n$, $\tau$ og $m$ bort: ${K/\sigma T = (4/\pi)(k_B/e)^2 = 0{,}95 \cdot 10^{-8}}$ W Ω/K².
+
+</ExamText>
+
+Metaller som leder strøm godt, leder også varme godt. Wiedemann og Franz målte i 1853
+at forholdet mellom varmeledningsevnen $K$ og ledningsevnen $\sigma$ er nesten det samme
+for alle metaller ved samme temperatur. Forholdet er proporsjonalt med $T$, og
+${K/\sigma T}$ er rundt ${2{,}3 \cdot 10^{-8}\ \text{W}\,\Omega/\text{K}^2}$.
+
+Drude regnet ut $K$ med varmeledningsevnen til en gass av partikler,
+<FormulaRef id="varmeledningsevne">${K = \tfrac13 Cv\ell}$</FormulaRef>, den samme som for
+fononene. For en klassisk gass av elektroner er varmekapasiteten per volum
+${C = \tfrac32 nk_B}$, og middelfarten er ${\langle v\rangle = \sqrt{8k_BT/\pi m}}$, $1{,}1 \cdot 10^5$ m/s
+ved romtemperatur. Med den frie veilengden ${\ell = \langle v\rangle\tau}$ blir
+
+$$
+K = \tfrac13\,C\langle v\rangle^2\tau = \frac13\cdot\frac32 nk_B\cdot\frac{8k_BT}{\pi m}\cdot\tau = \frac{4}{\pi}\,\frac{nk_B^2T\tau}{m}.
+$$
+
+Del på ${\sigma = ne^2\tau/m}$:
+
+$$
+\frac{K}{\sigma T} = \frac{4}{\pi}\left(\frac{k_B}{e}\right)^2 = 0{,}95 \cdot 10^{-8}\ \text{W}\,\Omega/\text{K}^2.
+$$
+
+Tettheten, relaksasjonstiden og massen faller bort, så forholdet blir det samme for
+alle metaller, slik Wiedemann og Franz målte. Tallet er 2,4 ganger mindre enn det målte.
+
+Den samme gassen gir elektronene varmekapasiteten ${\tfrac32 k_B}$ hver, 12,5 J per mol
+og kelvin i kobber, og målt er den 0,2 J. Drude-modellen tar altså feil av
+varmekapasiteten med en faktor 60, mens forholdet $K/\sigma T$ bare er 2,4 ganger for
+lite. Da må modellen også ta feil av farten, i motsatt retning.
+
+<Callout title="Det Drude-modellen ikke forklarer">
+Drude-modellen gir et forhold $K/\sigma T$ som er det samme for alle metaller, men 2,4 ganger mindre enn det målte. Varmekapasiteten den gir elektronene, er rundt 60 ganger større enn den målte.
+</Callout>
+
+## Fermi-kula
+
+<ExamText>
+
+Med periodiske grensebetingelser ligger de tillatte $\vec k$ i et kubisk gitter med avstand $2\pi/L$, så hver tar volumet ${(2\pi)^3/V}$ i $k$‑rommet og gir to tilstander, med spinn opp og ned. Energien avhenger bare av $|\vec k|$, så elektronene fyller en kule, og ${N = 2\cdot\tfrac43\pi k_F^3\cdot V/(2\pi)^3}$ gir $k_F$. I én dimensjon gir den samme tellingen ${k_F = \pi N/2L}$. For et metall med fcc-celle er $n$ fire atomer ganger antallet ledningselektroner per atom, delt på $a^3$. Fra $k_F$ følger ${v_F = \hbar k_F/m}$ og ${T_F = \varepsilon_F/k_B}$, $10^4$ til $10^5$ K.
+
+</ExamText>
+
+Drude regnet med elektronene som klassiske partikler. Elektroner er fermioner, og
+Pauli-prinsippet sier at to elektroner aldri er i samme tilstand. I 1927 brukte
+Sommerfeld det på ledningselektronene. I fri-elektronmodellen er elektronene fortsatt
+frie og vekselvirker ikke med hverandre, men de fyller kvantetilstandene i metallet
+nedenfra, ett i hver.
+
+Det minste tilfellet er $N$ elektroner på en linje med lengde $L$. Med periodiske
+grensebetingelser, som for svingningene på en ring, er de tillatte bølgene planbølger
+$e^{ikx}$ med ${k = 0, \pm 2\pi/L, \pm 4\pi/L, \dots}$, og energien er
+${\varepsilon = \hbar^2k^2/2m}$. Et elektron har i tillegg et spinn, opp eller ned. En
+tilstand er en tillatt $k$ med et spinn, så hver tillatt $k$ gir to tilstander og har
+plass til to elektroner. Ved ${T = 0}$ fyller elektronene de $N/2$ tillatte $k$ med lavest
+energi, de nærmest null, som i figur 2. De ytterste har ${|k| = k_F}$, der
+${2\cdot 2k_F/(2\pi/L) = N}$, så ${k_F = \pi N/2L}$. Energien deres er
+<Term name="Fermi-energi">Fermi-energien</Term>,
+
+$$
+\varepsilon_F = \frac{\hbar^2}{2m}\left(\frac{\pi N}{2L}\right)^2.
+$$
+
+Fermi-energien avhenger bare av $N/L$, antallet elektroner per lengde. Stående bølger
+i en boks med lengde $L$ gir det samme antallet tilstander per energi og den samme
+$\varepsilon_F$.
+
+<Figure
+  src="/figures/fermi-kule.svg"
+  alt="Til venstre en tallinje for k med tillatte verdier som prikker med avstand 2 pi over L. Sju prikker rundt null er fylte, mellom minus kF og kF. Til høyre et snitt gjennom k-rommet med et kvadratisk gitter av prikker. Prikkene innenfor en stiplet sirkel med radius kF er fylte, de utenfor er tomme."
+  width={600}
+  height={330}
+  caption={"De tillatte $k$ ved ${T = 0}$, på en linje og i et snitt gjennom $k$‑rommet. Hver fylt prikk har to elektroner, og prikkene utenfor $k_F$ er tomme. I et virkelig metall ligger prikkene langt tettere."}
+  number={2}
+/>
+
+I tre dimensjoner er metallet en kube med sidekant $L$ og volum ${V = L^3}$. De
+tillatte bølgene er planbølger $e^{i\vec k\cdot\vec r}$, og hver av $k_x$, $k_y$ og $k_z$ er
+$0, \pm 2\pi/L, \pm 4\pi/L, \dots$. De tillatte $\vec k$ ligger altså i et kubisk gitter i
+$k$‑rommet med avstand $2\pi/L$, det samme gitteret som svingningene i Debye-modellen.
+Energien ${\varepsilon = \hbar^2k^2/2m}$ avhenger bare av lengden av $\vec k$. Når
+elektronene fyller tilstandene nedenfra, ligger de besatte $\vec k$ derfor innenfor en
+kule, <Term name="Fermi-kule">Fermi-kula</Term> med radius $k_F$. Figur 2 viser et snitt
+gjennom den.
+
+Hver tillatt $\vec k$ tar volumet ${(2\pi/L)^3 = (2\pi)^3/V}$ i $k$‑rommet og har plass til to
+elektroner. Kula har derfor plass til
+
+$$
+N = 2\cdot\frac{\tfrac43\pi k_F^3}{(2\pi)^3/V} = \frac{Vk_F^3}{3\pi^2}
+$$
+
+elektroner. Løs med hensyn på $k_F$, med elektrontettheten ${n = N/V}$:
+
+<Formula tex={"k_F = \\left(3\\pi^2 n\\right)^{1/3}, \\qquad \\varepsilon_F = \\frac{\\hbar^2 k_F^2}{2m} = \\frac{\\hbar^2}{2m}\\left(3\\pi^2 n\\right)^{2/3}"} caption={"Fermi-bølgevektoren og Fermi-energien for frie elektroner i tre dimensjoner. Begge avhenger bare av elektrontettheten $n$."} />
+
+Elektronene på overflaten av kula har farten ${v_F = \hbar k_F/m}$, Fermi-hastigheten. Det
+er vanlig å skrive Fermi-energien som en temperatur, ${T_F = \varepsilon_F/k_B}$,
+<Term name="Fermi-temperatur">Fermi-temperaturen</Term>. For kobber, med
+${n = 8{,}45 \cdot 10^{28}\ \text{m}^{-3}}$, er
+
+$$
+k_F = 1{,}36\ \text{Å}^{-1}, \quad \varepsilon_F = 7{,}0\ \text{eV}, \quad v_F = 1{,}57 \cdot 10^6\ \text{m/s}, \quad T_F = 81\,000\ \text{K}.
+$$
+
+Selv ved ${T = 0}$ beveger elektronene på overflaten seg med $1{,}6 \cdot 10^6$ m/s, 15 ganger
+så fort som middelfarten i Drudes gass ved romtemperatur. De har denne farten fordi
+Pauli-prinsippet tvinger dem opp i tilstander med stor $k$ når de lavere er fulle.
+Fermi-energien er 270 ganger større enn ${k_BT = 0{,}026\ \text{eV}}$ ved romtemperatur, og
+$T_F$ er langt over smeltepunktet til kobber, 1358 K.
+
+Fononene i Debye-modellen og elektronene her fyller det samme gitteret av tillatte $\vec k$,
+men på ulike måter.
+
+<Table
+  columns={["", "Fononer", "Elektroner"]}
+  rows={[
+    ["Per tillatt $\\vec k$", "tre grener, så mange fononer som helst", "to elektroner, spinn opp og ned"],
+    ["Energi", "$\\hbar\\omega$, med ${\\omega = vk}$ i Debye-modellen", "$\\hbar^2k^2/2m$"],
+    ["Antallet", "avhenger av $T$", "fast, $N$"],
+    ["Kula", "Debye-kula, $N$ tillatte $\\vec k$", "Fermi-kula, $N/2$ tillatte $\\vec k$"]
+  ]}
+  caption={"Fononer og ledningselektroner i en krystall med $N$ atomer og ett ledningselektron per atom."}
+/>
 
 <Callout title="Fermi-kula">
-
-$k_F$, $\varepsilon_F$, $v_F$ og $T_F$ avhenger bare av elektrontettheten
-$n$. I alle metaller er $T \ll T_F$, så Fermi-Dirac-fordelingen er nesten et
-trappetrinn.
-
+Elektronene fyller de tillatte $\vec k$ nedenfra, to per $\vec k$. Ved ${T = 0}$ fyller de en kule med radius ${k_F = (3\pi^2n)^{1/3}}$. Elektronene på overflaten har energien $\varepsilon_F$, noen få eV, og farten $v_F$, rundt $10^6$ m/s.
 </Callout>
 
 <Example label="Eksamensoppgave" title="Fermi-temperaturen til et treverdig metall">
 <ExamRef id="2022-mai" task="6" />
 
 <Quiz
-  question={"A trivalent metal has a face centred cubic unit cell with $a = 4.15$ Å. What is the Fermi temperature of the material?"}
-  options={["$1.62 \\cdot 10^5$ K", "$1.29 \\cdot 10^5$ K", "$0.92 \\cdot 10^5$ K", "Approx. 293 K (at room temperature)", "$1.03 \\cdot 10^5$ K"]}
+  question={"A trivalent metal has a face centred cubic unit cell with ${a = 4.15}$ Å. What is the Fermi temperature of the material?"}
+  options={["$1.62 \\cdot 10^5$ K", "$1.29 \\cdot 10^5$ K", "$0.92 \\cdot 10^5$ K", "Approx. 293 K (at room temperature)", "$1.03 \\cdot 10^5$ K"]}
   answer={1}
-  explanation={"Den konvensjonelle fcc-cellen har fire atomer, og hvert gir tre ledningselektroner, så $n = 12/a^3 = 1{,}68 \\cdot 10^{29}$ m$^{-3}$. Da er $k_F = (3\\pi^2 n)^{1/3} = 1{,}71 \\cdot 10^{10}$ m$^{-1}$ og $\\varepsilon_F = \\hbar^2k_F^2/2m = 1{,}78 \\cdot 10^{-18}$ J $= 11{,}1$ eV, som gir $T_F = \\varepsilon_F/k_B = 1{,}29 \\cdot 10^5$ K."}
+  explanation={"Den konvensjonelle fcc-cellen har fire atomer, og hvert gir tre ledningselektroner, så ${n = 12/a^3 = 1{,}68 \\cdot 10^{29}\\ \\text{m}^{-3}}$. Da er ${k_F = (3\\pi^2 n)^{1/3} = 1{,}71 \\cdot 10^{10}\\ \\text{m}^{-1}}$ og ${\\varepsilon_F = \\hbar^2k_F^2/2m = 11{,}1\\ \\text{eV}}$, som gir ${T_F = \\varepsilon_F/k_B = 1{,}29 \\cdot 10^5\\ \\text{K}}$. Fire atomer ganger tre elektroner er trinnet det er lett å glemme."}
 />
 </Example>
 
 ## Tilstandstettheten
 
-To tilstander per volum $(2\pi/L)^3$ i en kule med radius
-$k = \sqrt{2m\varepsilon}/\hbar$ gir antallet tilstander med energi under
-$\varepsilon$:
+<ExamText>
+
+$D(\varepsilon)$ vokser som $\sqrt{\varepsilon}$ fordi et kuleskall med tykkelse $\mathrm dk$ har volumet $4\pi k^2\,\mathrm dk$, mens et energiintervall svarer til ${\mathrm dk = m\,\mathrm d\varepsilon/\hbar^2k}$. Antallet elektroner med energi under $\varepsilon$ er ${N(\varepsilon/\varepsilon_F)^{3/2}}$. Elektronene under en energi $\varepsilon_1$ er en mindre Fermi-gass, med middelenergien ${\tfrac35\varepsilon_1}$. Energien ved ${T = 0}$ er ${U_0 = \tfrac35 N\varepsilon_F}$, og den gir trykket ${p = \tfrac23 U_0/V \propto V^{-5/3}}$. I to dimensjoner er $D$ konstant.
+
+</ExamText>
+
+Den samme tellingen gir hvor mange tilstander det er per energi. Kula med radius $k$,
+der ${\hbar^2k^2/2m = \varepsilon}$, har plass til alle elektronene med energi under
+$\varepsilon$. Tellingen over med $\varepsilon$ i stedet for $\varepsilon_F$ gir antallet
 
 $$
-N(\varepsilon) = \frac{V}{3\pi^2}\left(\frac{2m\varepsilon}{\hbar^2}\right)^{3/2} \allowbreak = N\left(\frac{\varepsilon}{\varepsilon_F}\right)^{3/2}
+N(\varepsilon) = \frac{V}{3\pi^2}\left(\frac{2m\varepsilon}{\hbar^2}\right)^{3/2},
 $$
 
-<Term name="Tilstandstetthet">Tilstandstettheten</Term> er antall tilstander
-per energienhet, $D(\varepsilon) = \mathrm dN/\mathrm d\varepsilon$:
+og <Term name="Tilstandstetthet">tilstandstettheten</Term>, antallet tilstander per
+energi, er den deriverte:
 
-<Formula tex={"D(\\varepsilon) = \\frac{V}{2\\pi^2}\\left(\\frac{2m}{\\hbar^2}\\right)^{3/2}\\sqrt{\\varepsilon} \\allowbreak = \\frac{3N}{2\\varepsilon_F}\\sqrt{\\frac{\\varepsilon}{\\varepsilon_F}}"} caption={"Tilstandstettheten for frie elektroner i tre dimensjoner, med begge spinnretninger regnet med. Ved Fermi-energien er $D(\\varepsilon_F) = 3N/2\\varepsilon_F$."} />
+<Formula tex={"D(\\varepsilon) = \\frac{\\mathrm dN}{\\mathrm d\\varepsilon} = \\frac{V}{2\\pi^2}\\left(\\frac{2m}{\\hbar^2}\\right)^{3/2}\\sqrt{\\varepsilon}"} caption={"Tilstandstettheten for frie elektroner i tre dimensjoner, med begge spinnretningene. Ved Fermi-energien er ${D(\\varepsilon_F) = 3N/2\\varepsilon_F}$."} />
 
-Et skall med energibredde $\mathrm d\varepsilon$ har arealet $4\pi k^2$ og
-tykkelsen $\mathrm dk = (m/\hbar^2k)\,\mathrm d\varepsilon$ i $k$-rommet.
-Volumet av skallet, og dermed $D$, vokser derfor som $k \propto \sqrt{\varepsilon}$.
-Antallet elektroner med energi
-mellom $\varepsilon$ og $\varepsilon + \mathrm d\varepsilon$ er
-$D(\varepsilon)f(\varepsilon)\,\mathrm d\varepsilon$.
+Tettheten vokser som $\sqrt{\varepsilon}$ fordi et kuleskall med tykkelse $\mathrm dk$ har
+volumet $4\pi k^2\,\mathrm dk$, som vokser som $k^2$. Samtidig vokser energien som $k^2$, så
+et energiintervall $\mathrm d\varepsilon$ svarer til et tynnere skall jo lenger ute det
+ligger, ${\mathrm dk = m\,\mathrm d\varepsilon/\hbar^2k}$. Til sammen vokser antallet tilstander
+i intervallet som $k$, altså som $\sqrt{\varepsilon}$. Del ${D(\varepsilon_F)}$ på
+${N = N(\varepsilon_F)}$, så faller konstantene bort: ${D(\varepsilon_F) = 3N/2\varepsilon_F}$.
 
-<Example label="Eksamensoppgave" title="Elektronene øverst i Fermi-kula">
-<ExamRef id="2022-mai" task="3" />
-
-According to the free electron Fermi gas model in 3D, the density of states
-is proportional to the square root of the energy, $D(E) \propto \sqrt{E}$.
-
-<Quiz
-  question={"How many electrons fill the states from an energy of two thirds the Fermi energy, i.e. $2E_F/3$, up to the Fermi level $E_F$, at $T = 0$ K?"}
-  options={["0.60 $N$", "0.46 $N$", "0.78 $N$", "0", "0.35 $N$"]}
-  answer={1}
-  explanation={"Antallet elektroner med energi under $E$ er $N(E) = N(E/E_F)^{3/2}$. Mellom $2E_F/3$ og $E_F$ ligger derfor $N\\,[1 - (2/3)^{3/2}] = N(1 - 0{,}544) = 0{,}46\\,N$."}
-/>
-</Example>
-
-<Example title="Kompresjonsmodulen til elektrongassen i kobber">
-
-Energien til elektrongassen ved $T = 0$ avhenger av volumet gjennom
-$\varepsilon_F \propto n^{2/3} \propto V^{-2/3}$, så gassen har et trykk
-$p = -\partial U/\partial V$ selv ved det absolutte nullpunkt. Finn
-kompresjonsmodulen $B = -V\,\partial p/\partial V$ og regn den ut for kobber,
-der målt $B$ er $1{,}37 \cdot 10^{11}$ Pa.
-
-<Solution>
-
-Den totale energien ved $T = 0$ er
+Energien til elektrongassen ved ${T = 0}$ er summen av energiene til alle de besatte
+tilstandene. Sett inn ${D(\varepsilon) = (3N/2\varepsilon_F)\sqrt{\varepsilon/\varepsilon_F}}$:
 
 $$
-U = \int_0^{\varepsilon_F} \varepsilon D(\varepsilon)\,\mathrm d\varepsilon \allowbreak = \frac{3N}{2\varepsilon_F^{3/2}}\cdot\frac25\,\varepsilon_F^{5/2} \allowbreak = \frac35 N\varepsilon_F
+U_0 = \int_0^{\varepsilon_F}\varepsilon\,D(\varepsilon)\,\mathrm d\varepsilon = \frac{3N}{2\varepsilon_F^{3/2}}\int_0^{\varepsilon_F}\varepsilon^{3/2}\,\mathrm d\varepsilon = \frac35 N\varepsilon_F.
 $$
 
-Med $\varepsilon_F \propto V^{-2/3}$ går også $U$ som $V^{-2/3}$, og trykket er
+Middelenergien per elektron er ${\tfrac35\varepsilon_F}$, 4,2 eV i kobber. En klassisk gass
+har energien null ved ${T = 0}$.
+
+<Derivation title="Trykket fra elektrongassen">
+
+Fermi-energien vokser når gassen presses sammen, ${\varepsilon_F \propto (N/V)^{2/3}}$, så med
+fast $N$ er ${U_0 = \tfrac35 N\varepsilon_F \propto V^{-2/3}}$. En gass med en energi som
+avhenger av volumet, har et trykk:
 
 $$
-p = -\frac{\partial U}{\partial V} = \frac23\,\frac{U}{V} = \frac25\,n\varepsilon_F
+p = -\frac{\partial U_0}{\partial V} = \frac23\,\frac{U_0}{V} = \frac25\,n\varepsilon_F \propto V^{-5/3}.
 $$
 
-Trykket går som $V^{-5/3}$, og
+Trykket er der ved ${T = 0}$ og kommer av Pauli-prinsippet: når volumet blir mindre,
+ligger de tillatte $\vec k$ lenger fra hverandre, og elektronene må opp i tilstander med
+høyere energi. Kompresjonsmodulen måler hvor stivt metallet er:
 
 $$
-B = -V\frac{\partial p}{\partial V} = \frac53\,p = \frac23\,n\varepsilon_F
+B = -V\frac{\partial p}{\partial V} = \frac53\,p = \frac23\,n\varepsilon_F.
 $$
 
-For kobber er $n = 8{,}47 \cdot 10^{28}$ m⁻³ og
-$\varepsilon_F = 7{,}0\ \text{eV} = 1{,}12 \cdot 10^{-18}$ J, så
-$n\varepsilon_F = 9{,}5 \cdot 10^{10}$ J/m³ og
-
-$$
-B = \frac23 \cdot 9{,}5 \cdot 10^{10}\ \text{Pa} \allowbreak = 6{,}3 \cdot 10^{10}\ \text{Pa}
-$$
-
-Elektrongassen alene står for nesten halvparten av den målte verdien.
-
-<Answer>$B = \tfrac23 n\varepsilon_F = 6{,}3 \cdot 10^{10}$ Pa, 46 % av den målte</Answer>
-
-</Solution>
-
-</Example>
-
-## Varmekapasiteten til elektrongassen
-
-Når metallet varmes opp fra $T = 0$, må et elektron som skal ta imot energien
-$k_BT$, ha en tom tilstand omtrent $k_BT$ høyere opp. Dypt inne i Fermi-kula
-er alle slike tilstander fylt, så de elektronene kan ikke ta imot noe. Bare
-elektronene innenfor omtrent $k_BT$ fra $\varepsilon_F$ blir løftet, og de er
-omtrent andelen $T/T_F$ av alle. I kobber er andelen 0,4 % ved
-romtemperatur og under 2 % ved smeltepunktet, 1358 K. Hvert av dem får
-omtrent $k_BT$ ekstra energi, så
-
-$$
-U(T) - U(0) \approx N\,\frac{T}{T_F}\,k_BT \allowbreak\quad\Rightarrow\quad C_\text{el} = \frac{\mathrm dU}{\mathrm dT} \approx 2Nk_B\,\frac{T}{T_F}
-$$
-
-Den fulle regningen gir også $C_\text{el} \propto Nk_B\,T/T_F$, men med
-faktoren $\pi^2/2$ i stedet for 2:
-
-<Formula tex={"C_\\text{el} = \\frac{\\pi^2}{2}\\,Nk_B\\,\\frac{T}{T_F}"} caption={"Varmekapasiteten til elektrongassen for $T \\ll T_F$."} />
-
-<Derivation title="Den fulle regningen">
-
-Ved $T \ll T_F$ er $\mu \approx \varepsilon_F$, og bare $f$ avhenger av $T$, så
-$C_\text{el} = \int \varepsilon D(\varepsilon)\,\partial f/\partial T\,\mathrm d\varepsilon$.
-Antallet elektroner $\int Df\,\mathrm d\varepsilon$ er fast, så
-$\int \varepsilon_F D\,\partial f/\partial T\,\mathrm d\varepsilon = 0$, og du kan
-trekke dette integralet fra. Bare energier innenfor noen få $k_BT$ fra
-$\varepsilon_F$ bidrar, så $D$ kan settes lik $D(\varepsilon_F)$. Med
-$x = (\varepsilon - \varepsilon_F)/k_BT$ er
-
-$$
-C_\text{el} = D(\varepsilon_F)\int (\varepsilon - \varepsilon_F)\frac{\partial f}{\partial T}\,\mathrm d\varepsilon \allowbreak = D(\varepsilon_F)\,k_B^2T\int_{-\infty}^{\infty}\frac{x^2e^x}{(e^x + 1)^2}\,\mathrm dx \allowbreak = \frac{\pi^2}{3}\,D(\varepsilon_F)\,k_B^2T
-$$
-
-Med $D(\varepsilon_F) = 3N/2k_BT_F$ er $C_\text{el} = \tfrac{\pi^2}{2}Nk_B\,T/T_F$.
+Kalium har ${n = 1{,}40 \cdot 10^{28}\ \text{m}^{-3}}$ og ${\varepsilon_F = 2{,}12\ \text{eV}}$, som gir
+${B = 3{,}2\ \text{GPa}}$. Målt er den 3,2 GPa, så i kalium er det trykket fra
+elektrongassen som gjør metallet stivt. I kobber gir formelen 63 GPa, mot 137 GPa målt,
+omtrent halvparten. Det samme trykket holder hvite dverger oppe mot sin egen tyngde.
 
 </Derivation>
 
-Varmekapasiteten er lineær i $T$. For kobber ved 300 K er
-$C_\text{el}/\tfrac32 Nk_B = (\pi^2/3)(T/T_F) = 0{,}012$, så Drude-modellen
-tar feil med en faktor 80.
+<Example label="Eksamensoppgave" title="Middelenergien til de laveste elektronene">
+<ExamRef id="2021-jun" task="8" />
 
-<Callout title="Elektronenes varmekapasitet">
-
-Bare elektronene innenfor omtrent $k_BT$ fra $\varepsilon_F$ kan ta imot
-varme. Derfor er $C_\text{el}$ lineær i $T$ og ved romtemperatur rundt én
-prosent av den klassiske verdien $\tfrac32 Nk_B$.
-
-</Callout>
-
-<Simulation
-  src={"/sims/fermi-dirac.js"}
-  host={"dom"}
-  title={"Fermi-Dirac-fordelingen i kobber"}
-  caption={"De besatte tilstandene $D(\\varepsilon)f(\\varepsilon)$ for ledningselektronene i kobber, øverst fra 0 til 12 eV og nederst utsnittet $\\varepsilon_F \\pm 0{,}4$ eV forstørret. Oransje er elektroner som er løftet over $\\varepsilon_F$, og skravert er tilstandene under $\\varepsilon_F$ som de har forlatt."}
-  height={430}
-/>
-
-I et metall ved lav temperatur er varmekapasiteten summen av elektronbidraget
-og gitterbidraget fra $T^3$-loven i <Term name="Debye-modellen">Debye-modellen</Term>,
-som gjelder for $T \ll \theta_D$:
-
-$$
-C = \gamma T + AT^3
-$$
-
-Fri-elektronmodellen gir $\gamma = \pi^2Nk_B/2T_F$. Ved romtemperatur er
-gitterbidraget størst. Men $T^3$ faller raskere enn $T$, og under noen få
-kelvin dominerer elektronene. Delt på $T$ blir uttrykket
-$C/T = \gamma + AT^2$, så målinger plottes gjerne som $C/T$ mot $T^2$. Da
-ligger punktene på en rett linje med skjæringspunktet $\gamma$ og
-stigningstallet $A$.
-
-<Derivation title="Varmekapasiteten til kobber ved lav temperatur">
-
-For kobber er målt $\gamma = 0{,}695$ mJ/(mol K²), mot $0{,}505$ mJ/(mol K²)
-fra fri-elektronmodellen, og med $\theta_D = 343$ K er de to leddene like store
-ved 3,8 K.
-
-</Derivation>
-
-<Compare>
-
-<CompareCol title="Fononer">
-
-- Bosoner, Planck-fordelingen
-- $\omega = vk$ i Debye-modellen
-- 3 polarisasjoner per $\vec k$
-- Antallet øker med $T$
-- $D(\omega) \propto \omega^2$
-- $C_V \propto T^3$ ved lav $T$
-
-</CompareCol>
-
-<CompareCol title="Elektroner">
-
-- Fermioner, Fermi-Dirac-fordelingen
-- $\varepsilon = \hbar^2k^2/2m$
-- 2 spinnretninger per $\vec k$
-- Fast antall, $N$
-- $D(\varepsilon) \propto \sqrt{\varepsilon}$
-- $C_\text{el} \propto T$ ved lav $T$
-
-</CompareCol>
-
-</Compare>
-
-## Wiedemann-Franz’ lov med Fermi-hastigheten
-
-Fri-elektronmodellen forklarer også hvorfor Drude kom så nær Lorenz-tallet. I
-$K = \tfrac13 C v^2\tau$ er det bare elektronene nær $\varepsilon_F$ som tar
-opp varme, og de beveger seg med $v_F$. Med $C = C_\text{el}/V$ og
-$k_BT_F = \tfrac12 mv_F^2$ er
-
-$$
-K = \frac13\cdot\frac{\pi^2}{2}\,\frac{nk_B^2T}{\tfrac12 mv_F^2}\cdot v_F^2\tau \allowbreak = \frac{\pi^2 nk_B^2T\tau}{3m}
-$$
-
-og med $\sigma = ne^2\tau/m$ blir Lorenz-tallet
-
-<Formula tex={"L = \\frac{K}{\\sigma T} = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2 \\allowbreak = 2{,}44 \\cdot 10^{-8}\\ \\mathrm{W\\,\\Omega/K^2}"} caption={"Lorenz-tallet i fri-elektronmodellen."} />
-
-Verdien ligger 9 % over Lorenz-tallet målt for kobber,
-$2{,}23 \cdot 10^{-8}$ W Ω/K². Drude-modellen har varmekapasiteten rundt 80
-ganger for stor og $\langle v \rangle^2$ rundt 200 ganger for liten ved romtemperatur. De to
-feilene opphever nesten hverandre i $K$, og derfor kom Lorenz-tallet så nær.
-
-## Hva elektronene spres av
-
-For en fri partikkel er $\hbar\vec k = m\vec v$, så Newtons andre lov gir
-$\hbar\,\mathrm d\vec k/\mathrm dt = -e\vec E$ for hvert elektron i et elektrisk
-felt. I middel har hvert elektron akselerert i tiden $\tau$ siden forrige
-kollisjon, så hele Fermi-kula står forskjøvet med
-$\delta\vec k = -e\tau\vec E/\hbar$. Hvert elektron får da den ekstra
-hastigheten $\hbar\,\delta\vec k/m = -e\tau\vec E/m$. Denne hastigheten er
-drifthastigheten fra Drude-modellen, så $\sigma = ne^2\tau/m$ gjelder fortsatt.
-Men bare elektronene ved Fermi-flaten har tomme tilstander i nærheten å
-spres til, så det er de som kolliderer. De beveger seg med $v_F$, så den frie
-veilengden er $\ell = v_F\tau$.
-
-<Example title="Relaksasjonstid og fri veilengde i kobber">
-
-Kobber har $n = 8{,}47 \cdot 10^{28}$ m⁻³ og resistiviteten
-$\rho = 1{,}7 \cdot 10^{-8}$ Ω m ved romtemperatur. Finn relaksasjonstiden og
-den frie veilengden, med Drudes middelfart og med Fermi-hastigheten.
-
-<Solution>
-
-Fra $\sigma = 1/\rho = ne^2\tau/m$ er $\tau = m/ne^2\rho$. Nevneren er
-
-$$
-ne^2\rho = 8{,}47 \cdot 10^{28} \allowbreak \cdot (1{,}60 \cdot 10^{-19})^2 \allowbreak \cdot 1{,}7 \cdot 10^{-8}\ \text{kg/s} \allowbreak = 3{,}7 \cdot 10^{-17}\ \text{kg/s}
-$$
-
-så
-
-$$
-\tau = \frac{9{,}11 \cdot 10^{-31}\ \text{kg}}{3{,}7 \cdot 10^{-17}\ \text{kg/s}} \allowbreak = 2{,}5 \cdot 10^{-14}\ \text{s}
-$$
-
-Drudes middelfart ved 300 K er $\sqrt{8k_BT/\pi m} = 1{,}1 \cdot 10^5$ m/s,
-som gir en fri veilengde på 2,7 nm. Med Fermi-hastigheten er
-
-$$
-\ell = v_F\tau \allowbreak = 1{,}57 \cdot 10^6 \cdot 2{,}5 \cdot 10^{-14}\,\text{m} \allowbreak = 39\ \text{nm}
-$$
-
-Avstanden mellom nærmeste naboer i kobber er 0,26 nm, så elektronet passerer
-rundt 150 ioner mellom hver kollisjon.
-
-<Answer>$\tau = 2{,}5 \cdot 10^{-14}\ \text{s}$ og $\ell = 39\ \text{nm}$, mot 2,7 nm med Drudes middelfart</Answer>
-
-</Solution>
-
-</Example>
-
-I svært rent kobber ved 4 K er den frie veilengden målt til rundt 0,2 cm,
-millioner av atomavstander. Elektronene kolliderer altså ikke med hvert ion,
-slik Drude antok. En elektronbølge i et perfekt periodisk gitter spres ikke av
-ionene. Den spres bare der gitteret avviker fra det periodiske: av
-gittersvingningene, altså fononene, og av urenheter og defekter.
-Fononer og urenheter gir hver sin kollisjonsrate, og ratene legges sammen,
-$1/\tau = 1/\tau_\text{fonon} + 1/\tau_\text{urenhet}$. Siden
-$\rho = m/ne^2\tau$, er resistiviteten en sum av et fononbidrag, som går mot
-null når $T \to 0$, og et bidrag fra urenhetene, som ikke avhenger av
-temperaturen.
-Elektronene spres heller ikke mye på hverandre. Et elektron ved Fermi-flaten
-kan bare spres til en tom tilstand, og nesten alle tilstander i nærheten er
-fylt.
-
-<Callout title="Spredning i metaller">
-
-Et perfekt periodisk gitter sprer ikke elektronene. De spres av fononer og av
-urenheter og defekter, og resistiviteten er summen av et fononbidrag og et
-temperaturuavhengig urenhetsbidrag.
-
-</Callout>
-
-<Example label="Eksamensoppgave" title="Spredning i Drude-modellen og i virkelige metaller">
-<ExamRef id="2018-mai" task="Multiple choice questions d–e" />
+According to the free electron Fermi gas model in 3D, the density of states is
+proportional to the square root of the energy, ${D(E) \propto \sqrt E}$. The kinetic energy
+of a 3D gas of $N$ free electrons at $T$ = 0 K is ${U_0 = \frac35NE_F}$.
 
 <Quiz
-  question={"What is the main source of electron backscattering and thermalization in the Drude model?"}
-  options={["electron-electron collisions", "electron-electron and electron-ion collisions", "electron-ion collisions", "collisions with the wall of the crystal (finite dimensions)"]}
+  question={"Consider the electrons filling the states up to an energy of 20% of the Fermi energy, i.e. $E_F$/5, what is their average energy at $T$ = 0 K?"}
+  options={["$\\frac35E_F$", "$\\frac{3}{125}E_F$", "$\\frac{3}{25}E_F$", "$\\frac27E_F$", "$E_F$"]}
   answer={2}
-  explanation={"Drude antok at elektronene ikke vekselvirker med hverandre, og at de bare kolliderer med ionene. Etter hver kollisjon har elektronet en tilfeldig retning."}
-/>
-
-<Quiz
-  question={"Related to the previous question: What is the actual main source of backscattering in realistic solids?"}
-  options={["electron-ion collisions", "electron-phonon collisions", "scattering on lattice imperfections/impurities", "electron phonon and electron-ion collisions", "electron-phonon collisions and scattering on lattice imperfections/impurities"]}
-  answer={4}
-  explanation={"En elektronbølge spres ikke av ionene i et perfekt periodisk gitter, bare av avvik fra periodisiteten. Det er gittersvingningene, som dominerer ved romtemperatur, og urenheter og defekter, som dominerer ved lav temperatur."}
+  explanation={"Elektronene med energi under $E_F/5$ fyller en mindre kule med alle tilstandene besatt, akkurat som hele gassen fyller Fermi-kula. De er altså en Fermi-gass der den øverste besatte energien er $E_F/5$, og middelenergien er $\\tfrac35$ av den: ${\\tfrac35\\cdot E_F/5 = \\tfrac{3}{25}E_F}$. $\\tfrac35E_F$ er middelenergien til alle elektronene."}
 />
 </Example>
 
-## Sjekk deg selv
+<SelfCheck question={"Elektronene i et tynt lag beveger seg bare i planet, så de er en todimensjonal elektrongass med $N$ elektroner på arealet $A$. Hvordan avhenger tilstandstettheten $D(\\varepsilon)$ av $\\varepsilon$?"}>
 
-<Quiz
-  question={"Et toverdig og et enverdig metall har like mange atomer per volum. Hvor mange ganger større er Fermi-energien i det toverdige metallet?"}
-  options={["$2$", "$2^{1/3} \\approx 1{,}26$", "$2^{2/3} \\approx 1{,}59$", "$2^2 = 4$"]}
-  answer={2}
-  explanation={"Det toverdige metallet har dobbelt så stor elektrontetthet $n$. Da blir $k_F = (3\\pi^2 n)^{1/3}$ bare $2^{1/3}$ ganger større, og $\\varepsilon_F \\propto k_F^2 \\propto n^{2/3}$ blir $2^{2/3} \\approx 1{,}59$ ganger større. $2^{1/3}$ er forholdet mellom Fermi-bølgevektorene, 2 får du hvis du tror at $\\varepsilon_F$ er proporsjonal med $n$, og 4 hvis du kvadrerer $n$ i stedet for $k_F$."}
-/>
-
-<Quiz
-  question={"Natrium har $T_F = 38\\,000$ K og aluminium $T_F = 135\\,000$ K. I hvilket metall bidrar hvert ledningselektron mest til varmekapasiteten ved 300 K?"}
-  options={["I aluminium, fordi elektronene ved Fermi-flaten har høyere energi", "I natrium, fordi en større andel av elektronene ligger innenfor $k_BT$ fra $\\varepsilon_F$", "Like mye i begge, fordi hvert løftet elektron får omtrent $k_BT$ ekstra energi", "Like mye i begge, fordi hvert elektron tar opp $\\tfrac32 k_B$ som i Drude-modellen"]}
-  answer={1}
-  explanation={"Per elektron er bidraget $C_\\text{el}/N = (\\pi^2/2)\\,k_B\\,T/T_F$. Andelen $T/T_F$ av elektronene som kan løftes, er størst der $T_F$ er lavest, så i natrium er bidraget $135\\,000/38\\,000 \\approx 3{,}6$ ganger større. Hvert løftet elektron får omtrent $k_BT$ i begge metallene, men i aluminium er færre av dem løftet. En høyere $\\varepsilon_F$ gir altså et mindre bidrag. Drudes $\\tfrac32 k_B$ per elektron overser at elektronene dypt i Fermi-kula ikke har tomme tilstander å bli løftet til."}
-/>
-
-<SelfCheck question={"Vis at tilstandstettheten til en todimensjonal elektrongass med areal $L^2$ ikke avhenger av energien."}>
-
-I to dimensjoner tar hver tillatt $\vec k$ arealet $(2\pi/L)^2$, og hver har
-plass til to elektroner. Antallet tilstander med bølgetall under $k$ er
-
-$$
-N(k) = 2\cdot\left(\frac{L}{2\pi}\right)^2\cdot\pi k^2 = \frac{L^2k^2}{2\pi}
-$$
-
-Med $k^2 = 2m\varepsilon/\hbar^2$ er $N(\varepsilon) = mL^2\varepsilon/\pi\hbar^2$,
-og
-
-$$
-D(\varepsilon) = \frac{\mathrm dN}{\mathrm d\varepsilon} = \frac{mL^2}{\pi\hbar^2}
-$$
-
-som er konstant. I $d$ dimensjoner er $D \propto \varepsilon^{d/2 - 1}$.
+I to dimensjoner tar hver tillatt $\vec k$ arealet ${(2\pi/L)^2 = (2\pi)^2/A}$ i $k$‑rommet,
+med to elektroner. Sirkelen med radius $k$ har plass til ${2\pi k^2A/(2\pi)^2 = Ak^2/2\pi}$
+elektroner. Med ${k^2 = 2m\varepsilon/\hbar^2}$ er ${N(\varepsilon) = Am\varepsilon/\pi\hbar^2}$, så
+${D(\varepsilon) = Am/\pi\hbar^2}$. Tettheten er konstant: omkretsen av sirkelen vokser
+som $k$, og ${\mathrm dk \propto \mathrm d\varepsilon/k}$, så $k$ faller bort.
 
 </SelfCheck>
 
+## Fermi-Dirac-fordelingen
+
+<ExamText>
+
+$\mu$ er energien det koster å legge til ett elektron. Den er $\varepsilon_F$ ved ${T = 0}$ og nesten like stor så lenge ${T \ll T_F}$. ${f(\mu) = \tfrac12}$, og $f$ går fra 0,9 til 0,1 over ${2\ln 9\cdot k_BT = 4{,}4\,k_BT}$. Når $T$ nærmer seg $T_F$, faller $\mu$ under $\varepsilon_F$, fordi det er flere tilstander over $\varepsilon_F$ enn under, og antallet elektroner er fast.
+
+</ExamText>
+
+Ved ${T = 0}$ er alle tilstandene under $\varepsilon_F$ besatt og alle over tomme. Ved en
+temperatur ${T > 0}$ kan et elektron ta opp energi av størrelsen $k_BT$, men bare hvis
+tilstanden det havner i, er tom. Sannsynligheten for at en tilstand med energien
+$\varepsilon$ er besatt, er <Term name="Fermi-Dirac-fordelingen">Fermi-Dirac-fordelingen</Term>
+fra statistisk fysikk:
+
+<Formula tex={"f(\\varepsilon) = \\frac{1}{e^{(\\varepsilon - \\mu)/k_BT} + 1}"} caption={"Fermi-Dirac-fordelingen, med det kjemiske potensialet $\\mu$."} />
+
+Det kjemiske potensialet $\mu$ er energien det koster å legge til ett elektron. Ved
+${T = 0}$ er det $\varepsilon_F$, energien til den laveste tomme tilstanden, og det er nesten
+like stort ved alle temperaturer et metall kan ha. Ved ${\varepsilon = \mu}$ er ${f = \tfrac12}$.
+Langt under $\mu$ er ${f = 1}$ og langt over ${f = 0}$. Overgangen er smal: ${f = 0{,}9}$ når
+${e^{(\varepsilon - \mu)/k_BT} = 1/9}$, altså ${\varepsilon = \mu - k_BT\ln 9}$, og ${f = 0{,}1}$
+når ${\varepsilon = \mu + k_BT\ln 9}$. Fordelingen går fra 0,9 til 0,1 over
+${2\ln 9\cdot k_BT = 4{,}4\,k_BT}$.
+
+<Simulation
+  src={"/sims/fermi-kule.js"}
+  host={"dom"}
+  title={"Fermi-kula i kobber"}
+  caption={"Et snitt gjennom $k$‑rommet for kobber: hver prikk er én tillatt $\\vec k$ med to tilstander, fylt etter hvor sannsynlig det er at de er besatt, og den stiplede sirkelen har radius $k_F$. Grafen viser tilstandstettheten $D(\\varepsilon)$ og elektronene $D(\\varepsilon)f(\\varepsilon)$. Oransje er det som er endret fra ${T = 0}$: tomme tilstander under $\\varepsilon_F$ (skravert) og elektroner over. I et virkelig metall ligger de tillatte $\\vec k$ langt tettere enn prikkene."}
+  height={400}
+/>
+
+Simuleringen står på romtemperatur. Overflaten av kula er skarp, og grafen viser alle
+tilstandene fylt opp til $\varepsilon_F$ og ingen over: ved 300 K er $4{,}4\,k_BT$ bare
+0,11 eV, for smalt til å se ved siden av 7,0 eV. Sett $T$ til 3 000 K. Prikkene ved
+overflaten er nå delvis fulle: noen innenfor har mistet elektroner, og noen utenfor
+har fått. I grafen har elektroner fra et smalt intervall under $\varepsilon_F$ tatt opp
+energi og ligger i et intervall over. Prikkene lenger inne i kula er fortsatt helt fulle.
+
+Et elektron dypt inne i kula kan ikke ta opp energien $k_BT$, fordi alle tilstandene
+$k_BT$ over det er besatt. Bare elektronene innenfor noen få $k_BT$ fra $\varepsilon_F$ har
+tomme tilstander å gå til. Sett $T$ til 40 000 K. Nå har en stor del av elektronene
+tatt opp energi, og $\mu$ har falt under $\varepsilon_F$: det er flere tilstander like over
+$\varepsilon_F$ enn like under, og for at antallet elektroner skal være det samme, må $\mu$
+ned. Først ved temperaturer på størrelse med ${T_F = 81\,000\ \text{K}}$, langt over
+smeltepunktet til ethvert metall, tar nesten alle elektronene opp energi.
+
+<Callout title="Bare de øverste elektronene">
+Ved ${T \ll T_F}$ kan bare elektronene innenfor noen få $k_BT$ under $\varepsilon_F$ ta opp energi, fordi tilstandene over alle de andre er besatt.
+</Callout>
+
+## Varmekapasiteten til elektrongassen
+
+<ExamText>
+
+Intervallet med bredde $k_BT$ rundt $\varepsilon_F$ har omtrent ${D(\varepsilon_F)k_BT = \tfrac32 NT/T_F}$ tilstander, og hvert elektron der får omtrent $k_BT$, så ${U - U_0 \sim Nk_BT^2/T_F}$. Den nøyaktige regningen setter ${D(\varepsilon) \approx D(\varepsilon_F)}$ der $f$ endrer seg og gir ${C_\text{el} = (\pi^2/3)D(\varepsilon_F)k_B^2T}$. Per mol er ${C_\text{el} = (\pi^2/2)R\,T/T_F}$, 0,15 J/(mol·K) i kobber ved romtemperatur.
+
+</ExamText>
+
+Elektronene som har tatt opp energi i simuleringen «Fermi-kula i kobber», kommer fra et
+intervall med bredde omtrent $k_BT$ under $\varepsilon_F$. Intervallet har omtrent
+${D(\varepsilon_F)\,k_BT = \tfrac32 N\,T/T_F}$ tilstander, så andelen av elektronene som tar
+opp energi, er av størrelsen $T/T_F$. Hvert av dem får omtrent $k_BT$. Energien som er
+tilført, er derfor omtrent
+
+$$
+U - U_0 \approx N\,\frac{T}{T_F}\,k_BT,
+$$
+
+og varmekapasiteten ${C_\text{el} = \mathrm dU/\mathrm dT}$ er av størrelsen $Nk_B\,T/T_F$. Den
+nøyaktige regningen gir
+
+<Formula tex={"C_\\text{el} = \\frac{\\pi^2}{2}\\,Nk_B\\,\\frac{T}{T_F}"} caption={"Varmekapasiteten til elektrongassen for ${T \\ll T_F}$. Klassisk ville den vært ${\\tfrac32 Nk_B}$."} />
+
+<Derivation title="Varmekapasiteten fra Fermi-Dirac-fordelingen">
+
+Energien er ${U = \int_0^\infty \varepsilon\,D(\varepsilon)f(\varepsilon)\,\mathrm d\varepsilon}$, og antallet
+${N = \int_0^\infty D(\varepsilon)f(\varepsilon)\,\mathrm d\varepsilon}$ endrer seg ikke med $T$. Deriver
+begge med hensyn på $T$, gang den andre med $\varepsilon_F$ og trekk den fra den første. Det
+er lov fordi ${\mathrm dN/\mathrm dT = 0}$:
+
+$$
+C_\text{el} = \frac{\mathrm dU}{\mathrm dT} = \int_0^\infty (\varepsilon - \varepsilon_F)\,D(\varepsilon)\,\frac{\partial f}{\partial T}\,\mathrm d\varepsilon.
+$$
+
+$\partial f/\partial T$ er bare forskjellig fra null innenfor noen få $k_BT$ fra $\varepsilon_F$, så
+$D(\varepsilon)$ kan settes lik $D(\varepsilon_F)$ og flyttes utenfor. Med ${\mu = \varepsilon_F}$ og
+${x = (\varepsilon - \varepsilon_F)/k_BT}$ er
+
+$$
+\frac{\partial f}{\partial T} = \frac{x}{T}\,\frac{e^x}{(e^x + 1)^2},
+$$
+
+og ${\varepsilon - \varepsilon_F = xk_BT}$, ${\mathrm d\varepsilon = k_BT\,\mathrm dx}$. Den nedre grensen
+$-\varepsilon_F/k_BT$ kan settes til $-\infty$, fordi integranden er nesten null der:
+
+$$
+C_\text{el} = k_B^2T\,D(\varepsilon_F)\int_{-\infty}^{\infty}\frac{x^2e^x}{(e^x + 1)^2}\,\mathrm dx = \frac{\pi^2}{3}\,D(\varepsilon_F)\,k_B^2T.
+$$
+
+Med ${D(\varepsilon_F) = 3N/2\varepsilon_F = 3N/2k_BT_F}$ blir det ${C_\text{el} = (\pi^2/2)Nk_B\,T/T_F}$.
+Endringen av $\mu$ med temperaturen gir bare et ledd av høyere orden i $T/T_F$.
+
+</Derivation>
+
+For et mol kobber ved 300 K er ${C_\text{el} = (\pi^2/2)R\cdot 300/81\,000 = 0{,}15}$ J/(mol·K).
+Målt er den 0,21 J/(mol·K), og en klassisk gass ville gitt 12,5 J/(mol·K).
+Elektronenes varmekapasitet i kobber er liten fordi Pauli-prinsippet sperrer nesten
+alle elektronene: bare andelen omtrent $T/T_F$, under 1 % ved romtemperatur, kan ta opp
+energi. Modellen gir 30 % for lite for kobber, men den har den riktige størrelsen.
+
+<Callout title="Elektronenes varmekapasitet">
+Bare andelen omtrent $T/T_F$ av elektronene tar opp energi, hvert omtrent $k_BT$. Derfor er ${C_\text{el} = (\pi^2/2)Nk_B\,T/T_F}$, proporsjonal med $T$ og rundt 1 % av den klassiske verdien ved romtemperatur.
+</Callout>
+
+### Elektroner og fononer ved lave temperaturer
+
+<ExamText>
+
+Elektronleddet faller som $T$ og gitterleddet som $T^3$, så under noen få kelvin er elektronleddet størst. Skjæringen med aksen i et plott av $C/T$ mot $T^2$ er $\gamma$, og stigningstallet er ${A = 1944\ \text{J/(mol·K)}/\theta_D^3}$. Ved høye temperaturer har gitteret nådd $3R$, så ${C = 3R + \gamma T}$, og $C/T$ synker med $T$.
+
+</ExamText>
+
+I et metall tar både elektronene og gittersvingningene opp varme. Ved ${T \ll \theta_D}$
+følger gittersvingningene Debyes $T^3$‑lov, og varmekapasiteten per mol er
+
+<Formula tex={"C = \\gamma T + AT^3, \\qquad \\frac{C}{T} = \\gamma + AT^2"} caption={"Varmekapasiteten til et metall ved ${T \\ll \\theta_D}$: elektronene gir $\\gamma T$ og gittersvingningene $AT^3$."} />
+
+Når temperaturen synker, faller elektronleddet bare som $T$, mens gitterleddet faller som
+$T^3$. Nær 0 K er derfor elektronene størst. Plottet mot $T^2$ er $C/T$ en rett linje med
+skjæringen $\gamma$ og stigningstallet $A$. Figur 3 viser målinger på kalium.
+
+<Figure
+  src="/figures/kalium-varmekapasitet.svg"
+  alt="C over T i millijoule per mol og kelvin i andre, fra 2,0 til 3,0, mot T i andre fra 0 til 0,3 kelvin i andre. Målepunktene fra 0,06 til 0,30 kelvin i andre ligger på en rett linje som skjærer aksen ved omtrent 2,1, merket gamma."
+  width={600}
+  height={350}
+  caption={"Varmekapasiteten til kalium under 0,55 K, som $C/T$ mot $T^2$. Ringene er målingene til W. H. Lien og N. E. Phillips, lest av figuren i Kittel, og linja er tilpasset dem."}
+  number={3}
+/>
+
+Linja skjærer aksen ved ${\gamma \approx 2{,}1}$ mJ/(mol·K²), og fri-elektronmodellen gir
+${(\pi^2/2)R/T_F = 1{,}67}$ mJ/(mol·K²) med ${T_F = 24\,600}$ K. Stigningstallet er omtrent
+${A = 2{,}75}$ mJ/(mol·K⁴). Debyes $T^3$‑lov per mol er ${AT^3 = 1944\ \text{J/(mol·K)}\cdot(T/\theta_D)^3}$,
+som gir ${\theta_D \approx 90}$ K. De to leddene er like store når ${\gamma T = AT^3}$, ved
+${T = \sqrt{\gamma/A} \approx 0{,}9}$ K. Ved høye temperaturer har gittersvingningene nådd den
+klassiske verdien $3R$, og da er ${C = 3R + \gamma T}$ per mol.
+
+<Quiz
+  question={"Kobber har ${\\gamma = 0{,}695}$ mJ/(mol·K²) og ${\\theta_D = 343}$ K. Ved hvilken temperatur gir elektronene og gittersvingningene like mye til varmekapasiteten?"}
+  options={["0,9 K", "3,8 K", "14 K", "343 K"]}
+  answer={1}
+  explanation={"Gitterleddet er ${AT^3}$ med ${A = 1944/343^3\\ \\text{J/(mol·K}^4) = 0{,}048}$ mJ/(mol·K⁴). ${\\gamma T = AT^3}$ gir ${T = \\sqrt{\\gamma/A} = \\sqrt{14{,}4}}$ K ${= 3{,}8}$ K. 14 K er $\\gamma/A$ uten kvadratroten, og 0,9 K er kalium, som har mye lavere $\\theta_D$ og dermed et større gitterledd ved samme $T$."}
+/>
+
+<Example label="Eksamensoppgave" title="Varmekapasiteten til et metall ved høy temperatur">
+<ExamRef id="2024-mai" task="29" />
+
+The total heat capacity of a material is the sum ${C = C_\text{el} + C_\text{ph}}$ of its electron
+and phonon contributions.
+
+<Figure
+  src="/figures/eksamen-2024-05-oppgave-29.svg"
+  alt="Tre grafer av C over T mot T i andre. I a går en rett linje gjennom origo. I b går en rett linje som starter over origo. I c starter linja på T-i-andre-aksen til høyre for origo."
+  width={520}
+  height={186}
+  caption={"Figuren i oppgaven, tegnet på nytt."}
+/>
+
+<Quiz
+  question={"Which of the following graphs describes the heat capacity of a metal at high $T$?"}
+  options={["Fig. (a)", "All of the figures, depending on the impurity levels.", "None of these figures.", "Fig. (b)", "Fig. (c)"]}
+  answer={2}
+  explanation={"Ved høy temperatur har gittersvingningene nådd den klassiske verdien $3R$ per mol, så ${C = 3R + \\gamma T}$ og ${C/T = \\gamma + 3R/T}$, som synker når $T$ øker. Alle tre grafene er rette linjer som stiger med $T^2$. Graf (b) er ${C/T = \\gamma + AT^2}$, som gjelder ved lave temperaturer."}
+/>
+</Example>
+
+## Strømmen i Fermi-kula
+
+<ExamText>
+
+Med impulsen $\hbar\vec k$ er Newtons andre lov ${\hbar\,\mathrm d\vec k/\mathrm dt = -e\vec E}$ for hvert elektron, så alle $\vec k$ flyttes like fort. Kollisjonene flytter elektroner fra den fremre delen av overflaten til de tomme tilstandene bak, og kula følger den samme ligningen som driften i Drude-modellen. Et elektron inne i kula har ingen tom tilstand å havne i. Forskyvningen er svært liten, rundt $10^{-10}$ av $k_F$ i en vanlig ledning.
+
+</ExamText>
+
+I fri-elektronmodellen har et elektron med bølgevektoren $\vec k$ impulsen $\hbar\vec k$.
+Newtons andre lov i et felt blir
+
+$$
+\hbar\,\frac{\mathrm d\vec k}{\mathrm dt} = -e\vec E,
+$$
+
+den samme for hvert elektron. Feltet flytter altså $\vec k$ for alle elektronene like fort,
+og hele Fermi-kula glir i $k$‑rommet.
+
+<Simulation
+  src={"/sims/fermi-strom.js"}
+  host={"dom"}
+  title={"Strøm i Fermi-kula"}
+  caption={"Et snitt gjennom Fermi-kula med elektronene som prikker. Den stiplede sirkelen er kula uten felt, elektronene utenfor den er oransje, og de tomme tilstandene innenfor den er skravert. En kollisjon er merket med en ring der elektronet forlater kula og en der det kommer inn igjen. Grafen viser forskyvningen $\\delta k_x$ av kula mot tiden. Forskyvningen er overdrevet."}
+  height={400}
+/>
+
+Velg «Sterkt» i simuleringen. Alle prikkene glir mot venstre, like fort: elektronene
+driver mot venstre, og strømmen går mot høyre. Elektronene som når den fremre delen av
+overflaten, kolliderer og havner i tomme tilstander bak, og kula stopper når
+kollisjonene flytter elektroner bakover like raskt som feltet flytter dem framover.
+Grafen viser at forskyvningen stopper ved ${\delta k_x = -eE\tau/\hbar}$, på samme måte som
+$\langle v_x\rangle$ i simuleringen «Elektronene i et felt» stoppet ved $-eE\tau/m$. Velg «Av».
+Prikkene står stille, og kollisjonene flytter elektronene foran tilbake til de tomme
+tilstandene bak, til kula er på plass etter noen få $\tau$.
+
+Kula følger den samme ligningen som driften i Drude-modellen,
+${\hbar(\mathrm d/\mathrm dt + 1/\tau)\,\delta\vec k = -e\vec E}$, og forskyvningen gir hvert
+elektron den ekstra farten ${\hbar\,\delta k/m = -eE\tau/m}$, akkurat Drudes
+drifthastighet. Strømtettheten og <FormulaRef id="drude-ledningsevne">${\sigma = ne^2\tau/m}$</FormulaRef>
+er derfor de samme i begge modellene. Modellene er uenige om hvilke elektroner som
+kolliderer. Et elektron midt i kula har ingen tom tilstand å havne i etter en kollisjon,
+så bare elektronene ved overflaten kolliderer, og de har farten $v_F$. Den frie
+veilengden er
+
+$$
+\ell = v_F\tau,
+$$
+
+i kobber ved romtemperatur ${1{,}57 \cdot 10^6\ \text{m/s}\cdot 2{,}5 \cdot 10^{-14}\ \text{s} = 39\ \text{nm}}$,
+rundt 150 atomavstander. Forskyvningen er svært liten. En strøm på 1 A gjennom en
+kobberledning med tverrsnitt 1 mm² gir ${v_d = j/ne = 0{,}07}$ mm/s, og kula er
+forskjøvet med ${v_d/v_F = 5 \cdot 10^{-11}}$ av radien.
+
+<Callout title="Strøm i Fermi-kula">
+Feltet flytter hele Fermi-kula, og kollisjonene stopper den ved ${\delta\vec k = -e\vec E\tau/\hbar}$. Det gir den samme ledningsevnen ${\sigma = ne^2\tau/m}$ som Drude-modellen, men bare elektronene ved overflaten kolliderer, så den frie veilengden er ${\ell = v_F\tau}$.
+</Callout>
+
+### Wiedemann-Franz’ lov
+
+<ExamText>
+
+I ${K = \tfrac13 Cv\ell}$ settes ${C = (\pi^2/2)nk_BT/T_F}$, ${v = v_F}$ og ${\ell = v_F\tau}$. Med ${k_BT_F = \tfrac12 mv_F^2}$ faller $v_F$ bort, og ${K = \pi^2nk_B^2T\tau/3m}$. Drude fikk nesten riktig forhold fordi hans $C$ var rundt 80 ganger større og hans $\langle v\rangle^2$ rundt 210 ganger mindre enn i fri-elektronmodellen.
+
+</ExamText>
+
+Varmen ledes av de samme elektronene ved overflaten av kula. I
+${K = \tfrac13 Cv\ell}$ er $C$ nå elektronenes varmekapasitet per volum,
+${\tfrac{\pi^2}{2}nk_B\,T/T_F}$, farten er $v_F$ og den frie veilengden $v_F\tau$. Med
+${k_BT_F = \varepsilon_F = \tfrac12 mv_F^2}$ blir
+
+$$
+K = \frac13\cdot\frac{\pi^2}{2}\,\frac{nk_B^2T}{\tfrac12 mv_F^2}\cdot v_F^2\tau = \frac{\pi^2}{3}\,\frac{nk_B^2T\tau}{m},
+$$
+
+og forholdet til ${\sigma = ne^2\tau/m}$ er
+
+<Formula tex={"\\frac{K}{\\sigma T} = L = \\frac{\\pi^2}{3}\\left(\\frac{k_B}{e}\\right)^2 = 2{,}44 \\cdot 10^{-8}\\ \\text{W}\\,\\Omega/\\text{K}^2"} caption={"Wiedemann-Franz’ lov med Lorenz-tallet $L$ fra fri-elektronmodellen."} />
+
+Målt ved 0 °C ligger Lorenz-tallet mellom 2,2 og 2,5 i enheter av $10^{-8}$ W Ω/K² for
+kobber, sølv, gull og bly. Drude fikk nesten riktig svar ved en tilfeldighet. I kobber
+ved romtemperatur er hans varmekapasitet ${\tfrac32 nk_B}$ rundt 80 ganger større enn
+elektronenes varmekapasitet i fri-elektronmodellen, og hans $\langle v\rangle^2$ er rundt
+210 ganger mindre enn $v_F^2$. De to feilene opphever nesten hverandre, og hans $K$ blir
+2,6 ganger mindre enn i fri-elektronmodellen.
+
+<Callout title="Wiedemann-Franz’ lov">
+Med elektronenes varmekapasitet og farten $v_F$ gir ${K = \tfrac13 Cv\ell}$ forholdet ${K/\sigma T = (\pi^2/3)(k_B/e)^2 = 2{,}44 \cdot 10^{-8}}$ W Ω/K², det samme for alle metaller, slik det måles.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Påstander om Fermi-kula">
+<ExamRef id="2025-mai" task="22" />
+
+<Quiz
+  question={"Which of the following statements is <em>incorrect</em> regarding the Fermi sphere?"}
+  options={["Electrons anywhere in the Fermi sphere can be excited to higher energy states outside of the Fermi sphere by absorbing photons.", "The entire Fermi sphere will shift in $k$‑space if an external electric field is applied across the crystal.", "The electronic heat capacity of crystals is much smaller than the classical prediction because the electrons are effectively trapped in their states within the Fermi sphere.", "If the size of a crystal is doubled along all three dimensions, its Fermi surface will be reduced to 1/8 of its original volume in reciprocal space.", "All the electrons within the Fermi sphere are in well-defined momentum states."]}
+  answer={3}
+  explanation={"Radien ${k_F = (3\\pi^2n)^{1/3}}$ avhenger bare av tettheten. En krystall som er dobbelt så stor i alle retninger, har åtte ganger så mange elektroner og tillatte $\\vec k$ som ligger halvparten så tett, så kula er like stor. A er riktig: et foton med nok energi kan løfte et elektron fra hvor som helst i kula til en tom tilstand utenfor; det er den termiske energien $k_BT$ som er for liten. B er strømmen i Fermi-kula, C er grunnen til at $C_\\text{el}$ er liten, og E stemmer fordi planbølgene har impulsen $\\hbar\\vec k$."}
+/>
+</Example>
+
+## Hva elektronene kolliderer med
+
+<ExamText>
+
+En elektronbølge spres av ionene i et perfekt gitter bare der Bragg-betingelsen holder, og der gir spredningen energibåndene, ikke kollisjoner. Elektronene kolliderer sjelden med hverandre, fordi Pauli-prinsippet sperrer tilstandene de kunne havnet i. Derfor kan ${\ell = v_F\tau}$ bli 0,3 cm i rent kobber ved 4 K. Over $\theta_D$ er antallet fononer proporsjonalt med $T$, og nær 0 K fryser de ut. Gitterdelen er den samme i alle prøver av et metall, så restresistiviteten sier hvor ren prøven er.
+
+</ExamText>
+
+I svært rent kobber ved 4 K er relaksasjonstiden ${\tau \approx 2 \cdot 10^{-9}}$ s, og den frie
+veilengden blir ${\ell = v_F\tau \approx 0{,}3}$ cm. Et elektron passerer rundt ti millioner ioner
+mellom to kollisjoner. Drude-modellen, der elektronene kolliderer med ionene, kan ikke
+forklare det.
+
+Et ledningselektron er en bølge. Bølgene som ionene i et perfekt periodisk gitter sprer,
+opphever hverandre i alle retninger unntatt der Bragg-betingelsen holder, slik
+røntgenstrålene gjør i diffraksjon. Der endrer de energiene til elektronene og gir
+energibåndene, men de bremser ikke strømmen. Elektronene kolliderer heller ikke ofte med
+hverandre, fordi Pauli-prinsippet sperrer nesten alle tilstandene de kunne havnet i.
+Elektronene kolliderer med det som bryter periodisiteten: gittersvingningene, som
+flytter ionene bort fra gitterpunktene, og urenheter og andre feil i krystallen.
+
+De to slags kollisjoner skjer uavhengig av hverandre. Med $\tau_L$ som middeltiden mellom
+kollisjoner med fononer og $\tau_i$ som middeltiden mellom kollisjoner med urenheter legger
+ratene seg sammen, ${1/\tau = 1/\tau_L + 1/\tau_i}$. Med ${\sigma = ne^2\tau/m}$ blir
+resistiviteten ${\rho = 1/\sigma}$ en sum:
+
+<Formula tex={"\\rho = \\rho_L(T) + \\rho_i"} caption={"Matthiessens regel: resistiviteten fra gittersvingningene, som avhenger av temperaturen, pluss restresistiviteten fra urenheter og feil, som ikke gjør det."} />
+
+$\rho_L$ følger antallet fononer. Over $\theta_D$ har hver svingning ${k_BT/\hbar\omega}$ fononer,
+så ${\rho_L \propto T}$. Nær 0 K fryser svingningene ut, og $\rho_L$ går mot null. Da er bare
+<Term name="Matthiessens regel">restresistiviteten</Term> $\rho_i$ igjen, og den avhenger av
+hvor ren prøven er. Figur 4 viser resistansen til to kaliumprøver under 20 K.
+
+<Figure
+  src="/figures/kalium-resistans.svg"
+  alt="Resistansen til to kaliumprøver relativt til verdien ved 290 kelvin, ganger hundre, mot temperaturen fra 0 til 20 kelvin. Prøve 1 starter ved 4,2 og prøve 2 ved 1,45 ved 0 kelvin. Begge er flate til rundt 6 kelvin og stiger deretter like mye, til 5,9 og 3,2 ved 20 kelvin. To piler viser at avstanden mellom kurvene er den samme ved 4 og ved 16 kelvin."
+  width={600}
+  height={360}
+  caption={"Resistansen til to kaliumprøver under 20 K, i hundredeler av verdien ved 290 K, målt av D. MacDonald og K. Mendelssohn og lest av figuren i Kittel. De stiplede delene er forlenget til 0 K."}
+  number={4}
+/>
+
+Kurvene har den samme formen og ligger like langt fra hverandre ved alle
+temperaturer. Gitterdelen $\rho_L(T)$ er den samme i begge prøvene, og de skiller seg bare
+i $\rho_i$. Prøve 2 har færre urenheter. Forholdet mellom resistiviteten ved romtemperatur
+og restresistiviteten sier derfor hvor ren en prøve er.
+
+<Callout title="Matthiessens regel">
+Elektronene kolliderer med fononer og urenheter, ikke med ionene i et perfekt gitter. Ratene legger seg sammen, så ${\rho = \rho_L(T) + \rho_i}$: $\rho_L$ går mot null nær 0 K og vokser som $T$ over $\theta_D$, og $\rho_i$ er den samme ved alle temperaturer.
+</Callout>
+
+<Quiz
+  question={"Kobbertråd A har resistiviteten 1,70 μΩ·cm ved romtemperatur og 0,10 μΩ·cm ved 4 K. Kobbertråd B har 2,10 μΩ·cm ved romtemperatur. Hva har tråd B ved 4 K?"}
+  options={["0,12 μΩ·cm", "0,40 μΩ·cm", "0,50 μΩ·cm", "2,10 μΩ·cm"]}
+  answer={2}
+  explanation={"Ved 4 K er $\\rho_L$ nesten null, så tråd A har ${\\rho_i = 0{,}10}$ μΩ·cm og ${\\rho_L = 1{,}70 - 0{,}10 = 1{,}60}$ μΩ·cm ved romtemperatur. Gitterdelen er den samme i begge trådene, så tråd B har ${\\rho_i = 2{,}10 - 1{,}60 = 0{,}50}$ μΩ·cm, og det er det som er igjen ved 4 K. 0,40 μΩ·cm glemmer restresistiviteten til tråd A, og 0,12 μΩ·cm skalerer hele resistiviteten med samme faktor."}
+/>
+
 <KeyTakeaways>
 
-- Drude-modellen beskriver ledningselektronene som frie partikler som kolliderer med ionene, med relaksasjonstiden $\tau$. Den gir Ohms lov med $\sigma = ne^2\tau/m$.
-- Hall-koeffisienten $R_H = -1/ne$ gir elektrontettheten og fortegnet til bærerne uten å kjenne $\tau$.
-- Elektronene er fermioner. De tillatte $\vec k$ ligger med avstand $2\pi/L$, med to elektroner per $\vec k$, og ved $T = 0$ fyller de Fermi-kula med radius $k_F = (3\pi^2 n)^{1/3}$.
-- $\varepsilon_F = \hbar^2k_F^2/2m$ er noen få eV, $T_F$ er $10^4$ til $10^5$ K og $v_F$ er rundt $10^6$ m/s i metaller. Alle avhenger bare av $n$.
-- Tilstandstettheten er $D(\varepsilon) \propto \sqrt{\varepsilon}$, med $D(\varepsilon_F) = 3N/2\varepsilon_F$.
-- Bare elektronene innenfor omtrent $k_BT$ fra $\varepsilon_F$ kan ta opp varme, så $C_\text{el} = (\pi^2/2)Nk_B\,T/T_F$, rundt én prosent av den klassiske verdien ved romtemperatur. Ved lav temperatur er $C = \gamma T + AT^3$.
-- Wiedemann-Franz’ lov $K/\sigma T = (\pi^2/3)(k_B/e)^2$. Drude traff nesten fordi feilen i varmekapasiteten og feilen i farten opphever hverandre.
-- Elektronene spres av fononer, urenheter og defekter, fordi et perfekt periodisk gitter ikke sprer dem. Den frie veilengden er $\ell = v_F\tau$.
+- Drude-modellen: elektronene er en klassisk gass med middeltiden $\tau$ mellom kollisjonene. Feltet gir drifthastigheten ${v_d = -eE\tau/m}$ og ledningsevnen ${\sigma = ne^2\tau/m}$.
+- Hall-effekten gir ${R_H = E_y/j_xB_z = -1/ne}$: tettheten og fortegnet til bærerne, uten $\tau$.
+- Elektronene er fermioner og fyller de tillatte $\vec k$ nedenfra, to per $\vec k$. Ved ${T = 0}$ fyller de Fermi-kula med ${k_F = (3\pi^2n)^{1/3}}$ og ${\varepsilon_F = \hbar^2k_F^2/2m}$, noen få eV, og ${v_F = \hbar k_F/m}$ er rundt $10^6$ m/s.
+- Tilstandstettheten er ${D(\varepsilon) \propto \sqrt{\varepsilon}}$ med ${D(\varepsilon_F) = 3N/2\varepsilon_F}$, og ${U_0 = \tfrac35 N\varepsilon_F}$.
+- Fermi-Dirac-fordelingen går fra 1 til 0 over noen få $k_BT$ rundt ${\mu \approx \varepsilon_F}$. Bare elektronene der kan ta opp energi, så ${C_\text{el} = (\pi^2/2)Nk_B\,T/T_F}$, rundt 1 % av den klassiske verdien.
+- I et metall ved lave temperaturer er ${C = \gamma T + AT^3}$, og ${C/T}$ mot $T^2$ er en rett linje med skjæringen $\gamma$.
+- Et felt flytter hele Fermi-kula til ${\delta\vec k = -e\vec E\tau/\hbar}$. Det gir den samme $\sigma$ som Drude-modellen, men bare elektronene ved overflaten kolliderer, så ${\ell = v_F\tau}$, og ${K/\sigma T = (\pi^2/3)(k_B/e)^2}$.
+- Elektronene kolliderer med fononer og urenheter, ikke med ionene i et perfekt gitter: ${\rho = \rho_L(T) + \rho_i}$.
 
 </KeyTakeaways>
