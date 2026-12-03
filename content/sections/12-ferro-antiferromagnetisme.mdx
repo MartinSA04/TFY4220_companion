@@ -1,0 +1,548 @@
+---
+order: 12
+title: "Ferromagnetisme og antiferromagnetisme"
+summary: "Hvorfor momentene i jern peker samme vei uten noe ytre felt: Pauli-prinsippet og frastøtningen mellom elektronene får nabospinn til å peke samme vei eller motsatt vei, middelfeltteorien gir Curie-temperaturen og Curie-Weiss’ lov, nøytroner viser ordenen i en antiferromagnet, og spinnbølger forklarer hvordan magnetiseringen faller ved lave temperaturer."
+importance: core
+tag: "Uke 45–46 · Kittel kap. 12"
+part: "Del IV: Noen avsluttende emner"
+updated: 2026-12-03
+---
+
+<LearningGoals>
+
+- Forklare hvorfor nabospinn i et fast stoff kan ordne seg uten felt.
+- Forklare hvorfor utvekslingsenergien kommer fra Pauli-prinsippet og frastøtningen mellom elektronene og ikke fra magnetfeltene deres.
+- Sette opp Heisenberg-modellen og finne grunntilstanden for ${J > 0}$ og ${J < 0}$.
+- Bruke middelfeltteorien til å finne $M(T)$, Curie-temperaturen og Curie-Weiss’ lov ${\chi = C/(T - T_c)}$, og knytte $T_c$ til $J$.
+- Beskrive antiferromagnetisk og ferrimagnetisk orden, forklare hvordan nøytroner viser ordenen og hvorfor spinn på trekanter blir frustrert.
+- Forklare hva et magnon er og hvorfor magnonene gir ${M(0) - M(T) \propto T^{3/2}}$ ved lave temperaturer.
+
+</LearningGoals>
+
+<ExamText>
+
+I en ferromagnet peker momentene samme vei uten noe ytre felt, opp til Curie-temperaturen $T_c$, 1043 K i jern. Det skulle et felt på flere hundre tesla til for å holde dem rettet inn mot varmebevegelsen, mens dipolfeltet fra en nabo er noen tideler tesla. Ordenen kommer altså ikke av magnetiske krefter mellom momentene.
+
+</ExamText>
+
+Et salt av gadoliniumioner må ned i noen få kelvin og opp i flere tesla før nesten alle
+momentene peker langs feltet. Jern trenger ingen av delene. Ved romtemperatur og uten noe ytre felt
+peker momentene i jern samme vei, og magnetiseringen er 98 % av den ved 0 K. Den forsvinner først
+ved 1043 K. Et vanlig stykke jern er likevel ikke en magnet, fordi det er delt i små områder,
+domener, med hver sin retning på magnetiseringen. Inne i hvert domene peker momentene samme vei.
+
+Et magnetfelt holder et moment $\mu$ rettet inn når energien ${\mu\mu_0H}$ i feltet er større enn
+${k_BT}$. Ved 1000 K er ${k_BT = 86}$ meV, og med ${\mu = 2{,}2\,\mu_B}$, som i jern, trengs
+${\mu_0H \approx 700}$ T. Et atom i jern lager et dipolfelt på noen tideler tesla der naboen sitter. Det som
+retter inn momentene, er tusenvis av ganger sterkere enn magnetfeltet fra naboene, og det er
+ikke magnetisk.
+
+## Utvekslingsenergien
+
+<ExamText>
+
+Bølgefunksjonen til to elektroner skifter fortegn når de bytter plass og spinn. Med samme spinn må den romlige delen skifte fortegn, så den er null når elektronene er på samme sted, og de frastøter hverandre mindre. Når frastøtningen avgjør, er derfor ${J > 0}$. Med motsatte spinn kan begge elektronene samles mellom kjernene, som i en kovalent binding, og der gir tiltrekningen fra kjernene ${J < 0}$. $J$ krever at orbitalene overlapper, så den faller raskt med avstanden. Energien kan skrives som en energi for spinnene, fordi ${\vec S_1\cdot\vec S_2}$ er $\tfrac14$ for parallelle spinn og $-\tfrac34$ for motsatte.
+
+</ExamText>
+
+Det som retter inn momentene, kommer av Pauli-prinsippet og frastøtningen mellom elektronene. Bølgefunksjonen til to elektroner
+skifter fortegn når elektronene bytter plass og spinn. Har de samme spinn, er spinndelen den samme etter
+byttet, så den romlige delen må skifte fortegn:
+${\psi(\vec r_2, \vec r_1) = -\psi(\vec r_1, \vec r_2)}$. Setter du ${\vec r_1 = \vec r_2}$, sier
+ligningen at $\psi$ er lik minus seg selv, altså null. To elektroner med samme spinn er aldri på
+samme sted. Med motsatte spinn kan spinndelen skifte fortegn i stedet. Da er den romlige delen
+symmetrisk, og ingenting hindrer elektronene i å være på samme sted.
+
+<Simulation
+  src="/sims/to-elektroner.js"
+  host="dom"
+  height={360}
+  title="To elektroner på to atomer"
+  caption={"To elektroner på linja gjennom to kjerner, med en 1s-orbital rundt hver kjerne. Den fylte kurven er sannsynlighetstettheten for elektron 2 når elektron 1 er der prikken er, med spinnene du har valgt, og den stiplede kurven er den samme tettheten med de andre spinnene. Modellen er endimensjonal."}
+/>
+
+Velg «Samme spinn». Elektron 1 er midt mellom kjernene, og den fylte kurven er sannsynlighetstettheten
+for elektron 2. Den har en topp på hvert atom og går ned til null der elektron 1 er. Velg «Motsatt
+spinn». Nå er den fylte kurven ikke null der, og elektron 2 kan være midt mellom kjernene sammen med
+elektron 1. Dra så elektron 1 inn på det venstre atomet. De to kurvene blir nesten like, og
+elektron 2 er nesten bare på det høyre atomet.
+
+Med samme spinn holder elektronene seg altså lenger fra hverandre, og de frastøter hverandre mindre.
+Energien til paret avhenger dermed av spinnene, selv om ingen kraft virker på spinnene selv.
+Forskjellen skrives ${E_{\uparrow\uparrow} - E_{\uparrow\downarrow} = -J}$, og $J$ er
+<Term name="Utvekslingsintegral">utvekslingsintegralet</Term>. Når frastøtningen mellom elektronene er
+det som skiller de to tilstandene, er
+
+<Formula tex={"\\int |\\psi_{\\uparrow\\uparrow}|^2\\,\\frac{e^2}{4\\pi\\varepsilon_0|\\vec r_1 - \\vec r_2|}\\,d\\vec r_1\\,d\\vec r_2 \\allowbreak - \\int |\\psi_{\\uparrow\\downarrow}|^2\\,\\frac{e^2}{4\\pi\\varepsilon_0|\\vec r_1 - \\vec r_2|}\\,d\\vec r_1\\,d\\vec r_2 = -J"} caption={"Utvekslingsintegralet $J$ fra frastøtningen mellom to elektroner. $\\psi_{\\uparrow\\uparrow}$ og $\\psi_{\\uparrow\\downarrow}$ er den romlige bølgefunksjonen med samme og med motsatte spinn."} />
+
+Det første integralet er minst, fordi elektronene med samme spinn holder seg fra hverandre. Da er
+${J > 0}$, og parallelle spinn har lavest energi.
+
+Spinnene endrer også hvor elektronene er i forhold til kjernene. Med motsatte spinn kan begge være
+mellom kjernene, der de blir tiltrukket av begge. Det er den <Term name="Kovalent binding">kovalente
+bindingen</Term>, et elektronpar med motsatt spinn som deles mellom to naboatomer. I
+hydrogenmolekylet vinner denne tiltrekningen over frastøtningen, så motsatte spinn har lavest
+energi og ${J < 0}$. Hvilken effekt som vinner, avhenger av atomene og avstanden mellom dem, og $J$
+kan ha begge fortegn.
+
+Sett elektron 1 midt mellom kjernene igjen og øk avstanden $d$. Forskjellen mellom de to kurvene krymper raskt, og ved 4 Å er de
+like: orbitalene overlapper nesten ikke, og spinnene avgjør ikke lenger hvor elektron 2 er.
+Utvekslingsenergien krever at orbitalene til de to atomene overlapper, og den faller raskt med
+avstanden.
+
+Energien avhenger bare av om spinnene er parallelle eller motsatte, så den kan skrives som en
+energi for spinnene selv:
+
+<Formula tex={"\\mathcal H = -J\\,\\vec S_1\\cdot\\vec S_2"} caption={"Utvekslingsenergien til to spinn, i enheter der $\\hbar = 1$. $J$ er utvekslingsintegralet, ikke dreieimpulsen $J$ til et ion."} />
+
+Med ${\vec S_\text{tot} = \vec S_1 + \vec S_2}$ er
+${\vec S_1\cdot\vec S_2 = \tfrac12\bigl[S_\text{tot}(S_\text{tot}+1) - \tfrac34 - \tfrac34\bigr]}$. Parallelle spinn har
+${S_\text{tot} = 1}$ og gir $\tfrac14$, motsatte har ${S_\text{tot} = 0}$ og gir $-\tfrac34$. Forskjellen i $\mathcal H$ er
+${-J(\tfrac14 + \tfrac34) = -J}$, som den skal være.
+
+<Callout title="Utvekslingsenergien">
+Coulomb-energien til to elektroner avhenger av spinnene, fordi Pauli-prinsippet holder elektroner med samme spinn fra hverandre. Forskjellen er ${E_{\uparrow\uparrow} - E_{\uparrow\downarrow} = -J}$: med ${J > 0}$ har parallelle spinn lavest energi, med ${J < 0}$ motsatte.
+</Callout>
+
+## Heisenberg-modellen
+
+<ExamText>
+
+Hvert par nærmeste naboer i krystallen bidrar med ${-J\,\vec S_i\cdot\vec S_j}$, og summen er Heisenberg-modellen. Med ${J > 0}$ er alle spinnene parallelle i grunntilstanden, og stoffet er en ferromagnet (jern, kobolt, nikkel). Med ${J < 0}$ peker hvert spinn motsatt av naboene, og stoffet er en antiferromagnet (NiO). Modellen passer best for isolatorer, der hvert ion har et fast spinn.
+
+</ExamText>
+
+I en krystall har hvert spinn $z$ nærmeste naboer, og hvert par naboer bidrar med
+${-J\,\vec S_i\cdot\vec S_j}$. Par som står lenger fra hverandre, bidrar nesten ikke, fordi $J$ faller
+så raskt med avstanden. Summen over alle parene er
+<Term name="Heisenberg-modellen">Heisenberg-modellen</Term>:
+
+<Formula tex={"\\mathcal H = -\\tfrac12 J\\sum_{\\langle ij\\rangle}\\vec S_i\\cdot\\vec S_j \\allowbreak + g\\mu_B\\mu_0\\sum_i \\vec H\\cdot\\vec S_i"} caption={"Heisenberg-modellen med et påtrykt felt $H$. Summen over $\\langle ij\\rangle$ går over hvert spinn $i$ og de $z$ nærmeste naboene $j$, så hvert par telles to ganger, og faktoren $\\tfrac12$ retter opp det. Det siste leddet er energien til hvert spinn i feltet."} />
+
+Uten felt er grunntilstanden lett å finne. Med ${J > 0}$ har hvert par lavest energi når spinnene er
+parallelle, og alle parene kan være det samtidig: alle spinnene peker samme vei. Stoffet er en
+<Term name="Ferromagnetisme">ferromagnet</Term>, som jern, kobolt og nikkel. Med ${J < 0}$ vil hvert
+par ha motsatte spinn. I et kvadratisk gitter går det når annethvert spinn peker opp og annethvert
+ned. Stoffet er en <Term name="Antiferromagnetisme">antiferromagnet</Term>, som nikkeloksid, NiO.
+
+<Simulation
+  src="/sims/spinngitter.js"
+  host="dom"
+  height={420}
+  title="Spinn på et gitter"
+  caption={"Spinn i et todimensjonalt gitter, med ${J > 0}$ for «Ferro» og ${J < 0}$ for de andre. Spinnene kan bare peke opp eller ned, og en kort pil er et mindre moment. En rød strek mellom to naboer betyr at paret har den høyeste av de to energiene det kan ha. Målerne går fra $-1$ til $1$, der $1$ er alle momentene samme vei for $M$ og et fullt sjakkbrett for $N_s$. Temperaturen er målt i overgangstemperaturen til gitteret, og for «Trekanter» i $T_N$ for kvadratgitteret med samme $J$."}
+/>
+
+Velg «Ferro» og sett temperaturen til ${0{,}10\,T_c}$. Nesten alle pilene peker samme vei, og ingen
+par er røde. Velg «Antiferro». Pilene danner et sjakkbrett, der hver pil peker motsatt av de fire
+naboene, og heller ikke her er noe par rødt.
+
+Modellen passer best for isolatorer som NiO, der hvert ion har et fast spinn fra et ufylt skall, som
+i et paramagnetisk salt. I jern, kobolt og nikkel ligger de magnetiske 3d-elektronene i bånd og
+flytter seg gjennom krystallen. Også der er det utvekslingsenergien som retter inn spinnene, men et
+fast spinn på hvert atom er en forenkling.
+
+## Middelfeltet og Curie-temperaturen
+
+<ExamText>
+
+Middelfeltteorien erstatter naboene til et spinn med middelverdien deres, så hvert spinn er et paramagnetisk spinn i feltet ${H + \lambda M}$. For spinn ½ står $M$ på begge sider av ligningen. Uten felt finnes en løsning med ${M \neq 0}$ når høyre side starter brattere enn $M$ selv, og det er under ${T_c = \mu_0n\mu_B^2\lambda/k_B}$. $M(T)$ faller da fra ${n\mu_B}$ ved 0 K til null ved $T_c$. Over $T_c$ følger hvert spinn Curies lov i feltet ${H + \lambda M}$, og det gir Curie-Weiss’ lov. Utvekslingsenergien til naboene gir ${k_BT_c = zJS(S+1)/3}$, og ${J \approx 17}$ meV for jern.
+
+</ExamText>
+
+Velg «Ferro» i simuleringen «Spinn på et gitter» og øk temperaturen sakte fra ${0{,}5\,T_c}$. Enkelte
+piler snur seg og snur tilbake. Et spinn som har snudd seg, har naboer som fortsatt peker den andre
+veien, og de drar det tilbake. Pila i måleren for $M$ blir kortere når temperaturen øker. Nær $T_c$ snur
+hele flekker av piler seg, med røde par langs kantene. Ved ${1{,}5\,T_c}$ peker pilene tilfeldig, og $M$
+er nær null.
+
+<Term name="Middelfeltteori">Middelfeltteorien</Term> gjør dette til en regning. Spinnet $i$ har
+energien ${-J\,\vec S_i\cdot\sum_j\vec S_j}$ fra de $z$ naboene. Erstatt naboene med middelverdien
+deres. Da er energien den samme som i et magnetfelt proporsjonalt med middelspinnet, altså med
+magnetiseringen. Dette middelfeltet skrives $\lambda M$, og hvert spinn er et paramagnetisk spinn i
+feltet ${H + \lambda M}$. For spinn ½ med ${g = 2}$ er da
+
+<Formula tex={"M = n\\mu_B\\tanh\\frac{\\mu_B\\mu_0(H + \\lambda M)}{k_BT}"} caption={"Middelfeltteorien for $n$ spinn ½ per volum. Naboene virker som feltet $\\lambda M$ i tillegg til det påtrykte feltet $H$."} />
+
+$M$ står på begge sider. Spinnene lager feltet som retter dem inn, og en løsning må gi tilbake den
+samme $M$ som feltet ble regnet ut fra.
+
+<Simulation
+  src="/sims/middelfelt.js"
+  host="dom"
+  height={400}
+  title="Middelfeltet"
+  caption={"Spinn ½, med Curie-temperaturen satt lik den for jern, 1043 K, selv om jern ikke har spinn ½. Grafen med den rette linja har $M/n\\mu_B$ langs begge aksene: linja er $M$ selv, kurven er magnetiseringen spinnene får i feltet ${H + \\lambda M}$, og prikken er der de er like. Den andre grafen er løsningen $M/M(0)$ mot temperaturen, stiplet med feltet du har valgt."}
+/>
+
+Ved 520 K, halvparten av $T_c$, krysser kurven linja i ${M = 0{,}96\,n\mu_B}$. Øk temperaturen.
+Krysningspunktet glir ned mot null og forsvinner ved 1043 K, der kurven starter like bratt som linja.
+Over $T_c$ er null den eneste løsningen.
+
+For små $M$ er ${\tanh x \approx x}$, så kurven starter med stigningstallet
+${\mu_0n\mu_B^2\lambda/k_BT}$. En løsning med ${M \neq 0}$ finnes når kurven starter brattere enn
+linja, som har stigningstallet 1, og bøyer av under den lenger ute. Grensen er
+<Term name="Curie-temperatur">Curie-temperaturen</Term>:
+
+<Formula tex={"T_c = \\frac{\\mu_0n\\mu_B^2\\lambda}{k_B}"} caption={"Curie-temperaturen i middelfeltteorien for spinn ½. Under $T_c$ har ligningen en løsning med ${M \\neq 0}$ uten ytre felt."} />
+
+Ved ${T \to 0}$ går løsningen mot ${M = n\mu_B}$, med alle spinnene samme vei. Den andre grafen viser
+løsningen ved alle temperaturer: $M(T)/M(0)$ faller sakte først og så bratt til null ved $T_c$.
+Målinger på nikkel følger denne kurven omtrent.
+
+Over $T_c$ er ${M = 0}$ uten felt, og et påtrykt felt gir en liten $M$. Argumentet i tanh er da lite,
+og spinnene følger Curies lov i feltet ${H + \lambda M}$, med ${M = (C/T)(H + \lambda M)}$. Løst for
+$M$ gir det
+
+$$
+M\Bigl(1 - \frac{C\lambda}{T}\Bigr) = \frac{C}{T}\,H \quad\Rightarrow\quad \chi = \frac{M}{H} = \frac{C}{T - C\lambda}.
+$$
+
+For spinn ½ er Curie-konstanten ${C = \mu_0n\mu_B^2/k_B}$, så ${C\lambda = T_c}$.
+
+<Statement kind="law" name="Curie-Weiss’ lov" id="curie-weiss-lov">
+Over Curie-temperaturen er susceptibiliteten til en ferromagnet
+
+$$
+\chi = \frac{C}{T - T_c},
+$$
+
+med Curie-konstanten $C$ og ${T_c = C\lambda}$.
+</Statement>
+
+Langt over $T_c$ er dette Curies lov. Nær $T_c$ vokser $\chi$ uten grense, fordi naboene forsterker
+feltet, og forsterkningen er større jo nærmere $T_c$ temperaturen er. Sett feltet til 20 T i
+simuleringen «Middelfeltet». Ved 520 K endrer det $M$ nesten ikke. Ved 1100 K gir det
+${M \approx 0{,}19\,n\mu_B}$, og ved 1500 K bare ${0{,}03\,n\mu_B}$. Over Curie-temperaturen følger nikkel
+Curie-Weiss’ lov godt.
+
+Middelfeltet er utvekslingsenergien fra naboene skrevet som et felt. Regningen i boksen under gir
+
+<Formula tex={"k_BT_c = \\frac{zJS(S+1)}{3}"} caption={"Curie-temperaturen i middelfeltteorien for spinn $S$ med $z$ nærmeste naboer."} />
+
+Jern har ${T_c = 1043}$ K, ${z = 8}$ naboer i bcc og ${S \approx 1}$. Det gir
+${J = 3k_BT_c/zS(S+1) \approx 17}$ meV. To momenter på ${2{,}2\,\mu_B}$ i naboavstanden ${r = 2{,}5}$ Å har
+dipolenergien ${\mu_0\mu^2/4\pi r^3 \approx 0{,}02}$ meV, så utvekslingsenergien er omtrent tusen ganger større. Middelfeltteorien ser bort fra at naboene
+snur seg sammen med spinnet, slik flekkene i simuleringen «Spinn på et gitter» viser nær $T_c$. Tallet
+for $J$ er derfor et overslag.
+
+<Derivation title="Middelfeltet fra Heisenberg-modellen">
+
+Leddene i Heisenberg-modellen som inneholder spinnet $i$, er ${-J\,\vec S_i\cdot\sum_j\vec S_j}$
+over de $z$ naboene. Faktoren $\tfrac12$ foran summen faller bort, fordi hvert slikt par står to ganger. Med
+middelverdien $\langle\vec S\rangle$ for hver nabo blir energien ${-zJ\langle\vec S\rangle\cdot\vec S_i}$.
+Et felt $\vec H_E$ gir spinnet energien ${g\mu_B\mu_0\vec H_E\cdot\vec S_i}$, så naboene virker som
+feltet
+
+$$
+\mu_0\vec H_E = -\frac{zJ}{g\mu_B}\,\langle\vec S\rangle.
+$$
+
+Momentet peker motsatt av spinnet, så magnetiseringen er ${\vec M = -ng\mu_B\langle\vec S\rangle}$.
+Sett ${\langle\vec S\rangle = -\vec M/ng\mu_B}$ inn:
+
+$$
+\vec H_E = \frac{zJ}{\mu_0ng^2\mu_B^2}\,\vec M = \lambda\vec M.
+$$
+
+For ioner med spinn $S$ og ${L = 0}$ er Curie-konstanten ${C = \mu_0ng^2S(S+1)\mu_B^2/3k_B}$, og
+
+$$
+k_BT_c = k_BC\lambda = \frac{zJS(S+1)}{3}.
+$$
+
+For spinn ½ og ${g = 2}$ er ${C = \mu_0n\mu_B^2/k_B}$, og ${T_c = C\lambda}$ er det samme som
+${T_c = \mu_0n\mu_B^2\lambda/k_B}$ over.
+
+</Derivation>
+
+<Callout title="Middelfeltet">
+Naboene virker på hvert spinn som et felt $\lambda M$. Under $T_c$ er ${M \neq 0}$ en løsning uten ytre felt, fordi spinnene selv lager feltet som retter dem inn.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Para-, dia- og ferromagnetisme">
+<ExamRef id="2018-mai" task="Introductory questions d" />
+
+Give brief answers to the following questions:
+
+d) Explain the terms paramagnetism, diamagnetism and ferromagnetism. In which kind of materials can the
+different types of magnetism be found and why?
+
+<Solution>
+
+Paramagnetisme: stoffet har magnetiske momenter fra før, fra ioner med ufylte skall (3d eller 4f)
+eller fra spinnet til ledningselektronene. I et felt har momentene lavest energi langs feltet og
+retter seg litt inn, så ${\chi > 0}$. For ionene holder varmebevegelsen dem igjen, og ${\chi = C/T}$.
+For ledningselektronene er det Pauli-prinsippet som holder dem igjen, og $\chi$ avhenger nesten ikke av
+temperaturen.
+
+Diamagnetisme: feltet endrer bevegelsen til elektronene, og etter Lenz’ lov gir endringen et moment
+mot feltet, så ${\chi < 0}$. Alle stoffer har den. Den er det eneste bidraget i stoffer med bare fylte
+skall, som edelgassene. I kobber er den større enn det positive bidraget fra ledningselektronene, så
+kobber er diamagnetisk.
+
+Ferromagnetisme: stoffet har momenter fra ufylte skall som et paramagnetisk stoff, men
+utvekslingsenergien mellom naboene har ${J > 0}$. Den kommer av Pauli-prinsippet og frastøtningen
+mellom elektronene og gjør parallelle nabospinn lavest i energi. Under Curie-temperaturen har stoffet
+derfor en magnetisering uten ytre felt. Eksempler er jern, kobolt og nikkel.
+
+<Answer>Para: momenter fra ufylte skall eller ledningselektroner retter seg inn, ${\chi > 0}$. Dia: feltet induserer et moment mot feltet i alle stoffer, ${\chi < 0}$. Ferro: momenter fra ufylte skall som utvekslingsenergien med ${J > 0}$ retter inn uten felt under $T_c$ (Fe, Co, Ni).</Answer>
+</Solution>
+</Example>
+
+## Antiferromagneter
+
+<ExamText>
+
+Med ${J < 0}$ deler gitteret seg i to undergitter med motsatte spinn. $N_s$ teller spinnene med $+$ på det ene undergitteret og $-$ på det andre. Over Néel-temperaturen $T_N$ er stoffet paramagnetisk. Røntgen spres av elektronskyen, som er den samme for begge spinnretningene. Nøytroner har et magnetisk moment og spres også av spinnene. For dem er hjørnene og midten i bcc forskjellige, som Cs og Cl i CsCl, og det kommer topper der bcc har ${h + k + l}$ oddetall. Den magnetiske delen av strukturfaktoren er proporsjonal med $N_s$. I en trekant kan ikke alle tre parene ha motsatte spinn, og antiferromagneten er frustrert.
+
+</ExamText>
+
+Med ${J < 0}$ peker hvert spinn motsatt av naboene. I et gitter der naboene til et punkt aldri er
+naboer av hverandre, deler punktene seg i to undergitter. Det kvadratiske gitteret, det enkle kubiske
+gitteret og bcc er slike gitter. I bcc
+er hjørnene det ene undergitteret og midtpunktene det andre. Alle spinnene i det ene peker opp og alle
+i det andre ned, så ${M = 0}$ ved alle temperaturer.
+
+Magnetiseringen sier derfor ingenting om ordenen. Det gjør den
+<Term name="Vekslende magnetisering">vekslende magnetiseringen</Term>
+
+$$
+N_s = \sum_j (-1)^j\,\vec S_j,
+$$
+
+der ${(-1)^j}$ er $+1$ på det ene undergitteret og $-1$ på det andre. $N_s$ er størst ved 0 K og faller
+til null ved <Term name="Néel-temperatur">Néel-temperaturen</Term> $T_N$. Over $T_N$ er stoffet
+paramagnetisk. NiO har ${T_N = 525}$ K og MnO 116 K.
+
+<Sidenote>Louis Néel, som Néel-temperaturen har navnet etter, fikk Nobelprisen i fysikk i 1970 for arbeidet med antiferromagnetisme og ferrimagnetisme.</Sidenote>
+
+Velg «Antiferro» i simuleringen «Spinn på et gitter». Ved ${0{,}5\,T_N}$ står måleren for $M$ på null,
+mens pila i måleren for $N_s$ har nesten full lengde. Ved ${1{,}5\,T_N}$ er begge nær null.
+
+Røntgen ser ikke ordenen. Røntgenstrålingen spres av elektronskyen, og elektronskyen er den samme om
+spinnet peker opp eller ned. For røntgen er en antiferromagnet i bcc derfor et vanlig bcc-gitter, og
+refleksene med ${h + k + l}$ oddetall er borte. Nøytroner har ingen ladning, men de har et magnetisk
+moment. De spres av kjernene og i tillegg av de magnetiske momentene i atomene, og spredningen fra et
+moment skifter fortegn når momentet snur. For nøytronene er hjørnene og midten forskjellige, som Cs og Cl i CsCl, og
+cellen er enkel kubisk med to atomer. Den magnetiske delen av strukturfaktoren er
+${f_m\bigl[1 - e^{-i\pi(h+k+l)}\bigr]}$, med $f_m$ fra momentet til ett atom. Den er $2f_m$ der bcc har
+null, og null der bcc har topper. Figur 1 viser de nye toppene.
+
+<Figure
+  src="/figures/antiferro-noytroner.svg"
+  alt="Til venstre en kube med en pil opp i hvert hjørne og en pil ned i midten. Til høyre to pulverdiagram mot spredningsvinkelen: røntgen med toppene 110, 200, 211 og 220 i grått, og nøytroner med de samme toppene og i tillegg 100, 111 og 210 i blågrønt."
+  width={720}
+  height={414}
+  caption="En antiferromagnet i bcc, med spinnene i hjørnene opp og spinnet i midten ned, og pulverdiagrammet den gir med røntgen og med nøytroner under $T_N$. De blågrønne toppene kommer fra spinnene. Høydene er ikke i skala."
+  number={1}
+/>
+
+$f_m$ er proporsjonal med det midlere momentet på hvert undergitter, altså med $N_s$, og styrken på
+de nye toppene går som $N_s^2$. Over $T_N$ peker momentene tilfeldig, og toppene forsvinner. MnO har en
+annen struktur, men ordenen ble funnet på samme måte. Nøytronbildet ved 80 K har topper som mangler ved romtemperatur, mens
+røntgenbildet er det samme ved begge temperaturene.
+
+På et trekantgitter kan ikke hvert spinn peke motsatt av alle naboene. Velg «Trekanter». Står to
+spinn motsatt i en trekant, peker det tredje samme vei som ett av dem, hvilken vei det enn peker.
+Minst ett par i hver trekant er rødt. Spinnene i simuleringen kan bare peke opp eller ned, og da
+finner pilene ikke noe fast mønster, selv ved den laveste temperaturen. En slik antiferromagnet er
+<Term name="Frustrert antiferromagnet">frustrert</Term>.
+
+<Callout title="Antiferromagneter">
+I en antiferromagnet er ${M = 0}$, og ordenen er den vekslende magnetiseringen $N_s$, som er null over $T_N$. Nøytroner ser spinnene og gir nye topper med styrke ${\propto N_s^2}$; røntgen ser dem ikke.
+</Callout>
+
+<Quiz
+  question={"I en antiferromagnet i bcc er $N_s$ ved en temperatur under $T_N$ halvparten av verdien ved 0 K. Hvor sterk er nøytrontoppen (100) da, sammenlignet med ved 0 K?"}
+  options={["En firedel", "Halvparten", "Like sterk, fordi plasseringen av toppen er den samme", "Null, fordi ordenen er borte"]}
+  answer={0}
+  explanation={"Den magnetiske strukturfaktoren er proporsjonal med det midlere momentet på hvert undergitter, altså med $N_s$, og styrken er kvadratet av strukturfaktoren: ${(1/2)^2 = 1/4}$. Halvparten får du hvis du glemmer kvadratet. Plasseringen er gitt av den enkle kubiske cellen med to atomer og er den samme ved alle temperaturer under $T_N$, men styrken er det ikke. Ordenen er borte først ved $T_N$, der ${N_s = 0}$."}
+/>
+
+## Ferrimagneter
+
+<ExamText>
+
+I en ferrimagnet er de to undergitrene motsatt rettet som i en antiferromagnet, men momentene er ulike store, så ${M \neq 0}$. Magnetitt, ${\mathrm{FeO}\cdot\mathrm{Fe_2O_3}}$, har to $\mathrm{Fe}^{3+}$ med $5\mu_B$ på hvert sitt undergitter, og de opphever hverandre. Det som står igjen, er $\mathrm{Fe}^{2+}$ med $4\mu_B$ per formelenhet, mot 4,1 målt.
+
+</ExamText>
+
+Magnetitt, $\mathrm{Fe_3O_4}$, er mineralet de første kompassene ble laget av. Det har en
+magnetisering uten felt opp til ${T_c = 858}$ K, men ordenen er ikke den samme som i jern. Skriv
+formelen som ${\mathrm{FeO}\cdot\mathrm{Fe_2O_3}}$: hver formelenhet har ett $\mathrm{Fe}^{2+}$ og to
+$\mathrm{Fe}^{3+}$. $\mathrm{Fe}^{3+}$ har fem 3d-elektroner og $\mathrm{Fe}^{2+}$ seks, og Hunds
+regler gir ${S = \tfrac52}$ og ${S = 2}$. I en krystall gir banen til 3d-elektronene nesten ikke noe
+moment, så momentet er spinnets, ${2S\mu_B}$: $5\mu_B$ og $4\mu_B$.
+Med alle momentene samme vei ville formelenheten hatt ${5 + 5 + 4 = 14\,\mu_B}$. Målt er $4{,}1\,\mu_B$.
+De to $\mathrm{Fe}^{3+}$ sitter på hvert sitt undergitter og peker motsatt vei, og det som står igjen,
+er momentet til $\mathrm{Fe}^{2+}$, $4\mu_B$. Nøytrondiffraksjon bekrefter denne ordenen.
+
+En <Term name="Ferrimagnetisme">ferrimagnet</Term> er en antiferromagnet med ulike momenter på de
+to undergitrene, og $M$ er forskjellen mellom dem. Velg «Ferri» i simuleringen «Spinn på et gitter»
+og sett temperaturen til ${0{,}5\,T_c}$. De lange pilene peker én vei og de korte den andre, og måleren for $M$ står på en tredel, forskjellen
+mellom de to momentene delt på summen.
+
+<Quiz
+  question={"Nikkelferritt, ${\\mathrm{NiO}\\cdot\\mathrm{Fe_2O_3}}$, har samme orden som magnetitt, med $\\mathrm{Ni}^{2+}$ der $\\mathrm{Fe}^{2+}$ sitter. $\\mathrm{Ni}^{2+}$ har åtte 3d-elektroner. Hvilket moment per formelenhet gir spinnene?"}
+  options={["$2\\mu_B$", "$3\\mu_B$", "$8\\mu_B$", "$12\\mu_B$"]}
+  answer={0}
+  explanation={"Etter Hunds regler går fem elektroner inn med spinn opp og tre med spinn ned, så ${S = 1}$ og momentet er ${2S\\mu_B = 2\\mu_B}$. De to $\\mathrm{Fe}^{3+}$ opphever hverandre, så det som står igjen, er $2\\mu_B$; målt er 2,4. $3\\mu_B$ teller elektronene med spinn ned i stedet for forskjellen, $8\\mu_B$ teller alle åtte elektronene, og $12\\mu_B$ er alle tre momentene samme vei."}
+/>
+
+## Spinnbølger og magnoner
+
+<ExamText>
+
+Middelfeltteorien gir ${M(0) - M(T) \propto e^{-2T_c/T}}$, mens målinger gir $T^{3/2}$. I en spinnbølge går alle spinnene rundt på hver sin kjegle. Hvert spinn er dreid vinkelen $ka$ i forhold til det forrige, med bølgevektoren $k$ og avstanden $a$ mellom spinnene, så i en lang bølge står naboene nesten parallelt. Kvantet av en spinnbølge er et magnon, og hvert magnon senker summen av $S_z$ med én. Ved temperaturen $T$ er magnonene med ${\hbar\omega \lesssim k_BT}$ til stede, altså de med ${k \lesssim k_T = \sqrt{k_BT/JSa^2}}$, og antallet går som ${k_T^3 \propto T^{3/2}}$.
+
+</ExamText>
+
+Middelfeltteorien bommer ved lave temperaturer. For ${T \ll T_c}$ er ${\tanh x \approx 1 - 2e^{-2x}}$, og
+ligningen gir ${M(0) - M(T) \approx 2n\mu_B\,e^{-2T_c/T}}$. Ved ${0{,}1\,T_c}$ er det ${4 \cdot 10^{-9}}$
+av $M(0)$, mens målingene på nikkel gir ${2 \cdot 10^{-3}}$. Ved lave temperaturer går
+${M(0) - M(T)}$ som $T^{3/2}$, og noe snur spinnene langt lettere enn middelfeltteorien tillater.
+
+Ta en kjede av spinn der hvert par naboer har energien ${-J\,\vec S_p\cdot\vec S_{p+1}}$, som i
+Heisenberg-modellen. I
+grunntilstanden er alle spinnene parallelle, og hvert par har energien ${-JS^2}$. Snu ett spinn. De
+to parene det er med i, får ${+JS^2}$, og energien øker med $4JS^2$. La heller alle spinnene dele på
+snuingen. Hvert spinn vippes litt ut og går rundt på en kjegle, dreid en fast vinkel $ka$ i forhold til naboen, der $a$ er
+avstanden mellom spinnene og $k$ er bølgevektoren. Det er en <Term name="Spinnbølge">spinnbølge</Term>.
+
+<Simulation
+  src="/sims/spinnbolge.js"
+  host="dom"
+  height={330}
+  title="Spinnbølger"
+  caption={"En ferromagnetisk kjede av tolv spinn sett fra siden og ovenfra. Hvert spinn går rundt på en kjegle, og kurven gjennom spissene er bølgen. Grafen er $\\hbar\\omega$ mot $k$, med parabelen for lange bølger stiplet. Vinkelen mellom spinnet og kjegleaksen er mye større enn i en virkelig spinnbølge."}
+/>
+
+Ved ${ka = 0{,}52}$ går kurven gjennom spissene én bølgelengde langs kjeden, og hvert spinn er dreid
+like langt, $ka$, i forhold til det forrige. Naboene står nesten parallelt, og hvert par koster lite. Senk $k$
+til ${ka = 0{,}13}$. Nabospinnene er nesten i fase, bølgen er fire ganger så lang som kjeden, og
+spinnene går svært langsomt rundt. Ved ${ka = \pi}$ står
+naboene på hver sin side av kjeglene, og $\hbar\omega$ er høyest, $4JS$.
+
+Et spinn som er parallelt med begge naboene, merker ikke noe dreiemoment fra dem. Dreiemomentet kommer
+av forskjellen mellom spinnet og naboene, ${\vec S_{p-1} + \vec S_{p+1} - 2\vec S_p}$. I en bølge der
+fasen øker med $ka$ fra spinn til spinn, er forskjellen proporsjonal med
+${2 - e^{ika} - e^{-ika} = 2(1 - \cos ka)}$, og spinnene går rundt med frekvensen
+
+<Formula tex={"\\hbar\\omega = 2JS(1 - \\cos ka) \\approx JSa^2k^2"} caption={"Spinnbølger i en ferromagnetisk kjede med nærmeste naboer. Tilnærmingen gjelder for ${ka \\ll 1}$, og ${\\hbar\\omega \\approx JSa^2k^2}$ gjelder også i de kubiske gitrene."} />
+
+For lange bølger, ${ka \ll 1}$, er ${1 - \cos ka \approx \tfrac12(ka)^2}$, så ${\hbar\omega \approx JSa^2k^2}$.
+Den samme regningen gir ${\hbar\omega \approx JSa^2k^2}$ også i de kubiske gitrene, med $a$ som kanten av
+kuben. For fononer er ${\omega \propto k}$ for lange bølger, selv om kraften på et atom også kommer av
+forskjellen mellom atomet og naboene, og den forskjellen går også som ${(ka)^2}$. Bevegelsesligningene
+er ulike. Kraften gir den andre deriverte av utslaget, så ${\omega^2 \propto k^2}$. Dreiemomentet gir
+den første deriverte av spinnet, så ${\omega \propto k^2}$.
+
+<Derivation title="Spinnbølgene i kjeden">
+
+Leddene med spinnet $p$ er ${-J\,\vec S_p\cdot(\vec S_{p-1} + \vec S_{p+1})}$. Med momentet
+${\vec\mu_p = -g\mu_B\vec S_p}$ er det energien ${-\mu_0\vec\mu_p\cdot\vec H_p}$ i feltet
+${\mu_0\vec H_p = -(J/g\mu_B)(\vec S_{p-1} + \vec S_{p+1})}$. Endringen i dreieimpulsen er dreiemomentet,
+${\hbar\,d\vec S_p/dt = \mu_0\vec\mu_p \times \vec H_p}$, så
+
+$$
+\hbar\frac{d\vec S_p}{dt} = J\,\vec S_p \times (\vec S_{p-1} + \vec S_{p+1}).
+$$
+
+For små utslag er ${S_p^z \approx S}$, og produktene av $S^x$ og $S^y$ kan sløyfes:
+
+$$
+\hbar\frac{dS_p^x}{dt} = JS\,(2S_p^y - S_{p-1}^y - S_{p+1}^y), \qquad \hbar\frac{dS_p^y}{dt} = -JS\,(2S_p^x - S_{p-1}^x - S_{p+1}^x).
+$$
+
+Sett inn ${S_p^x = u\,e^{i(pka - \omega t)}}$ og ${S_p^y = v\,e^{i(pka - \omega t)}}$. Da er
+${2 - e^{ika} - e^{-ika} = 2(1 - \cos ka)}$, og
+
+$$
+-i\hbar\omega\,u = 2JS(1 - \cos ka)\,v, \qquad -i\hbar\omega\,v = -2JS(1 - \cos ka)\,u.
+$$
+
+Ligningene har en løsning når ${\hbar\omega = 2JS(1 - \cos ka)}$, og da er ${v = -iu}$:
+${S_p^x = u\cos(pka - \omega t)}$ og ${S_p^y = u\sin(pka - \omega t)}$. Hvert spinn går rundt på en
+kjegle, dreid vinkelen $ka$ i forhold til det forrige. For ${ka \ll 1}$ er ${1 - \cos ka \approx \tfrac12(ka)^2}$.
+
+</Derivation>
+
+Som en gittersvingning har en spinnbølge med frekvensen $\omega$ energien sin i kvanter $\hbar\omega$.
+Ett kvant er et <Term name="Magnon">magnon</Term>. Et magnon senker summen av $S_z$ i hele kjeden
+med én, som når ett spinn ½ snur, men snuingen er delt på alle spinnene. Magnoner er bosoner, og
+antallet i hver bølge følger Planck-fordelingen, som for fononer.
+
+Ved temperaturen $T$ er det bare bølgene med ${\hbar\omega \lesssim k_BT}$ som har magnoner av betydning.
+Med ${\hbar\omega = JSa^2k^2}$ er det bølgene med ${k \lesssim k_T = \sqrt{k_BT/JSa^2}}$, inne i en
+kule med radius $k_T$. Ved lave temperaturer er ${k_Ta \ll 1}$, så tilnærmingen for lange bølger holder. Antallet $\vec k$ i kula er proporsjonalt med ${k_T^3 \propto T^{3/2}}$, og
+hvert magnon senker summen av $S_z$ med én:
+
+<Statement kind="law" name="Blochs $T^{3/2}$-lov" id="blochs-lov">
+Ved ${T \ll T_c}$ faller magnetiseringen til en ferromagnet som
+
+$$
+M(T) = M(0)\bigl(1 - BT^{3/2}\bigr),
+$$
+
+der $B$ er en konstant for stoffet.
+</Statement>
+
+Fononene har ${\omega = vk}$, så ${k_T \propto T}$, og antallet svingninger med energi går som $T^3$, slik det gjør i
+Debye-modellen. Magnonene har ${\omega \propto k^2}$, så ${k_T \propto T^{1/2}}$, og antallet går som
+$T^{3/2}$. For jern er ${B = 3{,}4 \cdot 10^{-6}}$ K$^{-3/2}$, og ved 300 K gir loven
+${1 - 3{,}4 \cdot 10^{-6} \cdot 300^{3/2} = 0{,}982}$. Målt er 0,981, som i starten av modulen.
+Middelfeltteorien gir 0,998. Med ${J \approx 17}$ meV og ${S \approx 1}$ er
+${k_Ta = \sqrt{k_BT/JS} \approx 1{,}2}$ ved 300 K, så tilnærmingen for lange bølger holder bare grovt der,
+og loven treffer likevel.
+
+<Derivation title="Antallet magnoner">
+
+Planck-fordelingen gir ${\langle n_k\rangle = 1/(e^{\hbar\omega_k/k_BT} - 1)}$ magnoner i bølgen
+$\vec k$. Det er ${1/(2\pi)^3}$ tillatte $\vec k$ per volum i $k$-rommet og per volum av krystallen, og
+én bølge per $\vec k$, så antallet magnoner per volum er
+
+$$
+\sum_k \langle n_k\rangle = \frac{1}{(2\pi)^3}\int_0^\infty \frac{4\pi k^2\,dk}{e^{JSa^2k^2/k_BT} - 1}.
+$$
+
+Bare små $k$ bidrar ved lave temperaturer, så integralet kan gå til uendelig. Med
+${x = JSa^2k^2/k_BT}$ er ${k = (k_BT/JSa^2)^{1/2}x^{1/2}}$, og
+
+$$
+\sum_k \langle n_k\rangle = \frac{1}{4\pi^2}\Bigl(\frac{k_BT}{JSa^2}\Bigr)^{3/2}\int_0^\infty\frac{x^{1/2}\,dx}{e^x - 1} = 0{,}0587\Bigl(\frac{k_BT}{JSa^2}\Bigr)^{3/2},
+$$
+
+fordi integralet er 2,32, og ${2{,}32/4\pi^2 = 0{,}0587}$. Magnetiseringen er proporsjonal med summen av
+$S_z$, som er ${QS/a^3}$ per volum ved 0 K, med ${Q = 1, 2, 4}$ spinn per kube i sc, bcc og fcc. Hvert
+magnon senker summen med én, så
+
+$$
+\frac{M(0) - M(T)}{M(0)} = \frac{0{,}0587}{SQ}\Bigl(\frac{k_BT}{JS}\Bigr)^{3/2}.
+$$
+
+</Derivation>
+
+Antiferromagneter har også spinnbølger. Der er ${\omega \propto k}$ for lange bølger, som for fononer.
+
+<Callout title="Magnoner">
+Et magnon deler snuingen av ett spinn på alle spinnene og koster ${\hbar\omega \approx JSa^2k^2}$, nesten ingenting for lange bølger, mens ett snudd spinn koster $4JS^2$ i en kjede.
+</Callout>
+
+<Quiz
+  question={"Fononene gir ${C_V \\propto T^3}$ ved lave temperaturer. Hvordan går varmekapasiteten fra magnonene i en ferromagnet?"}
+  options={["${C_V \\propto T^{3/2}}$", "${C_V \\propto T^{5/2}}$", "${C_V \\propto T^3}$", "${C_V \\propto T^{1/2}}$"]}
+  answer={0}
+  explanation={"Antallet magnoner går som $T^{3/2}$, og hvert har en energi på omtrent $k_BT$. Da er energien ${U \\propto T^{5/2}}$, og ${C_V = dU/dT \\propto T^{3/2}}$. $T^{5/2}$ er energien, ikke varmekapasiteten. $T^3$ gjelder for fononene, som har ${\\omega \\propto k}$."}
+/>
+
+<KeyTakeaways>
+
+- Pauli-prinsippet holder elektroner med samme spinn fra hverandre, og energien til to spinn kan skrives ${\mathcal H = -J\,\vec S_1\cdot\vec S_2}$. $J$ krever overlapp og har begge fortegn. I jern er $J$ omtrent tusen ganger større enn dipolenergien.
+- Heisenberg-modellen ${\mathcal H = -\tfrac12J\sum_{\langle ij\rangle}\vec S_i\cdot\vec S_j}$: ${J > 0}$ gir en ferromagnet, ${J < 0}$ en antiferromagnet.
+- Middelfeltet $\lambda M$ gir ${M = n\mu_B\tanh[\mu_B\mu_0(H + \lambda M)/k_BT]}$ for spinn ½ og ${M \neq 0}$ uten felt under ${T_c = C\lambda}$. Over $T_c$ gjelder Curie-Weiss’ lov ${\chi = C/(T - T_c)}$, og ${k_BT_c = zJS(S+1)/3}$.
+- En antiferromagnet har ${M = 0}$ og den vekslende magnetiseringen $N_s$ under $T_N$. Nøytroner ser ordenen som nye topper. På et trekantgitter er antiferromagneten frustrert.
+- En ferrimagnet har motsatt rettede undergitter med ulike momenter: magnetitt har $4\mu_B$ per formelenhet.
+- Et magnon er ett kvant av en spinnbølge med ${\hbar\omega \approx JSa^2k^2}$. Magnonene gir ${M(T) = M(0)(1 - BT^{3/2})}$ ved lave temperaturer.
+
+</KeyTakeaways>
