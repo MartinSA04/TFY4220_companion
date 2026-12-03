@@ -1,0 +1,381 @@
+---
+order: 10
+title: "Fermi-flater"
+summary: "Hvordan Fermi-flaten til et metall finnes fra kula til frie elektroner: sonegrensene deler kula, bitene i hver sone flyttes inn i første Brillouin-sone, og et svakt potensial bøyer flaten der den møter en sonegrense. Hvorfor natrium har en kuleformet Fermi-flate, kobber har halser og kalsium er et metall."
+importance: core
+tag: "Uke 44–45 · Kittel kap. 9"
+part: "Del III: Elektroniske egenskaper"
+updated: 2026-12-03
+---
+
+<LearningGoals>
+
+- Forklare hva <Term name="Fermi-flate">Fermi-flaten</Term> er, og hvorfor formen avgjør hvordan et metall leder.
+- Finne radien $k_F$ til Fermi-sirkelen i et kvadratisk gitter med $\nu$ elektroner per primitiv celle og avgjøre hvilke Brillouin-soner sirkelen når.
+- Konstruere sone 2 og 3 i et kvadratisk gitter og flytte bitene av Fermi-sirkelen inn i første sone, i redusert og periodisk soneskjema.
+- Forklare hvordan et svakt periodisk potensial endrer Fermi-flaten nær sonegrensene, og når to elektroner per celle gir en isolator.
+- Forklare hvorfor Fermi-flaten til natrium er nesten en kule, hvorfor kobber har halser, hvorfor kalsium er et metall og hvorfor første sone er full i aluminium.
+
+</LearningGoals>
+
+<ExamText>
+
+For frie elektroner er Fermi-flaten en kule med radius $k_F$. I en krystall deles kula opp ved sonegrensene og settes sammen bånd for bånd i første Brillouin-sone, og et periodisk potensial bøyer Fermi-flaten der den møter en sonegrense.
+
+</ExamText>
+
+Natrium og kobber har begge ett valenselektron per primitiv celle. Grensen mellom fylte og
+tomme tilstander i $k$-rommet er for natrium en kule. Målinger finner avvik på under én
+promille fra kula til frie elektroner. For kobber buler grensen ut og møter flatene av
+første Brillouin-sone i åtte halser. Kalsium har to valenselektroner per primitiv celle,
+nok til å fylle ett bånd akkurat, og er likevel et metall.
+
+## Fermi-flaten
+
+<ExamText>
+
+Et felt forskyver de fylte tilstandene, så bare tilstandene ved Fermi-flaten skifter mellom fylt og tom, og farten ${\vec v = (1/\hbar)\nabla_{\vec k}\varepsilon}$ står vinkelrett på flaten. Formen avgjør derfor hvordan et metall leder. I en isolator ligger $\varepsilon_F$ i et gap, og det finnes ingen Fermi-flate.
+
+</ExamText>
+
+Ved ${T = 0}$ fyller elektronene tilstandene nedenfra, to per tillatt $\vec k$, opp til
+Fermi-energien $\varepsilon_F$. Tilstandene med energi under $\varepsilon_F$ er fylte, og
+tilstandene over er tomme.
+
+<Statement kind="definition" name="Fermi-flaten" id="fermi-flaten-definisjon">
+Fermi-flaten er flaten i $k$-rommet der ${\varepsilon_n(\vec k) = \varepsilon_F}$. Ved ${T = 0}$ skiller den de fylte tilstandene fra de tomme.
+</Statement>
+
+For frie elektroner er energien ${\hbar^2k^2/2m}$, og Fermi-flaten er Fermi-kula med radius
+$k_F$. En Fermi-flate finnes bare når et bånd er delvis fullt. I en isolator ligger
+$\varepsilon_F$ i et gap, og ingen $\vec k$ har den energien.
+
+Formen på flaten avgjør hvordan et metall leder. Et elektrisk felt forskyver de fylte
+tilstandene i $k$-rommet, slik det forskyver Fermi-kula, og bare tilstandene ved
+Fermi-flaten skifter mellom fylt og tom. Farten til et elektron i et bånd er
+${\vec v = (1/\hbar)\nabla_{\vec k}\varepsilon}$, og gradienten står vinkelrett på en flate med
+konstant energi. Elektronene som bærer strømmen, beveger seg altså vinkelrett på Fermi-flaten.
+
+I en krystall er tilstandene ordnet i bånd. I det utvidede soneskjemaet ligger bånd $n$ i
+Brillouin-sone nummer $n$: i én dimensjon er bånd 2 stykkene fra $\pi/a$ til $2\pi/a$ og
+fra $-2\pi/a$ til $-\pi/a$. Kula til frie elektroner deles derfor opp ved sonegrensene, og
+hver bit hører til båndet med samme nummer som sonen den ligger i. Et kvadratisk gitter i
+to dimensjoner viser oppdelingen i én tegning. Der er Fermi-flaten en sirkel, og sonene er
+kvadrater og trekanter.
+
+## Fermi-sirkelen i et kvadratisk gitter
+
+<ExamText>
+
+Første sone har én tillatt $\vec k$ per primitiv celle, hver med plass til to elektroner, så sirkelen har radius ${0{,}80\,\pi/a}$ med ett elektron per celle og ${1{,}13\,\pi/a}$ med to. Midten av en side ligger ${\pi/a}$ fra $\Gamma$ og hjørnet ${\sqrt2\,\pi/a = 1{,}41\,\pi/a}$.
+
+</ExamText>
+
+Ta et kvadratisk gitter med gitterkonstant $a$, $N$ primitive celler og $\nu$
+valenselektroner per celle. Det resiproke gitteret er kvadratisk med avstanden
+${2\pi/a}$, og første Brillouin-sone er kvadratet ${|k_x|, |k_y| \le \pi/a}$ med arealet
+${(2\pi/a)^2}$. Sonen har $N$ tillatte $\vec k$, én per celle, så hver $\vec k$ tar arealet
+${(2\pi/a)^2/N}$.
+
+Uten potensial fyller elektronene en sirkel med radius $k_F$ om $\Gamma$.
+
+<Simulation
+  src="/sims/fermi-sirkel.js"
+  host="dom"
+  height={420}
+  title="Fermi-sirkelen og sonene"
+  caption={"Frie elektroner i et kvadratisk gitter. $k$-planet har de resiproke gitterpunktene fiolette, grensene mellom sonene 1, 2, 3 og 4 grå med sonenummeret i hvert område og første Brillouin-sone oransje. De fylte tilstandene er blågrønne, og Fermi-flaten er den tykke linjen rundt dem. Sonen punktet $\\vec k$ ligger i, er tonet og har bitene merket med bokstaver, og den fiolette pilen går til $\\vec k - \\vec G$ i første sone. Det andre bildet viser båndet med samme nummer som sonen, i redusert eller periodisk soneskjema, og i periodisk soneskjema er sirklene med radius $k_F$ om gitterpunktene stiplet."}
+/>
+
+Velg 1 elektron per celle i simuleringen, og så 2. Med 2 stikker sirkelen ut gjennom sidene
+av første Brillouin-sone, det oransje kvadratet.
+
+Antallet tillatte $\vec k$ i sirkelen gir radien. Sirkelen har ${\pi k_F^2 N/(2\pi/a)^2}$ tillatte $\vec k$, hver med
+plass til to elektroner, og den skal romme alle de ${N\nu}$ elektronene:
+
+$$
+2\pi k_F^2\,\frac{N}{(2\pi/a)^2} = N\nu.
+$$
+
+<Formula tex={"k_F = \\frac{2\\pi}{a}\\sqrt{\\frac{\\nu}{2\\pi}}"} caption={"Radien i Fermi-sirkelen for frie elektroner i et kvadratisk gitter med $\\nu$ elektroner per primitiv celle."} />
+
+Med ett elektron per celle er ${k_F = \sqrt{2\pi}/a = 0{,}80\,\pi/a}$, og sirkelen fyller halve
+sonen uten å nå sidene. Med to er ${k_F = 2\sqrt{\pi}/a = 1{,}13\,\pi/a}$, og sirkelen har samme
+areal som sonen. En sirkel kan likevel ikke dekke et kvadrat. Midt på sidene ligger
+sonegrensen ${\pi/a}$ fra $\Gamma$, og der stikker sirkelen ut. Hjørnene ligger
+${\sqrt2\,\pi/a = 1{,}41\,\pi/a}$ unna, og dit når den ikke.
+
+
+<Callout title="Arealet av Fermi-sirkelen">
+Med $\nu$ elektroner per primitiv celle har Fermi-sirkelen ${\nu/2}$ ganger arealet av første Brillouin-sone. Med to elektroner per celle stikker den ut midt på sidene og når ikke hjørnene.
+</Callout>
+
+<Example label="Eksamensoppgave" title="Energien i hjørnet av sonen">
+<ExamRef id="2020-jun" task="13" />
+
+Consider a square 2D piece of metal of length $L$, which we describe with the free
+electron Fermi model. The square unit cell has sides of length $a$ = 5.0 Å.
+
+<Quiz
+  question={"What is the energy $E$ of an electron in the corner of the 1st Brillouin zone? (Choose $E$ = 0 at the $\\Gamma$-point)."}
+  options={["$E = m_ec^2$", "$E = \\dfrac{h^2}{m_eaL}$", "$E = \\dfrac{h^2}{2m_ea^2}$", "$E = \\dfrac{h^2}{4m_ea^2}$", "$E = \\dfrac{h^2}{m_eL^2}$"]}
+  answer={3}
+  explanation={"Hjørnet av første sone er ${\\vec k = (\\pi/a, \\pi/a)}$, ${\\sqrt2\\,\\pi/a}$ fra $\\Gamma$, så ${E = (\\hbar^2/2m_e)(2\\pi^2/a^2) = h^2/4m_ea^2}$, 3,0 eV med ${a = 5{,}0}$ Å. Midten av en side gir halvparten, ${h^2/8m_ea^2}$. Svarene med $L$ bruker lengden av krystallen i stedet for gitterkonstanten, og $m_ec^2$ er hvileenergien til elektronet."}
+/>
+</Example>
+
+## Sonene utenfor den første
+
+<ExamText>
+
+Halveringslinjen til en $\vec G$ skiller punktene som ligger nærmere $\Gamma$ enn $\vec G$, fra punktene som ligger nærmere $\vec G$, så på veien fra $\Gamma$ til $\vec k$ krysser du én linje for hvert gitterpunkt som ligger nærmere $\vec k$ enn $\Gamma$ gjør. I et kvadratisk gitter er sone 2 fire trekanter mellom første sone og romben gjennom de fire nærmeste gitterpunktene, og sone 3 åtte trekanter utenfor romben. For frie elektroner er bånd $n$ i $\vec k$ den $n$-te laveste av energiene ${(\hbar^2/2m)|\vec k + \vec G|^2}$, og punktet ${\vec k + \vec G}$ med den energien har $\Gamma$ som sitt $n$-te nærmeste gitterpunkt. Derfor har hver sone samme areal som den første.
+
+</ExamText>
+
+Første Brillouin-sone er punktene som ligger nærmere $\Gamma$ enn noe annet resiprokt
+gitterpunkt. Grensene er linjene som halverer vektorene fra $\Gamma$ til de nærmeste
+gitterpunktene, og hver av dem skiller punktene som ligger nærmere $\Gamma$ enn det andre
+gitterpunktet, fra punktene som ligger nærmere det andre gitterpunktet. Tegn halveringslinjen til hver $\vec G$, også
+de lengre. Går du rett ut fra $\Gamma$ til et punkt $\vec k$, krysser du én linje for hvert
+gitterpunkt som ligger nærmere $\vec k$ enn $\Gamma$ gjør.
+
+<Statement kind="definition" name="Brillouin-sone nummer $n$" id="brillouin-sone-n">
+Sone nummer $n$ er punktene der $\Gamma$ er det $n$-te nærmeste resiproke gitterpunktet. Fra $\Gamma$ når du dem ved å krysse ${n - 1}$ halveringslinjer.
+</Statement>
+
+Dra punktet $\vec k$ i simuleringen «Fermi-sirkelen og sonene» ut gjennom høyre side av
+første sone. Linjestykket fra $\Gamma$ krysser en linje, markert med en oransje prikk, og
+punktet er i sone 2. Sone 2 er de fire trekantene mellom første sone og romben gjennom de
+fire nærmeste gitterpunktene. Dra punktet videre ut gjennom romben. Linjestykket krysser en
+linje til, og punktet er i en av de åtte trekantene i sone 3. Dra punktet ut på skrå forbi et hjørne av
+første sone og et stykke videre. Linjestykket krysser alle de tre linjene som møtes i
+hjørnet, med tre prikker tett ved hjørnet, og punktet er i sone 4.
+
+For elektronene i <Term name="Tomt gitter">det tomme gitteret</Term> er sone $n$ der bånd $n$
+ligger. En tilstand med
+bølgevektoren $\vec k$ i første sone har energiene ${(\hbar^2/2m)|\vec k + \vec G|^2}$, én
+for hver $\vec G$, og bånd $n$ er den $n$-te laveste av dem. Avstandene fra punktet
+${\vec k + \vec G}$ til alle gitterpunktene er de samme tallene ${|\vec k + \vec G'|}$, og
+avstanden til $\Gamma$ er ${|\vec k + \vec G|}$ selv. Hvis ${|\vec k + \vec G|}$ er den $n$-te
+minste, er $\Gamma$ det $n$-te nærmeste gitterpunktet til ${\vec k + \vec G}$, og punktet ligger
+i sone $n$. Hver $\vec k$ i første sone har derfor nøyaktig ett bilde i hver sone, alle
+sonene har samme areal som den første, og bånd $n$ ligger i sone $n$, slik det gjør i én
+dimensjon.
+
+<Callout title="Bånd $n$ ligger i sone $n$">
+For frie elektroner er de fylte tilstandene i bånd $n$ bitene av Fermi-sirkelen i sone $n$, flyttet inn i første sone med hver sin $\vec G$.
+</Callout>
+
+## Redusert og periodisk soneskjema i to dimensjoner
+
+<ExamText>
+
+Gjentatt rundt hvert gitterpunkt, i periodisk soneskjema, henger bitene i et bånd sammen. Harrisons konstruksjon gir det periodiske skjemaet direkte: tegn en sirkel med radius $k_F$ om hvert gitterpunkt, og et punkt inne i minst $n$ sirkler er fylt i bånd $n$, fordi minst $n$ planbølger da har energi under $\varepsilon_F$.
+
+</ExamText>
+
+Velg 2 elektroner per celle i simuleringen «Fermi-sirkelen og sonene», og dra $\vec k$ inn i
+trekanten til høyre for første sone, trekant a i sone 2. Bildet av båndet viser nå bånd 2 i
+redusert soneskjema. Trekant a er
+flyttet ${2\pi/a}$ mot venstre og ligger nå langs venstre side av kvadratet, og de fire
+trekantene i sone 2 fyller kvadratet sammen. Biten av sirkelen som stakk ut gjennom høyre
+side, ligger som en halv linse innenfor venstre side. Midt på hver side av kvadratet ligger
+en slik halv linse. Dra $\vec k$ tilbake inn i sone 1. De fylte tilstandene i bånd 1 er den
+delen av sirkelen som ligger i kvadratet, så bånd 1 er fullt unntatt i de fire hjørnene.
+
+Midten av en side av første sone kalles X, og hjørnet M. Velg «Periodisk». Båndet er
+gjentatt rundt hvert gitterpunkt, med perioden ${2\pi/a}$ i begge retninger, og de tomme hjørnene i bånd 1 som møtes i M, danner én lomme
+rundt M. Tomme tilstander i et ellers fullt bånd er hull, som i valensbåndet i en halvleder,
+så bånd 1 har lommer med hull rundt M. Dra $\vec k$ ut i sone 2 igjen. De halve linsene på hver
+side av en sonegrense danner én linse rundt X, og bånd 2 har lommer med elektroner der.
+
+Det periodiske soneskjemaet kan tegnes direkte med
+<Term name="Harrisons konstruksjon">Harrisons konstruksjon</Term>: tegn en sirkel med
+radius $k_F$ om hvert resiprokt gitterpunkt. Et punkt som ligger inne i minst $n$ sirkler,
+er fylt i bånd $n$. Punktet $\vec k$ ligger inne i sirkelen om $\vec G$ når
+${|\vec k - \vec G| < k_F}$, altså når planbølgen med bølgevektoren ${\vec k - \vec G}$ har
+energi under $\varepsilon_F$. Når $\vec G$ går over alle gittervektorene, gjør $-\vec G$
+det også, så planbølgene ${\vec k - \vec G}$ er de samme som ${\vec k + \vec G}$. Bånd $n$ er den
+$n$-te laveste av energiene deres og ligger under $\varepsilon_F$ når minst $n$ av energiene gjør
+det. I periodisk soneskjema i simuleringen er sirklene
+stiplet, og hver linse rundt X ligger inne i to av dem.
+
+Velg 4 elektroner per celle. Nå er ${k_F = 1{,}60\,\pi/a}$, og sirkelen går forbi
+hjørnene av kvadratet og har biter i sone 3 og 4. Dra $\vec k$ inn i sone 3. I periodisk
+soneskjema danner bitene i bånd 3 stjerneformede lommer rundt M.
+
+<Callout title="To elektroner per celle">
+Med to elektroner per primitiv celle i et kvadratisk gitter er bånd 1 fullt unntatt lommer med hull rundt hjørnene M, og bånd 2 har lommer med elektroner rundt midten av sidene X. Begge båndene er delvis fulle, og krystallen er et metall.
+</Callout>
+
+## Et svakt periodisk potensial
+
+<ExamText>
+
+Potensialet åpner et gap der en sonegrense krysser de frie båndene. Med ett elektron per celle ligger sirkelen nærmest en sonegrense midt på sidene, så det er der tilstandene flyttes mest ned. I periodisk soneskjema har et bånd samme energi i to punkter som ligger speilvendt om en sonegrense, så på grensen er farten parallell med grensen. Med to elektroner per celle krymper lommene i bånd 1 og bånd 2 like mye, og krystallen blir en isolator når toppen av bånd 1 i M kommer under bunnen av bånd 2 i X.
+
+</ExamText>
+
+Ionene gir elektronene et periodisk potensial. Der en sonegrense krysser de frie båndene,
+åpner potensialet et gap med bredden ${2|U_G|}$, der $U_G$ er Fourier-komponenten til
+potensialet for den $\vec G$ grensen halverer. Under gapet er energiene flyttet ned, over
+det opp. Nær en sonegrense ligger bånd 1 derfor lavere enn energien til et fritt elektron
+med samme $\vec k$, og bånd 2 høyere.
+
+<Simulation
+  src="/sims/svakt-potensial.js"
+  host="dom"
+  height={420}
+  title="Fermi-flaten med et svakt potensial"
+  caption={"Nesten frie elektroner i et kvadratisk gitter, regnet ut med sentralligningen. $k$-planet har grensene til sone 1 (oransje) og sone 2, den frie Fermi-sirkelen stiplet, de fylte tilstandene blågrønne og Fermi-flaten heltrukket. Grafen viser bånd 1 og 2 langs veien fra $\\Gamma$ til X, videre til M og tilbake til $\\Gamma$, med de fylte delene tykke og de frie båndene stiplet. De to kvadratene viser de fylte tilstandene i bånd 1 og 2 i første sone. $|U|$ er Fourier-komponenten for de fire korteste $\\vec G$, komponenten for de fire diagonale er ${|U|/2}$, og ${\\varepsilon_0 = (\\hbar^2/2m)(\\pi/a)^2}$ er energien til et fritt elektron i X."}
+/>
+
+Velg 1 elektron per celle i simuleringen og skru opp potensialet. I grafen bøyer bånd 1
+ned mot X. Midt på sidene ligger sirkelen nærmest en sonegrense, så tilstandene der flyttes
+mest ned. Elektronene fyller de laveste tilstandene, men arealet de fyller, er fortsatt halve
+sonen, fordi antallet tillatte $\vec k$ ikke avhenger av energiene. Fermi-flaten buler derfor
+ut mot midten av sidene og trekker seg inn langs diagonalene. Den når ikke sidene. Selv med
+${|U| = 0{,}40\,\varepsilon_0}$ ligger bånd 1 i X over $\varepsilon_F$.
+
+Velg 2 elektroner per celle og sett $|U|$ til ${0{,}15\,\varepsilon_0}$. Lommene i bånd 2
+krymper, fordi potensialet har flyttet bånd 2 opp nær sidene. Lommene med hull i bånd 1
+krymper også, fordi tilstandene i bånd 1 nær hjørnene er flyttet ned og fylles. Arealet
+som forsvinner fra bånd 2, kommer til i bånd 1.
+
+Se så på hvor Fermi-flaten møter sonegrensen. Uten potensial skjærer sirkelen sidene på
+skrå, og lommene har spisse hjørner. Med potensialet står flaten vinkelrett på grensen, og
+hjørnene er rundet av. I periodisk soneskjema har et bånd samme energi i to punkter som ligger
+speilvendt om en sonegrense, så på grensen endrer energien seg ikke når du går rett ut gjennom den. Farten
+${\vec v = (1/\hbar)\nabla_{\vec k}\varepsilon}$ er da parallell med grensen. Fermi-flaten står
+vinkelrett på farten, og derfor vinkelrett på grensen. Uten potensial krysser
+to bånd hverandre på grensen, og energien har en knekk der. Gapet skiller båndene, og
+knekken og de spisse hjørnene forsvinner.
+
+<Derivation title="Hvorfor energien er speilsymmetrisk om sonegrensen">
+Ta grensen som halverer $\vec G$, og speil et punkt $\vec k$ i den. Speilbildet er det samme som å
+speile $\vec k$ i linjen gjennom $\Gamma$ parallelt med grensen og deretter flytte punktet med
+$\vec G$. Krystallen er symmetrisk om speilingen i linjen gjennom $\Gamma$, så båndene er det også, og speilingen
+endrer ikke energien. En flytting med $\vec G$ gir samme tilstand, så flyttingen
+endrer heller ikke energien. Energien er altså den samme i $\vec k$ og i speilbildet.
+</Derivation>
+
+Skru potensialet videre opp. Fra ${|U| = 0{,}29\,\varepsilon_0}$ er bånd 2 tomt og bånd 1
+fullt, og $k$-planet har ingen Fermi-flate. Skru helt opp til ${0{,}40\,\varepsilon_0}$. I
+grafen ligger toppen av bånd 1, i M, nå under bunnen av bånd 2, i X, og $\varepsilon_F$ ligger
+i gapet mellom dem. Krystallen er en isolator.
+
+<Quiz
+  question={"Et svakt potensial gjør at lommene med elektroner i bånd 2 dekker 6 % av første Brillouin-sone i en krystall med to elektroner per primitiv celle. Hvor stor del av bånd 1 er tom?"}
+  options={["0 %", "6 %", "94 %", "Det avhenger av hvor sterkt potensialet er"]}
+  answer={1}
+  explanation={"To elektroner per celle fyller til sammen arealet av én sone, summert over båndene, uansett potensial. Bånd 2 har 6 % av sonen, så 94 % av bånd 1 er fylt og 6 % tomt. 94 % er den fylte delen av bånd 1, og 0 % ville bety at bånd 1 er fullt og bånd 2 tomt. Potensialet avgjør hvor mye som ligger i hvert bånd, men ikke summen."}
+/>
+
+<Callout title="Et svakt potensial">
+Nær en sonegrense flytter potensialet bånd 1 ned og bånd 2 opp, mens arealet av de fylte tilstandene er gitt av antallet elektroner. Fermi-flaten buler ut mot sonegrensene, står vinkelrett på dem og får avrundede hjørner. Med to elektroner per celle gir et sterkt nok potensial en isolator.
+</Callout>
+
+## Metaller i tre dimensjoner
+
+<ExamText>
+
+I natrium (bcc) når Fermi-kula 0,88 av avstanden til flatene av sonen. I kobber (fcc) når den 0,90 av avstanden til sekskantflatene, og halsene binder flaten sammen gjennom hele $k$-rommet. I kalsium (fcc, to elektroner per celle) stikker kula ut gjennom sekskantflatene og når ikke hjørnene, så bånd 1 har hull og bånd 2 elektroner. Beryllium og magnesium har også to valenselektroner per atom, og kula går inn i sone 2. I aluminium (fcc, tre) er kula større enn hele første sone, så sone 1 er full og sone 2 nesten halvfull.
+
+</ExamText>
+
+I tre dimensjoner er Fermi-flaten til frie elektroner en kule, og sonene er polyedre.
+Figur 1 viser kula i første Brillouin-sone for natrium, kobber, kalsium og aluminium.
+
+<Figure
+  src="/figures/fermi-kuler-3d.svg"
+  alt="Fire polyedre tegnet som trådmodeller med en blågrønn kule. Natrium: kula ligger inne i et rombedodekaeder uten å nå flatene. Kobber: kula ligger inne i et avkuttet oktaeder, med korte halser der den når sekskantflatene. Kalsium: kula stikker ut gjennom sekskantflatene av det avkuttede oktaederet, der skjæringssirklene er tegnet. Aluminium: kula er større enn hele det avkuttede oktaederet."
+  width={760}
+  height={292}
+  caption="Fermi-kula til frie elektroner i første Brillouin-sone for natrium (bcc, ett elektron per primitiv celle), kobber (fcc, ett), kalsium (fcc, to) og aluminium (fcc, tre). Halsene der Fermi-flaten til kobber når sekskantflatene, er tegnet som korte rør, og skjæringssirklene der kula til kalsium går gjennom sekskantflatene, er markert. Hver sone er tegnet i sin egen skala."
+  number={1}
+/>
+
+Natrium har bcc-gitter og ett valenselektron per primitiv celle, så kula fyller halve sonen.
+Sonen er et rombedodekaeder, og alle de tolv flatene ligger ${\sqrt2\,\pi/a = 1{,}05}$ Å⁻¹
+fra $\Gamma$ med ${a = 4{,}23}$ Å. Med ${k_F = 0{,}92}$ Å⁻¹ når kula 0,88 av avstanden.
+Potensialet i natrium er svakt, og ingen del av kula ligger nær nok en flate av sonen til at
+Fermi-flaten bøyes merkbart. Fermi-flaten er en kule. Cesium har samme gitter, og Fermi-flaten
+til cesium avviker med omtrent 10 % fra en kule.
+
+Kobber har fcc-gitter og også ett valenselektron per primitiv celle. Første sone er et
+avkuttet oktaeder med åtte sekskantflater og seks kvadratflater. Sekskantflatene ligger
+${\sqrt3\,\pi/a = 1{,}51}$ Å⁻¹ fra $\Gamma$ med ${a = 3{,}61}$ Å, og med ${k_F = 1{,}36}$ Å⁻¹
+når kula 0,90 av avstanden. Potensialet i kobber er sterkere, og det trekker Fermi-flaten ut
+mot de åtte sekskantflatene, der den strekker seg ut i en smal hals som møter
+sekskantflaten. I periodisk soneskjema møter halsene halsene i kopiene av sonen rundt
+nabopunktene, og Fermi-flaten henger sammen gjennom hele $k$-rommet. Den kan ikke lenger gjøres
+om til en kule uten å rive den over, og er derfor topologisk forskjellig fra Fermi-flaten til
+natrium. I simuleringen «Fermi-flaten med et svakt potensial» når Fermi-flaten ikke sidene med
+ett elektron per celle, fordi sirkelen der starter på 0,80 av avstanden, mot 0,90 i
+kobber.
+
+Kalsium har fcc-gitter som kobber, men to valenselektroner per primitiv celle, og kula har
+samme volum som sonen. Med ${a = 5{,}58}$ Å er ${k_F = 1{,}11}$ Å⁻¹, mens sekskantflatene
+ligger ${0{,}98}$ Å⁻¹ og kvadratflatene ${1{,}13}$ Å⁻¹ fra $\Gamma$. Kula stikker ut gjennom de
+åtte sekskantflatene, men når ikke kvadratflatene, og hjørnene av sonen er tomme. Som med to elektroner per celle i det
+kvadratiske gitteret har bånd 1 hull og bånd 2 elektroner. Potensialet i kalsium er ikke
+sterkt nok til å åpne et gap i hele sonen, og kalsium er et metall. Beryllium og magnesium har
+også to valenselektroner per atom og et svakt potensial. Fermi-flaten er nesten en kule og
+omslutter dobbelt så stort volum per atom som i et alkalimetall, så den stikker ut av første
+sone og inn i sone 2.
+
+Aluminium har fcc-gitter og tre valenselektroner per primitiv celle, og kula har halvannen
+gang volumet av sonen. Med ${a = 4{,}05}$ Å er ${k_F = 1{,}75}$ Å⁻¹, og selv hjørnene av sonen,
+${1{,}73}$ Å⁻¹ fra $\Gamma$, ligger innenfor kula. Første sone er derfor full, og Fermi-flaten
+ligger i sone 2 og 3. Sone 2 er nesten halvfull, og nesten alle de andre elektronene ligger i sone 3.
+Med 3 elektroner per celle i simuleringen «Fermi-sirkelen og sonene» er bånd 2 halvfullt på
+samme måte.
+
+<Example label="Eksamensoppgave" title="En målt Fermi-flate">
+<ExamRef id="2023-mai" task="19" />
+
+The figure below shows an experimentally measured Fermi surface for a metal, contained
+within the 1st Brillouin zone.
+
+<Figure
+  src="/figures/eksamen-2023-05-oppgave-19.svg"
+  alt="En blågrønn kule inne i et rombedodekaeder tegnet som trådmodell. Kula når ikke flatene, og kantene foran er tegnet over den."
+  width={300}
+  height={280}
+  caption="Figuren fra oppgavesettet, tegnet på nytt."
+  number={2}
+/>
+
+<Quiz
+  question={"Which of the following statements is <em>correct?</em>"}
+  options={["When deriving the free electron Fermi gas model, it is assumed that the potential has half the periodicity of the lattice.", "The Fermi surface shown in the figure suggests that the free electron Fermi gas is a good model for this material.", "The volume of the Fermi sphere at $T$ = 0 can be expressed as $\\left(\\frac{2\\pi N}{L}\\right)^3\\cdot\\frac12$, where $N$ is the number of primitive unit cells and $L^3$ is the volume of the crystal.", "The free electron Fermi gas model can account for the electronic contributions to the heat capacity, $C_{el} \\propto T^3$ at low $T$.", "The free electron Fermi gas model predicts that in $k$-space, the electrons arrange in a Fermi sphere of radius $k_\\text{F}$/2 at $T$ = 0."]}
+  answer={1}
+  explanation={"Figuren viser en nesten perfekt kule innenfor sonen, uten å nå flatene, slik frie elektroner gir, så fri-elektronmodellen er god for dette metallet. Modellen har ikke noe potensial, elektronenes varmekapasitet er proporsjonal med $T$, og radien i kula er $k_F$. Med ett elektron per celle er volumet av kula ${\\tfrac12 N(2\\pi/L)^3}$, ikke med $N$ i tredje potens."}
+/>
+</Example>
+
+<Example label="Eksamensoppgave" title="Når to elektroner gir en isolator">
+<ExamRef id="2025-mai" task="31" />
+
+<Quiz
+  question={"Which statement is generally true for insulators?"}
+  options={["Elements with two valence electrons in the primitive unit cell can be insulators.", "Elements with three valence electrons in the primitive unit cell can be insulators.", "At least one band is exactly half-filled.", "Insulators cannot have any energy gaps in their band structure.", "All insulators have a Fermi surface."]}
+  answer={0}
+  explanation={"To valenselektroner per primitiv celle kan fylle ett bånd akkurat. Åpner potensialet et gap i hele sonen, er båndet fullt og stoffet en isolator; ellers stikker Fermi-flaten ut i sone 2, og stoffet er et metall, som kalsium. Med tre elektroner per celle er alltid ett bånd delvis fullt. Et halvfullt bånd gir et metall, en isolator har gap, og fulle bånd har ingen Fermi-flate."}
+/>
+</Example>
+
+<Callout title="Natrium, kobber og kalsium">
+Med ett elektron per celle ligger Fermi-kula inne i sonen. Et svakt potensial lar den være en kule, som i natrium, og et sterkere trekker den ut til sonegrensen, som i kobber. Med to elektroner per celle stikker kula ut av sonen, og krystallen er et metall med mindre potensialet åpner et gap i hele sonen.
+</Callout>
+
+<KeyTakeaways>
+
+- Fermi-flaten er flaten ${\varepsilon_n(\vec k) = \varepsilon_F}$, grensen mellom fylte og tomme tilstander ved ${T = 0}$. Den finnes bare når et bånd er delvis fullt.
+- Fermi-sirkelen har ${\nu/2}$ ganger arealet av første Brillouin-sone, og i et kvadratisk gitter er ${k_F = (2\pi/a)\sqrt{\nu/2\pi}}$.
+- Sone $n$ når du fra $\Gamma$ ved å krysse ${n - 1}$ halveringslinjer. For frie elektroner er de fylte tilstandene i bånd $n$ bitene av Fermi-sirkelen i sone $n$, flyttet inn i første sone med en $\vec G$. Harrisons konstruksjon gir det periodiske soneskjemaet direkte.
+- Med to elektroner per celle i et kvadratisk gitter har bånd 1 hull rundt M og bånd 2 elektroner rundt X.
+- Et svakt potensial flytter bånd 1 ned og bånd 2 opp nær sonegrensene. Fermi-flaten buler ut mot grensene, står vinkelrett på dem og får avrundede hjørner, og arealet er det samme. Et sterkt nok potensial gjør en krystall med to elektroner per celle til en isolator.
+- Natrium har en kuleformet Fermi-flate og kobber halser til sekskantflatene. Kalsium, beryllium og magnesium er metaller med to valenselektroner per atom, og i aluminium er første sone full.
+
+</KeyTakeaways>

@@ -397,6 +397,10 @@ formulas:
     section: Halvledere
     tex: "\\Pi_e = -\\frac{E_c - \\mu + \\tfrac32k_BT}{e} , \\qquad \\Pi_h = \\frac{\\mu - E_v + \\tfrac32k_BT}{e}"
     label: "Peltier-koeffisienten, energistrømmen per ladningsstrøm, $j_U = \\Pi j_q$, for elektroner og for hull. Den absolutte termokraften er $Q = \\Pi/T$, med feltet $E = Q\\,\\nabla T$. Fortegnet viser hvilken bærer som leder."
+  - id: fermi-bolgevektor-2d
+    section: Fermi-flater
+    tex: "k_F = \\frac{2\\pi}{a}\\sqrt{\\frac{\\nu}{2\\pi}}"
+    label: "Radien i Fermi-sirkelen for frie elektroner i et kvadratisk gitter med gitterkonstant $a$ og $\\nu$ elektroner per primitiv celle, fra $2\\pi k_F^2N/(2\\pi/a)^2 = N\\nu$: to elektroner per tillatt $\\vec k$, og hver $\\vec k$ tar arealet $(2\\pi/a)^2/N$. Sirkelen har $\\nu/2$ ganger arealet av første Brillouin-sone."
 
   # ── Laboratorieøvingene ──
   - id: fotonenergi
@@ -585,7 +589,7 @@ glossary:
     definition: "En refleks som mangler fordi strukturfaktoren er null: bidragene fra atomene i cellen slukker hverandre. I bcc og fcc, regnet i den konvensjonelle kuben, er utslukkingene punktene kuben la til det resiproke gitteret fordi den ikke er en primitiv celle. En basis kan slukke flere, som reflekser med $h+k+l = 4n+2$ i diamant. Regelen for hvilke $(hkl)$ som er igjen, er utvalgsregelen: $h+k+l$ partall i bcc, og $h$, $k$, $l$ alle partall eller alle oddetall i fcc."
   - term: Brillouin-sone
     section: Brillouin-sonen
-    definition: "Den første Brillouin-sonen er Wigner-Seitz-cellen til det resiproke gitteret: alle $\\vec k$ som ligger nærmere origo enn noe annet resiprokt gitterpunkt. Grensene er planene som halverer vektorene $\\vec G$ normalt, og en bølge med $\\vec k$ på en grense reflekteres til $\\vec k - \\vec G$. I én dimensjon går sonen fra $-\\pi/a$ til $\\pi/a$. For sc er den en kube, for bcc et rombedodekaeder og for fcc et avkuttet oktaeder."
+    definition: "Den første Brillouin-sonen er Wigner-Seitz-cellen til det resiproke gitteret: alle $\\vec k$ som ligger nærmere origo enn noe annet resiprokt gitterpunkt. Grensene er planene som halverer vektorene $\\vec G$ normalt, og en bølge med $\\vec k$ på en grense reflekteres til $\\vec k - \\vec G$. I én dimensjon går sonen fra $-\\pi/a$ til $\\pi/a$. For sc er den en kube, for bcc et rombedodekaeder og for fcc et avkuttet oktaeder. Sone nummer $n$ er punktene der origo er det $n$-te nærmeste resiproke gitterpunktet, og du når dem fra origo ved å krysse $n - 1$ halveringsplan. Alle sonene har samme volum, og for frie elektroner ligger bånd $n$ i sone $n$."
 
   - term: Kohesjonsenergi
     section: Kohesjonsenergien
@@ -794,6 +798,14 @@ glossary:
   - term: Peltier-koeffisient
     section: Halvledere
     definition: "Energistrømmen per ladningsstrøm, $j_U = \\Pi j_q$. For elektroner er $\\Pi_e = -(E_c - \\mu + \\tfrac32k_BT)/e$, negativ fordi elektronene driver mot strømmen, og for hull er den positiv."
+
+  # ── Fermi-flater ──
+  - term: Fermi-flate
+    section: Fermi-flater
+    definition: "Flaten $\\varepsilon_n(\\vec k) = \\varepsilon_F$ i $k$-rommet, grensen mellom fylte og tomme tilstander ved $T = 0$. For frie elektroner er den Fermi-kula. Den finnes bare når et bånd er delvis fullt, så en isolator har ingen. Et felt forskyver de fylte tilstandene, og bare tilstandene ved flaten skifter mellom fylt og tom, så formen avgjør hvordan metallet leder."
+  - term: Harrisons konstruksjon
+    section: Fermi-flater
+    definition: "En måte å tegne Fermi-flaten til frie elektroner i periodisk soneskjema på: tegn en kule, i to dimensjoner en sirkel, med radius $k_F$ om hvert resiprokt gitterpunkt. Et punkt som ligger inne i minst $n$ kuler, er fylt i bånd $n$, fordi minst $n$ planbølger $\\vec k - \\vec G$ da har energi under $\\varepsilon_F$."
 
   # ── Laboratorieøvingene ──
   - term: Karakteristisk røntgenstråling
@@ -1051,6 +1063,9 @@ symbols:
   - { tex: "\\omega_c", meaning: "Syklotronfrekvensen", unit: "s⁻¹", section: "Halvledere", formula: syklotronfrekvens, id: omega-c }
   - { tex: "\\Pi", meaning: "Peltier-koeffisienten", unit: "V", section: "Halvledere", term: "Peltier-koeffisient", formula: peltier, id: pi-peltier }
   - { tex: "Q", meaning: "Den absolutte termokraften", term: "Termokraft", unit: "V/K", section: "Halvledere", formula: peltier, id: q-termo, note: "$Q = \\Pi/T$. Ikke ladningen $q$." }
+  # ── Fermi-flater ──
+  - { tex: "\\nu", meaning: "Antall valenselektroner per primitiv celle", section: "Fermi-flater", term: "Fermi-flate", formula: fermi-bolgevektor-2d, id: nu-elektroner, note: "Ikke frekvensen $\\nu$." }
+  - { tex: "\\mathrm X,\\ \\mathrm M", meaning: "Punkter med navn på overflaten av første Brillouin-sone; i et kvadratisk gitter midten av en side og hjørnet", section: "Fermi-flater", term: "Brillouin-sone", id: x-m-punkter, note: "I et kvadratisk gitter $\\pi/a$ og $\\sqrt2\\,\\pi/a$ fra $\\Gamma$. Ikke massen $M$." }
   # ── Laboratorieøvingene ──
   - { tex: "E", meaning: "Energien til et røntgenfoton, $hc/\\lambda$", unit: "keV", section: "Laboratorieøvingene", formula: fotonenergi, note: "Ikke det elektriske feltet $\\vec E$." }
   - { tex: "t", meaning: "Krystallittstørrelsen i Scherrer-formelen", unit: "Å", section: "Laboratorieøvingene", formula: scherrer }
