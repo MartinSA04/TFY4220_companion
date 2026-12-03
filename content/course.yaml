@@ -480,6 +480,63 @@ formulas:
     section: Ferromagnetisme og antiferromagnetisme
     tex: "M(T) = M(0)\\bigl(1 - BT^{3/2}\\bigr)"
     label: "Blochs $T^{3/2}$-lov for en ferromagnet ved $T \\ll T_c$, med en konstant $B$ for stoffet: $3{,}4 \\cdot 10^{-6}$ K$^{-3/2}$ for jern."
+  # ── Superledning ──
+  - id: perfekt-leder
+    section: Superledning
+    tex: "\\frac{\\partial\\vec B}{\\partial t} = -\\nabla\\times\\vec E = 0"
+    label: "En perfekt leder: med null resistivitet er $\\vec E = 0$ inne, og Faradays lov gir at feltet inne ikke kan endre seg. Lederen beholder feltet den hadde da den ble kald, så hva den ender med, avhenger av rekkefølgen."
+  - id: meissner
+    section: Superledning
+    tex: "B = 0, \\qquad \\chi = -1"
+    label: "Meissner-effekten: inne i en superleder under $T_c$ er $B = 0$ i et svakt felt, uansett om feltet kom før eller etter avkjølingen. Med $B = \\mu_0(H + M)$ er $M = -H$, en perfekt diamagnet."
+  - id: london
+    section: Superledning
+    tex: "\\nabla\\times\\vec j = -\\frac{n_sq^2}{m_s}\\,\\vec B"
+    label: "London-ligningen, for $n_s$ superledende partikler per volum med ladning $q$ og masse $m_s$. Partikler uten friksjon gir at $\\nabla\\times\\vec j + (n_sq^2/m_s)\\vec B$ er konstant i tiden; London-ligningen sier at den konstanten er null. For par er $n_sq^2/m_s = ne^2/m$."
+  - id: london-dybde
+    section: Superledning
+    tex: "\\nabla^2\\vec B = \\frac{\\vec B}{\\lambda^2}, \\qquad \\lambda = \\sqrt{\\frac{m_s}{\\mu_0 n_s q^2}}"
+    label: "Feltet i en superleder, fra London-ligningen og Ampères lov. Ved en plan overflate faller feltet som $B(x) = B_a e^{-x/\\lambda}$ innover, og skjermingsstrømmen like fort. $\\lambda$ er inntrengningsdybden: 12 nm for aluminium med alle ledningselektronene, målt noen titalls nanometer i rene metaller. Den vokser mot uendelig når $n_s \\to 0$ ved $T_c$."
+  - id: isotopeffekt
+    section: Superledning
+    tex: "T_c \\propto M^{-1/2}"
+    label: "Isotopeffekten, med isotopmassen $M$. Eksponenten er rundt 0,5 for kvikksølv, bly og tinn. I kvikksølv faller $T_c$ fra 4,185 K til 4,146 K når midlere atommasse øker fra 199,5 til 203,4 u. Frekvensen til gittersvingningene går som $M^{-1/2}$, så ionene er med i superledningen."
+  - id: cooper-par
+    section: Superledning
+    tex: "E_b \\approx 2\\hbar\\omega_D\\,e^{-2/[D(\\varepsilon_F)V]}"
+    label: "Bindingsenergien til to elektroner $\\vec k\\!\\uparrow$ og $-\\vec k\\!\\downarrow$ over en fylt Fermi-kule. $V$ er styrken på tiltrekningen mellom elektroner innenfor $\\hbar\\omega_D$ fra $\\varepsilon_F$, og $D(\\varepsilon_F)$ er tilstandstettheten for én spinnretning. Paret er bundet uansett hvor svak tiltrekningen er."
+  - id: ordensparameter
+    section: Superledning
+    tex: "\\Psi(\\vec r) = \\sqrt{n_s}\\,e^{i\\varphi(\\vec r)}"
+    label: "Den felles bølgefunksjonen til de superledende parene, ordensparameteren. $|\\Psi|^2 = n_s$ er tettheten av par, og fasen $\\varphi$ er den samme for alle parene."
+  - id: bcs
+    section: Superledning
+    tex: "2\\Delta = 3{,}5\\,k_BT_c, \\qquad T_c = 1{,}13\\,\\theta_D\\,e^{-1/[D(\\varepsilon_F)V]}"
+    label: "Gapet og den kritiske temperaturen i BCS-teorien. Å bryte et par koster minst $2\\Delta$, rundt $10^{-4}\\varepsilon_F$. Målte $2\\Delta/k_BT_c$ er 3,3 for aluminium, 3,5 for tinn og 4,4 for bly. $\\theta_D \\propto M^{-1/2}$ gir isotopeffekten, og $D(\\varepsilon_F)V$ er 0,17 for aluminium og 0,36 for bly. Formlene gjelder når $D(\\varepsilon_F)V \\ll 1$."
+  - id: superstrom
+    section: Superledning
+    tex: "\\vec j = \\frac{q\\hbar n_s}{m_s}\\,\\nabla\\varphi"
+    label: "Strømtettheten i en superleder uten magnetfelt, fra fasen til $\\Psi$: parene har farten $\\hbar\\nabla\\varphi/m_s$. Rundt en ring må $\\varphi$ endre seg med et helt antall $2\\pi$, så strømmen er bestemt av et helt tall."
+  - id: flukskvant
+    section: Superledning
+    tex: "\\Phi_0 = \\frac{h}{2e} = 2{,}07 \\cdot 10^{-15}\\ \\text{Wb}"
+    label: "Flukskvantet. Fluksen gjennom en superledende ring som er tykkere enn $\\lambda$, er et helt antall $\\Phi_0$, ett for hver omdreining av fasen, og hver flukslinje i en type II-superleder bærer ett. Ladningen $2e$ er ladningen til et par."
+  - id: kritisk-felt
+    section: Superledning
+    tex: "F_N - F_S = \\frac{B_c^2}{2\\mu_0}"
+    label: "Energien superledningen sparer per volum, fra det kritiske feltet $B_c$: å holde feltet $B_a$ ute koster $B_a^2/2\\mu_0$ per volum, og ved $B_c$ er det like mye. $B_c$ ved 0 K er 0,0105 T for aluminium, 0,031 T for tinn og 0,080 T for bly."
+  - id: kappa
+    section: Superledning
+    tex: "\\kappa = \\frac{\\lambda}{\\xi}: \\qquad \\kappa < \\frac{1}{\\sqrt2}\\ \\text{type I}, \\qquad \\kappa > \\frac{1}{\\sqrt2}\\ \\text{type II}"
+    label: "Ginzburg-Landau-parameteren. En grense mellom et normalt og et superledende område koster om lag $(\\xi - \\lambda)B_c^2/2\\mu_0$ per flate, så med kort $\\xi$ lønner det seg å slippe feltet inn i flukslinjer. Aluminium har $\\kappa \\approx 0{,}01$, bly 0,45 og niob 1."
+  - id: bc2
+    section: Superledning
+    tex: "B_{c2} \\approx \\frac{\\Phi_0}{\\pi\\xi^2}"
+    label: "Det øvre kritiske feltet i en type II-superleder, som et overslag: ett flukskvant per flate $\\pi\\xi^2$, når kjernene til flukslinjene står så tett de kan. Jo kortere $\\xi$, desto sterkere felt tåler superledningen; niob-titan er superledende opp til rundt 10 T ved 4 K, bly bare til 0,08 T ved 0 K."
+  - id: josephson
+    section: Superledning
+    tex: "I = I_c\\sin(\\varphi_2 - \\varphi_1), \\qquad f = \\frac{2eV}{h}"
+    label: "Josephson-effekten i en kontakt av to superledere med et tynt isolerende lag imellom. Uten spenning bestemmer faseforskjellen strømmen, opp til den kritiske strømmen $I_c$. Med spenningen $V$ øker faseforskjellen med $2eV/\\hbar$ per sekund, og strømmen svinger med frekvensen $f$: 483,6 MHz per mikrovolt."
   # ── Laboratorieøvingene ──
   - id: fotonenergi
     section: Røntgendiffraksjon i laben
@@ -966,6 +1023,64 @@ glossary:
   - term: Magnon
     section: Ferromagnetisme og antiferromagnetisme
     definition: "Ett kvant $\\hbar\\omega$ av en spinnbølge. Et magnon senker summen av $S_z$ med én, som når ett spinn ½ snur, men snuingen er delt på alle spinnene. Magnoner er bosoner, og antallet ved lave temperaturer går som $T^{3/2}$."
+  # ── Superledning ──
+  - term: Superledning
+    section: Superledning
+    definition: "Tilstanden under den kritiske temperaturen $T_c$ der resistiviteten er null og et svakt magnetfelt blir skjøvet ut. Ledningselektronene danner Cooper-par, og alle parene er i den samme tilstanden."
+  - term: Perfekt leder
+    section: Superledning
+    definition: "En tenkt leder med null resistivitet og ellers vanlige egenskaper. Da er $\\vec E = 0$ inne, så feltet inne kan ikke endre seg, og lederen beholder feltet den hadde da den ble kald. En superleder skyver i tillegg feltet ut."
+  - term: Meissner-effekten
+    section: Superledning
+    definition: "At $B = 0$ inne i en superleder under $T_c$ i et svakt felt, uansett om feltet kom før eller etter avkjølingen. Superlederen er en perfekt diamagnet, $\\chi = -1$."
+  - term: London-ligningen
+    section: Superledning
+    definition: "$\\nabla\\times\\vec j = -(n_sq^2/m_s)\\vec B$ for de superledende partiklene. Partikler uten friksjon gir at $\\nabla\\times\\vec j + (n_sq^2/m_s)\\vec B$ er konstant i tiden, og London-ligningen sier at den er null. Med Ampères lov gir den $\\nabla^2\\vec B = \\vec B/\\lambda^2$."
+  - term: Inntrengningsdybde
+    section: Superledning
+    definition: "$\\lambda = \\sqrt{m_s/\\mu_0n_sq^2}$, hvor langt feltet og skjermingsstrømmen når inn i en superleder: $B(x) = B_a e^{-x/\\lambda}$. Noen titalls nanometer i rene metaller, og den vokser mot uendelig ved $T_c$."
+  - term: Isotopeffekten
+    section: Superledning
+    definition: "At $T_c$ avhenger av isotopmassen, $T_c \\propto M^{-1/2}$ i mange metaller. Elektronene merker ikke nøytronene, men frekvensen til gittersvingningene går som $M^{-1/2}$, så ionene er med i superledningen."
+  - term: Cooper-par
+    section: Superledning
+    definition: "To elektroner $\\vec k\\!\\uparrow$ og $-\\vec k\\!\\downarrow$ nær $\\varepsilon_F$ bundet av tiltrekningen gjennom gitteret. Over en fylt Fermi-kule binder selv en svak tiltrekning. Paret har spinn null og er om lag en koherenslengde stort, så millioner av andre par ligger innenfor volumet til paret."
+  - term: BCS-teorien
+    section: Superledning
+    definition: "Teorien til Bardeen, Cooper og Schrieffer: elektronene danner Cooper-par, og alle parene er i den samme tilstanden, BCS-tilstanden, med én felles fase. Den gir energigapet med $2\\Delta = 3{,}5\\,k_BT_c$ og $T_c = 1{,}13\\,\\theta_D\\,e^{-1/[D(\\varepsilon_F)V]}$."
+  - term: Ordensparameter
+    section: Superledning
+    definition: "$\\Psi = \\sqrt{n_s}\\,e^{i\\varphi}$, den felles bølgefunksjonen til de superledende parene i Ginzburg-Landau-teorien. $|\\Psi|^2 = n_s$ er null over $T_c$ og vokser fra null under."
+  - term: Energigap i en superleder
+    section: Superledning
+    definition: "Et belte med bredde $2\\Delta$ rundt $\\varepsilon_F$ uten tilstander for ett elektron, fordi å ta et elektron ut av BCS-tilstanden bryter et par. Rundt en millielektronvolt. Det kommer av tiltrekningen mellom elektronene, ikke av gitterpotensialet som båndgapet, og er null ved $T_c$."
+  - term: Koherenslengde
+    section: Superledning
+    definition: "$\\xi$, størrelsen på et Cooper-par og den korteste avstanden tettheten $n_s$ kan endre seg over. 1600 nm i aluminium og 83 nm i bly, og kortere i legeringer, der den frie veilengden er kort."
+  - term: Flukskvant
+    section: Superledning
+    definition: "$\\Phi_0 = h/2e = 2{,}07 \\cdot 10^{-15}$ Wb. Fluksen gjennom en superledende ring som er tykkere enn $\\lambda$, er et helt antall $\\Phi_0$, ett for hver omdreining fasen gjør rundt ringen, og hver flukslinje i en type II-superleder bærer ett."
+  - term: Kritisk felt
+    section: Superledning
+    definition: "$B_c$, feltet der en type I-superleder blir normal. Energien $B_c^2/2\\mu_0$ det koster å holde feltet ute, er da like stor som det superledningen sparer. 0,080 T for bly ved 0 K, og null ved $T_c$."
+  - term: Type I-superleder
+    section: Superledning
+    definition: "En superleder med $\\kappa = \\lambda/\\xi < 1/\\sqrt2$. En grense mot et normalt område koster energi, så den holder alt felt ute opp til $B_c$ og blir så normal i hele prøven. De fleste rene metaller, som aluminium og bly."
+  - term: Type II-superleder
+    section: Superledning
+    definition: "En superleder med $\\kappa = \\lambda/\\xi > 1/\\sqrt2$. En grense mot et normalt område sparer energi, så fra $B_{c1}$ kommer feltet inn i flukslinjer, og stoffet er superledende opp til $B_{c2}$. Niob og de fleste legeringer, som niob-titan i MR-spoler."
+  - term: Flukslinje
+    section: Superledning
+    definition: "En normal kjerne med radius om lag $\\xi$ gjennom en type II-superleder, der feltet går gjennom, med strøm i en sirkel rundt. Fasen går én omdreining rundt kjernen, og flukslinjen bærer ett flukskvant."
+  - term: Josephson-effekten
+    section: Superledning
+    definition: "Strømmen av par gjennom et tynt isolerende lag mellom to superledere. Uten spenning er den $I = I_c\\sin(\\varphi_2 - \\varphi_1)$, bestemt av faseforskjellen. Med en spenning $V$ svinger den med frekvensen $f = 2eV/h$, som spenningsnormalene i målelaboratoriene bygger på."
+  - term: SQUID
+    section: Superledning
+    definition: "To Josephson-kontakter i en superledende ring. Den største strømmen ringen fører uten spenning, gjentar seg for hvert flukskvant gjennom ringen, så den måler magnetisk fluks i brøkdeler av $\\Phi_0$."
+  - term: Høytemperatur-superleder
+    section: Superledning
+    definition: "En superleder med $T_c$ langt over de 23 K som var rekorden før 1986, særlig kobberoksidene, som $\\mathrm{YBa_2Cu_3O_7}$ med 93 K. Elektronene er paret, men hva som binder parene, er ikke fullt forstått."
   # ── Laboratorieøvingene ──
   - term: Karakteristisk røntgenstråling
     section: Røntgendiffraksjon i laben
@@ -1119,7 +1234,7 @@ symbols:
   - { tex: "(hkl)", meaning: "Miller-indeksene til en planfamilie", section: "Gitter og struktur", term: "Miller-indekser", id: hkl, note: "$\\{hkl\\}$ er familiene symmetrien gjør likeverdige, og $[uvw]$ er en retning. Indeksen $k$ er et heltall, ikke bølgevektoren." }
   - { tex: "d_{hkl}", meaning: "Avstanden mellom naboplan i familien $(hkl)$", unit: "Å", section: "Gitter og struktur", term: "Planavstand", formula: planavstand-G, id: dhkl, note: "$a/\\sqrt{h^2+k^2+l^2}$ i kubiske gitter. I Braggs lov skrives den $d$." }
   # ── Diffraksjon ──
-  - { tex: "\\lambda", meaning: "Bølgelengden", unit: "Å", section: "Diffraksjon", formula: bragg, id: lambda, note: "$1{,}54$ Å fra et røntgenrør med kobberanode. Ikke parameteren $\\lambda$ i frastøtningen mellom ioner eller middelfeltkonstanten $\\lambda$." }
+  - { tex: "\\lambda", meaning: "Bølgelengden", unit: "Å", section: "Diffraksjon", formula: bragg, id: lambda, note: "$1{,}54$ Å fra et røntgenrør med kobberanode. Ikke parameteren $\\lambda$ i frastøtningen mellom ioner, middelfeltkonstanten $\\lambda$ eller inntrengningsdybden $\\lambda$." }
   - { tex: "\\theta", meaning: "Bragg-vinkelen, mellom strålen og planet", unit: "°", section: "Diffraksjon", term: "Braggs lov", formula: bragg, id: theta, note: "Spredningsvinkelen mellom innfallende og spredt stråle er $2\\theta$. Ikke Debye-temperaturen $\\theta_D$." }
   - { tex: "n", meaning: "Refleksjonens orden i Braggs lov", section: "Diffraksjon", formula: bragg, note: "Et heltall. Ikke elektrontettheten $n$ eller antall fononer $n$." }
   - { tex: "\\vec k", meaning: "Bølgevektoren til strålingen, en gittersvingning eller et elektron", unit: "m⁻¹", section: "Diffraksjon", id: k, note: "Lengden er $k = 2\\pi/\\lambda$. Ikke Boltzmanns konstant $k_B$ eller Miller-indeksen $k$ i $(hkl)$." }
@@ -1128,7 +1243,7 @@ symbols:
   - { tex: "\\vec b_1,\\ \\vec b_2,\\ \\vec b_3", meaning: "De primitive vektorene i det resiproke gitteret", unit: "m⁻¹", section: "Diffraksjon", term: "Resiprokt gitter", formula: resiproke-vektorer, note: "$\\vec a_i\\cdot\\vec b_j = 2\\pi\\delta_{ij}$, så $\\vec b_1$ står normalt på $\\vec a_2$ og $\\vec a_3$." }
   - { tex: "F(\\vec Q)", meaning: "Spredningsamplituden", section: "Diffraksjon", formula: spredningsamplitude, note: "Intensiteten er $I \\propto |F|^2$." }
   - { tex: "V_c", meaning: "Volumet av den primitive cellen", unit: "Å³", section: "Diffraksjon", formula: primitiv-celle-volum, id: vc, note: "$\\vec a_1\\cdot(\\vec a_2\\times\\vec a_3)$, nevneren i $\\vec b_i$." }
-  - { tex: "V", meaning: "Volumet av krystallen", unit: "Å³", section: "Diffraksjon", formula: fourier-tetthet, id: v-krystall, note: "I $F = V\\rho_{\\vec G}$. Ikke akselerasjonsspenningen $V$ i elektronmikroskopet." }
+  - { tex: "V", meaning: "Volumet av krystallen", unit: "Å³", section: "Diffraksjon", formula: fourier-tetthet, id: v-krystall, note: "I $F = V\\rho_{\\vec G}$. Ikke akselerasjonsspenningen $V$ i elektronmikroskopet, spenningen $V$ over en Josephson-kontakt eller tiltrekningen $V$ i BCS-teorien." }
   - { tex: "V^*", meaning: "Volumet av den primitive cellen i det resiproke gitteret", unit: "Å⁻³", section: "Diffraksjon", formula: resiprokt-volum, id: v-resiprok, note: "$(2\\pi)^3/V_c$." }
   - { tex: "\\rho(\\vec r)", meaning: "Spredningstettheten", section: "Diffraksjon", term: "Spredningstetthet", formula: spredningsamplitude, note: "Elektrontettheten for røntgen, kjernene for nøytroner. $\\rho_{\\vec G}$ er koeffisientene i Fourier-rekken. Ikke resistiviteten $\\rho$." }
   - { tex: "S_{hkl}", meaning: "Strukturfaktoren, summen over atomene i basisen", section: "Diffraksjon", term: "Strukturfaktor", formula: strukturfaktor, id: shkl, note: "Amplituden fra krystallen er $F = NS_{hkl}$, og $I \\propto |S_{hkl}|^2$. $(x_j, y_j, z_j)$ er posisjonen til atom $j$ i relative koordinater." }
@@ -1141,7 +1256,7 @@ symbols:
   - { tex: "\\varepsilon", meaning: "Dybden av brønnen i Lennard-Jones-potensialet", unit: "eV", section: "Krystallbinding", term: "Lennard-Jones-potensialet", formula: lennard-jones, note: "$0{,}0104$ eV for argon. Ikke $\\varepsilon_0$ i $4\\pi\\varepsilon_0$, og ikke energien $\\varepsilon$ til et elektron." }
   - { tex: "\\sigma", meaning: "Avstanden der Lennard-Jones-potensialet er null", unit: "Å", section: "Krystallbinding", formula: lennard-jones, note: "$3{,}40$ Å for argon. Ikke ledningsevnen $\\sigma$." }
   - { tex: "\\alpha", meaning: "Madelung-konstanten", section: "Krystallbinding", term: "Madelung-konstant", formula: madelung-konstant, id: alpha, note: "$1{,}748$ for NaCl. Ikke cellevinkelen $\\alpha$ eller polariserbarheten $\\alpha$ i van der Waals-bindingen." }
-  - { tex: "\\lambda", meaning: "Styrken på frastøtningen $\\lambda e^{-R/\\rho}$ mellom nærmeste naboer", unit: "eV", section: "Krystallbinding", formula: madelung-energi, note: "En empirisk parameter. Ikke bølgelengden $\\lambda$ eller middelfeltkonstanten $\\lambda$." }
+  - { tex: "\\lambda", meaning: "Styrken på frastøtningen $\\lambda e^{-R/\\rho}$ mellom nærmeste naboer", unit: "eV", section: "Krystallbinding", formula: madelung-energi, note: "En empirisk parameter. Ikke bølgelengden $\\lambda$, middelfeltkonstanten $\\lambda$ eller inntrengningsdybden $\\lambda$." }
   - { tex: "\\rho", meaning: "Rekkevidden til frastøtningen mellom ionene", unit: "Å", section: "Krystallbinding", formula: madelung-likevekt, note: "$0{,}32$ Å i NaCl, omtrent en tidel av $R_0$. Ikke resistiviteten $\\rho$." }
   - { tex: "q", meaning: "Ladningen til et ion", unit: "C", section: "Krystallbinding", formula: madelung-energi, note: "For ioner med én elementærladning er $q^2/4\\pi\\varepsilon_0 = 14{,}40$ eV·Å." }
   - { tex: "p_j,\\ p_{ij}", meaning: "Avstanden fra ett atom eller ion til atom eller ion $j$, i enheter av $R$", section: "Krystallbinding", formula: madelung-konstant, id: pij, note: "De nærmeste naboene har $p_j = 1$. Ikke dipolmomentet $p_A$ i van der Waals-bindingen." }
@@ -1167,7 +1282,7 @@ symbols:
   - { tex: "L", meaning: "Lengden av kjeden eller kanten av krystallen", unit: "m", section: "Fononer og varmekapasitet", formula: tillatte-k, note: "$L = Na$ for en kjede av $N$ atomer. Ikke Lorenz-tallet $L$." }
   - { tex: "\\vec k_1,\\ \\vec k_2,\\ \\vec k_3", meaning: "Bølgevektorene når to fononer blir til ett", unit: "m⁻¹", section: "Fononer og varmekapasitet", term: "Umklapp-prosess", formula: umklapp, note: "$\\vec k_3 = \\vec k_1 + \\vec k_2 - \\vec G$ ligger i første Brillouin-sone." }
   # ── Frie elektroner ──
-  - { tex: "n", meaning: "Elektrontettheten, $N/V$", unit: "m⁻³", section: "Frie elektroner", formula: fermi-bolgevektor, id: n, note: "$8{,}45 \\cdot 10^{28}$ m⁻³ i kobber, ett ledningselektron per atom. I magnetismen er $n$ også antall ioner eller atomer per volum. Ikke refleksjonsordenen $n$ i Braggs lov." }
+  - { tex: "n", meaning: "Elektrontettheten, $N/V$", unit: "m⁻³", section: "Frie elektroner", formula: fermi-bolgevektor, id: n, note: "$8{,}45 \\cdot 10^{28}$ m⁻³ i kobber, ett ledningselektron per atom. I magnetismen er $n$ også antall ioner eller atomer per volum. Ikke refleksjonsordenen $n$ i Braggs lov eller antall omdreininger $n$ rundt en superledende ring." }
   - { tex: "\\tau", meaning: "Relaksasjonstiden, middeltiden mellom to kollisjoner", unit: "s", section: "Frie elektroner", term: "Relaksasjonstid", formula: drude-ledningsevne, id: tau, note: "$2{,}5 \\cdot 10^{-14}$ s i kobber ved romtemperatur. $\\tau_L$ og $\\tau_i$ er tidene mellom kollisjoner med fononer og med urenheter." }
   - { tex: "\\vec E", meaning: "Elektrisk felt", unit: "V/m", section: "Frie elektroner", formula: drude-ledningsevne, note: "$E_y$ er Hall-feltet. Ikke energien $E$ til et foton eller en svingning, eller $E$ for energien i eksamensoppgavene." }
   - { tex: "v_d", meaning: "Drifthastigheten, $-eE\\tau/m$", unit: "m/s", section: "Frie elektroner", formula: drude-ledningsevne, id: vd, note: "0,07 mm/s for 1 A gjennom 1 mm² kobber." }
@@ -1185,7 +1300,7 @@ symbols:
   - { tex: "k_F", meaning: "Fermi-bølgevektoren, radien i Fermi-kula", unit: "m⁻¹", section: "Frie elektroner", term: "Fermi-kule", formula: fermi-bolgevektor, id: kf, note: "$1{,}36$ Å⁻¹ i kobber." }
   - { tex: "v_F", meaning: "Fermi-hastigheten, $\\hbar k_F/m$", unit: "m/s", section: "Frie elektroner", formula: fermi-hastighet, note: "$1{,}57 \\cdot 10^6$ m/s i kobber." }
   - { tex: "T_F", meaning: "Fermi-temperaturen, $\\varepsilon_F/k_B$", unit: "K", section: "Frie elektroner", term: "Fermi-temperatur", formula: fermi-hastighet, note: "$81\\,000$ K i kobber." }
-  - { tex: "D(\\varepsilon)", meaning: "Tilstandstettheten for elektronene, antall tilstander per energi", unit: "eV⁻¹", section: "Frie elektroner", term: "Tilstandstetthet", formula: elektron-tilstandstetthet, note: "$3N/2\\varepsilon_F$ ved Fermi-energien, med begge spinnretningene." }
+  - { tex: "D(\\varepsilon)", meaning: "Tilstandstettheten for elektronene, antall tilstander per energi", unit: "eV⁻¹", section: "Frie elektroner", term: "Tilstandstetthet", formula: elektron-tilstandstetthet, note: "$3N/2\\varepsilon_F$ ved Fermi-energien, med begge spinnretningene. I superledningen er $D(\\varepsilon_F)$ for én spinnretning." }
   - { tex: "U_0", meaning: "Energien til elektrongassen ved $T = 0$", unit: "J", section: "Frie elektroner", formula: elektrongass-energi, note: "$\\tfrac35 N\\varepsilon_F$." }
   - { tex: "\\delta\\vec k", meaning: "Forskyvningen av Fermi-kula i et felt", unit: "m⁻¹", section: "Frie elektroner", formula: fermi-kula-forskyvning, id: delta-k, note: "$-e\\vec E\\tau/\\hbar$, $5 \\cdot 10^{-11}$ av $k_F$ for 1 A gjennom 1 mm² kobber." }
   - { tex: "C_\\text{el}", meaning: "Varmekapasiteten til elektrongassen", unit: "J/K", section: "Frie elektroner", formula: elektron-varmekapasitet, note: "Rundt én prosent av den klassiske verdien $\\tfrac32 Nk_B$ ved romtemperatur." }
@@ -1245,16 +1360,35 @@ symbols:
   - { tex: "J", meaning: "Utvekslingsintegralet, energien som skiller motsatte fra parallelle nabospinn", unit: "meV", section: "Magnetisme", term: "Utvekslingsintegral", formula: utveksling-to-spinn, id: j-utveksling, note: "Omtrent 17 meV i jern fra middelfeltteorien. Ikke dreieimpulsen $J$ til et ion." }
   - { tex: "\\vec S_i", meaning: "Spinnet på plass $i$ i gitteret, i enheter av $\\hbar$", section: "Magnetisme", formula: heisenberg, id: s-spinn, note: "$S$ er spinnkvantetallet, ½ for ett elektron." }
   - { tex: "\\mathcal H", meaning: "Hamilton-operatoren, energien til spinnene", unit: "eV", section: "Magnetisme", term: "Heisenberg-modellen", formula: heisenberg, id: hamilton, note: "Ikke feltstyrken $H$." }
-  - { tex: "\\lambda", meaning: "Middelfeltkonstanten: naboene virker som feltet $\\lambda M$", section: "Magnetisme", term: "Middelfeltteori", formula: middelfelt, id: lambda-middelfelt, note: "Dimensjonsløs. Ikke bølgelengden $\\lambda$ eller parameteren $\\lambda$ i frastøtningen mellom ioner." }
-  - { tex: "T_c", meaning: "Curie-temperaturen", unit: "K", section: "Magnetisme", term: "Curie-temperatur", formula: curie-weiss, id: tc-curie, note: "1043 K i jern." }
+  - { tex: "\\lambda", meaning: "Middelfeltkonstanten: naboene virker som feltet $\\lambda M$", section: "Magnetisme", term: "Middelfeltteori", formula: middelfelt, id: lambda-middelfelt, note: "Dimensjonsløs. Ikke bølgelengden $\\lambda$, parameteren $\\lambda$ i frastøtningen mellom ioner eller inntrengningsdybden $\\lambda$." }
+  - { tex: "T_c", meaning: "Curie-temperaturen", unit: "K", section: "Magnetisme", term: "Curie-temperatur", formula: curie-weiss, id: tc-curie, note: "1043 K i jern. Det samme symbolet som den kritiske temperaturen til en superleder." }
   - { tex: "T_N", meaning: "Néel-temperaturen", unit: "K", section: "Magnetisme", term: "Néel-temperatur", formula: vekslende-magnetisering, id: tn-neel, note: "525 K i NiO." }
   - { tex: "B", meaning: "Konstanten i Blochs $T^{3/2}$-lov", unit: "K$^{-3/2}$", section: "Magnetisme", formula: bloch, id: b-bloch, note: "$3{,}4 \\cdot 10^{-6}$ K$^{-3/2}$ i jern. Ikke flukstettheten $B$." }
-  - { tex: "N_s", meaning: "Den vekslende magnetiseringen i en antiferromagnet", section: "Magnetisme", term: "Vekslende magnetisering", formula: vekslende-magnetisering, id: ns-vekslende }
+  - { tex: "N_s", meaning: "Den vekslende magnetiseringen i en antiferromagnet", section: "Magnetisme", term: "Vekslende magnetisering", formula: vekslende-magnetisering, id: ns-vekslende, note: "Ikke tettheten $n_s$ av superledende partikler." }
+  # ── Superledning ──
+  - { tex: "T_c", meaning: "Den kritiske temperaturen, der et stoff blir superledende", unit: "K", section: "Superledning", term: "Superledning", formula: bcs, id: tc-superleder, note: "4,2 K for kvikksølv, 1,14 K for aluminium og 7,2 K for bly. Det samme symbolet som Curie-temperaturen." }
+  - { tex: "B_a", meaning: "Det ytre feltet", unit: "T", section: "Superledning", formula: london-dybde, id: b-ytre, note: "Det samme som $\\mu_0H$ i magnetismen." }
+  - { tex: "B_c", meaning: "Det kritiske feltet, der en type I-superleder blir normal", unit: "T", section: "Superledning", term: "Kritisk felt", formula: kritisk-felt, id: b-kritisk, note: "0,080 T for bly ved 0 K." }
+  - { tex: "B_{c1},\\ B_{c2}", meaning: "Det nedre og det øvre kritiske feltet i en type II-superleder", unit: "T", section: "Superledning", term: "Type II-superleder", formula: bc2, id: b-c1-c2, note: "Flukslinjene kommer inn ved $B_{c1}$, og ved $B_{c2}$ blir stoffet normalt." }
+  - { tex: "B_\\text{inne}", meaning: "Middelfeltet inne i en superleder", unit: "T", section: "Superledning", term: "Flukslinje", formula: bc2, id: b-inne, note: "$\\Phi_0$ ganger antall flukslinjer per flate." }
+  - { tex: "n_s,\\ q,\\ m_s", meaning: "Tettheten, ladningen og massen til de superledende partiklene", section: "Superledning", term: "London-ligningen", formula: london-dybde, id: ns-superleder, note: "For par er $n_s = n/2$, $q = -2e$ og $m_s = 2m$. Ikke den vekslende magnetiseringen $N_s$." }
+  - { tex: "\\lambda", meaning: "Inntrengningsdybden", unit: "nm", section: "Superledning", term: "Inntrengningsdybde", formula: london-dybde, id: lambda-london, note: "Noen titalls nanometer. Ikke bølgelengden $\\lambda$, parameteren $\\lambda$ i frastøtningen mellom ioner eller middelfeltkonstanten $\\lambda$." }
+  - { tex: "\\xi", meaning: "Koherenslengden, størrelsen på et Cooper-par", unit: "nm", section: "Superledning", term: "Koherenslengde", formula: kappa, id: xi-koherens, note: "1600 nm i aluminium, 83 nm i bly." }
+  - { tex: "\\kappa", meaning: "Ginzburg-Landau-parameteren $\\lambda/\\xi$", section: "Superledning", formula: kappa, id: kappa-gl, note: "Dimensjonsløs. Under $1/\\sqrt2$ type I, over type II." }
+  - { tex: "\\Psi,\\ \\varphi", meaning: "Den felles bølgefunksjonen til parene og fasen dens", section: "Superledning", term: "Ordensparameter", formula: ordensparameter, id: psi-superleder, note: "$|\\Psi|^2 = n_s$. Ikke bølgefunksjonen $\\psi$ til ett elektron eller vinkelen $\\varphi$ mellom to reflekser." }
+  - { tex: "n", meaning: "Antall omdreininger fasen gjør rundt en superledende ring", section: "Superledning", formula: superstrom, id: n-omdreininger, note: "Et helt tall. Ikke elektrontettheten $n$." }
+  - { tex: "F_N,\\ F_S", meaning: "Den frie energien per volum i normal og superledende tilstand", unit: "J/m³", section: "Superledning", formula: kritisk-felt, id: fn-fs, note: "Ikke spredningsamplituden $F$." }
+  - { tex: "\\Delta", meaning: "Halve energigapet i en superleder", unit: "meV", section: "Superledning", term: "Energigap i en superleder", formula: bcs, id: delta-gap, note: "Gapet er $2\\Delta$: 1,15 meV for tinn." }
+  - { tex: "V", meaning: "Styrken på tiltrekningen mellom to elektroner nær $\\varepsilon_F$", section: "Superledning", term: "BCS-teorien", formula: bcs, id: v-tiltrekning, note: "$D(\\varepsilon_F)V$ er dimensjonsløs, med $D(\\varepsilon_F)$ for én spinnretning. Ikke spenningen $V$." }
+  - { tex: "E_b", meaning: "Bindingsenergien til et Cooper-par", unit: "meV", section: "Superledning", term: "Cooper-par", formula: cooper-par, id: eb-cooper }
+  - { tex: "\\Phi_0", meaning: "Flukskvantet, $h/2e$", unit: "Wb", section: "Superledning", term: "Flukskvant", formula: flukskvant, id: phi0, note: "$2{,}07 \\cdot 10^{-15}$ Wb." }
+  - { tex: "I_c", meaning: "Den kritiske strømmen, den største strømmen en Josephson-kontakt fører uten spenning", unit: "A", section: "Superledning", term: "Josephson-effekten", formula: josephson, id: ic-josephson }
+  - { tex: "V", meaning: "Spenningen over en Josephson-kontakt", unit: "V", section: "Superledning", term: "Josephson-effekten", formula: josephson, id: v-josephson, note: "Ikke styrken $V$ på tiltrekningen i BCS-teorien." }
   # ── Laboratorieøvingene ──
   - { tex: "E", meaning: "Energien til et røntgenfoton, $hc/\\lambda$", unit: "keV", section: "Laboratorieøvingene", formula: fotonenergi, note: "Ikke det elektriske feltet $\\vec E$." }
   - { tex: "t", meaning: "Krystallittstørrelsen i Scherrer-formelen", unit: "Å", section: "Laboratorieøvingene", formula: scherrer }
   - { tex: "\\beta", meaning: "Bredden av en topp ved halv høyde, på $2\\theta$-skalaen", unit: "rad", section: "Laboratorieøvingene", formula: scherrer }
-  - { tex: "V", meaning: "Akselerasjonsspenningen i elektronmikroskopet", unit: "kV", section: "Laboratorieøvingene", formula: elektron-bolgelengde, note: "60 til 500 kV i et TEM. Ikke volumet $V$ eller indeksen $V$ i soneaksen $[UVW]$." }
+  - { tex: "V", meaning: "Akselerasjonsspenningen i elektronmikroskopet", unit: "kV", section: "Laboratorieøvingene", formula: elektron-bolgelengde, note: "60 til 500 kV i et TEM. Ikke volumet $V$, indeksen $V$ i soneaksen $[UVW]$ eller spenningen $V$ over en Josephson-kontakt." }
   - { tex: "R_{hkl}", meaning: "Avstanden fra sentrum til refleksen $hkl$ på diffraksjonsbildet", unit: "mm", section: "Laboratorieøvingene", formula: kameralikning, note: "Måles i mm eller piksler på bildet. Ikke naboavstanden $R$." }
   - { tex: "L", meaning: "Kameralengden i elektronmikroskopet", unit: "m", section: "Laboratorieøvingene", term: "Kameralengde", formula: kameralikning, id: kameralengde, note: "Bare produktet $\\lambda L$ inngår. Ikke kjedelengden $L$ eller Lorenz-tallet $L$." }
   - { tex: "[UVW]", meaning: "Soneaksen, retningen strålen går gjennom krystallen", section: "Laboratorieøvingene", term: "Soneakse", formula: soneakse, id: uvw }

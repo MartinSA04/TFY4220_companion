@@ -1,0 +1,623 @@
+---
+order: 13
+title: "Superledning"
+summary: "Hvorfor motstanden i noen metaller faller til null under en kritisk temperatur og magnetfeltet blir skjøvet ut: inntrengningsdybden, gitteret som binder elektronene i Cooper-par, energigapet, fasen som holder strømmen i gang, type I og type II, Josephson-kontakten og høytemperatur-superlederne."
+importance: core
+tag: "Uke 46 · Kittel kap. 10"
+part: "Del IV: Noen avsluttende emner"
+updated: 2026-12-03
+---
+
+<LearningGoals>
+
+- Forklare hvorfor en superleder er mer enn en perfekt leder, og hva Meissner-effekten er.
+- Vise at et magnetfelt avtar over inntrengningsdybden $\lambda$ inn i en superleder, og regne ut $\lambda$.
+- Forklare hvordan gitteret får to elektroner til å tiltrekke hverandre, og hva isotopeffekten viser.
+- Beskrive Cooper-par og BCS-tilstanden, og bruke ${2\Delta = 3{,}5\,k_BT_c}$.
+- Forklare de to grunnene til at strømmen i en superledende ring ikke avtar.
+- Skille type I fra type II ved $\lambda$ og $\xi$, og beskrive flukslinjene i en type II-superleder.
+- Forklare hva som skjer i en Josephson-kontakt, og hva den brukes til.
+
+</LearningGoals>
+
+<ExamText>
+
+Under den kritiske temperaturen $T_c$ er resistiviteten i en superleder null, og et svakt magnetfelt blir skjøvet ut. Begge deler kommer av at ledningselektronene danner par, og at alle parene er i den samme tilstanden.
+
+</ExamText>
+
+I en MR-maskin på et sykehus lager en spole av niob-titan-tråd et felt på 1,5 eller 3 T. Tråden ligger
+i flytende helium ved 4 K. Når strømmen er satt i gang, kobles spolen sammen med seg selv til en lukket
+sløyfe, og strømmen går rundt i årevis uten noen strømkilde. En spole av kobber trenger en strømkilde så
+lenge feltet skal stå, og effekten blir til varme i tråden. Målinger av feltet fra en superledende spole
+setter tiden strømmen bruker på å dø ut, til minst 100 000 år.
+
+Strøm uten motstand er det ene en superleder kan som en vanlig leder ikke kan. Det andre er at den skyver
+et magnetfelt ut av seg. Begge deler kommer av at ledningselektronene danner par, og at alle parene er i
+den samme tilstanden.
+
+## Null motstand og Meissner-effekten
+
+<ExamText>
+
+Null resistivitet alene gir ${\vec E = 0}$ inne i lederen, og Faradays lov gir da ${\partial\vec B/\partial t = 0}$. En perfekt leder beholder derfor feltet den hadde da den ble kald, og hva den ender med, avhenger av rekkefølgen. Med ${B = \mu_0(H + M) = 0}$ er ${M = -H}$, så en superleder er en perfekt diamagnet med ${\chi = -1}$. Et sterkt nok felt, det kritiske feltet, ødelegger superledningen.
+
+</ExamText>
+
+Kamerlingh Onnes kjølte kvikksølv med flytende helium i 1911 og målte motstanden. Ved 4,2 K falt den
+brått til under det han kunne måle. Temperaturen der et stoff blir
+<Term name="Superledning">superledende</Term>, er den kritiske temperaturen $T_c$.
+
+Null resistivitet alene setter et bestemt krav til magnetfeltet. Ohms lov er ${\vec j = \sigma\vec E}$.
+Hvis $\sigma$ går mot uendelig mens strømtettheten $\vec j$ er endelig, må ${\vec E = 0}$ inne i lederen.
+Faradays lov gir da
+
+$$
+\frac{\partial\vec B}{\partial t} = -\nabla\times\vec E = 0.
+$$
+
+Feltet inne kan altså ikke endre seg. En leder med null resistivitet og ellers vanlige egenskaper kalles en
+<Term name="Perfekt leder">perfekt leder</Term>. Den beholder feltet den hadde da den ble kald, og hva det
+feltet er, avhenger av hva du gjorde først.
+
+<Simulation
+  src="/sims/meissner.js"
+  host="dom"
+  height={400}
+  title="Perfekt leder og superleder"
+  caption="To lange sylindre sett fra enden i et loddrett ytre felt $B_a$, den ene en perfekt leder, den andre en superleder. Oransje linjer er magnetfeltet, og de fiolette tegnene er skjermingsstrømmer i overflaten, ut av (⊙) og inn i (⊗) papiret. Hver sylinder er tegnet med bare sitt eget felt. Feltet er for svakt til å ødelegge superledningen, og laget der feltet trenger inn, er for tynt til å synes."
+/>
+
+Slå på feltet mens begge sylindrene er varme. Feltlinjene går rett gjennom begge, fordi metallet er nesten
+umagnetisk. Kjøl så ned under $T_c$. Den perfekte lederen beholder feltlinjene sine. Superlederen skyver dem
+ut, og de bøyer seg rundt den. Strømmene i overflaten, skjermingsstrømmene, lager et felt som opphever det
+ytre feltet inne i superlederen. Slå av feltet. Den perfekte lederen holder fortsatt på feltet inne, og
+feltlinjene lukker seg rundt den utenfor, som rundt en stavmagnet. Nå er det skjermingsstrømmene i den
+perfekte lederen som holder feltet fast. Superlederen har ikke noe felt.
+
+Trykk «Start på nytt», kjøl ned først og slå på feltet etterpå. Nå skyver begge sylindrene feltet ut, fordi
+feltet inne i den perfekte lederen var null da den ble kald, og det kan ikke endre seg. Slå av feltet igjen,
+og ingen av dem har noe felt.
+
+Meissner og Ochsenfeld fant i 1933 at en superleder oppfører seg på samme måte i begge rekkefølgene:
+
+<Statement kind="law" name="Meissner-effekten" id="meissner-effekten">
+
+Inne i en superleder under $T_c$ er ${B = 0}$ når det ytre feltet er svakt, uansett om feltet ble slått på
+før eller etter at superlederen ble kjølt ned.
+
+</Statement>
+
+Feltet i en perfekt leder avhenger av hva som skjedde før. I en superleder avhenger det bare av temperaturen
+og det ytre feltet nå. Superledning er en egen fase av metallet, slik is er en egen fase av vann, der det
+bare er temperaturen og trykket nå som avgjør om vannet er is. Et sterkt nok felt ødelegger superledningen.
+Feltet der det skjer, er det <Term name="Kritisk felt">kritiske feltet</Term> $B_c$.
+
+Med ${B = \mu_0(H + M) = 0}$ er ${M = -H}$, altså ${\chi = -1}$. Superlederen er en perfekt
+<Term name="Diamagnetisme">diamagnet</Term>. De vanlige diamagnetiske stoffene har ${\chi \approx -10^{-5}}$.
+Magnetiseringen kommer av skjermingsstrømmene.
+
+<Callout title="Mer enn null motstand">
+
+Null resistivitet alene gir bare at feltet inne ikke endrer seg. Superledning skyver i tillegg feltet ut, og
+det følger ikke av null resistivitet.
+
+</Callout>
+
+<Quiz
+  question={"En perfekt leder og en superleder står i et felt på 10 mT og blir kjølt ned under $T_c$. Så skrus feltet opp til 20 mT, som er for svakt til å ødelegge superledningen. Hvor sterkt er feltet inne i dem?"}
+  options={["20 mT i den perfekte lederen og 0 i superlederen", "10 mT i den perfekte lederen og 0 i superlederen", "10 mT i begge", "0 i den perfekte lederen og 10 mT i superlederen"]}
+  answer={1}
+  explanation={"Feltet inne i den perfekte lederen kan ikke endre seg etter at den ble kald, så det blir værende på 10 mT, og skjermingsstrømmer i overflaten holder økningen ute. Superlederen skjøv ut feltet allerede da den ble kald, og har ${B = 0}$ uansett hva det ytre feltet gjør. 20 mT i den perfekte lederen ville bety at feltet inne endret seg, men ${\\partial\\vec B/\\partial t = 0}$ sier at det ikke kan endre seg."}
+/>
+
+## Inntrengningsdybden
+
+<ExamText>
+
+Partikler uten friksjon gir ${\partial\vec j/\partial t = (n_sq^2/m_s)\vec E}$, og Faradays lov gir at ${\nabla\times\vec j + (n_sq^2/m_s)\vec B}$ er konstant i tiden. I en perfekt leder kan konstanten være hva som helst. London-ligningen sier at den er null, og sammen med Ampères lov gir den ${\nabla^2\vec B = \vec B/\lambda^2}$. Et konstant felt løser ikke ligningen, så feltet faller som ${B_a e^{-x/\lambda}}$ fra overflaten. Når $n_s$ går mot null ved $T_c$, vokser $\lambda$ uten grense.
+
+</ExamText>
+
+Skjermingsstrømmene kan ikke gå i et uendelig tynt lag, fordi strømtettheten da måtte være uendelig. De går
+i et lag under overflaten, og feltet trenger like dypt inn. Dybden følger av hvordan elektroner uten
+friksjon svarer på et elektrisk felt.
+
+I Drude-modellen er ${m\,\mathrm dv/\mathrm dt = -eE - mv/\tau}$. Det siste leddet er friksjonen fra
+kollisjonene. La $n_s$ være tettheten av superledende partikler, med ladning $q$ og masse $m_s$, og la dem
+gå uten kollisjoner. Da akselererer feltet dem fritt, ${m_s\,\mathrm d\vec v/\mathrm dt = q\vec E}$, og
+strømtettheten ${\vec j = n_sq\vec v}$ endrer seg som
+
+$$
+\frac{\partial\vec j}{\partial t} = \frac{n_sq^2}{m_s}\,\vec E.
+$$
+
+Ta curl av begge sider og bruk Faradays lov, ${\nabla\times\vec E = -\partial\vec B/\partial t}$:
+
+$$
+\frac{\partial}{\partial t}\left(\nabla\times\vec j + \frac{n_sq^2}{m_s}\,\vec B\right) = 0.
+$$
+
+Uttrykket i parentesen er konstant i tiden. For en perfekt leder kan konstanten være hva som helst, og den
+er satt av feltet da lederen ble kald. Fritz og Heinz London antok i 1935 at den er null i en superleder,
+uansett historie. Antakelsen er <Term name="London-ligningen">London-ligningen</Term>,
+${\nabla\times\vec j = -(n_sq^2/m_s)\vec B}$, og den gir Meissner-effekten.
+
+Ampères lov, ${\nabla\times\vec B = \mu_0\vec j}$, knytter strømmen til feltet. Tar du curl av den og
+setter inn London-ligningen, står feltet alene:
+
+<Formula tex={"\\nabla^2\\vec B = \\frac{\\vec B}{\\lambda^2}, \\qquad \\lambda = \\sqrt{\\frac{m_s}{\\mu_0 n_s q^2}}"} caption={"Feltet i en superleder etter London-ligningen. $\\lambda$ er inntrengningsdybden, $n_s$ tettheten av superledende partikler og $q$ og $m_s$ ladningen og massen deres."} />
+
+<Derivation title="Fra London-ligningen til feltet">
+
+Ta curl av Ampères lov:
+${\nabla\times(\nabla\times\vec B) = \mu_0\nabla\times\vec j}$. Venstre side er
+${\nabla(\nabla\cdot\vec B) - \nabla^2\vec B}$, og ${\nabla\cdot\vec B = 0}$, så den er ${-\nabla^2\vec B}$.
+Sett inn London-ligningen på høyre side:
+
+$$
+-\nabla^2\vec B = -\mu_0\,\frac{n_sq^2}{m_s}\,\vec B
+\allowbreak\quad\Rightarrow\quad
+\nabla^2\vec B = \frac{\vec B}{\lambda^2}, \qquad \lambda^2 = \frac{m_s}{\mu_0 n_s q^2}.
+$$
+
+Ved en plan overflate i ${x = 0}$, med feltet $B_a$ parallelt med overflaten utenfor, avhenger $B$ bare av
+$x$, og ligningen er ${B'' = B/\lambda^2}$. Løsningene er $e^{-x/\lambda}$ og $e^{x/\lambda}$. Den andre
+vokser uten grense innover og faller bort, så ${B(x) = B_a e^{-x/\lambda}}$.
+
+</Derivation>
+
+Lengden $\lambda$ er <Term name="Inntrengningsdybde">inntrengningsdybden</Term>. Et konstant felt inne løser
+ikke ligningen: da er venstre side null, men høyre side er det ikke. Feltet kan bare finnes nær overflaten.
+Ved en plan overflate med feltet $B_a$ parallelt med den faller feltet som
+
+$$
+B(x) = B_a\,e^{-x/\lambda}
+$$
+
+innover. Ampères lov gir strømtettheten fra hvor bratt feltet faller, ${\mu_0 j = |\mathrm dB/\mathrm dx|}$, så
+den faller like fort. Figur 1 viser begge.
+
+<Figure
+  src="/figures/superleder-overflate.svg"
+  alt="Øverst et snitt ved overflaten av en superleder med vakuum til venstre. Oransje feltlinjer oppover står tett i vakuum og blir glissere innover i superlederen. Fiolette sirkler med kryss i et lag under overflaten. Nederst grafen til B mot x, konstant i vakuum og fallende eksponentielt i superlederen, med lambda merket der B har falt til B a delt på e."
+  width={720}
+  height={430}
+  caption="Feltet ved overflaten av en superleder, parallelt med overflaten. Feltlinjene står glissere der feltet er svakere, og skjermingsstrømmen går inn i papiret (⊗) i det samme laget. Grafen viser $B(x)$ på den samme $x$-aksen."
+  number={1}
+/>
+
+For elektronpar er ${n_s = n/2}$, ${q = -2e}$ og ${m_s = 2m}$, så ${n_sq^2/m_s = ne^2/m}$, det samme som om
+hvert elektron telte for seg. Med alle ledningselektronene i aluminium, ${n = 18{,}1 \cdot 10^{28}}$ m⁻³,
+gir formelen ${\lambda = 12}$ nm. London-ligningen er en forenkling, og målte inntrengningsdybder i rene
+metaller er større, noen titalls nanometer.
+
+Formelen sier også hva som skjer nær $T_c$. Når temperaturen nærmer seg $T_c$, går $n_s$ mot null, og
+${\lambda \propto n_s^{-1/2}}$ vokser uten grense. Ved $T_c$ trenger feltet inn i hele stoffet.
+
+<Callout title="Inntrengningsdybden">
+
+Feltet og skjermingsstrømmen finnes bare i et lag med tykkelse om lag $\lambda$, noen titalls nanometer,
+under overflaten. Dypere inne er ${B = 0}$ og ${j = 0}$.
+
+</Callout>
+
+<Quiz
+  question={"Ved en temperatur under $T_c$ er tettheten $n_s$ av superledende partikler en firedel av verdien ved 0 K. Hvor stor er inntrengningsdybden da, sammenlignet med ved 0 K?"}
+  options={["Halvparten så stor", "Like stor", "Dobbelt så stor", "Fire ganger så stor"]}
+  answer={2}
+  explanation={"${\\lambda = \\sqrt{m_s/\\mu_0n_sq^2}}$ går som $n_s^{-1/2}$, og ${(1/4)^{-1/2} = 2}$. Fire ganger så stor får du hvis du glemmer kvadratroten, og halvparten hvis du får eksponenten feil vei. Færre superledende partikler skjermer dårligere, så feltet når lenger inn."}
+/>
+
+## Isotopeffekten og Cooper-par
+
+<ExamText>
+
+Med de samme kreftene mellom ionene svinger gitteret med ${\omega \propto M^{-1/2}}$, så isotopeffekten viser at ionene er med. Et elektron passerer et ion mye raskere enn en svingeperiode, og ionet når sin største forskyvning en kvart periode senere, når elektronet er rundt 100 nm unna. Derfor opphever ikke den direkte frastøtningen tiltrekningen. Gitteret bytter energi i porsjoner på høyst $\hbar\omega_D$, og bare elektroner innenfor $\hbar\omega_D$ fra $\varepsilon_F$ har ledige tilstander å gå til. Over en fylt Fermi-kule har paret svært mange tilstander helt nede ved sin laveste energi.
+
+</ExamText>
+
+Kvikksølv finnes som flere isotoper, og $T_c$ avhenger av hvilke. Når midlere atommasse øker fra 199,5 til
+203,4 u, faller $T_c$ fra 4,185 K til 4,146 K. Målingene i flere metaller passer med
+<Term name="Isotopeffekten">isotopeffekten</Term>
+
+<Formula tex={"T_c \\propto M^{-1/2}"} caption={"Isotopeffekten, med isotopmassen $M$. Eksponenten er rundt 0,5 for kvikksølv, bly og tinn, og mindre i noen andre metaller."} />
+
+For kvikksølv gir den ${4{,}185\ \text{K} \cdot \sqrt{199{,}5/203{,}4} = 4{,}145}$ K, mot 4,146 K målt.
+
+Elektronene merker ikke hvor mange nøytroner kjernene har. Massen endrer hvor raskt ionene beveger seg. Med
+de samme kreftene mellom ionene er frekvensen til en <Term name="Fonon">gittersvingning</Term>
+${\omega \propto M^{-1/2}}$. Ionene er altså med i superledningen.
+
+<Simulation
+  src="/sims/elektron-gitter.js"
+  host="dom"
+  height={400}
+  title="Elektronet trekker i gitteret"
+  caption="Positive ioner (røde sirkler) i et gitter og to elektroner. Elektron 1 går fort gjennom gitteret. Den røde gløden er den ekstra positive ladningen der ionene står tettere enn ellers, og pilen på elektron 2 er kraften fra ionene som er flyttet. Den direkte frastøtningen mellom elektronene er ikke tegnet. Forskyvningene er overdrevet, og et virkelig spor er hundrevis av gitteravstander langt."
+/>
+
+Elektron 1 i simuleringen trekker de positive ionene mot seg der det passerer. Ionene er titusener av ganger
+tyngre enn elektronet og svarer tregt. Når de har rukket å flytte seg, er elektronet langt unna. Den røde
+gløden, der ionene står tettest, ligger derfor et stykke bak elektronet, og den dør ut etter en svingning
+eller to. Elektron 2 står ved siden av linjen elektron 1 går langs. Mens sporet går forbi, peker pilen på
+det inn mot den positive ladningen. Dra elektron 2 rundt. Foran elektron 1 trekkes det ikke. Velg ${4M}$:
+ionene svinger halvparten så fort, så sporet ligger lenger bak og er lengre, men svakere.
+
+I et virkelig metall er farten til elektronene ved $\varepsilon_F$ omtrent $10^6$ m/s. Elektronet passerer et
+ion på en brøkdel av en svingeperiode og gir det bare et lite dytt, og ionet når sin største forskyvning en
+kvart svingeperiode senere, rundt $10^{-13}$ s. Da har elektronet flyttet seg rundt 100 nm, flere hundre
+gitteravstander. Elektron 2 trekkes mot et sted der elektron 1 var for lenge siden. Den direkte
+frastøtningen mellom elektronene virker bare over korte avstander i et metall, så den opphever ikke
+tiltrekningen.
+
+Gitteret kan ikke svinge raskere enn Debye-frekvensen $\omega_D$, så elektronene kan bare bytte energi
+gjennom gitteret i porsjoner på høyst $\hbar\omega_D$. Under $\varepsilon_F$ er alle tilstandene fulle, så
+bare elektroner innenfor $\hbar\omega_D$ fra $\varepsilon_F$ har ledige tilstander å gå til. Tiltrekningen
+virker bare mellom dem, og den er liten. Cooper viste i 1956 at den likevel er nok. Legg to elektroner i
+tilstandene $\vec k\!\uparrow$ og $-\vec k\!\downarrow$ like over en fylt
+<Term name="Fermi-kule">Fermi-kule</Term>. I tomt rom må en tiltrekning ha en viss styrke før den binder to
+partikler. Over Fermi-kula kan paret bare bruke tilstandene like over $\varepsilon_F$, og der er det svært
+mange tilstander helt nede ved den laveste energien paret kan ha. Da binder selv den svakeste
+tiltrekningen. La $V$ være styrken på tiltrekningen, og $D(\varepsilon_F)$ tilstandstettheten ved
+$\varepsilon_F$ for én spinnretning, halvparten av den i den frie elektrongassen. Energien til paret ligger
+$E_b$ under $2\varepsilon_F$, med
+
+<Formula tex={"E_b \\approx 2\\hbar\\omega_D\\,e^{-2/[D(\\varepsilon_F)V]}"} caption={"Bindingsenergien til et Cooper-par over en fylt Fermi-kule. $V$ er styrken på tiltrekningen mellom to elektroner innenfor $\\hbar\\omega_D$ fra $\\varepsilon_F$, og $D(\\varepsilon_F)$ er tilstandstettheten ved $\\varepsilon_F$ for én spinnretning."} />
+
+Et slikt par er et <Term name="Cooper-par">Cooper-par</Term>. Bindingsenergien er bare en liten del av
+$\hbar\omega_D$ når ${D(\varepsilon_F)V}$ er liten, og den vokser raskt med styrken på tiltrekningen.
+
+Den samme vekselvirkningen med gitteret som binder parene, sprer elektronene i et normalt metall og gir
+motstand ved romtemperatur. Kobber, sølv og gull leder best av alle metaller, fordi elektronene
+vekselvirker svakt med gitteret, og ingen av dem er funnet superledende. Bly leder 12 ganger dårligere ved
+romtemperatur og er superledende under 7,2 K.
+
+<Callout title="Tiltrekningen gjennom gitteret">
+
+Ionene svarer for tregt til å følge et elektron, så de etterlater et spor av positiv ladning som trekker et
+annet elektron til seg, langt fra det første. Over en fylt Fermi-kule binder selv en svak tiltrekning to
+elektroner $\vec k\!\uparrow$ og $-\vec k\!\downarrow$ til et Cooper-par.
+
+</Callout>
+
+## BCS-teorien og energigapet
+
+<ExamText>
+
+Et par har spinn null og er ikke et fermion, så Pauli-prinsippet hindrer ikke parene i å være i BCS-tilstanden. Et par er om lag $\xi$ stort, så parene overlapper. Ved 0 K følger alle ledningselektronene den felles bølgefunksjonen, og ${n_s = n/2}$ par per volum. Gapet ligger rundt $\varepsilon_F$ og kommer av tiltrekningen mellom elektronene, ikke av gitterpotensialet. Med $\theta_D \propto M^{-1/2}$ gir formelen for $T_c$ isotopeffekten, og en sterkere kobling til gitteret gir høyere $T_c$. Formlene gjelder når ${D(\varepsilon_F)V \ll 1}$.
+
+</ExamText>
+
+Bardeen, Cooper og Schrieffer gjorde Coopers par til en teori for hele metallet i 1957, og
+<Term name="BCS-teorien">BCS-teorien</Term> er oppkalt etter dem. Elektronene parer seg,
+$\vec k\!\uparrow$ med $-\vec k\!\downarrow$. Et par har spinn null og er ikke et fermion, så
+Pauli-prinsippet hindrer ikke parene i å være i den samme tilstanden. I grunntilstanden til metallet,
+BCS-tilstanden, har alle parene den samme bølgefunksjonen:
+
+<Formula tex={"\\Psi(\\vec r) = \\sqrt{n_s}\\,e^{i\\varphi(\\vec r)}"} caption={"Bølgefunksjonen til de superledende parene. $|\\Psi|^2 = n_s$ er tettheten av par, og fasen $\\varphi$ er den samme for alle parene. Ginzburg og Landau kalte $\\Psi$ ordensparameteren."} />
+
+Bølgene til de enkelte parene ligger i takt, som mange like bølger som legges oppå hverandre til én stor.
+Tettheten $|\Psi|^2$ er den $n_s$ som stod i London-ligningen, og $\Psi$ er
+<Term name="Ordensparameter">ordensparameteren</Term>: den er null over $T_c$ og vokser fra null under.
+Paringen endrer bare hvilke tilstander som er fylt nær $\varepsilon_F$, men alle ledningselektronene følger
+den felles bølgefunksjonen, så ved 0 K er ${n_s = n/2}$.
+
+Et par er ikke et lite molekyl. De to elektronene er om lag en <Term name="Koherenslengde">koherenslengde</Term>
+$\xi$ fra hverandre, 1600 nm i aluminium og 83 nm i bly. Selv i bly ligger millioner av andre par innenfor
+det volumet. Paringen er en egenskap ved tilstanden til alle elektronene sammen.
+
+For å ta ett elektron ut av BCS-tilstanden må paret det hører til, brytes, og det koster minst $2\Delta$.
+I tilstandene for ett elektron er det derfor et
+<Term name="Energigap i en superleder">energigap</Term> rundt $\varepsilon_F$, som figur 2 viser. I et normalt
+metall ligger det tomme tilstander like over de fylte, og den minste eksitasjonen koster nesten ingenting. I
+en superleder koster den minste eksitasjonen $2\Delta$.
+
+<Figure
+  src="/figures/superleder-gap.svg"
+  alt="To bokser med energien oppover. I boksen for et normalt metall er tilstandene fylt opp til epsilon F og tomme over. I boksen for en superleder er tilstandene fylt opp til et stykke under epsilon F og tomme fra et stykke over, med et belte på 2 delta uten tilstander imellom. En pil løfter et elektron fra de fylte tilstandene over gapet."
+  width={620}
+  height={380}
+  caption="Tilstandene for ett elektron ved ${T = 0}$, fylte i grått. I superlederen er det ingen tilstander i et belte med bredde $2\Delta$ rundt $\varepsilon_F$, og å løfte et elektron over det koster minst $2\Delta$. Gapet er tegnet mye større enn det er: $2\Delta$ er rundt $10^{-4}\varepsilon_F$."
+  number={2}
+/>
+
+Gapet er et annet gap enn <Term name="Båndgap">båndgapet</Term> i en isolator. Båndgapet kommer av
+potensialet fra gitteret og ligger fast i energi. Dette gapet kommer av tiltrekningen mellom elektronene og
+ligger alltid rundt $\varepsilon_F$. Det krymper når temperaturen stiger, og er null ved $T_c$. Giaever målte
+det i 1960 med et tynt isolerende lag mellom et normalt metall og en superleder. Elektronene i det normale
+metallet ligger ved $\varepsilon_F$, midt i gapet, så de trenger energien $\Delta$ for å nå de tomme
+tilstandene over gapet. Det går ingen elektronstrøm gjennom laget før spenningen gir dem den energien.
+
+BCS-teorien gir
+
+<Formula tex={"2\\Delta = 3{,}5\\,k_BT_c, \\qquad T_c = 1{,}13\\,\\theta_D\\,e^{-1/[D(\\varepsilon_F)V]}"} caption={"Gapet og den kritiske temperaturen i BCS-teorien, med Debye-temperaturen $\\theta_D$. $D(\\varepsilon_F)$ er tilstandstettheten for én spinnretning og $V$ styrken på tiltrekningen."} />
+
+$\theta_D$ er proporsjonal med $\omega_D$ og dermed med $M^{-1/2}$, så formelen gir
+${T_c \propto M^{-1/2}}$, isotopeffekten. Den eksponentielle faktoren gjør $T_c$ mye lavere enn $\theta_D$. Tabellen viser
+$D(\varepsilon_F)V$ regnet ut fra målt $\theta_D$ og $T_c$.
+
+<Table
+  columns={["", "$\\theta_D$ (K)", "$T_c$ (K)", "$D(\\varepsilon_F)V$", "$2\\Delta/k_BT_c$"]}
+  rows={[
+    ["Al", "428", "1,14", "0,17", "3,3"],
+    ["Sn", "200", "3,72", "0,24", "3,5"],
+    ["Pb", "105", "7,2", "0,36", "4,4"],
+  ]}
+  caption="Målte verdier, og $D(\varepsilon_F)V$ fra formelen for $T_c$."
+/>
+
+Formlene gjelder når ${D(\varepsilon_F)V \ll 1}$. Aluminium oppfyller det godt. Bly gjør det knapt, og der
+avviker $2\Delta/k_BT_c$ mest fra 3,5. En sterkere kobling til gitteret gir en høyere $T_c$, og med den svake
+koblingen i kobber gjør den eksponentielle faktoren $T_c$ forsvinnende lav.
+
+BCS-teorien forklarer altså gapet, isotopeffekten og størrelsen på $T_c$. For felt som varierer langsomt i
+rommet gir den også London-ligningen, og dermed Meissner-effekten.
+
+<Callout title="Gapet">
+
+Å ta ett elektron ut av BCS-tilstanden koster minst ${2\Delta = 3{,}5\,k_BT_c}$, rundt en millielektronvolt.
+
+</Callout>
+
+<Quiz
+  question={"Tinn har ${T_c = 3{,}72}$ K. Hvilken frekvens må et foton minst ha for å bryte et par i tinn ved $T = 0$?"}
+  options={["78 GHz", "136 GHz", "271 GHz", "1,7 THz"]}
+  answer={2}
+  explanation={"$2\\Delta = 3{,}5\\,k_BT_c$, som er $3{,}5 \\cdot 8{,}62 \\cdot 10^{-5}$ eV/K ganger 3,72 K, altså 1,12 meV. Frekvensen er $f = 2\\Delta/h$, som er $1{,}12 \\cdot 10^{-3}$ eV delt på $4{,}14 \\cdot 10^{-15}$ eV s, altså 271 GHz. Målt er $2\\Delta$ 1,15 meV for tinn. 136 GHz er $\\Delta$ alene, avstanden fra $\\varepsilon_F$ til kanten av gapet. Fotonet må løfte et elektron fra under gapet til over det, og det koster hele $2\\Delta$. 78 GHz er $k_BT_c/h$ uten faktoren 3,5. 1,7 THz får du hvis du deler på $\\hbar$ i stedet for $h$, og det er vinkelfrekvensen."}
+/>
+
+## Hvorfor strømmen ikke dør ut
+
+<ExamText>
+
+I et normalt metall bremser kollisjonene elektronene ett og ett. I en superleder må en slik kollisjon bryte et par, og det koster minst $2\Delta$, mer enn bremsingen gir tilbake så lenge strømmen ikke er for stor. Parene har farten ${\hbar\nabla\varphi/m_s}$, og fordi $\Psi$ må komme tilbake til samme verdi rundt ringen, går fasen et helt antall omdreininger. Et tverrsnitt med ${|\Psi| = 0}$ krever en termisk fluktuasjon på rundt $10^8\,k_BT$ i en tynn tråd. Hver omdreining av fasen låser ett flukskvant gjennom ringen.
+
+</ExamText>
+
+I et normalt metall er en strøm en forskjøvet <Term name="Fermi-kule">Fermi-kule</Term>. Kollisjonene flytter
+elektroner ett og ett fra fremsiden av kula til ledige tilstander bak, og hver kollisjon bremser strømmen
+litt. Når feltet slås av, er strømmen borte etter noen få relaksasjonstider. I en superleder hindres dette
+på to måter.
+
+Den første er gapet. En kollisjon som skulle bremse ett elektron, må ta det ut av BCS-tilstanden og
+bryte paret det hører til. Det koster minst $2\Delta$. Bremsingen gir tilbake en energi som vokser med
+strømmen, og så lenge strømmen ikke er for stor, er den mindre enn $2\Delta$. Da skjer ingen slik kollisjon.
+
+Den andre er fasen. En planbølge $e^{ikx}$ har impulsen $\hbar k$, og fasen $kx$ øker med $k$ per lengde.
+På samme måte har parene farten ${\hbar\nabla\varphi/m_s}$, og strømtettheten er
+
+<Formula tex={"\\vec j = \\frac{q\\hbar n_s}{m_s}\\,\\nabla\\varphi"} caption={"Strømtettheten i en superleder uten magnetfelt. Strømmen er bestemt av hvor raskt fasen $\\varphi$ til $\\Psi$ endrer seg."} />
+
+Følg fasen én gang rundt en superledende ring. $\Psi$ er én bølgefunksjon og må ha den samme verdien når
+du er tilbake der du startet, så fasen må ha endret seg med $2\pi n$, der $n$ er et helt tall. Strømmen er
+bestemt av $n$.
+
+<Simulation
+  src="/sims/fase-ring.js"
+  host="dom"
+  height={400}
+  title="Fasen rundt en ring"
+  caption="En superledende ring sett ovenfra. Bølgen er realdelen av $\Psi$, og antall bølgetopper rundt ringen er antall omdreininger $n$ fasen gjør. De fiolette pilene viser strømmen $I$, og grafen viser $I$ de siste sekundene. Tidene er ikke i skala: en virkelig ring med et normalt stykke mister strømmen mye raskere."
+/>
+
+Med ${n = 4}$ har bølgen fire topper rundt ringen, og strømmen i grafen er konstant. Trykk «Gi et støt».
+Fasen bøyes der støtet treffer. Toppene klemmes sammen på den ene siden og trekkes fra hverandre på den
+andre, og etter et par sekunder ligger de jevnt igjen. Det er fortsatt fire topper, og strømmen er den
+samme. Et støt kan flytte fasen, men ikke endre antall omdreininger, fordi fasen fortsatt må gå
+$4 \cdot 2\pi$ rundt. Velg ${n = 2}$: to topper og halvparten så stor strøm.
+
+Antallet kan bare endres der $\Psi$ er null, fordi fasen der ikke har noen verdi og kan hoppe. Trykk «Gjør
+et stykke normalt». Nå er ${|\Psi| = 0}$ på tvers av ringen. Toppene glir inn i det normale stykket og
+forsvinner der en etter en, og strømmen faller til null, slik den ville gjort i et normalt metall. For at
+strømmen skal miste en omdreining, må altså et helt tverrsnitt av ringen bli normalt på en gang. Det kan bare
+skje ved en tilfeldig termisk fluktuasjon, og sannsynligheten er rundt $10^{-4{,}34\cdot10^7}$ per sekund
+for en tynn tråd.
+
+<Derivation title="Hvor sjelden strømmen mister en omdreining">
+
+Det minste volumet som må bli normalt, er et tverrsnitt av tråden med tykkelse om lag $\xi$. Med en tråd
+som er 1 µm tykk og ${\xi = 1}$ µm er volumet ${10^{-18}}$ m³. Å gjøre det normalt koster energien
+superledningen sparer. Et felt $B_c$ ødelegger akkurat superledningen, og å holde det feltet ute koster
+${B_c^2/2\mu_0}$ per volum, den samme energien som feltet ville hatt der. Det er altså også energien
+superledningen sparer per volum. For ${B_c = 0{,}1}$ T
+er den ${4 \cdot 10^3}$ J/m³. Det gir ${\Delta F \approx 4 \cdot 10^{-15}}$ J, som er omtrent $10^8\,k_BT$
+ved noen få kelvin.
+
+Sannsynligheten for at en termisk fluktuasjon har så mye energi, er
+${e^{-\Delta F/k_BT} \approx e^{-10^8} = 10^{-4{,}34\cdot10^7}}$. Det minste volumet kan prøve rundt
+$10^{12}$ ganger per sekund, så tiden før strømmen mister en omdreining, er rundt $10^{4{,}34\cdot10^7}$ s.
+Universet er $4 \cdot 10^{17}$ s gammelt.
+
+</Derivation>
+
+Strømmen i ringen lager et magnetfelt gjennom den. I en ring som er tykkere enn $\lambda$, går strømmen bare
+i overflaten. Dypt inne i ringen er ${j = 0}$, så der bestemmer feltet alene hvor raskt fasen endrer seg, og
+hvert flukskvant gjennom ringen gir fasen én omdreining. Fluksen er altså låst til et helt antall
+<Term name="Flukskvant">flukskvanter</Term>:
+
+<Formula tex={"\\Phi_0 = \\frac{h}{2e} = 2{,}07 \\cdot 10^{-15}\\ \\text{Wb}"} caption={"Flukskvantet. Fluksen gjennom en superledende ring som er tykkere enn $\\lambda$, er et helt antall $\\Phi_0$. Ladningen $2e$ i nevneren er ladningen til et par."} />
+
+Målinger på små hule sylindre i 1961 fant $h/2e$. Ladningsbærerne har ladningen $2e$, så de er par.
+
+Spolen i MR-maskinen er en slik ring.
+
+<Callout title="Fasen holder strømmen">
+
+Strømmen i en superledende ring er bestemt av et helt tall, antall omdreininger fasen gjør rundt ringen. Tallet
+kan bare endres hvis et helt tverrsnitt av ringen blir normalt, og det skjer praktisk talt aldri.
+
+</Callout>
+
+## Type I og type II
+
+<ExamText>
+
+Å holde et felt $B_a$ ute koster ${B_a^2/2\mu_0}$ per volum, og ved $B_c$ er det like mye som superledningen sparer. En grense mellom et normalt og et superledende område sparer energi i en bredde $\lambda$, der feltet slipper inn, og taper energi i en bredde $\xi$, der $n_s$ ikke er bygd opp. Grensen koster derfor om lag ${(\xi - \lambda)B_c^2/2\mu_0}$ per flate, og med kort $\xi$ lønner det seg å slippe feltet inn i flukslinjer. Hver flukslinje har en normal kjerne med radius om lag $\xi$, og fasen går én omdreining rundt den. Ved $B_{c2}$ står kjernene så tett de kan.
+
+</ExamText>
+
+Å holde feltet $B_a$ ute av en superleder koster energien ${B_a^2/2\mu_0}$ per volum, den samme energien som
+feltet ville hatt der. Når den er større enn det superledningen sparer, blir stoffet normalt, og feltet går
+inn. Ved det kritiske feltet $B_c$ er de to like store:
+
+<Formula tex={"F_N - F_S = \\frac{B_c^2}{2\\mu_0}"} caption={"Energien superledningen sparer per volum, fra det kritiske feltet $B_c$. $F_N$ og $F_S$ er den frie energien per volum i normal og superledende tilstand uten felt."} />
+
+Ved 0 K er $B_c$ 0,0105 T for aluminium, 0,031 T for tinn og 0,080 T for bly, og $B_c$ går mot null ved $T_c$.
+For aluminium gir formelen 44 J/m³.
+
+To lengder avgjør hvordan feltet kommer inn. Feltet trenger inn over $\lambda$. Tettheten $n_s$ av par
+kan ikke gå fra null til full verdi over kortere avstand enn $\xi$, størrelsen på et par. Se på en grense
+mellom et normalt område, der feltet er inne, og et superledende område, i feltet $B_c$. Figur 3 viser to
+tilfeller.
+
+<Figure
+  src="/figures/superleder-grense.svg"
+  alt="To grafer over hverandre, hver med et normalt område til venstre og et superledende til høyre. Feltet B er fullt i det normale området og faller over lambda inn i det superledende. Tettheten n s er null i det normale området og stiger over xi. Det som mangler av n s, er skravert rødt, feltet som er inne i superlederen, grønt. Øverst er xi lang og lambda kort, og det røde er størst. Nederst er lambda lang og xi kort, og det grønne er størst."
+  width={720}
+  height={500}
+  caption="Grensen mellom et normalt og et superledende område i feltet $B_c$. Feltet $B$ faller over $\lambda$, og tettheten $n_s$ av par stiger over $\xi$. Rødt er det som mangler av $n_s$ nær grensen, der energien superledningen gir, går tapt. Grønt er feltet som er inne i superlederen, der energien det koster å skyve feltet ut, spares."
+  number={3}
+/>
+
+Nær grensen er superledningen ikke fullt bygd opp over en bredde om lag $\xi$, og der går energien den gir,
+tapt. Samtidig slipper feltet inn over en bredde om lag $\lambda$, og der spares energien det koster å skyve
+det ut. Ved $B_c$ er de to energiene like store per volum, så grensen koster om lag
+${(\xi - \lambda)\,B_c^2/2\mu_0}$ per flate.
+
+Med ${\xi > \lambda}$ koster grensen energi, og stoffet unngår grenser. Det holder alt felt ute opp til
+$B_c$, og der blir hele stoffet normalt på en gang. Stoffet er en
+<Term name="Type I-superleder">type I-superleder</Term>. Med ${\lambda > \xi}$ sparer grensen energi, og
+stoffet lager så mange grenser det kan. Feltet kommer inn i tynne rør av normalt stoff, og stoffet er en
+<Term name="Type II-superleder">type II-superleder</Term>. Ginzburg-Landau-teorien gir den nøyaktige grensen:
+
+<Formula tex={"\\kappa = \\frac{\\lambda}{\\xi}: \\qquad \\kappa < \\frac{1}{\\sqrt2}\\ \\text{type I}, \\qquad \\kappa > \\frac{1}{\\sqrt2}\\ \\text{type II}"} caption={"Ginzburg-Landau-parameteren $\\kappa$ avgjør hvordan et felt kommer inn i en superleder. Grovt regnet skifter fortegnet på energien i grensen ved ${\\kappa = 1}$, og den nøyaktige verdien er $1/\\sqrt2$."} />
+
+Rene metaller er stort sett type I: aluminium har ${\kappa \approx 0{,}01}$ og bly 0,45. Niob har
+${\kappa \approx 1}$ og er type II, og det samme er de fleste legeringer, der $\xi$ er kort.
+
+Hvert rør er kjernen i en <Term name="Flukslinje">flukslinje</Term>. Fasen går én omdreining rundt kjernen,
+som i simuleringen «Fasen rundt en ring» med ${n = 1}$, og strømmen går i en sirkel rundt den. Midt i kjernen
+er ${|\Psi| = 0}$, ellers kunne ikke fasen gå rundt, så kjernen er normal, med en radius om lag $\xi$. Hver
+flukslinje bærer nøyaktig ett flukskvant $\Phi_0$.
+
+<Simulation
+  src="/sims/type-i-ii.js"
+  host="dom"
+  height={400}
+  title="Type I og type II"
+  caption="En superleder sett ovenfra, med det ytre feltet $B_a$ rettet ut av papiret (⊙). Det blågrønne er superledende. Hver flukslinje er en normal kjerne med feltet i og en fiolett sirkel av strøm rundt, så lenge det er plass til sirkelen. Grafene viser resistiviteten $\rho$ og middelfeltet $B_\text{inne}$ i prøven mot $B_a$. Feltene og størrelsene er ikke i skala, og en virkelig prøve har langt flere flukslinjer."
+/>
+
+Velg «Type I» og skyv feltet opp. Inne er det ikke noe felt, og ${\rho = 0}$ helt til $B_c$. Der blir hele
+prøven normal på en gang, feltet går inn overalt, og resistiviteten hopper. Velg «Type II». Under $B_{c1}$
+holdes feltet ute som i type I. Over $B_{c1}$ kommer de første flukslinjene inn fra kantene, og flere kommer
+til og står tettere når feltet øker. Mellom dem er stoffet superledende, så ${\rho = 0}$ hele veien. Ved
+$B_{c2}$ står kjernene nesten inntil hverandre, og prøven blir normal.
+
+Antallet flukslinjer per flate er ${B_\text{inne}/\Phi_0}$. Ved $B_{c2}$ står kjernene, med radius om lag
+$\xi$, så tett de kan, og et flukskvant per flate ${\pi\xi^2}$ gir
+
+<Formula tex={"B_{c2} \\approx \\frac{\\Phi_0}{\\pi\\xi^2}"} caption={"Det øvre kritiske feltet i en type II-superleder, som et overslag. Jo kortere $\\xi$ er, desto sterkere felt tåler superledningen."} />
+
+En kort $\xi$ gir altså et høyt $B_{c2}$. Tråden i MR-spolen er av niob-titan, en type II-superleder med
+$\xi$ på noen få nanometer. Feltet ligger i flukslinjer i tråden, og den er superledende opp til rundt
+10 T ved 4 K. Bly mister superledningen ved 0,08 T, selv ved 0 K. Overslaget for hvor sjelden strømmen mister en
+omdreining, gjaldt en type I-tråd. Flukslinjene i niob-titan kan krype litt, så strømmen i en MR-spole
+avtar, men så sakte at den går i årevis uten strømkilde.
+
+<Callout title="Type I og type II">
+
+En type I-superleder holder alt felt ute opp til $B_c$. En type II-superleder slipper feltet inn i
+flukslinjer med ett flukskvant hver fra $B_{c1}$ og er superledende helt opp til $B_{c2}$.
+
+</Callout>
+
+<Quiz
+  question={"Når litt indium legeres inn i bly, blir den frie veilengden til elektronene kortere, og det gjør $\\xi$ kortere og $\\lambda$ litt lengre. $T_c$ endrer seg nesten ikke. Hva skjer med magnetfeltet i prøven?"}
+  options={["$\\kappa$ øker, og bly kan bli en type II-superleder med flukslinjer", "$\\kappa$ minker, og bly holder feltet ute enda bedre", "Ingenting, fordi $T_c$ er nesten den samme", "Feltet kommer inn ved et lavere $B_c$, men fortsatt i hele prøven på en gang"]}
+  answer={0}
+  explanation={"${\\kappa = \\lambda/\\xi}$ øker når $\\xi$ blir kortere og $\\lambda$ lengre. Bly har ${\\kappa \\approx 0{,}45}$, og med 2 vektprosent indium går $\\kappa$ over $1/\\sqrt2$, så feltet kommer inn i flukslinjer. $T_c$ er bestemt av paringen, som indiumet nesten ikke endrer, mens typen er bestemt av de to lengdene. At $\\kappa$ minker, får du hvis du snur brøken."}
+/>
+
+## Josephson-kontakten
+
+<ExamText>
+
+Parene tunnelerer gjennom et isolerende lag på 1 til 2 nm. Strømmen må være den samme når faseforskjellen endres med $2\pi$, null når fasene er like, og snu når faseforskjellen snur. Sinus er den enkleste funksjonen som gjør det. Med en spenning $V$ har et par energien $2eV$ mer på den ene siden, og fasen til en tilstand med energien $E$ dreier som $e^{-iEt/\hbar}$, så faseforskjellen øker med ${2eV/\hbar}$ per sekund. Spenningsnormalene i målelaboratoriene bygger på dette. En SQUID er to kontakter i en ring og måler fluks i brøkdeler av $\Phi_0$.
+
+</ExamText>
+
+Legg to superledere inntil hverandre med et isolerende lag på 1 til 2 nm imellom. Hver av dem har sin egen
+$\Psi$ med sin egen fase, $\varphi_1$ og $\varphi_2$. Parene kan tunnelere gjennom laget, slik enkeltelektroner
+gjør. Josephson viste i 1962 at det da går en strøm gjennom kontakten uten noen spenning når fasene er
+forskjellige. Strømmen av par gjennom kontakten kalles <Term name="Josephson-effekten">Josephson-effekten</Term>.
+Strømmen må være den samme når faseforskjellen endres med $2\pi$, den må være null når fasene er like, og den
+må snu når faseforskjellen snur. Den enkleste funksjonen som gjør alt dette, er sinus:
+
+<Formula tex={"I = I_c\\sin(\\varphi_2 - \\varphi_1), \\qquad f = \\frac{2eV}{h}"} caption={"Josephson-effekten. $I_c$ er den største strømmen kontakten fører uten spenning, og $f$ er 483,6 MHz per mikrovolt."} />
+
+Med en spenning $V$ over kontakten har et par energien $2eV$ mer på den ene siden enn på den andre. Fasen til
+en tilstand med energien $E$ dreier som $e^{-iEt/\hbar}$, så faseforskjellen øker med ${2eV/\hbar}$ per sekund,
+og strømmen svinger med frekvensen ${f = 2eV/h}$. Én mikrovolt gir 483,6 MHz.
+
+Frekvenser kan måles svært nøyaktig, og $h$ og $e$ har faste verdier i SI-systemet. En spenning kan derfor
+bestemmes ved å telle en frekvens, og spenningsnormalene i målelaboratoriene er rekker av Josephson-kontakter.
+
+To kontakter i en superledende ring er en <Term name="SQUID">SQUID</Term>. Fluksen gjennom ringen endrer
+fasen rundt den, én omdreining per flukskvant, som i den superledende ringen. Faseforskjellene over de to
+kontaktene endrer seg derfor med fluksen, og den største strømmen ringen kan føre uten spenning, gjentar seg
+for hvert flukskvant. En SQUID kan dermed måle fluks i brøkdeler av $\Phi_0$. Kvantebitene i mange av dagens
+kvantedatamaskiner er små superledende kretser med Josephson-kontakter.
+
+<Callout title="Josephson-kontakten">
+
+Strømmen gjennom en Josephson-kontakt er bestemt av faseforskjellen mellom de to superlederne. En spenning
+over kontakten får strømmen til å svinge med en frekvens som bare avhenger av $V$, $e$ og $h$.
+
+</Callout>
+
+## Høytemperatur-superledere
+
+<ExamText>
+
+Fra 1973 til 1986 var 23 K i $\mathrm{Nb_3Ge}$ den høyeste kjente $T_c$. Kobberoksidene, fra 1986, når $T_c$ over 90 K og er da superledende i flytende nitrogen ved 77 K. Elektronene i dem er paret, men hva som binder parene, er ikke fullt forstått. Hydrider under svært høyt trykk har $T_c$ over 200 K, fordi de lette hydrogenionene gir en høy $\theta_D$.
+
+</ExamText>
+
+I 75 år var 23 K den høyeste kjente $T_c$. Tabellen viser rekordene og hva som skjedde etter 1986.
+
+<Table
+  columns={["Stoff", "År", "$T_c$"]}
+  rows={[
+    ["Hg", "1911", "4,2 K"],
+    ["$\\mathrm{Nb_3Ge}$", "1973", "23 K"],
+    ["La-Ba-Cu-O", "1986", "30 K"],
+    ["$\\mathrm{YBa_2Cu_3O_7}$", "1987", "93 K"],
+    ["$\\mathrm{H_3S}$ ved 150 GPa", "2015", "203 K"],
+  ]}
+  caption="Noen rekorder for $T_c$."
+/>
+
+Bednorz og Müller fant superledning ved rundt 30 K i et keramisk oksid av lantan, barium og kobber, et stoff
+som leder dårlig ved romtemperatur. Det var den første
+<Term name="Høytemperatur-superleder">høytemperatur-superlederen</Term>. Året etter nådde
+$\mathrm{YBa_2Cu_3O_7}$ 93 K. Det er over kokepunktet til flytende nitrogen, 77 K, og flytende nitrogen er
+mye billigere å lage enn flytende helium. Fluksen i ringer av kobberoksider er også kvantisert i enheter av
+$h/2e$, så elektronene er paret, men hva som binder parene, er ikke fullt forstått.
+
+Hydrogensulfid under et trykk på rundt 150 GPa, 1,5 millioner atmosfærer, ble superledende ved 203 K i 2015.
+Her binder gitteret parene som i BCS-teorien. Hydrogenionene er så lette at $\theta_D$ blir svært høy, og en høy
+$\theta_D$ gir en høy $T_c$.
+
+<KeyTakeaways>
+
+- Under $T_c$ er resistiviteten null og ${B = 0}$ inne (Meissner-effekten). ${B = 0}$ følger ikke av null resistivitet, som bare holder feltet inne fast.
+- Feltet og skjermingsstrømmen finnes i et lag med tykkelse ${\lambda = \sqrt{m_s/\mu_0n_sq^2}}$ under overflaten, noen titalls nanometer.
+- Isotopeffekten, ${T_c \propto M^{-1/2}}$, viser at ionene er med. De trege ionene gir en tiltrekning mellom to elektroner, og over en fylt Fermi-kule binder den $\vec k\!\uparrow$ og $-\vec k\!\downarrow$ til Cooper-par.
+- Alle parene har én bølgefunksjon ${\Psi = \sqrt{n_s}\,e^{i\varphi}}$. Å bryte et par koster minst ${2\Delta = 3{,}5\,k_BT_c}$.
+- Strømmen i en ring er bestemt av antall omdreininger fasen gjør rundt den, og i en tykk ring er fluksen låst til hele multipler av ${\Phi_0 = h/2e}$.
+- ${\kappa = \lambda/\xi < 1/\sqrt2}$ gir type I, som holder alt felt ute opp til $B_c$. ${\kappa > 1/\sqrt2}$ gir type II, med flukslinjer fra $B_{c1}$ til $B_{c2}$.
+- I en Josephson-kontakt gir faseforskjellen strømmen ${I = I_c\sin(\varphi_2 - \varphi_1)}$, og en spenning gir en strøm som svinger med ${f = 2eV/h}$.
+
+</KeyTakeaways>
