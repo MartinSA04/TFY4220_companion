@@ -32,14 +32,22 @@ function branch(k, sign) {
   return Math.sqrt(Math.max(0, CK * INV * (1 + sign * root)));
 }
 
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵" };
-const pow10 = (n) => `10${String(n).replace(/./g, (c) => SUP[c] ?? c)}`;
+/** Kanten av k-aksen i TeX: π/a, ganget med en tierpotens eller en brøkdel når aksen er forstørret. */
+function edgeTex(z) {
+  if (z < 0.02) return "\\pi/a";
+  if (Math.abs(z - Math.round(z)) < 0.03) return `\\pi/a\\cdot 10^{${-Math.round(z)}}`;
+  return `\\pi/a\\cdot ${(10 ** -z).toPrecision(2).replace(".", "{,}")}`;
+}
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { zoom: 0 };
 
   const label = document.createElement("label");
-  label.append("k-aksen ");
+  const name = document.createElement("span");
+  name.innerHTML = `${tex("k")}-aksen`;
+  label.append(name, " ");
   const out = document.createElement("output");
   const input = document.createElement("input");
   input.type = "range";
@@ -61,16 +69,22 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
 
   function update() {
     const z = state.zoom;
-    const frac = 10 ** -z;
-    if (z < 0.02) out.textContent = "hele sonen, 0 til π/a";
-    else if (Math.abs(z - Math.round(z)) < 0.03) out.textContent = `0 til π/a · ${pow10(-Math.round(z))}`;
-    else out.textContent = `0 til π/a · ${frac.toPrecision(2).replace(".", ",")}`;
+    out.innerHTML = `${z < 0.02 ? "hele sonen, " : ""}0 til ${tex(edgeTex(z))}`;
     render();
   }
 
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger 4 px over.
+    const math = (x, y, src, color, anchor = "middle", size = 12) => mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
+    // Bredden av en SVG-tekst i --font-mono og --text-xs, målt på et lerret (tusenskillet er et smalt mellomrom).
+    const root = getComputedStyle(document.documentElement);
+    const rem = parseFloat(root.fontSize) || 16;
+    const mctx = document.createElement("canvas").getContext("2d");
+    mctx.font = `${0.72 * rem}px ${root.getPropertyValue("--font-mono").trim() || "monospace"}`;
+    const monoW = (t) => mctx.measureText(t).width;
     const P = (x) => x.toFixed(1);
     const kMax = K_ZONE * 10 ** -state.zoom;
     const plot = { x: 30, y: 18, w: w - 30 - 16, h: h - 18 - 38 };
@@ -102,26 +116,51 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const lx = X(kEnd);
     const ly = Math.max(plot.y + 10, Y(C_LIGHT * kEnd) - 8);
     const nearAxis = lx - plot.x < 60;
-    s += `<text x="${P(nearAxis ? plot.x + 8 : lx - 6)}" y="${P(ly)}" text-anchor="${nearAxis ? "start" : "end"}" style="fill:var(--orange);font-weight:700;${MONO}">${nearAxis ? "← lys, ω = ck" : "lys, ω = ck"}</text>`;
+    // Ordet i SVG, likningen i KaTeX rett etter.
+    const word = nearAxis ? "← lys," : "lys,";
+    const eq = "\\omega = ck";
+    const eqW = mathLabels.width(eq, 12);
+    // Til venstre for lyslinja der den krysser underkanten av merket (linja er bratt når aksen er forstørret).
+    const yLow = ly + 6;
+    const lineX = X(0) + ((Y(0) - yLow) / Math.max(1, Y(0) - Y(C_LIGHT * kEnd))) * (lx - X(0));
+    const xEnd = Math.min(lx, lineX) - 7;
+    const x0 = nearAxis ? plot.x + 8 : xEnd - eqW - 5 - monoW(word);
+    s += `<text x="${P(x0)}" y="${P(ly)}" style="fill:var(--orange);font-weight:700;${MONO}">${word}</text>`;
+    math(x0 + monoW(word) + 5, ly, eq, "var(--orange)", "start");
 
     // Krysningen mellom lys og optisk gren.
     const kx = W0 / C_LIGHT;
     if (X(kx) - plot.x > 6) {
       s += `<circle cx="${P(X(kx))}" cy="${P(Y(W0))}" r="5.5" fill="var(--accent)" stroke="var(--canvas-bg)" stroke-width="2"/>`;
-      s += `<text x="${P(X(kx) + 9)}" y="${P(Y(W0) + 16)}" text-anchor="start" style="fill:var(--accent-ink);font-weight:700;${MONO}">samme ω og k</text>`;
+      // «samme ω og k»: ordene i SVG, symbolene i KaTeX.
+      let xx = X(kx) + 9;
+      const yy = Y(W0) + 16;
+      for (const [part, isMath] of [["samme", false], ["\\omega", true], ["og", false], ["k", true]]) {
+        if (isMath) {
+          math(xx, yy, part, "var(--accent-ink)", "start");
+          xx += mathLabels.width(part, 12) + 5;
+        } else {
+          s += `<text x="${P(xx)}" y="${P(yy)}" style="fill:var(--accent-ink);font-weight:700;${MONO}">${part}</text>`;
+          xx += monoW(part) + 5;
+        }
+      }
     }
 
     // Aksene.
     s += `<line x1="${P(plot.x)}" y1="${P(plot.y)}" x2="${P(plot.x)}" y2="${P(bottom)}" stroke="var(--border-strong)" stroke-width="1"/>`;
     s += `<line x1="${P(plot.x)}" y1="${P(bottom)}" x2="${P(plot.x + plot.w)}" y2="${P(bottom)}" stroke="var(--border-strong)" stroke-width="1"/>`;
-    s += `<text x="${P(plot.x - 6)}" y="${P(plot.y + 4)}" text-anchor="end" style="fill:var(--muted);${MONO}">ω</text>`;
+    math(plot.x - 6, plot.y + 4, "\\omega", "var(--muted)", "end");
     s += `<line x1="${P(plot.x - 4)}" y1="${P(Y(W0))}" x2="${P(plot.x)}" y2="${P(Y(W0))}" stroke="var(--border-strong)" stroke-width="1"/>`;
-    s += `<text x="${P(plot.x - 6)}" y="${P(Y(W0) + 4)}" text-anchor="end" style="fill:var(--muted);${MONO}">ω₀</text>`;
+    math(plot.x - 6, Y(W0) + 4, "\\omega_0", "var(--muted)", "end");
     s += `<text x="${P(plot.x)}" y="${P(bottom + 16)}" text-anchor="start" style="fill:var(--muted);${MONO}">0</text>`;
-    const z = state.zoom;
-    const edge = z < 0.02 ? "π/a" : Math.abs(z - Math.round(z)) < 0.03 ? `π/a · ${pow10(-Math.round(z))}` : `π/a · ${(10 ** -z).toPrecision(2).replace(".", ",")}`;
-    s += `<text x="${P(plot.x + plot.w)}" y="${P(bottom + 16)}" text-anchor="end" style="fill:var(--muted);${MONO}">${edge}</text>`;
-    s += `<text x="${P(plot.x + plot.w / 2)}" y="${P(bottom + 32)}" text-anchor="middle" style="fill:var(--muted);${MONO}">bølgevektor k</text>`;
+    math(plot.x + plot.w, bottom + 17, edgeTex(state.zoom), "var(--muted)", "end");
+    {
+      // «bølgevektor k», midtstilt: ordet i SVG, k i KaTeX.
+      const kW = mathLabels.width("k", 12);
+      const xs = plot.x + plot.w / 2 - (monoW("bølgevektor") + 5 + kW) / 2;
+      s += `<text x="${P(xs)}" y="${P(bottom + 32)}" style="fill:var(--muted);${MONO}">bølgevektor</text>`;
+      math(xs + monoW("bølgevektor") + 5, bottom + 32, "k", "var(--muted)", "start");
+    }
 
     stage.innerHTML =
       `<svg width="100%" height="100%" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" ` +

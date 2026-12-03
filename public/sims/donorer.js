@@ -49,16 +49,15 @@ const CAP = 40; // flest prikker per bånd
 const WIDE = 600;
 const STACK_H = 640;
 const DOPS = [
-  { value: "14", label: "10¹⁴ cm⁻³" },
-  { value: "15", label: "10¹⁵ cm⁻³" },
-  { value: "16", label: "10¹⁶ cm⁻³" },
-  { value: "16.6435", label: "4,4·10¹⁶ cm⁻³" },
+  { value: "14", label: "10¹⁴ cm⁻³", tex: "10^{14}\\,\\mathrm{cm^{-3}}" },
+  { value: "15", label: "10¹⁵ cm⁻³", tex: "10^{15}\\,\\mathrm{cm^{-3}}" },
+  { value: "16", label: "10¹⁶ cm⁻³", tex: "10^{16}\\,\\mathrm{cm^{-3}}" },
+  { value: "16.6435", label: "4,4·10¹⁶ cm⁻³", tex: "4{,}4\\cdot 10^{16}\\,\\mathrm{cm^{-3}}" },
 ];
 
 const HALO = "paint-order:stroke;stroke:var(--canvas-bg);stroke-width:4px;stroke-linejoin:round";
 const P = (x) => x.toFixed(1);
 const TXT = (fill = "var(--fg)") => `font-family:var(--font-mono);font-size:var(--text-xs);fill:${fill};${HALO}`;
-const SUB = (s) => `<tspan dy="3" style="font-size:78%">${s}</tspan>`;
 const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
 const sup = (k) => String(k).split("").map((c) => SUP[c]).join("");
 const sci = (x) => {
@@ -199,7 +198,18 @@ const ION_ORDER = (() => {
   return order;
 })();
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+let measureCtx = null;
+/** Bredden av ord i SVG-teksten (--font-mono i --text-xs), målt med et lerret. */
+function wordWidth(t) {
+  const cs = getComputedStyle(document.documentElement);
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  measureCtx.font = `${0.72 * (parseFloat(cs.fontSize) || 16)}px ${cs.getPropertyValue("--font-mono").trim() || "monospace"}`;
+  return measureCtx.measureText(t).width;
+}
+
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { T: 300, dop: "15" };
   const clipId = `donorer-clip-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -228,7 +238,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   const dop = choiceRow({
     ariaLabel: "Donorer per kubikkcentimeter",
     label: "Donorer",
-    items: DOPS,
+    items: DOPS.map((d) => ({ value: d.value, label: d.label, html: tex(d.tex) })),
     onPick: (v) => {
       state.dop = v;
       dop.sync(v);
@@ -284,6 +294,21 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       gBot = h - 42;
     }
     let g = "";
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinjen en SVG-tekst ville hatt, midten av etiketten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "start", size = 12) =>
+      mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
+    // Ord i SVG og symboler i KaTeX etter hverandre.
+    const seq = (x, y, parts, color = "var(--fg)", anchor = "start") => {
+      const wOf = (p) => (p.m ? mathLabels.width(p.m, 12) : wordWidth(p.t));
+      const total = parts.reduce((s, p) => s + wOf(p), 0);
+      let xx = anchor === "middle" ? x - total / 2 : anchor === "end" ? x - total : x;
+      for (const p of parts) {
+        if (p.m) math(xx, y, p.m, color);
+        else g += `<text x="${P(xx)}" y="${P(y)}" style="${TXT(color)}">${p.t.replace(/ /g, " ")}</text>`;
+        xx += wOf(p);
+      }
+    };
 
     // ── nivåbildet ──
     const ax0 = lx0 + (wide ? 30 : 26); // nivålinjene begynner her; etikettene står til venstre
@@ -292,9 +317,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     g += `<rect x="${P(ax0)}" y="${P(yv)}" width="${P(ax1 - ax0)}" height="${P(yB - yv)}" style="fill:var(--fg);fill-opacity:0.06"/>`;
     g += `<rect x="${P(ax0)}" y="${P(yc)}" width="${P(ax1 - ax0)}" height="${P(yv - yc)}" style="fill:var(--orange);fill-opacity:0.15"/>`;
     for (const y of [yc, yv]) g += `<line x1="${P(ax0)}" y1="${P(y)}" x2="${P(ax1)}" y2="${P(y)}" style="stroke:var(--fg);stroke-width:1.8"/>`;
-    g += `<text x="${P(lx0)}" y="${P(yc + 4)}" style="${TXT()}">E${SUB("c")}</text>`;
-    g += `<text x="${P(lx0)}" y="${P(yd + 4)}" style="${TXT()}">E${SUB("d")}</text>`;
-    g += `<text x="${P(lx0)}" y="${P(yv + 4)}" style="${TXT()}">E${SUB("v")}</text>`;
+    math(lx0, yc + 4, "E_c");
+    math(lx0, yd + 4, "E_d");
+    math(lx0, yv + 4, "E_v");
     g += `<text x="${P(ax0 + 6)}" y="${P(yT + 15)}" style="${TXT("var(--muted)")}">ledningsbånd</text>`;
     g += `<text x="${P(ax0 + 6)}" y="${P(yB - 7)}" style="${TXT("var(--muted)")}">valensbånd</text>`;
 
@@ -308,7 +333,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         ? yMid - ((s.mu - half) / (s.Ed - half)) * (yMid - yd)
         : yv - (Math.max(s.mu, 0) / half) * (yv - yMid);
     g += `<line x1="${P(ax0)}" y1="${P(yMu)}" x2="${P(ax1 - 16)}" y2="${P(yMu)}" style="stroke:var(--fg);stroke-width:1.2;stroke-dasharray:4 3"/>`;
-    g += `<text x="${P(ax1 - 3)}" y="${P(yMu + 4)}" text-anchor="end" style="${TXT()}">μ</text>`;
+    math(ax1 - 3, yMu + 4, "\\mu", "var(--fg)", "end");
 
     // donorene
     const dx0 = ax0 + (wide ? 14 : 10);
@@ -354,15 +379,15 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     for (let k = LG_LO; k <= LG_HI; k++) {
       const y = Y(k);
       g += `<line x1="${P(gx0 - 4)}" y1="${P(y)}" x2="${P(gx0)}" y2="${P(y)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
-      g += `<text x="${P(gx0 - 7)}" y="${P(y + 4)}" text-anchor="end" style="${TXT("var(--muted)")}">10${sup(k)}</text>`;
+      math(gx0 - 7, y + 4, `10^{${k}}`, "var(--muted)", "end");
     }
     for (let T = 0; T <= TMAX; T += 100) {
       const x = X(T);
       g += `<line x1="${P(x)}" y1="${P(gBot)}" x2="${P(x)}" y2="${P(gBot + 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       g += `<text x="${P(x)}" y="${P(gBot + 17)}" text-anchor="middle" style="${TXT("var(--muted)")}">${T}</text>`;
     }
-    g += `<text x="${P(gx1)}" y="${P(gBot + 34)}" text-anchor="end" style="${TXT("var(--muted)")}">T (K)</text>`;
-    g += `<text x="${P(gx0 - 36)}" y="${P(gTop - 13)}" style="${TXT("var(--muted)")}">tetthet (cm⁻³)</text>`;
+    math(gx1, gBot + 35, "T\\;(\\mathrm K)", "var(--muted)", "end");
+    seq(gx0 - 36, gTop - 16, [{ t: "tetthet " }, { m: "(\\mathrm{cm^{-3}})" }], "var(--muted)");
 
     // N_d og kurvene
     const yNd = Y(c.lgNd);
@@ -394,12 +419,12 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const lgHot = (c.lgNd + Math.log10(2) + lgTop) / 2;
     const tHot = tAt(c, "n", lgHot, c.T2);
     g += `<text x="${P(X(tHot) - 10)}" y="${P(Y(lgHot) - 3)}" text-anchor="end" style="${TXT()}">intrinsikk</text>`;
-    g += `<text x="${P(X(c.T90) + 6)}" y="${P(yNd - 11)}" style="${TXT()}">n</text>`;
-    g += `<text x="${P(gx1 - 2)}" y="${P(yNd - 6)}" text-anchor="end" style="${TXT("var(--muted)")}">N${SUB("d")}</text>`;
+    math(X(c.T90) + 6, yNd - 11, "n");
+    math(gx1 - 2, yNd - 6, "N_d", "var(--muted)", "end");
     const lgP = (LG_LO + c.lgNd) / 2;
-    g += `<text x="${P(X(tAt(c, "p", lgP)) + 7)}" y="${P(Y(lgP) + 8)}" style="${TXT("var(--red)")}">p</text>`;
+    math(X(tAt(c, "p", lgP)) + 7, Y(lgP) + 8, "p", "var(--red)");
     const lgI = LG_LO + 1;
-    g += `<text x="${P(X(tAt(c, "i", lgI)) - 7)}" y="${P(Y(lgI) + 2)}" text-anchor="end" style="${TXT("var(--muted)")}">n${SUB("i")}</text>`;
+    math(X(tAt(c, "i", lgI)) - 7, Y(lgI) + 2, "n_i", "var(--muted)", "end");
 
     const yN = Y(s.ln * Math.LOG10E);
     g += `<circle cx="${P(xT)}" cy="${P(yN)}" r="6" style="fill:var(--accent);stroke:var(--canvas-bg);stroke-width:2"/>`;

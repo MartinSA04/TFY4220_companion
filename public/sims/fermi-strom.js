@@ -33,7 +33,9 @@ const TAU = { kort: 0.55, lang: 1.1 }; // s
 const WINDOW = 14; // s i grafen
 const FLASH = 0.4; // s
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { field: "sterkt", tau: "kort" };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduceMotion;
@@ -68,7 +70,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   field.el.style.flexBasis = "auto";
   const tau = choiceRow({
     ariaLabel: "Middeltiden τ mellom kollisjonene",
-    label: "τ",
+    labelHtml: tex("\\tau"),
     items: [{ value: "kort", label: "Kort" }, { value: "lang", label: "Lang" }],
     onPick: (v) => {
       state.tau = v;
@@ -124,6 +126,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const h = wide ? getSize().h : STACK_H;
     if (stage.style.height !== `${h}px`) stage.style.height = stage.style.minHeight = `${h}px`;
     if (w < 200 || h < 300) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "middle", size = 12) => mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
     let g = "";
 
     // ── oppsett ──
@@ -161,8 +166,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const ext = Math.min(R * 1.32 * u, w - KX(0) - 6, KX(0) - 6);
     g += `<line x1="${P(KX(0) - ext)}" y1="${P(cy)}" x2="${P(KX(0) + ext)}" y2="${P(cy)}" style="stroke:var(--muted);stroke-width:0.8;opacity:0.5"/>`;
     g += `<line x1="${P(KX(0))}" y1="${P(cy - ext)}" x2="${P(KX(0))}" y2="${P(cy + ext)}" style="stroke:var(--muted);stroke-width:0.8;opacity:0.5"/>`;
-    g += `<text x="${P(KX(0) + ext)}" y="${P(cy - 6)}" text-anchor="end" style="${TXT()};fill:var(--muted)">k${SUB("x")}</text>`;
-    g += `<text x="${P(KX(0) + 6)}" y="${P(cy - ext + 8)}" style="${TXT()};fill:var(--muted)">k${SUB("y")}</text>`;
+    math(KX(0) + ext, cy - 6, "k_x", "var(--muted)", "end");
+    math(KX(0) + 6, cy - ext + 8, "k_y", "var(--muted)", "start");
     // Elektronene.
     for (const r of rows) {
       for (const x of r.xs) {
@@ -177,7 +182,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // Kula uten felt.
     g += `<circle cx="${P(KX(0))}" cy="${P(cy)}" r="${P(R * u)}" style="fill:none;stroke:var(--fg);stroke-width:1.4;stroke-dasharray:5 4"/>`;
     const an = -Math.PI / 4;
-    g += `<text x="${P(KX(0) + R * u * Math.cos(an) + 6)}" y="${P(cy + R * u * Math.sin(an) - 6)}" style="${TXT()}">k${SUB("F")}</text>`;
+    math(KX(0) + R * u * Math.cos(an) + 6, cy + R * u * Math.sin(an) - 6, "k_F", "var(--fg)", "start");
     // Forskyvningen.
     if (Math.abs(c) * u > 10) {
       const x1 = KX(c);
@@ -185,7 +190,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<path d="M${P(KX(0))} ${P(y0)}H${P(x1 + (c < 0 ? 6 : -6))}" style="stroke:var(--fg);stroke-width:1.5"/>`;
       g += `<path d="M${P(x1)} ${P(y0)}l${c < 0 ? 8 : -8} -4v8z" style="fill:var(--fg)"/>`;
       g += `<line x1="${P(KX(0))}" y1="${P(y0 - 5)}" x2="${P(KX(0))}" y2="${P(y0 + 5)}" style="stroke:var(--fg);stroke-width:1.2"/>`;
-      g += `<text x="${P((KX(0) + x1) / 2)}" y="${P(y0 + 16)}" text-anchor="middle" style="${TXT()}">δk</text>`;
+      math((KX(0) + x1) / 2, y0 + 17, "\\delta k");
     }
     // Feltet.
     if (a > 0) {
@@ -193,7 +198,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const ay = cy - R * u - 18;
       g += `<path d="M${P(ax - 30)} ${P(ay)}H${P(ax + 26)}" style="stroke:var(--fg);stroke-width:${a > 2 ? 2.2 : 1.4}"/>`;
       g += `<path d="M${P(ax + 32)} ${P(ay)}l-9 -4.5v9z" style="fill:var(--fg)"/>`;
-      g += `<text x="${P(ax - 38)}" y="${P(ay + 4)}" text-anchor="end" style="${TXT()}">E</text>`;
+      math(ax - 38, ay + 4, "E", "var(--fg)", "end");
     }
 
     // ── δk_x mot tiden ──
@@ -205,12 +210,12 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     g += `<line x1="${P(gx0)}" y1="${P(gBot)}" x2="${P(gx1)}" y2="${P(gBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
     g += `<line x1="${P(gx0)}" y1="${P(Y(0))}" x2="${P(gx1)}" y2="${P(Y(0))}" style="stroke:var(--muted);stroke-width:1"/>`;
     g += `<text x="${P(gx0 - 6)}" y="${P(Y(0) + 4)}" text-anchor="end" style="${TXT()};fill:var(--muted)">0</text>`;
-    g += `<text x="${P(gx0)}" y="${P(gTop - 14)}" style="${TXT()}">δk${SUB("x")}</text>`;
+    math(gx0, gTop - 14, "\\delta k_x", "var(--fg)", "start");
     g += `<text x="${P(gx1)}" y="${P(gBot + 17)}" text-anchor="end" style="${TXT()};fill:var(--muted)">tid</text>`;
     const cInf = -a * TAU[state.tau];
     if (a > 0) {
       g += `<line x1="${P(gx0)}" y1="${P(Y(cInf))}" x2="${P(gx1)}" y2="${P(Y(cInf))}" style="stroke:var(--fg);stroke-width:1.3;stroke-dasharray:6 4"/>`;
-      g += `<text x="${P(gx1 - 4)}" y="${P(Y(cInf) + 17)}" text-anchor="end" style="${TXT()}">−eEτ/ħ</text>`;
+      math(gx1 - 4, Y(cInf) + 18, "-eE\\tau/\\hbar", "var(--fg)", "end");
     }
     let pv = "";
     for (let i = 0; i < hist.length; i++) pv += `${i ? "L" : "M"}${P(X(hist[i][0]))} ${P(Y(hist[i][1]))}`;

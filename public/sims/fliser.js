@@ -16,7 +16,9 @@ const P = (x) => x.toFixed(1);
 const NAMES = { 3: "Trekant", 4: "Kvadrat", 5: "Femkant", 6: "Sekskant", 7: "Sjukant", 8: "Åttekant" };
 const fmtDeg = (x) => (Math.abs(x - Math.round(x)) < 0.05 ? String(Math.round(x)) : x.toFixed(1).replace(".", ","));
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { n: 5 };
   const pick = choiceRow({
     ariaLabel: "Velg flis",
@@ -47,6 +49,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
     const n = state.n;
     const inner = Math.PI - (2 * Math.PI) / n; // indre vinkel
     const k = Math.floor((2 * Math.PI) / inner + 1e-9);
@@ -131,8 +134,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // Regnestykket.
     const deg = fmtDeg((inner * 180) / Math.PI);
     const sum = fmtDeg((k * inner * 180) / Math.PI);
-    const txt = closes ? `${k} · ${deg}° = 360°` : `${k} · ${deg}° = ${sum}°, ${fmtDeg(360 - (k * inner * 180) / Math.PI)}° igjen`;
-    out += `<text x="12" y="${P(h - 12)}" style="font-family:var(--font-mono);font-size:var(--text-sm);fill:var(--fg);${HALO}">${txt}</text>`;
+    const rest = fmtDeg(360 - (k * inner * 180) / Math.PI);
+    const txt = closes ? `${k} · ${deg}° = 360°` : `${k} · ${deg}° = ${sum}°, ${rest}° igjen`;
+    const dg = (d) => `${d.replace(",", "{,}")}^\\circ`;
+    const sumTex = closes
+      ? `${k} \\cdot ${dg(deg)} = 360^\\circ`
+      : `${k} \\cdot ${dg(deg)} = ${dg(sum)},\\quad ${dg(rest)}\\text{ igjen}`;
+    mathLabels.add(12, h - 16, sumTex, { color: "var(--fg)", anchor: "start", size: 15, halo: true });
 
     stage.innerHTML =
       `<svg width="100%" height="100%" viewBox="0 0 ${P(w)} ${P(h)}" role="img" ` +

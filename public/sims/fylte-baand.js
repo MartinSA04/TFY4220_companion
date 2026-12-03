@@ -113,7 +113,18 @@ const VMAX = (() => {
   return m;
 })();
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+let measureCtx = null;
+/** Bredden av ord i SVG-teksten (--font-mono i --text-xs), målt med et lerret. */
+function wordWidth(t) {
+  const cs = getComputedStyle(document.documentElement);
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  measureCtx.font = `${0.72 * (parseFloat(cs.fontSize) || 16)}px ${cs.getPropertyValue("--font-mono").trim() || "monospace"}`;
+  return measureCtx.measureText(t).width;
+}
+
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const state = { per: "1", field: "paa" };
   let playing = !reduceMotion;
@@ -215,6 +226,21 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     if (stage.style.height !== `${h}px`) stage.style.height = stage.style.minHeight = `${h}px`;
     if (w < 200 || h < 300) return;
     let g = "";
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinjen en SVG-tekst ville hatt, midten av etiketten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "start", size = 12) =>
+      mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
+    // Ord i SVG og symboler i KaTeX etter hverandre.
+    const seq = (x, y, parts, color = "var(--fg)", anchor = "start") => {
+      const wOf = (p) => (p.m ? mathLabels.width(p.m, 12) : wordWidth(p.t));
+      const total = parts.reduce((s, p) => s + wOf(p), 0);
+      let xx = anchor === "middle" ? x - total / 2 : anchor === "end" ? x - total : x;
+      for (const p of parts) {
+        if (p.m) math(xx, y, p.m, color);
+        else g += `<text x="${P(xx)}" y="${P(y)}" style="${TXT(color)}">${p.t.replace(/ /g, "\u00a0")}</text>`;
+        xx += wOf(p);
+      }
+    };
 
     // ── oppsett ──
     let bx0, bx1, bTop, bBot, cx0, cx1, cTop, cBot;
@@ -244,18 +270,18 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     g += `<rect x="${P(bx0)}" y="${P(EY(TAB[NT][1]) - 0)}" width="${P(bx1 - bx0)}" height="${P(EY(TAB[NT][0]) - EY(TAB[NT][1]))}" style="fill:var(--orange);fill-opacity:0.18"/>`;
     g += `<line x1="${P(bx0)}" y1="${P(bBot)}" x2="${P(bx1)}" y2="${P(bBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
     g += `<line x1="${P(bx0)}" y1="${P(bTop)}" x2="${P(bx0)}" y2="${P(bBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
-    for (const [q, tx] of [[-1, "−π/a"], [0, "0"], [1, "π/a"]]) {
+    for (const [q, tx] of [[-1, "-\\pi/a"], [0, "0"], [1, "\\pi/a"]]) {
       const x = KX(q * KB);
       g += `<line x1="${P(x)}" y1="${P(bBot)}" x2="${P(x)}" y2="${P(bBot + 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       if (q !== 0) g += `<line x1="${P(x)}" y1="${P(bTop)}" x2="${P(x)}" y2="${P(bBot)}" style="stroke:var(--border);stroke-width:1;stroke-dasharray:3 4"/>`;
-      g += `<text x="${P(x)}" y="${P(bBot + 17)}" text-anchor="middle" style="${TXT("var(--muted)")}">${tx}</text>`;
+      math(Math.min(w - 2 - mathLabels.width(tx, 12) / 2, x), bBot + 18, tx, "var(--muted)", "middle");
     }
-    g += `<text x="${P(bx1)}" y="${P(bBot + 34)}" text-anchor="end" style="${TXT("var(--muted)")}">k</text>`;
+    math(bx1, bBot + 35, "k", "var(--muted)", "end");
     for (let e = 0; e <= 15; e += 5) {
       g += `<line x1="${P(bx0 - 4)}" y1="${P(EY(e))}" x2="${P(bx0)}" y2="${P(EY(e))}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       g += `<text x="${P(bx0 - 7)}" y="${P(EY(e) + 4)}" text-anchor="end" style="${TXT("var(--muted)")}">${e}</text>`;
     }
-    g += `<text x="${P(4)}" y="${P(bTop - 10)}" style="${TXT("var(--muted)")}">ε (eV)</text>`;
+    math(4, bTop - 10, "\\varepsilon\\;(\\mathrm{eV})", "var(--muted)");
     for (let b = 0; b < 2; b++) {
       let pb = "";
       for (let i = 0; i <= NT; i++) pb += `${i ? "L" : "M"}${P(KX(-KB + (2 * KB * i) / NT))} ${P(EY(TAB[i][b]))}`;
@@ -306,13 +332,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const yL = yI + 26;
     g += `<path d="M${P(cx1 - 4)} ${P(yI + 8)}Q${P(cx1)} ${P(yL)} ${P(cx1 - 20)} ${P(yL)}H${P(cx0 + 20)}Q${P(cx0)} ${P(yL)} ${P(cx0 + 4)} ${P(yI + 8)}" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3"/>`;
     g += `<path d="M${P(cx0 + 4)} ${P(yI + 8)}l-2 7M${P(cx0 + 4)} ${P(yI + 8)}l6 4" style="fill:none;stroke:var(--muted);stroke-width:1"/>`;
-    g += `<text x="${P((cx0 + cx1) / 2)}" y="${P(yL + 15)}" text-anchor="middle" style="${TXT("var(--muted)")}">N = ${N} celler, periodisk</text>`;
+    seq((cx0 + cx1) / 2, yL + 15, [{ m: `N = ${N}` }, { t: " celler, periodisk" }], "var(--muted)", "middle");
     // feltet
     const xm = (cx0 + cx1) / 2;
     const yE = yI - 50;
     if (state.field === "paa") {
       g += `<path d="M${P(xm - 50)} ${P(yE)}H${P(xm + 50)}M${P(xm + 50)} ${P(yE)}l-8 -5M${P(xm + 50)} ${P(yE)}l-8 5" style="fill:none;stroke:var(--fg);stroke-width:2"/>`;
-      g += `<text x="${P(xm)}" y="${P(yE - 9)}" text-anchor="middle" style="${TXT()}">feltet E</text>`;
+      seq(xm, yE - 9, [{ t: "feltet " }, { m: "\\vec E" }], "var(--fg)", "middle");
     } else {
       g += `<text x="${P(xm)}" y="${P(yE + 4)}" text-anchor="middle" style="${TXT("var(--muted)")}">ikke noe felt</text>`;
     }
@@ -323,7 +349,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     if (Math.abs(Lj) > 3) {
       const s = Math.sign(Lj);
       g += `<path d="M${P(xm - Lj / 2)} ${P(yJ)}H${P(xm + Lj / 2)}M${P(xm + Lj / 2)} ${P(yJ)}l${P(-9 * s)} -6M${P(xm + Lj / 2)} ${P(yJ)}l${P(-9 * s)} 6" style="fill:none;stroke:var(--fg);stroke-width:3;stroke-linecap:round"/>`;
-      g += `<text x="${P(xm)}" y="${P(yJ + 20)}" text-anchor="middle" style="${TXT()}">strømmen j</text>`;
+      seq(xm, yJ + 20, [{ t: "strømmen " }, { m: "j" }], "var(--fg)", "middle");
     } else {
       g += `<text x="${P(xm)}" y="${P(yJ + 4)}" text-anchor="middle" style="${TXT("var(--muted)")}">ingen strøm</text>`;
     }

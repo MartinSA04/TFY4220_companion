@@ -16,6 +16,8 @@
  * Kontrakt: default-eksporter init(api), api = { stage, controls, getSize, onResize, signal }.
  */
 
+import { hklTex } from "./_controls.js";
+
 const HALO = "paint-order:stroke;stroke:var(--canvas-bg);stroke-width:4px;stroke-linejoin:round";
 const P = (x) => x.toFixed(1);
 const fmt = (x, n) => x.toFixed(n).replace(".", ",");
@@ -29,7 +31,9 @@ function strength(h, k, r) {
   return (s * s) / ((1 + r) * (1 + r));
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { hk: [1, 0], r: 1 };
 
   const label = document.createElement("label");
@@ -62,6 +66,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 80 || h < 80) return;
+    mathLabels.clear();
+    const math = (x, y, src, anchor = "middle") => mathLabels.add(x, y, src, { anchor, size: 15, halo: true });
     const side = w >= 560;
     const gap = 10;
     const pr = side ? { x: 0, y: 0, w: (w - gap) / 2, h } : { x: 0, y: 0, w, h: (h - gap) / 2 };
@@ -122,8 +128,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // a på en kubekant, og O.
     const a0 = toR(-1, -1);
     const a1 = toR(0, -1);
-    c += `<text x="${P((a0[0] + a1[0]) / 2)}" y="${P(a0[1] + 17)}" text-anchor="middle" style="${TXT()};font-style:italic">a</text>`;
-    c += `<text x="${P(O[0] - 9)}" y="${P(O[1] + 18)}" text-anchor="end" style="${TXT()}">O</text>`;
+    math((a0[0] + a1[0]) / 2, a0[1] + 12, "a");
+    math(O[0] - 9, O[1] + 13, "O", "end");
     s += `<g clip-path="url(#aim-r)">${c}</g>`;
     s += `<rect x="${P(pr.x + 4)}" y="${P(pr.y + 6)}" width="86" height="20" rx="4" style="fill:var(--canvas-bg);opacity:0.85"/>`;
     s += `<text x="${P(pr.x + 10)}" y="${P(pr.y + 20)}" style="${TXT("var(--text-xs)")};fill:var(--muted)">krystallen</text>`;
@@ -159,8 +165,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         `<path d="M${P(end[0])} ${P(end[1])}L${P(bx - uy * 4)} ${P(by + ux * 4)}L${P(bx + uy * 4)} ${P(by - ux * 4)}Z" style="fill:var(--fg)"/>`;
     }
     q += `<circle cx="${P(T[0])}" cy="${P(T[1])}" r="${P(rmax + 3)}" style="fill:none;stroke:var(--fg);stroke-width:1.6"/>`;
-    const lab = `(${hh < 0 ? "−" + -hh : hh}${kk < 0 ? "−" + -kk : kk}0)`;
-    q += `<text x="${P(T[0] + rmax + 6)}" y="${P(T[1] - rmax - 2)}" style="${TXT()}">${lab}</text>`;
+    const lab = `(${hh < 0 ? "−" + -hh : hh}${kk < 0 ? "−" + -kk : kk}0)`; // til aria-label
+    math(T[0] + rmax + 6, T[1] - rmax - 7, `(${hklTex([hh, kk, 0])})`, "start");
     s += `<g clip-path="url(#aim-q)">${q}</g>`;
     // Et gjennomsiktig lag tar imot trykket; bare her stopper siden å rulle.
     s += `<rect x="${P(pq.x)}" y="${P(pq.y)}" width="${P(pq.w)}" height="${P(pq.h)}" style="fill:transparent;cursor:pointer"/>`;

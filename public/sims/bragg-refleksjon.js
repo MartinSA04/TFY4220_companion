@@ -28,11 +28,15 @@ const fmt = (x, n) => x.toFixed(n).replace(".", ",");
 const ORDERS = [];
 for (let n = 1; (n * LAM) / (2 * D) <= 1; n++) ORDERS.push((Math.asin((n * LAM) / (2 * D)) * 180) / Math.PI);
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   let theta = 35;
 
   const label = document.createElement("label");
-  label.append("Vinkel θ mellom strålen og planene ");
+  const name = document.createElement("span");
+  name.innerHTML = `Vinkel ${tex("\\theta")} mellom strålen og planene`;
+  label.append(name, " ");
   const out = document.createElement("output");
   const input = document.createElement("input");
   input.type = "range";
@@ -61,6 +65,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
     const rad = (theta * Math.PI) / 180;
     const c = Math.cos(rad);
     const s = Math.sin(rad);
@@ -169,7 +174,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const p2 = [x0 + r * Math.cos(a2), ys + r * Math.sin(a2)];
       g += `<path d="M${P(p1[0])} ${P(p1[1])}A${r} ${r} 0 0 0 ${P(p2[0])} ${P(p2[1])}" style="fill:none;stroke:var(--fg);stroke-width:1.2"/>`;
       // Verdien står i hjørnet øverst til venstre, der ingen stråle går.
-      g += `<text x="10" y="22" style="font-family:var(--font-mono);font-size:var(--text-sm);fill:var(--fg);${HALO}">2θ = ${fmt(2 * theta, 1)}°</text>`;
+      mathLabels.add(10, 17, `2\\theta = ${fmt(2 * theta, 1).replace(",", "{,}")}^\\circ`, { anchor: "start", size: 15, halo: true });
     }
 
     // d mellom de to øverste planene, ved venstre kant.
@@ -178,7 +183,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${x}" y1="${P(ys)}" x2="${x}" y2="${P(ys + dpx)}" style="stroke:var(--fg);stroke-width:1.2"/>`;
       g += `<line x1="${x - 4}" y1="${P(ys)}" x2="${x + 4}" y2="${P(ys)}" style="stroke:var(--fg);stroke-width:1.2"/>`;
       g += `<line x1="${x - 4}" y1="${P(ys + dpx)}" x2="${x + 4}" y2="${P(ys + dpx)}" style="stroke:var(--fg);stroke-width:1.2"/>`;
-      g += `<text x="${x + 8}" y="${P(ys + dpx / 2 + 5)}" style="font-family:var(--font-mono);font-size:var(--text-sm);font-style:italic;fill:var(--fg);${HALO}">d</text>`;
+      mathLabels.add(x + 8, ys + dpx / 2, "d", { anchor: "start", size: 15, halo: true });
     }
 
     // Detektoren.

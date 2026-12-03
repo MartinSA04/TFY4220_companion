@@ -42,7 +42,9 @@ const U = (R) => rep(R) + att(R);
 const F = (R) => (24 * EPS / R) * (2 * (SIG / R) ** 12 - (SIG / R) ** 6);
 const FA = (24 * EPS / (1.2445 * SIG)) * (2 * 1.2445 ** -12 - 1.2445 ** -6) * -1; // største tiltrekning
 
-export default function init({ stage, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, getSize, onResize, signal, mathLabels }) {
   const state = { R: 5.2 };
   const uid = Math.random().toString(36).slice(2, 8);
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -81,6 +83,8 @@ export default function init({ stage, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 120 || h < 160) return;
+    mathLabels.clear();
+    const math = (x, y, src, color = "var(--fg)", anchor = "middle", size = 13) => mathLabels.add(x, y, src, { color, anchor, size, halo: true });
     // Skala: R-aksen fra 0 til RMAX, med plass til skyen til venstre for det venstre atomet.
     const s = Math.min((w - 34) / (RMAX + RC + 0.4), 46, (h * 0.36 - 34) / (2 * RC));
     const width = s * (RMAX + RC + 0.4);
@@ -125,7 +129,7 @@ export default function init({ stage, getSize, onResize, signal }) {
     g += `<line x1="${P(x1)}" y1="${P(yd)}" x2="${P(x2)}" y2="${P(yd)}" style="stroke:var(--muted);stroke-width:1"/>`;
     g += `<line x1="${P(x1)}" y1="${P(yd - 4)}" x2="${P(x1)}" y2="${P(yd + 4)}" style="stroke:var(--muted);stroke-width:1"/>`;
     g += `<line x1="${P(x2)}" y1="${P(yd - 4)}" x2="${P(x2)}" y2="${P(yd + 4)}" style="stroke:var(--muted);stroke-width:1"/>`;
-    g += `<text x="${P((x1 + x2) / 2)}" y="${P(yd - 4)}" text-anchor="middle" style="${TXT("var(--text-xs)")};fill:var(--muted)">r</text>`;
+    math((x1 + x2) / 2, yd - 9, "r", "var(--muted)");
 
     // ── grafen ──
     // Akser.
@@ -137,13 +141,13 @@ export default function init({ stage, getSize, onResize, signal }) {
       g += `<text x="${P(X(0) - 6)}" y="${P(Y(u) + 4)}" text-anchor="end" style="${TXT("var(--text-xs)")};fill:var(--muted)">${u < 0 ? "−" : ""}${Math.abs(u)}</text>`;
     }
     g += `<text x="${P(X(0) - 6)}" y="${P(y0 + 4)}" text-anchor="end" style="${TXT("var(--text-xs)")};fill:var(--muted)">0</text>`;
-    g += `<text x="${P(X(0) + 6)}" y="${P(gTop + 12)}" style="${TXT("var(--text-xs)")};fill:var(--muted)">U (meV)</text>`;
+    math(X(0) + 6, gTop + 8, "U\\ (\\text{meV})", "var(--muted)", "start");
     for (const r of [2, 4, 6]) {
       g += `<line x1="${P(X(r))}" y1="${P(gBot)}" x2="${P(X(r))}" y2="${P(gBot + 4)}" style="stroke:var(--muted);stroke-width:1"/>`;
       g += `<text x="${P(X(r))}" y="${P(gBot + 16)}" text-anchor="middle" style="${TXT("var(--text-xs)")};fill:var(--muted)">${r}</text>`;
     }
     g += `<line x1="${P(X(0))}" y1="${P(gBot)}" x2="${P(X(RMAX))}" y2="${P(gBot)}" style="stroke:var(--muted);stroke-width:1;opacity:0.5"/>`;
-    g += `<text x="${P(X(RMAX))}" y="${P(gBot + 16)}" text-anchor="end" style="${TXT("var(--text-xs)")};fill:var(--muted)">r (Å)</text>`;
+    math(X(RMAX), gBot + 12, "r\\ (\\text{\\AA})", "var(--muted)", "end");
 
     // Kurvene, klippet til grafen.
     const path = (fn, r0) => {
@@ -171,9 +175,9 @@ export default function init({ stage, getSize, onResize, signal }) {
     g += `<text x="${P(X(rBot) + 10)}" y="${P(gBot - 6)}" style="${TXT("var(--text-xs)")};fill:var(--indigo)">tiltrekning</text>`;
     // Bunnen av brønnen: dybden ε og avstanden 2^(1/6)σ.
     g += `<line x1="${P(X(REQ))}" y1="${P(Y(-EPS))}" x2="${P(X(REQ))}" y2="${P(y0)}" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3"/>`;
-    g += `<text x="${P(X(REQ) + 6)}" y="${P(Y(-EPS / 2) + 4)}" style="${TXT("var(--text-xs)")}">ε</text>`;
+    math(X(REQ) + 6, Y(-EPS / 2), "\\varepsilon", "var(--fg)", "start", 14);
     // σ der kurven krysser null.
-    g += `<text x="${P(X(SIG) - 4)}" y="${P(y0 - 6)}" text-anchor="end" style="${TXT("var(--text-xs)")}">σ</text>`;
+    math(X(SIG) - 4, y0 - 11, "\\sigma", "var(--fg)", "end", 14);
 
     // Atomet over sin R: stiplet linje ned til kurven, og prikken på kurven.
     const uR = U(R);

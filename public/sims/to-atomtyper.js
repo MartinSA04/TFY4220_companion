@@ -47,7 +47,9 @@ function mode(k, m, w2, br) {
   return [[r[0][0] / big, r[0][1] / big], [r[1][0] / big, r[1][1] / big]];
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { k: 0.4 * PI, branch: "ak", m: 2 };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduceMotion;
@@ -57,7 +59,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
 
   // ── kontroller ──
   const label = document.createElement("label");
-  label.append("M₁/M₂ ");
+  const name = document.createElement("span");
+  name.innerHTML = tex("M_1/M_2");
+  label.append(name, " ");
   const out = document.createElement("output");
   const input = document.createElement("input");
   input.type = "range";
@@ -100,6 +104,10 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 200 || h < 300) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger 4 px over.
+    const math = (x, y, src, color, anchor = "middle", size = 12, valign = "middle") =>
+      mathLabels.add(x, valign === "middle" ? y - 4 : y, src, { color, anchor, valign, size, halo: true });
     const { k, m } = state;
     const w2 = omega2(k, m)[state.branch];
     const om = Math.sqrt(w2);
@@ -168,9 +176,16 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const na = Math.max(0, Math.floor(NC / 2) - 1);
     g += `<line x1="${P(XH(na))}" y1="${P(ya)}" x2="${P(XH(na + 1))}" y2="${P(ya)}" style="stroke:var(--muted);stroke-width:1"/>`;
     for (const n of [na, na + 1]) g += `<line x1="${P(XH(n))}" y1="${P(ya - 3)}" x2="${P(XH(n))}" y2="${P(ya + 3)}" style="stroke:var(--muted);stroke-width:1"/>`;
-    g += `<text x="${P(XH(na + 0.5))}" y="${P(ya + 13)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">a</text>`;
-    g += `<text x="${P(XH(NC - 0.25) - 48)}" y="${P(pTop + 2)}" text-anchor="end" style="${TXT()};fill:${HEAVY}">● M₁</text>`;
-    g += `<text x="${P(XH(NC - 0.25))}" y="${P(pTop + 2)}" text-anchor="end" style="${TXT()};fill:${LIGHT}">● M₂</text>`;
+    math(XH(na + 0.5), ya + 13, "a", "var(--muted)");
+    // Navnene på atomtypene: prikken i SVG, massen i KaTeX rett etter.
+    {
+      const xR = XH(NC - 0.25);
+      const wM = mathLabels.width("M_2", 12);
+      for (const [xe, src, col] of [[xR - 56, "M_1", HEAVY], [xR, "M_2", LIGHT]]) {
+        math(xe, pTop + 2, src, col, "end");
+        g += `<text x="${P(xe - wM - 4)}" y="${P(pTop + 2)}" text-anchor="end" style="${TXT()};fill:${col}">●</text>`;
+      }
+    }
     g += `<text x="${P(XH(NC - 0.25))}" y="${P(ya + 13)}" text-anchor="end" style="${TXT()};fill:var(--fg)">▮ massesenter</text>`;
 
     // ── dispersjonsrelasjonen, k fra 0 til π/a ──
@@ -192,9 +207,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     g += `<line x1="${P(gx0)}" y1="${P(gBot)}" x2="${P(gx1)}" y2="${P(gBot)}" style="stroke:var(--muted);stroke-width:1"/>`;
     g += `<line x1="${P(gx0)}" y1="${P(gTop)}" x2="${P(gx0)}" y2="${P(gBot)}" style="stroke:var(--muted);stroke-width:1"/>`;
     g += `<text x="${P(gx0)}" y="${P(gBot + 16)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">0</text>`;
-    g += `<text x="${P(gx1)}" y="${P(gBot + 16)}" text-anchor="end" style="${TXT()};fill:var(--muted)">π/a</text>`;
-    g += `<text x="${P((gx0 + gx1) / 2)}" y="${P(gBot + 16)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">k</text>`;
-    g += `<text x="${P(gx0 + 6)}" y="${P(gTop + 10)}" style="${TXT()};fill:var(--muted)">ω</text>`;
+    math(gx1, gBot + 16, "\\pi/a", "var(--muted)", "end");
+    math((gx0 + gx1) / 2, gBot + 16, "k", "var(--muted)");
+    math(gx0 + 6, gTop + 10, "\\omega", "var(--muted)", "start");
     for (const br of ["ak", "op"]) {
       let d = "";
       for (let i = 0; i <= 200; i++) {
@@ -210,8 +225,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const yOpt = Y(wO0) - 7 < gTop + 24 ? Y(Math.sqrt(omega2(0.1 * PI, m).op)) + 18 : Y(wO0) - 7;
     g += `<text x="${P(X(0.1 * PI))}" y="${P(yOpt)}" style="${TXT()}">optisk</text>`;
     g += `<text x="${P(X(0.42 * PI) + 8)}" y="${P(Y(Math.sqrt(omega2(0.42 * PI, m).ak)) + 4)}" style="${TXT()}">akustisk</text>`;
-    g += `<text x="${P(gx1 - 4)}" y="${P(Y(wO) - 6)}" text-anchor="end" style="${TXT()};fill:var(--muted)">√(2C/M₂)</text>`;
-    if (Y(wA) - Y(wO) > 16) g += `<text x="${P(gx1 - 4)}" y="${P(Y(wA) + 15)}" text-anchor="end" style="${TXT()};fill:var(--muted)">√(2C/M₁)</text>`;
+    // Grenseverdiene ved ω-aksen: nær π/a går grenene langs kantene av gapet. Den nederste står
+    // under gapet, der den akustiske grenen er lav. Den øverste står inne i gapet når det er
+    // plass, ellers over det: et smalt gap betyr at den optiske grenen starter høyt over.
+    const gapH = Y(wA) - Y(wO);
+    if (gapH >= 26) math(gx0 + 8, Y(wO) + 3, "\\sqrt{2C/M_2}", "var(--muted)", "start", 12, "top");
+    else math(gx0 + 8, Y(wO) - 3, "\\sqrt{2C/M_2}", "var(--muted)", "start", 12, "bottom");
+    if (gapH > 16) math(gx0 + 8, Y(wA) + 3, "\\sqrt{2C/M_1}", "var(--muted)", "start", 12, "top");
     // Merket.
     g += `<circle cx="${P(X(k))}" cy="${P(Y(om))}" r="7.5" style="fill:var(--fg);stroke:var(--canvas-bg);stroke-width:2"/>`;
     if (!dragged) g += `<text x="${P(gx1 - 4)}" y="${P(gTop + 10)}" text-anchor="end" style="${TXT()};fill:var(--muted)">dra langs en gren</text>`;

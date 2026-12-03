@@ -111,7 +111,9 @@ function fold(kx) {
   return { n, kr };
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const state = { kx: 0.55 * KB, u1: 0.8, u2: 0, view: "utvidet" };
   let playing = !reduceMotion;
@@ -137,11 +139,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     return best;
   };
 
-  const slider = (labelText, aria, min, max, step, value, onInput, basis = 90) => {
+  const slider = (nameTex, aria, min, max, step, value, onInput, basis = 90) => {
     const label = document.createElement("label");
     label.style.flex = `1 1 ${basis}px`;
     label.style.minWidth = `${basis}px`;
-    label.append(labelText);
+    const name = document.createElement("span");
+    name.innerHTML = tex(nameTex);
+    label.append(name, " ");
     const out = document.createElement("output");
     const input = document.createElement("input");
     input.type = "range";
@@ -156,7 +160,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     return { label, out, input };
   };
 
-  const kS = slider("k ", "Bølgevektoren k i utvidet soneskjema", 0, KPOS.length - 1, 1, nearestPos(state.kx), (v) => {
+  const kS = slider("k", "Bølgevektoren k i utvidet soneskjema", 0, KPOS.length - 1, 1, nearestPos(state.kx), (v) => {
     state.kx = KPOS[v];
     dragged = true;
     syncK();
@@ -167,17 +171,22 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const r = Math.round(q * 100) / 100;
     return `${fmt(Math.abs(r) < 0.005 ? 0 : r, 2)} π/a`;
   };
+  const kTex = (kx) => {
+    const q = kx / KB;
+    const r = Math.round(q * 100) / 100;
+    return `${fmt(Math.abs(r) < 0.005 ? 0 : r, 2).replace(",", "{,}").replace("−", "-")}\\,\\pi/a`;
+  };
   const syncK = () => {
-    kS.out.textContent = kText(state.kx);
+    kS.out.innerHTML = tex(kTex(state.kx));
     kS.input.value = String(nearestPos(state.kx));
   };
-  const u1S = slider("|U₁| ", "Fourier-komponenten |U₁| av potensialet i eV", 0, U_MAX, 0.05, state.u1, (v) => {
+  const u1S = slider("|U_1|", "Fourier-komponenten |U₁| av potensialet i eV", 0, U_MAX, 0.05, state.u1, (v) => {
     state.u1 = v;
     syncU();
     recompute();
     render();
   });
-  const u2S = slider("|U₂| ", "Fourier-komponenten |U₂| av potensialet i eV", 0, U_MAX, 0.05, state.u2, (v) => {
+  const u2S = slider("|U_2|", "Fourier-komponenten |U₂| av potensialet i eV", 0, U_MAX, 0.05, state.u2, (v) => {
     state.u2 = v;
     syncU();
     recompute();
@@ -261,6 +270,10 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const h = wide ? hDesk : STACK_H;
     if (stage.style.height !== `${h}px`) stage.style.height = stage.style.minHeight = `${h}px`;
     if (w < 200 || h < 300) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinjen en SVG-tekst ville hatt, midten av etiketten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "start", size = 12) =>
+      mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
     const st = current();
     let g = "";
 
@@ -329,7 +342,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     let pw = "";
     for (let i = 0; i <= NX; i++) pw += `${i ? "L" : "M"}${P(X(xs0 + (2 * CELLS * A * i) / NX))} ${P(yWave - Math.max(-2.4, Math.min(2.4, re[i])) * ampPx)}`;
     g += `<path d="${pw}" style="fill:none;stroke:var(--accent);stroke-width:2"/>`;
-    g += `<text x="${P(cx0 + 2)}" y="${P(cTop + 10)}" style="${TXT()}">ψ</text>`;
+    math(cx0 + 2, cTop + 10, "\\psi");
 
     // ionene og avstanden a
     for (let n = -2; n <= 2; n++) {
@@ -342,7 +355,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     }
     const ya = yAxis + 22;
     g += `<path d="M${P(X(0))} ${P(ya - 4)}V${P(ya + 4)}M${P(X(0))} ${P(ya)}H${P(X(A))}M${P(X(A))} ${P(ya - 4)}V${P(ya + 4)}" style="fill:none;stroke:var(--muted);stroke-width:1"/>`;
-    g += `<text x="${P(X(A / 2))}" y="${P(ya - 5)}" text-anchor="middle" style="${TXT("var(--muted)")}">a</text>`;
+    math(X(A / 2), ya - 5, "a", "var(--muted)", "middle");
 
     // potensialet
     let pu = "";
@@ -355,8 +368,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     g += `<path d="${pu}" style="fill:none;stroke:var(--fg);stroke-width:1.6"/>`;
     const yMean = yU0 - meanU * uPx;
     g += `<line x1="${P(cx0)}" y1="${P(yMean)}" x2="${P(cx1)}" y2="${P(yMean)}" style="stroke:var(--accent);stroke-width:1.6;stroke-dasharray:6 4"/>`;
-    g += `<text x="${P(cx1 - 2)}" y="${P(yMean + (meanU <= 0 ? 15 : -6))}" text-anchor="end" style="${TXT("var(--accent)")}">⟨U⟩</text>`;
-    g += `<text x="${P(cx0 + 2)}" y="${P(yU0 - 2 * U_MAX * uPx - 2)}" style="${TXT()}">U(x)</text>`;
+    math(cx1 - 2, yMean + (meanU <= 0 ? 15 : -6), "\\langle U\\rangle", "var(--accent)", "end");
+    math(cx0 + 2, yU0 - 2 * U_MAX * uPx - 2, "U(x)");
 
     // ── båndene ──
     const red = state.view === "redusert";
@@ -421,26 +434,26 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const gapLabel = (lo, hi, kAt) => {
       if (hi - lo < 0.02) return;
       const y = (EY(lo) + EY(hi)) / 2 + 4;
-      g += `<text x="${P(KX(kAt))}" y="${P(y)}" text-anchor="middle" style="${TXT()}">E${SUB("g")} = ${fmt(hi - lo, 2)} eV</text>`;
+      math(KX(kAt), y, `E_g = ${fmt(hi - lo, 2).replace(",", "{,}")}\\,\\mathrm{eV}`, "var(--fg)", "middle");
     };
     gapLabel(...g1, 0);
     gapLabel(...g2, red || per ? 0.5 * KB : 0);
     // aksene
     g += `<line x1="${P(bx0)}" y1="${P(bBot)}" x2="${P(bx1)}" y2="${P(bBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
     g += `<line x1="${P(bx0)}" y1="${P(bTop)}" x2="${P(bx0)}" y2="${P(bBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
-    const ticks = red ? [[-1, "−π/a"], [0, "0"], [1, "π/a"]] : [[-2, "−2π/a"], [-1, "−π/a"], [0, "0"], [1, "π/a"], [2, "2π/a"]];
+    const ticks = red ? [[-1, "-\\pi/a"], [0, "0"], [1, "\\pi/a"]] : [[-2, "-2\\pi/a"], [-1, "-\\pi/a"], [0, "0"], [1, "\\pi/a"], [2, "2\\pi/a"]];
     for (const [q, t] of ticks) {
       const x = KX(q * KB);
       g += `<line x1="${P(x)}" y1="${P(bBot)}" x2="${P(x)}" y2="${P(bBot + 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       if (q !== 0) g += `<line x1="${P(x)}" y1="${P(bTop)}" x2="${P(x)}" y2="${P(bBot)}" style="stroke:var(--border);stroke-width:1;stroke-dasharray:3 4"/>`;
-      g += `<text x="${P(x)}" y="${P(bBot + 17)}" text-anchor="middle" style="${TXT("var(--muted)")}">${t}</text>`;
+      math(Math.min(w - 2 - mathLabels.width(t, 12) / 2, x), bBot + 18, t, "var(--muted)", "middle");
     }
-    g += `<text x="${P(bx1)}" y="${P(bBot + 34)}" text-anchor="end" style="${TXT("var(--muted)")}">k</text>`;
+    math(bx1, bBot + 35, "k", "var(--muted)", "end");
     for (let e = 0; e <= 20; e += 5) {
       g += `<line x1="${P(bx0 - 4)}" y1="${P(EY(e))}" x2="${P(bx0)}" y2="${P(EY(e))}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       g += `<text x="${P(bx0 - 7)}" y="${P(EY(e) + 4)}" text-anchor="end" style="${TXT("var(--muted)")}">${e}</text>`;
     }
-    g += `<text x="${P(wide ? bx0 - 7 : 4)}" y="${P(bTop - 8)}" text-anchor="${wide ? "end" : "start"}" style="${TXT("var(--muted)")}">ε (eV)</text>`;
+    math(wide ? bx0 - 7 : 4, bTop - 8, "\\varepsilon\\;(\\mathrm{eV})", "var(--muted)", wide ? "end" : "start");
     // båndnumrene
     const bandLabels = red || per
       ? [[1, -0.5 * KB], [2, -0.5 * KB], [3, -0.35 * KB]]

@@ -47,6 +47,12 @@ const INFO = {
   bcc: { count: "8 · ⅛ + 1 = 2", nn: 8, dist: "a√3/2", vol: "V = a³/2", r: SQ3 / 4, touch: [[0, 0, 0], [1, 1, 1]], touchTxt: "4r = a√3", f: "0,68" },
   fcc: { count: "8 · ⅛ + 6 · ½ = 4", nn: 12, dist: "a/√2", vol: "V = a³/4", r: SQ2 / 4, touch: [[0, 0, 0], [1, 0, 1]], touchTxt: "4r = a√2", f: "0,74" },
 };
+/** De samme uttrykkene i TeX, til etikettene i KaTeX (tekstene over går til aria-label). */
+const TEX = {
+  sc: { count: "8 \\cdot \\tfrac18 = 1", dist: "a", vol: "V = a^3", touch: "2r = a" },
+  bcc: { count: "8 \\cdot \\tfrac18 + 1 = 2", dist: "a\\sqrt3/2", vol: "V = a^3/2", touch: "4r = a\\sqrt3" },
+  fcc: { count: "8 \\cdot \\tfrac18 + 6 \\cdot \\tfrac12 = 4", dist: "a/\\sqrt2", vol: "V = a^3/4", touch: "4r = a\\sqrt2" },
+};
 
 /** Alle gitterpunkter i [lo, hi]³ (enheter av a). */
 function points(lattice, lo, hi) {
@@ -67,7 +73,9 @@ function points(lattice, lo, hi) {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { lattice: "bcc", mode: "kube" };
 
   const lat = choiceRow({
@@ -110,8 +118,14 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
     const L = state.lattice;
     const info = INFO[L];
+    const tx = TEX[L];
+    // Etiketter i KaTeX over tegningen, ved et punkt i krystallen eller et punkt på skjermen.
+    // (y er midten av etiketten; SVG-tekstene hadde grunnlinjen ~5 px lavere.)
+    const maths = [];
+    const mathAt = (where, src, color, dy = 0) => maths.push({ where, src, color, dy });
     const block = state.mode === "naboer";
     const size = block ? 2 : 1;
     // Romboederet til bcc stikker en halv kant ut av kuben, så den visningen sentreres litt ut.
@@ -145,7 +159,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     if (state.mode === "kube") {
       for (const p of points(L, 0, 1)) items.push({ kind: "atom", p, r: rPt, fill: "var(--accent)" });
       label = `${info.count} ${L === "sc" ? "gitterpunkt" : "gitterpunkter"}`;
-      items.push({ kind: "text", p: [0.5, 0, 0], txt: "a", color: "var(--muted)", dy: 16 });
+      mathAt({ p: [0.5, 0, 0] }, "a", "var(--muted)", 12);
     } else if (state.mode === "naboer") {
       const mid = [1, 1, 1];
       const all = points(L, 0, 2);
@@ -174,7 +188,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         const nx = -(y2 - y1) / L;
         const ny = (x2 - x1) / L;
         const sgn = ny > 0 ? -1 : 1;
-        items.push({ kind: "text", screen: [x1 + 0.7 * (x2 - x1) + sgn * nx * 16, y1 + 0.7 * (y2 - y1) + sgn * ny * 16 + 4], txt: info.dist, color: "var(--orange)" });
+        mathAt({ screen: [x1 + 0.7 * (x2 - x1) + sgn * nx * 18, y1 + 0.7 * (y2 - y1) + sgn * ny * 18] }, tx.dist, "var(--orange)");
       }
     } else if (state.mode === "primitiv") {
       const O = PRIM_O[L];
@@ -205,7 +219,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const tips = [v1, v2, v3].map((v) => add(O, v));
       tips.forEach((t, i) => {
         items.push({ kind: "arrow", a: O, b: t, color: "var(--orange)", sw: 2.6, lift: 0.3 });
-        items.push({ kind: "text", p: add(O, [0.6 * PRIM[L][i][0], 0.6 * PRIM[L][i][1], 0.6 * PRIM[L][i][2]]), txt: `a${"₁₂₃"[i]}`, color: "var(--orange)", dy: -8 });
+        mathAt({ p: add(O, [0.6 * PRIM[L][i][0], 0.6 * PRIM[L][i][1], 0.6 * PRIM[L][i][2]]) }, `\\vec a_${i + 1}`, "var(--orange)", -13);
       });
       label = info.vol;
     } else {
@@ -217,12 +231,34 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       }
       const [a, b] = info.touch;
       items.push({ kind: "line", a, b, stroke: "var(--orange)", sw: 2.6, lift: 5 });
-      items.push({ kind: "text", p: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], txt: info.touchTxt, color: "var(--orange)", dy: -8 });
+      // Merket står like utenfor kula på midten, normalt på linja på skjermen: over de
+      // mørke kulene forsvinner rottegnet (KaTeX tegner det som SVG, uten kant).
+      {
+        const [x1, y1] = view.project(a);
+        const [x2, y2] = view.project(b);
+        const [xm, ym, , fm] = view.project([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]);
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+        let nx = -(y2 - y1) / len;
+        let ny = (x2 - x1) / len;
+        if (ny > 0) [nx, ny] = [-nx, -ny];
+        const rs = info.r * view.scale * fm;
+        const ext = Math.abs(nx) * (mathLabels.width(tx.touch, 15) / 2) + Math.abs(ny) * 10;
+        mathAt({ screen: [xm + nx * (rs + 8 + ext), ym + ny * (rs + 8 + ext)] }, tx.touch, "var(--orange)");
+      }
       label = `pakningsgrad ${info.f}`;
     }
 
     let body = paint(view, items);
-    body += halo(10, 22, label, "var(--fg)", "start");
+    for (const m of maths) {
+      const [x, y] = m.where.screen ?? view.project(m.where.p);
+      mathLabels.add(x, y + m.dy, m.src, { color: m.color, size: 15, halo: true });
+    }
+    // Overskriften: regnestykket eller volumet i KaTeX, ordene i SVG etter.
+    const head = state.mode === "kube" ? tx.count : state.mode === "primitiv" ? tx.vol : null;
+    if (head) {
+      mathLabels.add(10, 17, head, { anchor: "start", size: 15, halo: true });
+      if (state.mode === "kube") body += halo(10 + mathLabels.width(head, 15) + 8, 22, L === "sc" ? "gitterpunkt" : "gitterpunkter", "var(--fg)", "start");
+    } else body += halo(10, 22, label, "var(--fg)", "start");
     if (note) body += halo(10, 40, note, "var(--muted)", "start");
     stage.innerHTML = svg(w, h, body, `${L}-gitteret: ${label}`);
   }

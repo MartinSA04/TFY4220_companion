@@ -13,20 +13,26 @@
  *
  * Kontrakt: default-eksporter init(api), api = { stage, controls, getSize, onResize, signal }.
  */
-import { textField, parseNum, parseHkl, fmt, hklSvg } from "./_controls.js";
+import { textField, parseNum, parseHkl, fmt, hklTex } from "./_controls.js";
 
 const MONO = "font-family:var(--font-mono);font-size:var(--text-xs)";
 const MAX_ROWS = 20;
 const DEG = Math.PI / 180;
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
+  /** Tall i TeX: desimalkomma uten mellomrom etter. */
+  const num = (x, n) => fmt(x, n).replace("−", "-").replace(",", "{,}");
+  /** Én verdi med enhet i KaTeX, holdt samlet på én linje. */
+  const val = (src) => `<span style="white-space:nowrap">${tex(src)}</span>`;
   const state = { lambda: 0.7093, a: 5.4309, rows: [] };
 
   // ── λ og a ──────────────────────────────────────────────────────────────
   const top = document.createElement("div");
   top.style.cssText = "flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end";
   const lam = textField({
-    label: "λ (Å)",
+    labelHtml: `${tex("\\lambda")} (Å)`,
     ariaLabel: "Bølgelengden i ångström",
     value: "0,7093",
     width: "6em",
@@ -37,7 +43,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     signal,
   });
   const aField = textField({
-    label: "a (Å), for forventet 2θ",
+    labelHtml: `${tex("a")} (Å), for forventet ${tex("2\\theta")}`,
     ariaLabel: "Gitterkonstanten i ångström, brukt til forventet 2θ fra hkl",
     value: "5,4309",
     width: "6em",
@@ -50,6 +56,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   top.append(lam.el, aField.el);
 
   // ── radene ──────────────────────────────────────────────────────────────
+  const NAMES = [`${tex("2\\theta")} (°)`, tex("I"), tex("hkl")];
   const list = document.createElement("div");
   list.style.cssText = "flex-basis:100%;display:flex;flex-direction:column;gap:8px";
 
@@ -59,7 +66,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const el = document.createElement("div");
     el.style.cssText = "display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-end";
     const f1 = textField({
-      label: "2θ (°)",
+      labelHtml: NAMES[0],
       ariaLabel: "Målt spredningsvinkel 2θ i grader",
       placeholder: "målt",
       width: "5em",
@@ -70,7 +77,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       signal,
     });
     const f2 = textField({
-      label: "I",
+      labelHtml: NAMES[1],
       ariaLabel: "Intensiteten til toppen, i vilkårlige enheter",
       width: "4em",
       onInput: (v) => {
@@ -80,7 +87,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       signal,
     });
     const f3 = textField({
-      label: "hkl",
+      labelHtml: NAMES[2],
       ariaLabel: "Miller-indeksene du foreslår, for eksempel 111",
       width: "4.2em",
       mode: "text",
@@ -120,9 +127,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   // Ledetekstene står bare over første rad.
   function relabel() {
     state.rows.forEach((r, i) => {
-      const names = ["2θ (°)", "I", "hkl"];
       r.labels.forEach((lab, j) => {
-        lab.firstChild.textContent = i === 0 ? names[j] : "";
+        lab.firstChild.innerHTML = i === 0 ? NAMES[j] : "";
       });
     });
     addBtn.disabled = state.rows.length >= MAX_ROWS;
@@ -201,18 +207,23 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const results = state.rows.map((row) => {
       const r = compute(row);
       const parts = [];
+      const AA = "\\text{\\AA}";
       if (Number.isFinite(r.d)) {
-        parts.push(`d = ${fmt(r.d, 4)} Å`, `Q = ${fmt(r.Q, 4)} Å⁻¹`);
-        if (Number.isFinite(r.aEst)) parts.push(`a = ${fmt(r.aEst, 4)} Å`);
+        parts.push(val(`d = ${num(r.d, 4)}\\ ${AA}`), val(`Q = ${num(r.Q, 4)}\\ ${AA}^{-1}`));
+        if (Number.isFinite(r.aEst)) parts.push(val(`a = ${num(r.aEst, 4)}\\ ${AA}`));
       } else if (r.hkl && Number.isFinite(r.ttPred)) {
-        parts.push(`forventet 2θ = ${fmt(r.ttPred, 3)}°`, `d = ${fmt(r.dPred, 4)} Å`, `Q = ${fmt(r.QPred, 4)} Å⁻¹`);
+        parts.push(
+          `<span style="white-space:nowrap">forventet ${tex(`2\\theta = ${num(r.ttPred, 3)}^\\circ`)}</span>`,
+          val(`d = ${num(r.dPred, 4)}\\ ${AA}`),
+          val(`Q = ${num(r.QPred, 4)}\\ ${AA}^{-1}`),
+        );
       } else if (r.hkl && Number.isFinite(r.dPred)) {
-        parts.push(`d = ${fmt(r.dPred, 4)} Å er mindre enn λ/2, ingen refleks`);
+        parts.push(`${val(`d = ${num(r.dPred, 4)}\\ ${AA}`)} er mindre enn ${tex("\\lambda/2")}, ingen refleks`);
       } else if (row.hkl.trim() && !r.hkl) {
         parts.push("skriv tre indekser, f.eks. 111 eller 2-20");
       }
       // Hver verdi holdes samlet på én linje; bare skillet « · » kan brytes.
-      row.out.textContent = parts.map((p) => p.replace(/ /g, "\u00a0")).join(" · ");
+      row.out.innerHTML = parts.join(" · ");
       return r;
     });
 
@@ -230,7 +241,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       bits.push(txt + ".");
     }
     if (withI.length) {
-      bits.push(`Sterkest: d = ${withI.slice(0, 3).map((r) => `<b>${fmt(r.d, 3)}</b>`).join(", ")} Å.`);
+      bits.push(`Sterkest: ${tex("d")} = ${withI.slice(0, 3).map((r) => `<b>${fmt(r.d, 3)}</b>`).join(", ")} Å.`);
     }
     readout.innerHTML = bits.join(" ");
     readout.style.display = bits.length ? "" : "none";
@@ -244,7 +255,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     last = results;
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
     const P = (x) => x.toFixed(1);
+    const ch = 0.6 * 0.72 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16); // IBM Plex Mono: 0,6 em per tegn
     const plot = { x: 16, y: 16, w: w - 32, h: h - 16 - 36 };
     const bottom = plot.y + plot.h;
     const angles = results.flatMap((r) => [r.tt, r.ttPred]).filter(Number.isFinite);
@@ -279,10 +292,18 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       }
       y = Math.max(10, y);
       placed.push({ x: l.x, y });
-      s += `<text x="${P(l.x)}" y="${P(y)}" text-anchor="middle" style="fill:${l.color};${MONO}">${hklSvg(l.hkl)}</text>`;
+      mathLabels.add(l.x, y - 4, hklTex(l.hkl), { color: l.color, size: 13, halo: true });
     }
     if (!angles.length) {
-      s += `<text x="${P(plot.x + plot.w / 2)}" y="${P(plot.y + plot.h / 2)}" text-anchor="middle" style="fill:var(--muted);${MONO}">Skriv inn en målt 2θ eller en hkl under</text>`;
+      // Ordene i SVG og 2θ i KaTeX, samlet midt i tegningen.
+      const a = "Skriv inn en målt";
+      const b = "eller en hkl under";
+      const mw = mathLabels.width("2\\theta", 13);
+      const x0 = plot.x + plot.w / 2 - ((a.length + b.length + 1) * ch + mw) / 2;
+      const yc = plot.y + plot.h / 2;
+      s += `<text x="${P(x0)}" y="${P(yc)}" style="fill:var(--muted);${MONO}">${a}</text>`;
+      mathLabels.add(x0 + (a.length + 0.5) * ch, yc - 4, "2\\theta", { color: "var(--muted)", anchor: "start", size: 13 });
+      s += `<text x="${P(x0 + (a.length + 1) * ch + mw)}" y="${P(yc)}" style="fill:var(--muted);${MONO}">${b}</text>`;
     }
 
     // Aksen.
@@ -298,12 +319,18 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         lastX = x;
       }
     }
-    s += `<text x="${P(plot.x + plot.w)}" y="${P(bottom + 31)}" text-anchor="end" style="fill:var(--muted);${MONO}">2θ</text>`;
-    s += `<text x="${P(plot.x)}" y="${P(bottom + 31)}" text-anchor="start" style="fill:var(--muted);${MONO}">── målt   ┄┄ forventet fra a</text>`;
+    mathLabels.add(plot.x + plot.w, bottom + 27, "2\\theta", { color: "var(--muted)", anchor: "end", size: 13 });
+    {
+      s += `<text data-legend x="${P(plot.x)}" y="${P(bottom + 31)}" text-anchor="start" style="fill:var(--muted);${MONO}">── målt   ┄┄ forventet fra</text>`;
+    }
 
     stage.innerHTML =
       `<svg width="100%" height="100%" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" ` +
       `preserveAspectRatio="none" role="img" aria-hidden="true" style="display:block">${s}</svg>`;
+    // a i KaTeX rett etter forklaringen, målt der den står (strektegnene kommer fra en annen skrift).
+    const leg = stage.querySelector("[data-legend]");
+    const bb = leg.getBBox();
+    mathLabels.add(bb.x + bb.width + 0.5 * ch, bottom + 27, "a", { color: "var(--muted)", anchor: "start", size: 13 });
   }
 
   for (let i = 0; i < 3; i++) addRow();

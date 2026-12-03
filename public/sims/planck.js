@@ -77,14 +77,12 @@ function sheet(T) {
   return { rows, area: sum * Math.PI, sb: SB * T ** 4 };
 }
 
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-/** 2,178·10⁵ med desimalkomma. */
+/** 2,178·10⁵ med desimalkomma, i TeX. */
 function sci(x, digits = 3) {
   if (x === 0) return "0";
   const e = Math.floor(Math.log10(Math.abs(x)));
   const m = x / 10 ** e;
-  const exp = String(e).replace(/./g, (ch) => SUP[ch] ?? ch);
-  return `${m.toFixed(digits).replace(".", ",")}·10${exp}`;
+  return `${m.toFixed(digits).replace(".", "{,}")}\\cdot 10^{${e}}`;
 }
 /** 12 500 med tynt mellomrom som tusenskille. */
 const thousands = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -128,12 +126,16 @@ function spectral(nm) {
   return `rgb(${c(r)},${c(g)},${c(b)})`;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { T: T_SHEET, pinned: T_SHEET };
 
   // ── kontroller ──────────────────────────────────────────────────────────
   const label = document.createElement("label");
-  label.append("T ");
+  const name = document.createElement("span");
+  name.innerHTML = tex("T");
+  label.append(name, " ");
   const out = document.createElement("output");
   const input = document.createElement("input");
   input.type = "range";
@@ -213,13 +215,23 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     out.textContent = `${thousands(state.T)} K`;
     pinBtn.disabled = state.pinned === state.T;
     const { area, sb } = sheet(state.T);
-    readout.innerHTML = `Arealet ganger π er <b>${sci(area)} W/m²</b>, og σ<sub>SB</sub>T⁴ er <b>${sci(sb)} W/m²</b>.`;
+    const wm2 = "\\ \\mathrm{W/m^2}";
+    readout.innerHTML = `Arealet ganger ${tex("\\pi")} er <b>${tex(sci(area) + wm2)}</b>, og ${tex("\\sigma_\\text{SB}T^4")} er <b>${tex(sci(sb) + wm2)}</b>.`;
     render();
   }
 
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger 4 px over.
+    const math = (x, y, src, color, anchor = "middle", size = 12) => mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
+    // Bredden av en SVG-tekst i --font-mono og --text-xs, målt på et lerret (tusenskillet er et smalt mellomrom).
+    const root = getComputedStyle(document.documentElement);
+    const rem = parseFloat(root.fontSize) || 16;
+    const mctx = document.createElement("canvas").getContext("2d");
+    mctx.font = `${0.72 * rem}px ${root.getPropertyValue("--font-mono").trim() || "monospace"}`;
+    const monoW = (t) => mctx.measureText(t).width;
     const P = (x) => x.toFixed(1);
     const T = state.T;
     const Tp = state.pinned;
@@ -298,12 +310,21 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     s += `<circle cx="${P(px)}" cy="${P(py)}" r="4.5" fill="var(--accent)" stroke="var(--canvas-bg)" stroke-width="2"/>`;
     const right = px < plot.x + plot.w * 0.6;
     s += `<text x="${P(right ? px + 9 : px - 9)}" y="${P(Math.max(plot.y - 14, py - 14))}" text-anchor="${right ? "start" : "end"}" style="fill:var(--fg);font-weight:700;${MONO}">${thousands(T)} K</text>`;
-    s += `<text x="${P(right ? px + 9 : px - 9)}" y="${P(Math.max(plot.y - 1, py - 1))}" text-anchor="${right ? "start" : "end"}" style="fill:var(--accent-ink);${MONO}">topp ${thousands(pk)} cm⁻¹</text>`;
+    {
+      // «topp 1 234 cm⁻¹»: tallet i SVG, enheten i KaTeX rett etter.
+      const word = `topp ${thousands(pk)}`;
+      const unit = "\\mathrm{cm}^{-1}";
+      const uW = mathLabels.width(unit, 12);
+      const yT = Math.max(plot.y - 1, py - 1);
+      const x0 = right ? px + 9 : px - 9 - uW - 4 - monoW(word);
+      s += `<text x="${P(x0)}" y="${P(yT)}" style="fill:var(--accent-ink);${MONO}">${word}</text>`;
+      math(x0 + monoW(word) + 4, yT, unit, "var(--accent-ink)", "start");
+    }
 
     // Aksene.
     s += `<line x1="${P(plot.x)}" y1="${P(plot.y - 8)}" x2="${P(plot.x)}" y2="${P(bottom)}" stroke="var(--border-strong)" stroke-width="1"/>`;
     s += `<line x1="${P(plot.x)}" y1="${P(bottom)}" x2="${P(plot.x + plot.w)}" y2="${P(bottom)}" stroke="var(--border-strong)" stroke-width="1"/>`;
-    s += `<text x="${P(plot.x - 6)}" y="${P(plot.y - 12)}" text-anchor="end" style="fill:var(--muted);${MONO}">I(ν)</text>`;
+    math(plot.x - 6, plot.y - 12, "I(\\nu)", "var(--muted)", "end");
     const nTicks = w < 480 ? 2 : 4;
     for (let i = 0; i <= nTicks; i++) {
       const v = (sMax * i) / nTicks;
@@ -311,7 +332,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       s += `<line x1="${P(x)}" y1="${P(bottom)}" x2="${P(x)}" y2="${P(bottom + 4)}" stroke="var(--border-strong)" stroke-width="1"/>`;
       s += `<text x="${P(x)}" y="${P(bottom + 16)}" text-anchor="${i === 0 ? "start" : i === nTicks ? "end" : "middle"}" style="fill:var(--muted);${MONO}">${thousands(v)}</text>`;
     }
-    s += `<text x="${P(plot.x + plot.w)}" y="${P(bottom + 32)}" text-anchor="end" style="fill:var(--muted);${MONO}">bølgetall σ (cm⁻¹)</text>`;
+    {
+      // «bølgetall σ (cm⁻¹)»: ordet i SVG, symbolet og enheten i KaTeX.
+      const sym = "\\sigma\\ (\\mathrm{cm}^{-1})";
+      const xe = plot.x + plot.w;
+      math(xe, bottom + 33, sym, "var(--muted)", "end");
+      s += `<text x="${P(xe - mathLabels.width(sym, 12) - 5)}" y="${P(bottom + 32)}" text-anchor="end" style="fill:var(--muted);${MONO}">bølgetall</text>`;
+    }
 
     stage.innerHTML =
       `<svg width="100%" height="100%" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" ` +

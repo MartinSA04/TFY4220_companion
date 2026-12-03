@@ -54,7 +54,9 @@ function zone(Gs) {
   return poly;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { lat: "kvad", k: [0.22, 0.14] };
   let geo = null;
   let hit = null; // G-en som har linjen spissen ligger på
@@ -111,6 +113,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 80 || h < 80) return;
+    mathLabels.clear();
+    const math = (x, y, src, color = "var(--fg)", anchor = "middle") => mathLabels.add(x, y, src, { color, anchor, size: 15, halo: true });
     const u = Math.min(w, h) / 4.4; // px per enhet
     const O = [w / 2, h / 2];
     geo = { O, u };
@@ -163,18 +167,23 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       s += arrow(O, Tp, "var(--fg)", 2.2, "6 4");
       // Navn: G ved spissen, k − G ved sin spiss.
       const gl = len(hit);
-      s += `<text x="${P(Gs[0] + (hit[0] / gl) * 14)}" y="${P(Gs[1] - (hit[1] / gl) * 14 + 5)}" text-anchor="middle" style="${TXT()};fill:var(--violet)">G</text>`;
+      math(Gs[0] + (hit[0] / gl) * 15, Gs[1] - (hit[1] / gl) * 15, "\\vec G", "var(--violet)");
       const pl = len(kp) || 1;
-      s += `<text x="${P(Tp[0] + (kp[0] / pl) * 18)}" y="${P(Tp[1] - (kp[1] / pl) * 18 + 5)}" text-anchor="middle" style="${TXT()}">k − G</text>`;
+      math(Tp[0] + (kp[0] / pl) * 24, Tp[1] - (kp[1] / pl) * 20, "\\vec k - \\vec G");
     }
     s += arrow(O, T, "var(--fg)", 2.6);
     s += `<circle cx="${P(T[0])}" cy="${P(T[1])}" r="9" style="fill:var(--fg);fill-opacity:0.12;stroke:var(--fg);stroke-width:1.6"/>`;
     const tl = kl || 1;
-    s += `<text x="${P(T[0] + (k[0] / tl) * 18 + (hit ? 0 : 0))}" y="${P(T[1] - (k[1] / tl) * 18 + 5)}" text-anchor="middle" style="${TXT()};font-weight:700">k</text>`;
+    math(T[0] + (k[0] / tl) * 19, T[1] - (k[1] / tl) * 19, "\\vec k");
     s += `<circle cx="${P(O[0])}" cy="${P(O[1])}" r="3.5" style="fill:var(--fg)"/>`;
-    s += `<text x="${P(O[0] - 8)}" y="${P(O[1] + 18)}" text-anchor="end" style="${TXT()}">O</text>`;
+    math(O[0] - 8, O[1] + 13, "O", "var(--fg)", "end");
     s += `<rect x="0" y="0" width="${P(w)}" height="${P(h)}" style="fill:transparent;cursor:crosshair;touch-action:none"/>`;
-    s += `<text x="10" y="20" style="${TXT("var(--text-xs)")};fill:var(--muted)">dra spissen av k</text>`;
+    s += `<text x="10" y="20" style="${TXT("var(--text-xs)")};fill:var(--muted)">dra spissen av</text>`;
+    {
+      // Vektoren i KaTeX rett etter ordene; IBM Plex Mono går 0,6 em per tegn.
+      const ch = 0.6 * 0.72 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
+      mathLabels.add(10 + 14 * ch + 6, 16, "\\vec k", { color: "var(--muted)", anchor: "start", size: 14, halo: true });
+    }
 
     const msg = hit ? "Spissen av k ligger på en linje som halverer en G, og bølgen reflekteres til k − G." : "Spissen av k ligger ikke på noen av linjene.";
     stage.innerHTML =

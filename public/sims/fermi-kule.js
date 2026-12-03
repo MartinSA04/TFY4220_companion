@@ -76,12 +76,16 @@ function muAt(T) {
 const fmtT = (T) =>
   T >= 10000 ? `${Math.round(T / 1000)} 000` : T >= 1000 ? `${(Math.round(T / 100) * 100).toLocaleString("nb-NO")}` : T >= 100 ? String(Math.round(T / 10) * 10) : String(Math.round(T));
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { T: 300 };
 
   // ── kontroller ──
   const label = document.createElement("label");
-  label.append("T ");
+  const name = document.createElement("span");
+  name.innerHTML = tex("T");
+  label.append(name, " ");
   const out = document.createElement("output");
   const input = document.createElement("input");
   input.type = "range";
@@ -108,6 +112,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const h = wide ? getSize().h : STACK_H;
     if (stage.style.height !== `${h}px`) stage.style.height = stage.style.minHeight = `${h}px`;
     if (w < 200 || h < 300) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "middle", size = 12) => mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
     const T = state.T;
     const kT = KB * T;
     const mu = muAt(T);
@@ -159,12 +166,12 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     }
     g += `<line x1="${P(cx - half - 6)}" y1="${P(cy)}" x2="${P(cx + half + 6)}" y2="${P(cy)}" style="stroke:var(--muted);stroke-width:0.8;opacity:0.5"/>`;
     g += `<line x1="${P(cx)}" y1="${P(cy - half - 6)}" x2="${P(cx)}" y2="${P(cy + half + 6)}" style="stroke:var(--muted);stroke-width:0.8;opacity:0.5"/>`;
-    g += `<text x="${P(cx + half + 2)}" y="${P(cy - 6)}" text-anchor="end" style="${TXT()};fill:var(--muted)">k${SUB("x")}</text>`;
-    g += `<text x="${P(cx + 6)}" y="${P(cy - half + 4)}" style="${TXT()};fill:var(--muted)">k${SUB("y")}</text>`;
+    math(cx + half + 2, cy - 6, "k_x", "var(--muted)", "end");
+    math(cx + 6, cy - half + 4, "k_y", "var(--muted)", "start");
     const rF = KF * px;
     g += `<circle cx="${P(cx)}" cy="${P(cy)}" r="${P(rF)}" style="fill:none;stroke:var(--fg);stroke-width:1.5;stroke-dasharray:5 4"/>`;
     const a = -Math.PI / 4;
-    g += `<text x="${P(cx + rF * Math.cos(a) + 5)}" y="${P(cy + rF * Math.sin(a) - 5)}" style="${TXT()}">k${SUB("F")}</text>`;
+    math(cx + rF * Math.cos(a) + 5, cy + rF * Math.sin(a) - 5, "k_F", "var(--fg)", "start");
 
     // ── D(ε) og D(ε)f(ε) ──
     const X = (e) => gx0 + (e / EMAX) * (gx1 - gx0);
@@ -176,7 +183,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${P(X(e))}" y1="${P(gBot)}" x2="${P(X(e))}" y2="${P(gBot + 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       g += `<text x="${P(X(e))}" y="${P(gBot + 17)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">${e}</text>`;
     }
-    g += `<text x="${P(gx1)}" y="${P(gBot + 34)}" text-anchor="end" style="${TXT()};fill:var(--muted)">ε (eV)</text>`;
+    math(gx1, gBot + 34, "\\varepsilon\\ (\\mathrm{eV})", "var(--muted)", "end");
     const NS = 420;
     const pts = [];
     for (let i = 0; i <= NS; i++) {
@@ -199,22 +206,22 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     for (let i = iF; i >= 0; i--) ph += `L${P(X(pts[i][0]))} ${P(Y(pts[i][2]))}`;
     ph += "Z";
     g += `<path d="${ph}" style="fill:url(#fk-hull);stroke:none"/>`;
-    g += `<text x="${P(X(EF * 0.36))}" y="${P(Y(D(EF * 0.36) * 0.45))}" text-anchor="middle" style="${TXT()}">D(ε)f(ε)</text>`;
+    math(X(EF * 0.36), Y(D(EF * 0.36) * 0.45), "D(\\varepsilon)f(\\varepsilon)");
     // D(ε) som linje.
     let pd = "";
     for (let i = 0; i <= NS; i++) pd += `${i ? "L" : "M"}${P(X(pts[i][0]))} ${P(Y(pts[i][1]))}`;
     g += `<path d="${pd}" style="fill:none;stroke:var(--fg);stroke-width:1.6"/>`;
-    g += `<text x="${P(X(EMAX) - 4)}" y="${P(Y(D(EMAX)) + 20)}" text-anchor="end" style="${TXT()}">D(ε)</text>`;
+    math(X(EMAX) - 4, Y(D(EMAX)) + 20, "D(\\varepsilon)", "var(--fg)", "end");
     // ε_F og μ.
     g += `<line x1="${P(X(EF))}" y1="${P(gTop - 4)}" x2="${P(X(EF))}" y2="${P(gBot)}" style="stroke:var(--fg);stroke-width:1.2;stroke-dasharray:4 3"/>`;
-    g += `<text x="${P(X(EF))}" y="${P(gTop - 10)}" text-anchor="middle" style="${TXT()}">ε${SUB("F")}</text>`;
+    math(X(EF), gTop - 10, "\\varepsilon_F");
     if (mu < 0) {
       // μ har falt til venstre for grafen: en pil ved aksen.
       g += `<path d="M${P(gx0 + 4)} ${P(gTop + 30)}l9 -5v10z" style="fill:var(--fg)"/>`;
-      g += `<text x="${P(gx0 + 18)}" y="${P(gTop + 34)}" style="${TXT()}">μ &lt; 0</text>`;
+      math(gx0 + 18, gTop + 34, "\\mu < 0", "var(--fg)", "start");
     } else if (Math.abs(mu - EF) > 0.12) {
       g += `<line x1="${P(X(mu))}" y1="${P(gTop + 22)}" x2="${P(X(mu))}" y2="${P(gBot)}" style="stroke:var(--fg);stroke-width:1;stroke-dasharray:1.5 3"/>`;
-      g += `<text x="${P(X(mu) - 5)}" y="${P(gTop + 34)}" text-anchor="end" style="${TXT()}">μ</text>`;
+      math(X(mu) - 5, gTop + 34, "\\mu", "var(--fg)", "end");
     }
     // k_BT som en strek med endestreker over kurven.
     const wk = X(EF + kT) - X(EF);
@@ -223,7 +230,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const xa = X(EF) - wk / 2;
       const xb = X(EF) + wk / 2;
       g += `<path d="M${P(xa)} ${P(yb - 4)}V${P(yb + 4)}M${P(xa)} ${P(yb)}H${P(xb)}M${P(xb)} ${P(yb - 4)}V${P(yb + 4)}" style="fill:none;stroke:var(--fg);stroke-width:1.3"/>`;
-      g += `<text x="${P(xb + 5)}" y="${P(yb + 4)}" style="${TXT()}">k${SUB("B")}T</text>`;
+      math(xb + 5, yb + 4, "k_BT", "var(--fg)", "start");
     }
 
     const above = (() => {

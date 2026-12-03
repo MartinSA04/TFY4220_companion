@@ -41,7 +41,6 @@ const PX_VMAX = 70; // px/s i krystallen ved største fart
 const HALO = "paint-order:stroke;stroke:var(--canvas-bg);stroke-width:4px;stroke-linejoin:round";
 const P = (x) => x.toFixed(1);
 const TXT = (fill = "var(--fg)") => `font-family:var(--font-mono);font-size:var(--text-xs);fill:${fill};${HALO}`;
-const SUB = (s) => `<tspan baseline-shift="sub" font-size="75%">${s}</tspan>`;
 
 const epsV = (k) => -(W_BAND / 2) * (1 - Math.cos(Math.PI * k));
 const epsC = (k) => E_G + (W_BAND / 2) * (1 - Math.cos(Math.PI * k));
@@ -53,7 +52,18 @@ const wrap = (k) => {
   return q - KB;
 };
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+let measureCtx = null;
+/** Bredden av ord i SVG-teksten (--font-mono i --text-xs), målt med et lerret. */
+function wordWidth(t) {
+  const cs = getComputedStyle(document.documentElement);
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  measureCtx.font = `${0.72 * (parseFloat(cs.fontSize) || 16)}px ${cs.getPropertyValue("--font-mono").trim() || "monospace"}`;
+  return measureCtx.measureText(t).width;
+}
+
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const state = { field: "av", kv: 0, kc: 0, xh: 0.38, xe: 0.62 };
   let playing = !reduceMotion;
@@ -108,11 +118,17 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     if (flash && t - flash[0] > 0.8) flash = null;
   }
 
+  // KaTeX-etiketter; y er grunnlinjen en SVG-tekst ville hatt, midten av etiketten ligger 4 px over.
+  const math = (x, y, src, color = "var(--fg)", anchor = "start", size = 12) =>
+    mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
+  // Etikettene på fartspilene står bare innenfor krystallen, der pilene klippes.
+  let labelClip = [-Infinity, Infinity];
   const arrow = (x, y, L, color, width, label, below = false) => {
     if (Math.abs(L) < 2.5) return "";
     const s = Math.sign(L);
     let o = `<path d="M${P(x)} ${P(y)}H${P(x + L)}M${P(x + L)} ${P(y)}l${P(-6 * s)} -4M${P(x + L)} ${P(y)}l${P(-6 * s)} 4" style="fill:none;stroke:${color};stroke-width:${width};stroke-linecap:round"/>`;
-    if (label) o += `<text x="${P(x + L + s * 7)}" y="${P(y + 4)}" text-anchor="${s > 0 ? "start" : "end"}" style="${TXT(color)}">${label}</text>`;
+    const lx = x + L + s * 7;
+    if (label && lx > labelClip[0] && lx < labelClip[1]) math(lx, y + 4, label, color, s > 0 ? "start" : "end");
     return o;
   };
 
@@ -123,6 +139,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     if (stage.style.height !== `${h}px`) stage.style.height = stage.style.minHeight = `${h}px`;
     if (w < 200 || h < 300) return;
     let g = "";
+    mathLabels.clear();
 
     let bx0, bx1, bTop, bBot, cx0, cx1, cTop, cBot;
     if (wide) {
@@ -151,13 +168,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     g += `<rect x="${P(bx0)}" y="${P(EY(E_G))}" width="${P(bx1 - bx0)}" height="${P(EY(0) - EY(E_G))}" style="fill:var(--orange);fill-opacity:0.15"/>`;
     g += `<line x1="${P(bx0)}" y1="${P(bBot)}" x2="${P(bx1)}" y2="${P(bBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
     g += `<line x1="${P(bx0)}" y1="${P(bTop)}" x2="${P(bx0)}" y2="${P(bBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
-    for (const [q, tx] of [[-1, "−π/a"], [0, "0"], [1, "π/a"]]) {
+    for (const [q, tx] of [[-1, "-\\pi/a"], [0, "0"], [1, "\\pi/a"]]) {
       const x = KX(q);
       g += `<line x1="${P(x)}" y1="${P(bBot)}" x2="${P(x)}" y2="${P(bBot + 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
-      g += `<text x="${P(x)}" y="${P(bBot + 17)}" text-anchor="middle" style="${TXT("var(--muted)")}">${tx}</text>`;
+      math(Math.min(w - 2 - mathLabels.width(tx, 12) / 2, x), bBot + 18, tx, "var(--muted)", "middle");
     }
-    g += `<text x="${P(bx1)}" y="${P(bBot + 32)}" text-anchor="end" style="${TXT("var(--muted)")}">k</text>`;
-    g += `<text x="${P(bx0 - 6)}" y="${P(bTop - 8)}" style="${TXT("var(--muted)")}">ε</text>`;
+    math(bx1, bBot + 34, "k", "var(--muted)", "end");
+    math(bx0 - 6, bTop - 8, "\\varepsilon", "var(--muted)");
     // navnene inne i buene, der det ikke er elektroner eller piler: 1,4 eV fra kanten
     for (const [fn, name, eLab] of [[epsC, "ledningsbåndet", E_G + 1.4], [epsV, "valensbåndet", -1.4]]) {
       let pb = "";
@@ -222,9 +239,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       // nær sonegrensen ligger ringene og aksen der navnene ellers ville stått: skyv navnene innover
       const inward = Math.abs(state.kv) > 0.75 ? 18 : 0;
       const sE = state.kv > 0 ? -1 : 1;
-      g += `<text x="${P(xe + sE * inward)}" y="${P(bBot - 6)}" text-anchor="middle" style="${TXT()}">k${SUB("e")}</text>`;
+      math(xe + sE * inward, bBot - 6, "k_e", "var(--fg)", "middle");
       g += `<path d="M${P(xh)} ${P(bBot - 2)}V${P(bBot - 14)}" style="stroke:var(--red);stroke-width:2"/>`;
-      g += `<text x="${P(xh - sE * inward)}" y="${P(bBot - 19)}" text-anchor="middle" style="${TXT("var(--red)")}">k${SUB("h")}</text>`;
+      math(xh - sE * inward, bBot - 19, "k_h", "var(--red)", "middle");
     }
     if (!picked) {
       g += `<text x="${P(bx0 + 8)}" y="${P(EY(0.3))}" style="${TXT("var(--muted)")}">trykk på et elektron</text>`;
@@ -235,9 +252,15 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const gapY = wide ? 50 : 42;
     const yI = wide ? (cTop + cBot) / 2 + 6 : cTop + 50 + gapY;
     const xm = (cx0 + cx1) / 2;
+    labelClip = [cx0 - 2, cx1 + 2];
     if (state.field === "paa") {
       g += arrow(xm - 40, cTop + 4, 80, "var(--fg)", 2.2, "");
-      g += `<text x="${P(xm)}" y="${P(cTop - 8)}" text-anchor="middle" style="${TXT()}">feltet E</text>`;
+      // «feltet» i SVG og E i KaTeX rett etter, sentrert sammen; ordet måles med et lerret.
+      const word = "feltet ";
+      const ww = wordWidth(word);
+      const total = ww + mathLabels.width("\\vec E", 12);
+      g += `<text x="${P(xm - total / 2)}" y="${P(cTop - 8)}" style="${TXT()}">${word.replace(/ /g, "\u00a0")}</text>`;
+      math(xm - total / 2 + ww, cTop - 8, "\\vec E");
     } else {
       g += `<text x="${P(xm)}" y="${P(cTop + 8)}" text-anchor="middle" style="${TXT("var(--muted)")}">ikke noe felt</text>`;
     }

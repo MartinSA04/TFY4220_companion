@@ -57,13 +57,17 @@ const WIDE = 600; // fra denne bredden står de to delene side om side
 const STACK_H = 540; // høyden på smal scene, der delene står over hverandre
 const fmtT = (T) => (T >= 100 ? String(Math.round(T / 10) * 10) : String(Math.round(T)));
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { T: 300, model: "debye" };
   let geo = null;
 
   // ── kontroller ──
   const label = document.createElement("label");
-  label.append("T ");
+  const name = document.createElement("span");
+  name.innerHTML = tex("T");
+  label.append(name, " ");
   const out = document.createElement("output");
   const input = document.createElement("input");
   input.type = "range";
@@ -103,6 +107,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const h = wide ? getSize().h : STACK_H;
     if (stage.style.height !== `${h}px`) stage.style.height = `${h}px`;
     if (w < 200 || h < 300) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "middle") =>
+      mathLabels.add(x, y - 4, src, { color, anchor, size: 12, halo: true });
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     const { T } = state;
     const isD = state.model === "debye";
     let g = "";
@@ -149,10 +158,10 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // Akser og navn.
     g += `<line x1="${P(cx - Rd - 8)}" y1="${P(cy)}" x2="${P(cx + Rd + 8)}" y2="${P(cy)}" style="stroke:var(--muted);stroke-width:0.8;opacity:0.5"/>`;
     g += `<line x1="${P(cx)}" y1="${P(cy - Rd - 8)}" x2="${P(cx)}" y2="${P(cy + Rd + 8)}" style="stroke:var(--muted);stroke-width:0.8;opacity:0.5"/>`;
-    g += `<text x="${P(cx + Rd + 6)}" y="${P(cy - 6)}" style="${TXT()};fill:var(--muted)">k<tspan baseline-shift="sub" font-size="75%">x</tspan></text>`;
-    g += `<text x="${P(cx + 6)}" y="${P(cy - Rd - 6)}" style="${TXT()};fill:var(--muted)">k<tspan baseline-shift="sub" font-size="75%">y</tspan></text>`;
+    math(cx + Rd + 6, cy - 6, "k_x", "var(--muted)", "start");
+    math(cx + 6, cy - Rd - 6, "k_y", "var(--muted)", "start");
     const a45 = -Math.PI / 4;
-    g += `<text x="${P(cx + Rd * Math.cos(a45) + 6)}" y="${P(cy + Rd * Math.sin(a45) - 4)}" style="${TXT()};fill:var(--muted)">k<tspan baseline-shift="sub" font-size="75%">D</tspan></text>`;
+    math(cx + Rd * Math.cos(a45) + 6, cy + Rd * Math.sin(a45) - 4, "k_D", "var(--muted)", "start");
     if (isD) {
       const rT = Rd * (T / TH_D);
       if (rT < Rd * 1.02) {
@@ -161,10 +170,12 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         g += `<circle cx="${P(cx)}" cy="${P(cy)}" r="${P(rc)}" style="fill:none;stroke:var(--fg);stroke-width:${rc < 6 ? 1.2 : 1.6}${rc < 6 ? "" : ";stroke-dasharray:4 3"}"/>`;
         // Nøkkel øverst til venstre, utenfor kula, så teksten aldri ligger over prikkene.
         g += `<line x1="10" y1="12" x2="32" y2="12" style="stroke:var(--fg);stroke-width:1.6;stroke-dasharray:4 3"/>`;
-        g += `<text x="38" y="16" style="${TXT()}">ħvk = k<tspan baseline-shift="sub" font-size="75%">B</tspan>T</text>`;
+        math(38, 16, "\\hbar vk = k_BT", "var(--fg)", "start");
       }
     } else {
-      g += `<text x="10" y="16" text-anchor="start" style="${TXT()}">alle har ω = ω<tspan baseline-shift="sub" font-size="75%">E</tspan></text>`;
+      // Ordene i SVG og likningen i KaTeX rett etter (IBM Plex Mono går 0,6 em per tegn).
+      g += `<text x="10" y="16" text-anchor="start" style="${TXT()}">alle har</text>`;
+      math(10 + 8 * 0.6 * 0.72 * rem + 7, 16, "\\omega = \\omega_E", "var(--fg)", "start");
     }
 
     // ── C(T), logaritmisk ──
@@ -183,11 +194,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${P(X(t))}" y1="${P(gTop)}" x2="${P(X(t))}" y2="${P(gBot)}" style="stroke:var(--border);stroke-width:1"/>`;
       g += `<text x="${P(X(t))}" y="${P(gBot + 15)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">${t}</text>`;
     }
-    g += `<text x="${P(gx0 - 4)}" y="${P(gTop - 7)}" style="${TXT()};fill:var(--muted)">C (J/(mol·K))</text>`;
-    g += `<text x="${P(gx1 - 4)}" y="${P(gBot - 6)}" text-anchor="end" style="${TXT()};fill:var(--muted)">T (K)</text>`;
+    math(gx0 - 4, gTop - 9, "C\\ (\\mathrm{J/(mol{\\cdot}K)})", "var(--muted)", "start");
+    math(gx1 - 4, gBot - 6, "T\\ (\\mathrm{K})", "var(--muted)", "end");
     // 3R.
     g += `<line x1="${P(gx0)}" y1="${P(Y(R3))}" x2="${P(gx1)}" y2="${P(Y(R3))}" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4"/>`;
-    g += `<text x="${P(X(25))}" y="${P(Y(R3) + 15)}" style="${TXT()};fill:var(--muted)">3R</text>`;
+    math(X(25), Y(R3) + 16, "3R", "var(--muted)", "start");
     // Kurvene.
     const curve = (fn) => {
       let d = "";

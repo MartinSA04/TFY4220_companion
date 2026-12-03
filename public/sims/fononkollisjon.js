@@ -31,7 +31,9 @@ const fold = (x) => {
   return r;
 };
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   // Bølgevektorer i enheter av π/a.
   const k = { 1: [0.5, 0.45], 2: [0.35, -0.55] };
   let geo = null;
@@ -61,6 +63,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const w = getSize().w;
     if (w < 200) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger 4 px over.
+    const math = (x, y, src, color, anchor = "middle", size = 12) => mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
     const barH = 92; // tallinja: to piler, aksen og merkene for sonegrensene
     // Bred scene: sonen til venstre i hele høyden (mindre hvis tallinja trenger plassen), tallinja til høyre
     // med minst PANEL px. Blir sonen da mindre enn 280 px, står sonen øverst og tallinja under.
@@ -88,10 +93,10 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     g += `<rect x="${P(X(-1))}" y="${P(Y(1))}" width="${P(2 * s)}" height="${P(2 * s)}" style="fill:var(--accent);fill-opacity:0.07;stroke:var(--muted);stroke-width:1.6"/>`;
     g += `<line x1="${P(X(-1.9))}" y1="${P(cy)}" x2="${P(X(1.9))}" y2="${P(cy)}" style="stroke:var(--muted);stroke-width:0.8;opacity:0.5"/>`;
     g += `<line x1="${P(cx)}" y1="${P(Y(-1.9))}" x2="${P(cx)}" y2="${P(Y(1.9))}" style="stroke:var(--muted);stroke-width:0.8;opacity:0.5"/>`;
-    g += `<text x="${P(X(1) + 3)}" y="${P(Y(-1) + 14)}" style="${TXT()};fill:var(--muted)">π/a</text>`;
+    math(X(1) + 3, Y(-1) + 15, "\\pi/a", "var(--muted)", "start");
     g += `<line x1="${P(X(1))}" y1="${P(Y(-1))}" x2="${P(X(1))}" y2="${P(Y(-1) + 5)}" style="stroke:var(--muted);stroke-width:1"/>`;
-    g += `<text x="${P(X(1.9) - 3)}" y="${P(cy - 5)}" text-anchor="end" style="${TXT()};fill:var(--muted)">k${SUB("x")}</text>`;
-    g += `<text x="${P(cx + 5)}" y="${P(Y(1.9) + 12)}" style="${TXT()};fill:var(--muted)">k${SUB("y")}</text>`;
+    math(X(1.9) - 3, cy - 6, "k_x", "var(--muted)", "end");
+    math(cx + 5, Y(1.9) + 13, "k_y", "var(--muted)", "start");
     g += `<text x="${P(X(-1) + 4)}" y="${P(Y(1) + 14)}" style="${TXT()};fill:var(--muted)">første sone</text>`;
 
     const [a1, b1] = k[1];
@@ -105,12 +110,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const occ = [];
     const box = (x, y, w, h) => ({ x0: x, y0: y, x1: x + w, y1: y + h });
     const hits = (bx) => occ.some((o) => bx.x0 < o.x1 && bx.x1 > o.x0 && bx.y0 < o.y1 && bx.y1 > o.y0) || bx.x0 < X(-1.9) || bx.x1 > X(1.9) || bx.y0 < Y(1.9) || bx.y1 > Y(-1.9);
-    const label = (html, nch, cands, style, size = 12) => {
-      const w = nch * size * 0.62, h = size + 2;
+    // Et merke i KaTeX på den første ledige kandidatplassen; (x, y) er midten av merket.
+    const label = (src, cands, color, size = 12) => {
+      const w = mathLabels.width(src, size), h = size * 1.4;
       let pick = cands[0];
       for (const [x, y] of cands) { if (!hits(box(x - w / 2, y - h / 2, w, h))) { pick = [x, y]; break; } }
       occ.push(box(pick[0] - w / 2, pick[1] - h / 2, w, h));
-      return `<text x="${P(pick[0])}" y="${P(pick[1] + size * 0.35)}" text-anchor="middle" style="${style}">${html}</text>`;
+      mathLabels.add(pick[0], pick[1], src, { color, size, halo: true });
     };
     const around = (x, y, r, dirx, diry) => {
       // Kandidater rundt et punkt, først i retningen (dirx, diry), så rundt.
@@ -134,18 +140,17 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     occ.push(box(X(k3[0]) - 6, Y(k3[1]) - 6, 12, 12));
     if (!wide) occ.push(box(X(-1.9), Y(1.9), 16 * 13 * 0.62, 18)); // navnet på prosessen
     // Akse- og sonemerkene.
-    occ.push(box(X(1.9) - 3 - 2.4 * 12 * 0.62, cy - 18, 2.4 * 12 * 0.62, 16)); // k_x
-    occ.push(box(cx + 3, Y(1.9) + 1, 2.4 * 12 * 0.62, 16)); // k_y
-    occ.push(box(X(1) + 1, Y(-1) + 2, 3.2 * 12 * 0.62, 16)); // π/a
+    occ.push(box(X(1.9) - 3 - mathLabels.width("k_x", 12), cy - 19, mathLabels.width("k_x", 12), 18)); // k_x
+    occ.push(box(cx + 3, Y(1.9) + 1, mathLabels.width("k_y", 12) + 2, 18)); // k_y
+    occ.push(box(X(1) + 1, Y(-1) + 2, mathLabels.width("\\pi/a", 12) + 2, 18)); // π/a
     occ.push(box(X(-1) + 2, Y(1) + 2, 11.5 * 12 * 0.62, 16)); // første sone
-    const SM = `${TXT("var(--text-sm)")};font-weight:700`;
     for (const i of [1, 2]) {
       const [a, b] = k[i];
-      g += label(`k${SUB(String(i))}`, 2.4, around(X(a), Y(b), 20, a || 0.01, -b), `${SM};fill:var(--accent)`, 13);
+      label(`\\vec k_${i}`, around(X(a), Y(b), 20, a || 0.01, -b), "var(--accent)", 14);
     }
-    g += label(`k${SUB("3")}`, 2.4, around(X(k3[0]), Y(k3[1]), 18, k3[0] || 0.01, -k3[1]), SM, 13);
+    label("\\vec k_3", around(X(k3[0]), Y(k3[1]), 18, k3[0] || 0.01, -k3[1]), "var(--fg)", 14);
     if (umk) {
-      g += label(`k${SUB("1")} + k${SUB("2")}`, 7.5, around(X(sx), Y(sy), 22, sx, -sy), `${TXT()};fill:var(--muted)`);
+      label("\\vec k_1 + \\vec k_2", around(X(sx), Y(sy), 24, sx, -sy), "var(--muted)", 12);
       const gx = (X(k3[0]) + X(sx)) / 2, gy = (Y(k3[1]) + Y(sy)) / 2;
       const gl = Math.hypot(X(sx) - X(k3[0]), Y(sy) - Y(k3[1])) || 1;
       const nx = -(Y(sy) - Y(k3[1])) / gl, ny = (X(sx) - X(k3[0])) / gl;
@@ -154,7 +159,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         const px = X(k3[0]) + f * (X(sx) - X(k3[0])), py = Y(k3[1]) + f * (Y(sy) - Y(k3[1]));
         cands.push([px + nx * 13, py + ny * 13], [px - nx * 13, py - ny * 13]);
       }
-      g += label("G", 1.2, cands, `${SM};fill:var(--orange)`, 13);
+      label("\\vec G", cands, "var(--orange)", 14);
     }
     // ── x-komponenten før og etter: ved siden av sonen, eller under den på en smal scene ──
     const px0 = wide ? 10 + side + 36 : X(-1.9), px1 = wide ? w - 12 : X(1.9);
@@ -170,7 +175,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const nameStyle = `${TXT("var(--text-sm)")};fill:${umk ? "var(--orange)" : "var(--fg)"};font-weight:700`;
     if (wide) {
       g += `<text x="${P(px0)}" y="${P(yb - 62)}" style="${nameStyle}">${name}</text>`;
-      g += `<text x="${P(px0)}" y="${P(yb - 34)}" style="${TXT()};fill:var(--muted)">x-komponenten av den samlede bølgevektoren</text>`;
+      math(px0, yb - 34, "x", "var(--muted)", "start");
+      g += `<text x="${P(px0 + mathLabels.width("x", 12) - 1)}" y="${P(yb - 34)}" style="${TXT()};fill:var(--muted)">-komponenten av den samlede bølgevektoren</text>`;
     } else {
       g += `<text x="${P(X(-1.9) + 2)}" y="${P(Y(1.9) + 14)}" style="${nameStyle}">${name}</text>`;
     }
@@ -179,7 +185,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // Sonegrensene ±π/a som stiplede streker, aksen, null og de to pilene.
     for (const e of [-1, 1]) {
       g += `<line x1="${P(XB(e))}" y1="${P(yb + R.top)}" x2="${P(XB(e))}" y2="${P(yb + R.bot)}" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;opacity:0.7"/>`;
-      g += `<text x="${P(XB(e))}" y="${P(yb + R.tick)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">${e < 0 ? "−π/a" : "π/a"}</text>`;
+      math(XB(e), yb + R.tick, e < 0 ? "-\\pi/a" : "\\pi/a", "var(--muted)");
     }
     g += `<line x1="${P(XB(-1.9))}" y1="${P(yb + R.ax)}" x2="${P(XB(1.9))}" y2="${P(yb + R.ax)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
     g += `<line x1="${P(pcx)}" y1="${P(yb + R.top)}" x2="${P(pcx)}" y2="${P(yb + R.bot)}" style="stroke:var(--muted);stroke-width:1"/>`;

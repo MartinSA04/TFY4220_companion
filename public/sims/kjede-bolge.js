@@ -41,7 +41,12 @@ function kText(k) {
   return `${r < 0 ? "−" : ""}${s === "1" ? "" : s}π/a`;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+/** Det samme i TeX, til KaTeX-etikettene. */
+const kTex = (k) => kText(k).replace("−", "-").replace(",", "{,}").replace("π", "\\pi");
+
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { k: 0.2 * PI };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduceMotion;
@@ -80,6 +85,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 200 || h < 260) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger 4 px over.
+    const math = (x, y, src, color, anchor = "middle", size = 12) => mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
     const N = w < 480 ? 11 : 15;
     const sp = Math.min(54, (w - 40) / N);
     const x0 = (w - sp * (N - 1)) / 2; // likevektsplassen til atom 0
@@ -116,9 +124,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // Navn på kurvene, oppe til høyre.
     let ly = pTop + 2;
     const lx = XA(N - 0.5);
-    g += `<text x="${P(lx)}" y="${P(ly + 9)}" text-anchor="end" style="${TXT()};fill:var(--accent)">k = ${kText(kr)}</text>`;
+    const krLab = `k = ${kTex(kr)}`;
+    // Tre piksler høyere enn ordet til venstre: brøkstreken går under grunnlinja, og bølgen når opp hit.
+    math(lx, ly + 6, krLab, "var(--accent)", "end");
     if (other !== null) {
-      g += `<text x="${P(lx - 10 - 6.9 * (4 + kText(kr).length))}" y="${P(ly + 9)}" text-anchor="end" style="${TXT()};fill:var(--muted)">k = ${kText(other)}</text>`;
+      math(lx - 14 - mathLabels.width(krLab, 12), ly + 6, `k = ${kTex(other)}`, "var(--muted)", "end");
     }
     g += `<text x="${P(XA(-0.5))}" y="${P(ly + 9)}" style="${TXT()};fill:var(--muted)">utsvinget</text>`;
 
@@ -146,7 +156,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const na = Math.floor(N / 2) - 1;
     g += `<line x1="${P(XA(na))}" y1="${P(ya)}" x2="${P(XA(na + 1))}" y2="${P(ya)}" style="stroke:var(--muted);stroke-width:1"/>`;
     for (const n of [na, na + 1]) g += `<line x1="${P(XA(n))}" y1="${P(ya - 3)}" x2="${P(XA(n))}" y2="${P(ya + 3)}" style="stroke:var(--muted);stroke-width:1"/>`;
-    g += `<text x="${P(XA(na + 0.5))}" y="${P(ya + 13)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">a</text>`;
+    math(XA(na + 0.5), ya + 13, "a", "var(--muted)");
 
     // ── dispersjonsrelasjonen ──
     const gTop = ya + 30;
@@ -168,14 +178,21 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     for (let m = -1; m <= 3; m++) {
       const xk = X(m * PI);
       g += `<line x1="${P(xk)}" y1="${P(gBot)}" x2="${P(xk)}" y2="${P(gBot + 4)}" style="stroke:var(--muted);stroke-width:1"/>`;
-      const lab = m === 0 ? "0" : `${m < 0 ? "−" : ""}${Math.abs(m) === 1 ? "" : Math.abs(m)}π/a`;
-      g += `<text x="${P(xk)}" y="${P(gBot + 16)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">${lab}</text>`;
+      if (m === 0) g += `<text x="${P(xk)}" y="${P(gBot + 16)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">0</text>`;
+      else {
+        // Ytterst holdes merkelappen inne på scenen.
+        const lab = `${m < 0 ? "-" : ""}${Math.abs(m) === 1 ? "" : Math.abs(m)}\\pi/a`;
+        const hw = mathLabels.width(lab, 12) / 2 + 2;
+        math(Math.min(w - hw, Math.max(hw, xk)), gBot + 16, lab, "var(--muted)");
+      }
     }
-    g += `<text x="${P(gx1)}" y="${P(gBot - 6)}" text-anchor="end" style="${TXT()};fill:var(--muted)">k</text>`;
-    g += `<text x="${P(X(0) + 6)}" y="${P(gTop + 13)}" style="${TXT()};fill:var(--muted)">ω</text>`;
+    math(gx1, gBot - 6, "k", "var(--muted)", "end");
+    math(X(0) + 6, gTop + 13, "\\omega", "var(--muted)", "start");
     // Toppen 2√(C/M).
     g += `<line x1="${P(gx0)}" y1="${P(Y(2))}" x2="${P(gx1)}" y2="${P(Y(2))}" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;opacity:0.7"/>`;
-    g += `<text x="${P(X(1.5 * PI))}" y="${P(Y(2) - 5)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">2√(C/M)</text>`;
+    // Over linja midt i den venstre halvdelen av sonen: der er det ledig også på telefon, der
+    // «dra langs kurven» fyller høyre side.
+    math(X(-0.5 * PI), Y(2) - 7, "2\\sqrt{C/M}", "var(--muted)");
     // Kurven.
     let d = "";
     for (let i = 0; i <= 400; i++) {

@@ -16,7 +16,7 @@
  *
  * Kontrakt: default-eksporter init(api), api = { stage, controls, getSize, onResize, signal }.
  */
-import { textField, parseNum, parseHkl, fmt, hklSvg } from "./_controls.js";
+import { textField, parseNum, parseHkl, fmt, hklTex } from "./_controls.js";
 
 const MONO = "font-family:var(--font-mono);font-size:var(--text-xs)";
 const DEG = Math.PI / 180;
@@ -25,7 +25,21 @@ const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
 const dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
 const cross = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+let measureCtx = null;
+/** Bredden av ord i SVG-teksten (--font-mono i --text-xs, fet), målt med et lerret. */
+function wordWidth(t) {
+  const cs = getComputedStyle(document.documentElement);
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  measureCtx.font = `700 ${0.72 * (parseFloat(cs.fontSize) || 16)}px ${cs.getPropertyValue("--font-mono").trim() || "monospace"}`;
+  return measureCtx.measureText(t).width;
+}
+
+/** Indeksene i TeX med strek over negative; med tosifrede indekser står de med smalt mellomrom. */
+const idxTex = (v) => (v.some((c) => Math.abs(c) > 9) ? v.map((c) => hklTex([c])).join("\\,") : hklTex(v));
+
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { hkl1: "", R1: "", hkl2: "", R2: "", phi: "", lL: "", a: "" };
 
   const row = (fields) => {
@@ -34,9 +48,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     el.append(...fields.map((f) => f.el));
     return el;
   };
-  const field = (key, label, ariaLabel, width, mode = "decimal", placeholder = "") =>
+  const field = (key, labelHtml, ariaLabel, width, mode = "decimal", placeholder = "") =>
     textField({
-      label,
+      labelHtml,
       ariaLabel,
       width,
       mode,
@@ -50,15 +64,15 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
 
   controls.append(
     row([
-      field("hkl1", "hkl₁", "Indeksene du foreslår for første refleks", "4.2em", "text"),
-      field("R1", "R₁", "Målt avstand fra sentrum til første refleks", "4.5em"),
-      field("hkl2", "hkl₂", "Indeksene du foreslår for andre refleks", "4.2em", "text"),
-      field("R2", "R₂", "Målt avstand fra sentrum til andre refleks", "4.5em"),
-      field("phi", "φ (°)", "Målt vinkel mellom de to refleksene i grader", "4.5em"),
+      field("hkl1", tex("hkl_1"), "Indeksene du foreslår for første refleks", "4.2em", "text"),
+      field("R1", tex("R_1"), "Målt avstand fra sentrum til første refleks", "4.5em"),
+      field("hkl2", tex("hkl_2"), "Indeksene du foreslår for andre refleks", "4.2em", "text"),
+      field("R2", tex("R_2"), "Målt avstand fra sentrum til andre refleks", "4.5em"),
+      field("phi", `${tex("\\varphi")} (°)`, "Målt vinkel mellom de to refleksene i grader", "4.5em"),
     ]),
     row([
-      field("lL", "λL (valgfri)", "Kamerakonstanten λL, i ångström ganger enheten du måler R i", "6.5em", "decimal", "fra Si"),
-      field("a", "a (Å, valgfri)", "Gitterkonstanten i ångström, for forventet planavstand", "6em"),
+      field("lL", `${tex("\\lambda L")} (valgfri)`, "Kamerakonstanten λL, i ångström ganger enheten du måler R i", "6.5em", "decimal", "fra Si"),
+      field("a", `${tex("a")} (Å, valgfri)`, "Gitterkonstanten i ångström, for forventet planavstand", "6em"),
     ]),
   );
   const readout = document.createElement("p");
@@ -96,19 +110,19 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     if (!r.ok) {
       bits.push("Skriv inn to reflekser med tre indekser hver, for eksempel 200 og 020.");
     } else {
-      let t = `R₁/R₂: forventet <b>${fmt(r.ratio, 3)}</b>`;
+      let t = `${tex("R_1/R_2")}: forventet <b>${fmt(r.ratio, 3)}</b>`;
       if (r.R1 > 0 && r.R2 > 0) t += `, målt <b>${fmt(r.R1 / r.R2, 3)}</b>`;
-      t += `. φ: forventet <b>${fmt(r.phiPred, 1)}°</b>`;
+      t += `. ${tex("\\varphi")}: forventet <b>${fmt(r.phiPred, 1)}°</b>`;
       if (Number.isFinite(r.phi)) t += `, målt <b>${fmt(r.phi, 1)}°</b>`;
       t += ".";
       bits.push(t);
-      bits.push(r.zone ? `Soneaksen er [${r.zone.map((c) => fmt(c, 0)).join(" ")}].` : "De to refleksene er parallelle og gir ingen soneakse.");
+      bits.push(r.zone ? `Soneaksen er ${tex(`[${idxTex(r.zone)}]`)}.` : "De to refleksene er parallelle og gir ingen soneakse.");
       if (r.lL > 0 && (r.R1 > 0 || r.R2 > 0)) {
         const ds = [r.R1, r.R2].map((R) => (R > 0 ? `${fmt(r.lL / R, 3)} Å` : "–"));
-        bits.push(`Fra λL: d₁ = ${ds[0]}, d₂ = ${ds[1]}.`);
+        bits.push(`Fra ${tex("\\lambda L")}: ${tex("d_1")} = ${ds[0]}, ${tex("d_2")} = ${ds[1]}.`);
       }
       if (r.a > 0) {
-        bits.push(`Fra a: d₁ = ${fmt(r.a / Math.sqrt(r.N1), 3)} Å, d₂ = ${fmt(r.a / Math.sqrt(r.N2), 3)} Å.`);
+        bits.push(`Fra ${tex("a")}: ${tex("d_1")} = ${fmt(r.a / Math.sqrt(r.N1), 3)} Å, ${tex("d_2")} = ${fmt(r.a / Math.sqrt(r.N2), 3)} Å.`);
       }
     }
     readout.innerHTML = bits.join("<br>");
@@ -124,10 +138,14 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const cx = w / 2;
     const cy = h / 2;
     let s = "";
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinjen en SVG-tekst ville hatt, midten av etiketten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "start", size = 12) =>
+      mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
 
     if (!r.ok) {
       s += `<circle cx="${P(cx)}" cy="${P(cy)}" r="7" fill="var(--fg)"/>`;
-      s += `<text x="${P(cx)}" y="${P(cy + 24)}" text-anchor="middle" style="fill:var(--muted);${MONO}">000</text>`;
+      math(cx, cy + 24, "000", "var(--muted)", "middle");
     } else {
       // Gitteret i planet: g₁ langs x, g₂ i vinkelen φ, lengder √N.
       const L1 = Math.sqrt(r.N1);
@@ -172,14 +190,20 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const lab = (v, hkl) => {
         const x = toX(v);
         const y = toY(v);
-        if (!inside(x, y)) return "";
-        return `<text x="${P(x)}" y="${P(y - 11)}" text-anchor="middle" style="fill:var(--accent-ink);font-weight:700;${MONO}">${hklSvg(hkl)}</text>`;
+        if (inside(x, y)) math(x, y - 11, `\\mathbf{${idxTex(hkl)}}`, "var(--accent-ink)", "middle");
       };
-      s += lab(e1, r.g1) + lab(e2, r.g2);
-      s += lab([e1[0] + e2[0], e1[1] + e2[1]], r.g1.map((c, i) => c + r.g2[i]));
-      s += `<text x="${P(cx)}" y="${P(cy + 22)}" text-anchor="middle" style="fill:var(--muted);${MONO}">000</text>`;
+      lab(e1, r.g1);
+      lab(e2, r.g2);
+      lab([e1[0] + e2[0], e1[1] + e2[1]], r.g1.map((c, i) => c + r.g2[i]));
+      math(cx, cy + 22, "000", "var(--muted)", "middle");
       if (r.zone) {
-        s += `<text x="12" y="20" text-anchor="start" style="fill:var(--fg);font-weight:700;${MONO}">soneakse [${hklSvg(r.zone)}]</text>`;
+        // «soneakse» i SVG og indeksene i KaTeX rett etter, på en plate i bakgrunnsfargen
+        // så gitterpunktene under ikke skinner gjennom.
+        const zoneTex = `\\mathbf{[${idxTex(r.zone)}]}`;
+        const ww = wordWidth("soneakse ");
+        s += `<rect x="6" y="5" width="${P(ww + mathLabels.width(zoneTex, 12) + 12)}" height="24" rx="4" fill="var(--canvas-bg)"/>`;
+        s += `<text x="12" y="20" text-anchor="start" style="fill:var(--fg);font-weight:700;${MONO}">soneakse</text>`;
+        math(12 + ww, 20, zoneTex);
       }
     }
 

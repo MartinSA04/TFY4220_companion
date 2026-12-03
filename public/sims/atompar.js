@@ -74,7 +74,9 @@ function orbit(U, dU, Etot) {
   return { rs, period: t, mean: sum / t, h };
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { E: 2.0, well: "lj" };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduceMotion;
@@ -89,7 +91,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
 
   // ── kontroller ──
   const label = document.createElement("label");
-  label.append("E ");
+  const name = document.createElement("span");
+  name.innerHTML = tex("E");
+  label.append(name, " ");
   const out = document.createElement("output");
   const input = document.createElement("input");
   input.type = "range";
@@ -153,6 +157,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // Simulation setter både height og min-height til propen; under 600 px gjelder PHONE_H.
     if (stage.style.height !== hpx) { stage.style.height = hpx; stage.style.minHeight = hpx; }
     if (w < 200 || h < 260) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger litt over.
+    const MS = wide ? 13.5 : 12;
+    const math = (x, y, src, color, anchor = "middle") =>
+      mathLabels.add(x, y - (wide ? 4.5 : 4), src, { color, anchor, size: MS, halo: true });
     const FS = wide ? "var(--text-sm)" : "var(--text-xs)";
     const TX = () => TXT(FS);
     const lj = state.well === "lj";
@@ -194,7 +203,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${P(gx0 - 4)}" y1="${P(Y(u))}" x2="${P(gx0)}" y2="${P(Y(u))}" style="stroke:var(--muted);stroke-width:1"/>`;
       g += `<text x="${P(gx0 - 6)}" y="${P(Y(u) + 4)}" text-anchor="end" style="${TX()};fill:var(--muted)">−${-u}</text>`;
     }
-    g += `<text x="${P(gx0 + 4)}" y="${P(gTop - 14)}" style="${TX()};fill:var(--muted)">U (meV)</text>`;
+    math(gx0 + 4, gTop - 14, "U\\ (\\mathrm{meV})", "var(--muted)", "start");
     // Forklaring øverst til høyre.
     const lx = gx1 - (w < 480 ? 150 : 250);
     const ly = gTop - 14;
@@ -213,10 +222,10 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${P(X(rr))}" y1="${P(gBot)}" x2="${P(X(rr))}" y2="${P(gBot + 4)}" style="stroke:var(--muted);stroke-width:1"/>`;
       g += `<text x="${P(X(rr))}" y="${P(gBot + (wide ? 19 : 16))}" text-anchor="middle" style="${TX()};fill:var(--muted)">${String(rr).replace(".", ",")}</text>`;
     }
-    g += `<text x="${P(gx1)}" y="${P(gBot - 6)}" text-anchor="end" style="${TX()};fill:var(--muted)">r (Å)</text>`;
+    math(gx1, gBot - 6, "r\\ (\\text{\\AA})", "var(--muted)", "end");
     // r₀.
     g += `<line x1="${P(X(R0))}" y1="${P(Y(-EPS))}" x2="${P(X(R0))}" y2="${P(gBot)}" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3"/>`;
-    g += `<text x="${P(X(R0) + 4)}" y="${P(gBot - 6)}" style="${TX()};fill:var(--muted)">r₀</text>`;
+    math(X(R0) + 4, gBot - 6, "r_0", "var(--muted)", "start");
     // Kurvene, klippet til rammen.
     const path = (fn) => {
       let d = "";
@@ -237,11 +246,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const yE = Y(Etot);
     const x2 = Math.min(X(r2), gx1);
     g += `<line x1="${P(X(r1))}" y1="${P(yE)}" x2="${P(x2)}" y2="${P(yE)}" style="stroke:var(--fg);stroke-width:1.6"/>`;
-    g += `<text x="${P(x2 + 4 < gx1 - 10 ? x2 + 4 : x2 - 4)}" y="${P(yE - 5)}" text-anchor="${x2 + 4 < gx1 - 10 ? "start" : "end"}" style="${TX()}">E</text>`;
+    math(x2 + 4 < gx1 - 10 ? x2 + 4 : x2 - 4, yE - 5, "E", "var(--fg)", x2 + 4 < gx1 - 10 ? "start" : "end");
     const xm = X(orb.mean);
     g += `<line x1="${P(xm)}" y1="${P(yE - 9)}" x2="${P(xm)}" y2="${P(yE + 9)}" style="stroke:var(--fg);stroke-width:3;stroke-linecap:round"/>`;
     const below = yE + 23 + (wide ? 3 : 0) < gBot - 22;
-    g += `<text x="${P(xm)}" y="${P(below ? yE + 23 + (wide ? 3 : 0) : yE - 14)}" text-anchor="middle" style="${TX()}">⟨r⟩</text>`;
+    math(xm, below ? yE + 23 + (wide ? 3 : 0) : yE - 14, "\\langle r\\rangle", "var(--fg)");
     // Merker for r₀ og ⟨r⟩ under atomene.
     const yt = ya + rAt + 6;
     g += `<line x1="${P(X(R0))}" y1="${P(yt)}" x2="${P(X(R0))}" y2="${P(yt + 8)}" style="stroke:var(--muted);stroke-width:1.4"/>`;

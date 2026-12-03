@@ -16,8 +16,8 @@
  * Kontrakt: default-eksporter init(api), api = { stage, controls, getSize,
  * onResize, signal }.
  */
-import { choiceRow, textField, parseHkl, hklSvg } from "./_controls.js";
-import { createView, cubeEdges, paint, halo, svg, MONO } from "./_kubisk3d.js";
+import { choiceRow, textField, parseHkl, hklTex } from "./_controls.js";
+import { createView, cubeEdges, paint, svg } from "./_kubisk3d.js";
 
 const CELL = {
   sc: [[0, 0, 0]],
@@ -77,12 +77,20 @@ function dText(s) {
   if (r * r === s) return r === 1 ? "a" : `a/${r}`;
   return `a/√${s}`;
 }
+/** Planavstanden i TeX. */
+function dTex(s) {
+  const r = Math.round(Math.sqrt(s));
+  if (r * r === s) return r === 1 ? "a" : `a/${r}`;
+  return `a/\\sqrt{${s}}`;
+}
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { hkl: [1, 1, 1], lattice: "sc" };
 
   const field = textField({
-    label: "(hkl)",
+    labelHtml: tex("(hkl)"),
     ariaLabel: "Miller-indeksene h, k og l, hver mellom −3 og 3, for eksempel 111 eller 1 -1 0",
     value: "111",
     width: "5em",
@@ -124,6 +132,10 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    // Etiketter i KaTeX ved et punkt i kuben; dx/dy som for SVG-tekstene, y er midten (grunnlinjen var ~5 px lavere).
+    const maths = [];
+    const mathAt = (p, src, color, dx = 0, dy = 0) => maths.push({ p, src, color, dx, dy: dy - 5 });
     const n = state.hkl;
     view.frame([0.45, 0.45, 0.45], w / 2 + 6, h / 2 + 12, Math.min(w, h - 40) / 2.25, 5);
     const items = [];
@@ -135,7 +147,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     axes.forEach((u, i) => {
       items.push({ kind: "arrow", a: [0, 0, 0], b: u.map((x) => x * 1.32), color: "var(--muted)", sw: 1.6, lift: 2 });
       items.push({ kind: "line", a: [0, 0, 0], b: u.map((x) => -x * 0.4), stroke: "var(--muted)", sw: 1, dash: "3 4", op: 0.7, lift: 2 });
-      items.push({ kind: "text", p: u.map((x) => x * 1.43), txt: "xyz"[i], color: "var(--muted)", dy: 5 });
+      mathAt(u.map((x) => x * 1.43), "xyz"[i], "var(--muted)", 0, 5);
     });
 
     // Planfamilien.
@@ -164,8 +176,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const [px, py] = view.project(p);
       if (Math.hypot(px - ox, py - oy) < 22) return;
       const q = Math.abs(mMain / x);
-      const num = Math.abs(q - 1) < 1e-9 ? "a" : Math.abs(1 / q - Math.round(1 / q)) < 1e-9 ? `a/${Math.round(1 / q)}` : `${Math.round(q * 100) / 100}a`;
-      items.push({ kind: "text", p, txt: (p[i] < 0 ? "−" : "") + num, color: "var(--orange)", dx: i === 2 ? -18 : 0, dy: i === 2 ? 4 : 17 });
+      const num = Math.abs(q - 1) < 1e-9 ? "a" : Math.abs(1 / q - Math.round(1 / q)) < 1e-9 ? `a/${Math.round(1 / q)}` : `${String(Math.round(q * 100) / 100).replace(".", "{,}")}a`;
+      mathAt(p, (p[i] < 0 ? "-" : "") + num, "var(--orange)", i === 2 ? -18 : 0, i === 2 ? 4 : 17);
     });
 
     // Gitterpunktene, fulle på planene og svake mellom dem.
@@ -185,15 +197,16 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const unit = n.map((x) => x / Math.sqrt(s));
     items.push({ kind: "arrow", a: start, b: foot, color: "var(--fg)", sw: 2.4, lift: 4 });
     items.push({ kind: "line", a: foot, b: unit.map((x, i) => foot[i] + x * 0.5), stroke: "var(--fg)", sw: 1.6, dash: "4 4", lift: 4 });
-    items.push({ kind: "text", p: foot.map((x, i) => (x + start[i]) / 2), txt: "d", color: "var(--fg)", dx: -9, dy: -6 });
-    items.push({ kind: "text", p: [0, 0, 0], txt: "O", color: "var(--fg)", dx: -12, dy: 16, italic: true });
+    mathAt(foot.map((x, i) => (x + start[i]) / 2), "d", "var(--fg)", -9, -6);
+    mathAt([0, 0, 0], "O", "var(--fg)", -12, 16);
 
-    let body = paint(view, items);
+    const body = paint(view, items);
+    for (const m of maths) {
+      const [x, y] = view.project(m.p);
+      mathLabels.add(x + m.dx, y + m.dy, m.src, { color: m.color, size: 15, halo: true });
+    }
     // Navnet på planet og planavstanden, med strek over negative indekser.
-    const st = `${MONO};font-size:var(--text-sm)`;
-    const t = `(${hklSvg(n)}): d = ${dText(s)}`;
-    body += `<text x="10" y="22" style="fill:none;stroke:var(--canvas-bg);stroke-width:4.5;stroke-linejoin:round;${st}">${t}</text>`;
-    body += `<text x="10" y="22" style="fill:var(--fg);${st}">${t}</text>`;
+    mathLabels.add(10, 17, `(${hklTex(n)})\\text{: }d = ${dTex(s)}`, { anchor: "start", size: 15, halo: true });
     stage.innerHTML = svg(w, h, body, `Planene (${n.join(" ")}) i en kubisk krystall, med planavstand ${dText(s)}`);
   }
 

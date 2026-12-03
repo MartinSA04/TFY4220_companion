@@ -18,21 +18,25 @@ const PHONE = "(max-width: 640px)";
  * @param {object} o
  * @param {string} o.ariaLabel   Navn på gruppen, brukt av begge formene.
  * @param {string} [o.label]     Valgfri ledetekst foran raden.
- * @param {{value: string, label: string}[]} o.items
+ * @param {string} [o.labelHtml] Ledeteksten som HTML (med KaTeX fra `api.tex`), i stedet for `label`.
+ * @param {{value: string, label: string, html?: string}[]} o.items
+ *   `html` er knappens innhold med KaTeX fra `api.tex`; <select> på telefon kan
+ *   bare vise ren tekst, så den bruker `label`.
  * @param {(value: string) => void} o.onPick
  * @param {AbortSignal} o.signal
  * @returns {{ el: HTMLElement, sync: (current: string, disabled?: (v: string) => boolean) => void }}
  */
-export function choiceRow({ ariaLabel, label, items, onPick, signal }) {
+export function choiceRow({ ariaLabel, label, labelHtml, items, onPick, signal }) {
   const wrap = document.createElement("div");
   wrap.style.cssText =
     "flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center";
 
-  if (label) {
+  if (label || labelHtml) {
     const tag = document.createElement("span");
     tag.style.cssText =
       "font-family:var(--font-mono);font-size:var(--text-xs);color:var(--muted)";
-    tag.textContent = label;
+    if (labelHtml) tag.innerHTML = labelHtml;
+    else tag.textContent = label;
     wrap.append(tag);
   }
 
@@ -54,7 +58,8 @@ export function choiceRow({ ariaLabel, label, items, onPick, signal }) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "sim-btn";
-    b.textContent = it.label;
+    if (it.html) b.innerHTML = it.html;
+    else b.textContent = it.label;
     b.addEventListener("click", () => onPick(it.value), { signal });
     row.append(b);
     btns.push(b);
@@ -100,7 +105,8 @@ export function choiceRow({ ariaLabel, label, items, onPick, signal }) {
  * inputmode, så både «12,99» og «12.99» går an; `parseNum` leser begge.
  *
  * @param {object} o
- * @param {string} o.label       Ledeteksten over feltet.
+ * @param {string} [o.label]     Ledeteksten over feltet.
+ * @param {string} [o.labelHtml] Ledeteksten som HTML (med KaTeX fra `api.tex`), i stedet for `label`.
  * @param {string} o.ariaLabel   Fullt navn for skjermlesere.
  * @param {string} [o.value]     Startverdi.
  * @param {string} [o.placeholder]
@@ -110,12 +116,16 @@ export function choiceRow({ ariaLabel, label, items, onPick, signal }) {
  * @param {AbortSignal} o.signal
  * @returns {{ el: HTMLLabelElement, input: HTMLInputElement }}
  */
-export function textField({ label, ariaLabel, value = "", placeholder = "", width = "5.5em", mode = "decimal", onInput, signal }) {
+export function textField({ label, labelHtml, ariaLabel, value = "", placeholder = "", width = "5.5em", mode = "decimal", onInput, signal }) {
   const el = document.createElement("label");
   // Rammeverkets label har flex: 1 og min-width 180px; et kort felt skal bare
   // ta plassen det trenger.
   el.style.cssText = "flex:0 0 auto;min-width:0";
-  el.append(label);
+  if (labelHtml) {
+    const name = document.createElement("span");
+    name.innerHTML = labelHtml;
+    el.append(name);
+  } else el.append(label);
   const input = document.createElement("input");
   input.type = "text";
   input.inputMode = mode;
@@ -158,6 +168,9 @@ export const fmt = (x, digits) => x.toFixed(digits).replace(".", ",").replace("-
 /** Indeksene som tekst for SVG, med strek over negative indekser. */
 export const hklSvg = (hkl) =>
   hkl.map((n) => (n < 0 ? `<tspan text-decoration="overline">${-n}</tspan>` : String(n))).join("");
+
+/** Indeksene i TeX, med strek over negative, til `api.tex` og `api.mathLabels`. */
+export const hklTex = (hkl) => hkl.map((n) => (n < 0 ? `\\bar{${-n}}` : String(n))).join("");
 
 /** Indeksene som ren tekst, med minustegn foran negative. */
 export const hklText = (hkl) => hkl.map((n) => (n < 0 ? `−${-n}` : String(n))).join(" ");

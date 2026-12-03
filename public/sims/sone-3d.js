@@ -16,7 +16,7 @@
 import { choiceRow } from "./_controls.js";
 import { createView, paint, svg } from "./_kubisk3d.js";
 
-const SUB = (t) => `<tspan dy="4" style="font-size:75%">${t}</tspan>`;
+
 
 // Resiproke gitre i enheter av 2π/a.
 const LATTICES = {
@@ -79,7 +79,9 @@ function polyhedron(Gs) {
   return faces;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { lat: "fcc", next: true };
   const cache = {};
   const faces = () => {
@@ -125,7 +127,10 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 80 || h < 80) return;
+    mathLabels.clear();
     const L = LATTICES[state.lat];
+    // Etiketter i KaTeX ved et punkt i rommet; dx/dy som SVG-tekstene hadde, y er midten.
+    const maths = [];
     const showNext = state.next && state.lat === "fcc";
     // Fcc beholder samme skala med og uten de nest nærmeste punktene, så kuttet ikke ser ut som en krymping.
     const reach = Math.max(...[...L.near, ...L.next].map((G) => Math.hypot(...G)));
@@ -162,11 +167,15 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // b₁, b₂, b₃ fra Γ.
     L.b.forEach((b, i) => {
       items.push({ kind: "arrow", a: [0, 0, 0], b: scl(b, 0.92), color: "var(--violet)", sw: 2 });
-      items.push({ kind: "text", p: scl(b, 1.0), txt: `b${SUB(String(i + 1))}`, color: "var(--violet)", dx: 10, dy: -8 });
+      maths.push({ p: scl(b, 1.0), src: `\\vec b_${i + 1}`, color: "var(--violet)", dx: 12, dy: -13 });
     });
     items.push({ kind: "atom", p: [0, 0, 0], r: 0.05, fill: "var(--fg)", lift: 0.5 });
-    items.push({ kind: "text", p: [0, 0, 0], txt: "Γ", dx: -10, dy: 16 });
+    maths.push({ p: [0, 0, 0], src: "\\Gamma", color: "var(--fg)", dx: -10, dy: 11 });
     let body = paint(view, items);
+    for (const m of maths) {
+      const [x, y] = view.project(m.p);
+      mathLabels.add(x + m.dx, y + m.dy, m.src, { color: m.color, size: 15, halo: true });
+    }
     const shape = state.lat === "sc" ? "kube" : state.lat === "bcc" ? "rombedodekaeder" : showNext ? "avkuttet oktaeder" : "oktaeder";
     body += `<text x="10" y="20" style="font-family:var(--font-mono);font-size:var(--text-xs);fill:var(--muted)">resiprokt gitter: ${L.recip}</text>`;
     stage.innerHTML = svg(w, h, body, `Den første Brillouin-sonen til et ${L.label}-gitter, et ${shape}, med det resiproke gitteret rundt.`);

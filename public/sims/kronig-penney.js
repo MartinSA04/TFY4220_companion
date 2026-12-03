@@ -85,13 +85,26 @@ function kOf(e, n, P) {
   return n % 2 === 1 ? n - 1 + ac : n - ac;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+let measureCtx = null;
+/** Bredden av ord i SVG-teksten (--font-mono i --text-xs), målt med et lerret. */
+function wordWidth(t) {
+  const cs = getComputedStyle(document.documentElement);
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  measureCtx.font = `${0.72 * (parseFloat(cs.fontSize) || 16)}px ${cs.getPropertyValue("--font-mono").trim() || "monospace"}`;
+  return measureCtx.measureText(t).width;
+}
+
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { P: (3 * Math.PI) / 2, e: 10 };
   let dragged = false;
 
-  const slider = (labelText, aria, min, max, step, value, onInput) => {
+  const slider = (nameTex, aria, min, max, step, value, onInput) => {
     const label = document.createElement("label");
-    label.append(labelText);
+    const name = document.createElement("span");
+    name.innerHTML = tex(nameTex);
+    label.append(name, " ");
     const out = document.createElement("output");
     const input = document.createElement("input");
     input.type = "range";
@@ -104,13 +117,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     label.append(out, input);
     return { label, out, input };
   };
-  const pS = slider("P ", "Styrken P til barrierene", 0, P_MAX, 0.05, state.P, (v) => {
+  const pS = slider("P", "Styrken P til barrierene", 0, P_MAX, 0.05, state.P, (v) => {
     state.P = v;
     syncP();
     recompute();
     render();
   });
-  const eS = slider("ε ", "Energien ε i eV", 0.2, E_MAX - 0.2, 0.1, state.e, (v) => {
+  const eS = slider("\\varepsilon", "Energien ε i eV", 0.2, E_MAX - 0.2, 0.1, state.e, (v) => {
     state.e = v;
     dragged = true;
     syncE();
@@ -138,6 +151,21 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     if (w < 200 || h < 300) return;
     const P = state.P;
     let g = "";
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinjen en SVG-tekst ville hatt, midten av etiketten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "start", size = 12) =>
+      mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
+    // Ord i SVG og symboler i KaTeX etter hverandre.
+    const seq = (x, y, parts, color = "var(--fg)", anchor = "start") => {
+      const wOf = (p) => (p.m ? mathLabels.width(p.m, 12) : wordWidth(p.t));
+      const total = parts.reduce((s, p) => s + wOf(p), 0);
+      let xx = anchor === "middle" ? x - total / 2 : anchor === "end" ? x - total : x;
+      for (const p of parts) {
+        if (p.m) math(xx, y, p.m, color);
+        else g += `<text x="${P_(xx)}" y="${P_(y)}" style="${TXT(color)}">${p.t.replace(/ /g, "\u00a0")}</text>`;
+        xx += wOf(p);
+      }
+    };
 
     // ── oppsett ──
     const stripTop = 8;
@@ -175,8 +203,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       else g += `<circle cx="${P_(x)}" cy="${P_(yBase)}" r="2" style="fill:var(--fg)"/>`;
     }
     g += `<path d="M${P_(sx0 + cw)} ${P_(yBase + 6)}V${P_(yBase + 12)}M${P_(sx0 + cw)} ${P_(yBase + 9)}H${P_(sx0 + 2 * cw)}M${P_(sx0 + 2 * cw)} ${P_(yBase + 6)}V${P_(yBase + 12)}" style="fill:none;stroke:var(--muted);stroke-width:1"/>`;
-    g += `<text x="${P_(sx0 + 1.5 * cw)}" y="${P_(yBase + 22)}" text-anchor="middle" style="${TXT("var(--muted)")}">a</text>`;
-    g += `<text x="${P_(sx1)}" y="${P_(stripTop + 8)}" text-anchor="end" style="${TXT()}">U(x)</text>`;
+    math(sx0 + 1.5 * cw, yBase + 22, "a", "var(--muted)", "middle");
+    math(sx1, stripTop + 8, "U(x)", "var(--fg)", "end");
 
     // ── felles energiakse ──
     const EYf = (e) => fBot - (e / E_MAX) * (fBot - fTop);
@@ -210,7 +238,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${P_(FX(v))}" y1="${P_(fBot)}" x2="${P_(FX(v))}" y2="${P_(fBot + 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       g += `<text x="${P_(FX(v))}" y="${P_(fBot + 17)}" text-anchor="middle" style="${TXT("var(--muted)")}">${v < 0 ? "−" + -v : v}</text>`;
     }
-    g += `<text x="${P_(fx1)}" y="${P_(fBot + 34)}" text-anchor="end" style="${TXT("var(--muted)")}">f(ε)</text>`;
+    math(fx1, fBot + 35, "f(\\varepsilon)", "var(--muted)", "end");
     const eTicks = (x0, EY) => {
       for (let e = 0; e <= E_MAX; e += 10) {
         g += `<line x1="${P_(x0 - 4)}" y1="${P_(EY(e))}" x2="${P_(x0)}" y2="${P_(EY(e))}" style="stroke:var(--border-strong);stroke-width:1"/>`;
@@ -218,7 +246,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       }
     };
     eTicks(fx0, EYf);
-    g += `<text x="${P_(4)}" y="${P_(fTop - 8)}" style="${TXT("var(--muted)")}">ε (eV)</text>`;
+    math(4, fTop - 11, "\\varepsilon\\;(\\mathrm{eV})", "var(--muted)");
     // kurven, klippet til aksen, fylt aksent der |f| ≤ 1 og oransje ellers
     g += `<defs><clipPath id="kp-f"><rect x="${P_(fx0)}" y="${P_(fTop)}" width="${P_(fx1 - fx0)}" height="${P_(fBot - fTop)}"/></clipPath></defs>`;
     const NS = 900;
@@ -244,15 +272,15 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // ── båndene ──
     g += `<line x1="${P_(kx0)}" y1="${P_(kBot)}" x2="${P_(kx1)}" y2="${P_(kBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
     g += `<line x1="${P_(kx0)}" y1="${P_(kTop)}" x2="${P_(kx0)}" y2="${P_(kBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
-    for (const [q, t] of [[0, "0"], [1, "π/a"], [2, "2π/a"], [3, "3π/a"]]) {
+    for (const [q, t] of [[0, "0"], [1, "\\pi/a"], [2, "2\\pi/a"], [3, "3\\pi/a"]]) {
       g += `<line x1="${P_(KX(q))}" y1="${P_(kBot)}" x2="${P_(KX(q))}" y2="${P_(kBot + 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       if (q > 0) g += `<line x1="${P_(KX(q))}" y1="${P_(kTop)}" x2="${P_(KX(q))}" y2="${P_(kBot)}" style="stroke:var(--border);stroke-width:1;stroke-dasharray:3 4"/>`;
-      g += `<text x="${P_(KX(q))}" y="${P_(kBot + 17)}" text-anchor="${q === 3 ? "end" : "middle"}" style="${TXT("var(--muted)")}">${t}</text>`;
+      math(KX(q), kBot + 18, t, "var(--muted)", q === 3 ? "end" : "middle");
     }
-    g += `<text x="${P_(kx1)}" y="${P_(kBot + 34)}" text-anchor="end" style="${TXT("var(--muted)")}">k</text>`;
+    math(kx1, kBot + 35, "k", "var(--muted)", "end");
     if (!wide) {
       eTicks(kx0, EYk);
-      g += `<text x="${P_(4)}" y="${P_(kTop - 8)}" style="${TXT("var(--muted)")}">ε (eV)</text>`;
+      math(4, kTop - 11, "\\varepsilon\\;(\\mathrm{eV})", "var(--muted)");
     }
     g += `<defs><clipPath id="kp-k"><rect x="${P_(kx0)}" y="${P_(kTop)}" width="${P_(kx1 - kx0)}" height="${P_(kBot - kTop)}"/></clipPath></defs><g clip-path="url(#kp-k)">`;
     let pf = "";
@@ -294,7 +322,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<circle cx="${P_(KX(q))}" cy="${P_(yE2)}" r="11" style="fill:var(--accent);fill-opacity:0.18"/>`;
       g += `<circle cx="${P_(KX(q))}" cy="${P_(yE2)}" r="6.5" style="fill:var(--accent);stroke:var(--canvas-bg);stroke-width:2"/>`;
     } else if (!ok) {
-      g += `<text x="${P_((kx0 + kx1) / 2)}" y="${P_(yE2 + 17)}" text-anchor="middle" style="${TXT("var(--orange)")}">ingen k</text>`;
+      seq((kx0 + kx1) / 2, yE2 + 17, [{ t: "ingen " }, { m: "k" }], "var(--orange)", "middle");
     }
     // håndtak til å dra energilinja
     const hx = kx1 - 2;

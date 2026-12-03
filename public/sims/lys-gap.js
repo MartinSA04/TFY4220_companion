@@ -63,9 +63,8 @@ const MATS = {
 const HALO = "paint-order:stroke;stroke:var(--canvas-bg);stroke-width:4px;stroke-linejoin:round";
 const P = (x) => x.toFixed(1);
 const TXT = (fill = "var(--fg)") => `font-family:var(--font-mono);font-size:var(--text-xs);fill:${fill};${HALO}`;
-const SUB = (s) => `<tspan baseline-shift="sub" font-size="75%">${s}</tspan>`;
-const EG = `E${SUB("g")}`;
-const EVERT = `E${SUB("vert")}`;
+const EG = "E_g";
+const EVERT = "E_{\\mathrm{vert}}";
 const fmtE = (e) => (Math.abs(e * 10 - Math.round(e * 10)) < 1e-9 ? fmt(e, 1) : fmt(e, 2));
 const nm = (hw) => Math.round(1240 / hw);
 
@@ -201,7 +200,9 @@ const hole = (x, y) => `<circle cx="${P(x)}" cy="${P(y)}" r="5" style="fill:var(
 
 let uidCounter = 0;
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const uid = `lysgap${++uidCounter}${Math.random().toString(36).slice(2, 7)}`;
   const state = { mat: "gaas", hw: 2.0 };
 
@@ -254,6 +255,10 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const hw = state.hw;
     const tr = transition(m, hw);
     let g = "";
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinjen en SVG-tekst ville hatt, midten av etiketten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "start", size = 12) =>
+      mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
 
     // ── oppsett ──
     let bx0, bx1, bTop, bBot, ax0, ax1, aTop, aBot;
@@ -292,18 +297,18 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // akser
     g += `<line x1="${P(bx0)}" y1="${P(bBot)}" x2="${P(bx1)}" y2="${P(bBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
     g += `<line x1="${P(bx0)}" y1="${P(bTop)}" x2="${P(bx0)}" y2="${P(bBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
-    for (const [q, tx] of [[-1, "−π/a"], [0, "0"], [1, "π/a"]]) {
+    for (const [q, tx] of [[-1, "-\\pi/a"], [0, "0"], [1, "\\pi/a"]]) {
       const x = KX(q * Math.PI);
       g += `<line x1="${P(x)}" y1="${P(bBot)}" x2="${P(x)}" y2="${P(bBot + 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       if (q !== 0) g += `<line x1="${P(x)}" y1="${P(bTop)}" x2="${P(x)}" y2="${P(bBot)}" style="stroke:var(--border);stroke-width:1;stroke-dasharray:3 4"/>`;
-      g += `<text x="${P(x)}" y="${P(bBot + 20)}" text-anchor="${q < 0 ? "start" : q > 0 ? "end" : "middle"}" style="${TXT("var(--muted)")}">${tx}</text>`;
+      math(x, bBot + 21, tx, "var(--muted)", q < 0 ? "start" : q > 0 ? "end" : "middle");
     }
-    g += `<text x="${P(bx1)}" y="${P(bBot + 37)}" text-anchor="end" style="${TXT("var(--muted)")}">k</text>`;
+    math(bx1, bBot + 38, "k", "var(--muted)", "end");
     for (let e = -3; e <= 4; e++) {
       g += `<line x1="${P(bx0 - 4)}" y1="${P(EY(e))}" x2="${P(bx0)}" y2="${P(EY(e))}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       g += `<text x="${P(bx0 - 7)}" y="${P(EY(e) + 4)}" text-anchor="end" style="${TXT("var(--muted)")}">${e < 0 ? `−${-e}` : e}</text>`;
     }
-    g += `<text x="${P(4)}" y="${P(bTop - 11)}" style="${TXT("var(--muted)")}">ε (eV)</text>`;
+    math(4, bTop - 11, "\\varepsilon\\;(\\mathrm{eV})", "var(--muted)");
     // kurvene
     const NB = 240;
     let pv = "";
@@ -322,7 +327,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<text x="${P(KX(0))}" y="${P(EY(m.Ev) - 24)}" text-anchor="middle" style="${TXT()}">ledningsbånd</text>`;
       // E_vert: stiplet hjelpelinje fra aksen til toppen ved k = 0
       g += `<line x1="${P(bx0)}" y1="${P(EY(m.Ev))}" x2="${P(KX(0))}" y2="${P(EY(m.Ev))}" style="stroke:var(--border-strong);stroke-width:1;stroke-dasharray:2 3"/>`;
-      g += `<text x="${P(bx0 + 6)}" y="${P(EY(m.Ev) - 8)}" style="${TXT()}">${EVERT} = ${fmtE(m.Ev)} eV</text>`;
+      math(bx0 + 6, EY(m.Ev) - 8, `${EVERT} = ${fmtE(m.Ev).replace(",", "{,}")}\\,\\mathrm{eV}`);
     }
     // E_g: dobbeltpil gjennom gapet, helt til venstre
     {
@@ -332,7 +337,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${P(x)}" y1="${P(y0 - 2)}" x2="${P(x)}" y2="${P(y1 + 2)}" style="stroke:var(--fg);stroke-width:1.2"/>`;
       g += `<path d="M${P(x)} ${P(y1)}l-3.5 6.5h7zM${P(x)} ${P(y0)}l-3.5 -6.5h7z" style="fill:var(--fg)"/>`;
       const ym = (y0 + y1) / 2;
-      g += `<text x="${P(x + 7)}" y="${P(ym - 5)}" style="${TXT()}">${EG}</text>`;
+      math(x + 7, ym - 5, EG);
       g += `<text x="${P(x + 7)}" y="${P(ym + 13)}" style="${TXT("var(--muted)")}">${fmtE(m.Eg)} eV</text>`;
     }
 
@@ -407,12 +412,12 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${P(x)}" y1="${P(aBot)}" x2="${P(x)}" y2="${P(aBot - 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       if ((i + 1) % every === 0) g += `<text x="${P(x)}" y="${P(aBot + 22)}" text-anchor="middle" style="${TXT("var(--muted)")}">${fmt(e, 1)}</text>`;
     }
-    g += `<text x="${P(ax1)}" y="${P(aBot + 37)}" text-anchor="end" style="${TXT("var(--muted)")}">ħω (eV)</text>`;
+    math(ax1, aBot + 38, "\\hbar\\omega\\;(\\mathrm{eV})", "var(--muted)", "end");
     // E_g (og E_vert) merket på aksen
     const mark = (e, txt) => {
       const x = AX(e);
       g += `<line x1="${P(x)}" y1="${P(aBot)}" x2="${P(x)}" y2="${P(aBot - 8)}" style="stroke:var(--fg);stroke-width:1.4"/>`;
-      g += `<text x="${P(x - 4)}" y="${P(aBot - 6)}" text-anchor="end" style="${TXT()}">${txt}</text>`;
+      math(x - 4, aBot - 6, txt, "var(--fg)", "end");
     };
     mark(m.Eg, EG);
     if (m.kind === "ind") mark(m.Ev, EVERT);

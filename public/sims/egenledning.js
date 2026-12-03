@@ -89,7 +89,18 @@ for (const k of ORDER) {
   for (let T = T_MIN; T <= T_MAX; T++) LOGN[k].push(Math.log10(physics(MATS[k], T).ni));
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+let measureCtx = null;
+/** Bredden av ord i SVG-teksten (--font-mono i --text-xs), målt med et lerret. */
+function wordWidth(t) {
+  const cs = getComputedStyle(document.documentElement);
+  measureCtx ??= document.createElement("canvas").getContext("2d");
+  measureCtx.font = `${0.72 * (parseFloat(cs.fontSize) || 16)}px ${cs.getPropertyValue("--font-mono").trim() || "monospace"}`;
+  return measureCtx.measureText(t).width;
+}
+
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { T: 300, mat: "si" };
 
   // ── kontroller ──
@@ -140,6 +151,21 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const T = state.T;
     const { kT, eg, mu, ni } = physics(m, T);
     let g = "";
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinjen en SVG-tekst ville hatt, midten av etiketten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "start", size = 12) =>
+      mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
+    // Ord i SVG og symboler i KaTeX etter hverandre.
+    const seq = (x, y, parts, color = "var(--fg)", anchor = "start") => {
+      const wOf = (p) => (p.m ? mathLabels.width(p.m, 12) : wordWidth(p.t));
+      const total = parts.reduce((s, p) => s + wOf(p), 0);
+      let xx = anchor === "middle" ? x - total / 2 : anchor === "end" ? x - total : x;
+      for (const p of parts) {
+        if (p.m) math(xx, y, p.m, color);
+        else g += `<text x="${P(xx)}" y="${P(y)}" style="${TXT(color)}">${p.t.replace(/ /g, " ")}</text>`;
+        xx += wOf(p);
+      }
+    };
     g += `<defs><pattern id="eg-hull" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--red);stroke-width:1.6"/></pattern></defs>`;
 
     // ── oppsett ──
@@ -182,7 +208,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const tx = e === 0 ? "0" : e.toFixed(1).replace(".", ",").replace("-", "−");
       g += `<text x="${P(bx0 - 7)}" y="${P(Math.min(bBot, y + 4))}" text-anchor="end" style="${TXT("var(--muted)")}">${tx}</text>`;
     }
-    g += `<text x="4" y="${P(bTop - 14)}" style="${TXT("var(--muted)")}">ε (eV)</text>`;
+    math(4, bTop - 14, "\\varepsilon\\;(\\mathrm{eV})", "var(--muted)");
 
     // valensbåndet, fylt med elektroner (D_v f, i skala)
     const NV = 90;
@@ -251,7 +277,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // μ, stiplet over hele bredden
     const yMu = EY(mu);
     g += `<line x1="${P(bx0)}" y1="${P(yMu)}" x2="${P(bx1)}" y2="${P(yMu)}" style="stroke:var(--fg);stroke-width:1.2;stroke-dasharray:4 3"/>`;
-    g += `<text x="${P(bx1 - 2)}" y="${P(yMu - 5)}" text-anchor="end" style="${TXT()}">μ</text>`;
+    math(bx1 - 2, yMu - 5, "\\mu", "var(--fg)", "end");
 
     // E_g som dobbeltpil, med en strek midt i gapet
     const xg = bx0 + W * 0.74;
@@ -259,19 +285,20 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const yv = EY(0);
     g += `<path d="M${P(xg)} ${P(yc + 1)}V${P(yv - 1)}M${P(xg)} ${P(yc + 1)}l-4 7M${P(xg)} ${P(yc + 1)}l4 7M${P(xg)} ${P(yv - 1)}l-4 -7M${P(xg)} ${P(yv - 1)}l4 -7" style="fill:none;stroke:var(--fg);stroke-width:1.3"/>`;
     g += `<line x1="${P(xg - 5)}" y1="${P(EY(eg / 2))}" x2="${P(xg + 5)}" y2="${P(EY(eg / 2))}" style="stroke:var(--fg);stroke-width:1.3"/>`;
-    g += `<text x="${P(xg - 7)}" y="${P(yc + (yv - yc) * 0.3 + 4)}" text-anchor="end" style="${TXT()}">E${SUB("g")}</text>`;
-    g += `<text x="${P(bx1 - 2)}" y="${P(yc + 14)}" text-anchor="end" style="${TXT()}">E${SUB("c")}</text>`;
-    g += `<text x="${P(bx1 - 2)}" y="${P(yv - 6)}" text-anchor="end" style="${TXT()}">E${SUB("v")}</text>`;
+    math(xg - 7, yc + (yv - yc) * 0.3 + 4, "E_g", "var(--fg)", "end");
+    math(bx1 - 2, yc + 14, "E_c", "var(--fg)", "end");
+    math(bx1 - 2, yv - 6, "E_v", "var(--fg)", "end");
 
     // k_BT som en loddrett strek med endestreker, fra E_c og opp
     const yk = EY(Ec + kT);
     const xk = bx1 - 4;
     g += `<path d="M${P(xk - 6)} ${P(yc)}H${P(xk)}V${P(yk)}H${P(xk - 6)}" style="fill:none;stroke:var(--fg);stroke-width:1.3"/>`;
-    g += `<text x="${P(xk - 10)}" y="${P(Math.min(yc, yk + (yc - yk) / 2 + 4) - 2)}" text-anchor="end" style="${TXT()}">k${SUB("B")}T</text>`;
+    // Navnet står over streken, så det går klar av E_c rett under.
+    mathLabels.add(xk - 10, yk + 3, "k_BT", { color: "var(--fg)", anchor: "end", valign: "bottom", size: 12, halo: true });
 
     // navnene på puklene, i gapet like ved dem
-    g += `<text x="${P(bx0 + 6)}" y="${P(yc + 14)}" style="${TXT("var(--accent)")}">elektroner ×10${sup(mag)}</text>`;
-    g += `<text x="${P(bx0 + 6)}" y="${P(yv - 6)}" style="${TXT("var(--red)")}">hull ×10${sup(mag)}</text>`;
+    seq(bx0 + 6, yc + 14, [{ t: "elektroner " }, { m: `\\times 10^{${mag}}` }], "var(--accent)");
+    seq(bx0 + 6, yv - 6, [{ t: "hull " }, { m: `\\times 10^{${mag}}` }], "var(--red)");
 
     // navnene på båndene
     // «ledningsbånd» til høyre for D_c når kurven er smal (galliumarsenid), ellers inne i båndet
@@ -279,7 +306,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     g += `<text x="${P(xCb + 12 * CH < bx1 ? xCb : bx0 + 6)}" y="${P(bTop + 12)}" style="${TXT("var(--muted)")}">ledningsbånd</text>`;
     g += `<text x="${P(bx0 + 6)}" y="${P(bBot - 8)}" style="${TXT("var(--muted)")}">valensbånd</text>`;
     // over og til høyre for D_v-kurven, der det ikke er tilstander
-    g += `<text x="${P(DX(Dv(-0.3)) + 6)}" y="${P(EY(-0.3) - 4)}" style="${TXT()}">D(ε)</text>`;
+    math(DX(Dv(-0.3)) + 6, EY(-0.3) - 4, "D(\\varepsilon)");
 
     // ── grafen n_i(T) ──
     const TX = (t) => gx0 + ((t - T_MIN) / (T_MAX - T_MIN)) * (gx1 - gx0);
@@ -290,7 +317,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const major = (l - L_LO) % 3 === 0;
       if (major && l > L_LO) g += `<line x1="${P(gx0)}" y1="${P(y)}" x2="${P(gx1)}" y2="${P(y)}" style="stroke:var(--border);stroke-width:1"/>`;
       g += `<line x1="${P(gx0 - (major ? 5 : 3))}" y1="${P(y)}" x2="${P(gx0)}" y2="${P(y)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
-      if (major) g += `<text x="${P(gx0 - 8)}" y="${P(y + 4)}" text-anchor="end" style="${TXT("var(--muted)")}">10${sup(l)}</text>`;
+      if (major) math(gx0 - 8, y + 4, `10^{${l}}`, "var(--muted)", "end");
     }
     g += `<line x1="${P(gx0)}" y1="${P(gBot)}" x2="${P(gx1)}" y2="${P(gBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
     g += `<line x1="${P(gx0)}" y1="${P(gTop - 6)}" x2="${P(gx0)}" y2="${P(gBot)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
@@ -300,8 +327,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${P(x)}" y1="${P(gBot)}" x2="${P(x)}" y2="${P(gBot + 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       if ((t - T_MIN) % tStep === 0) g += `<text x="${P(x)}" y="${P(gBot + 17)}" text-anchor="middle" style="${TXT("var(--muted)")}">${t}</text>`;
     }
-    g += `<text x="${P(gx1)}" y="${P(gBot + 34)}" text-anchor="end" style="${TXT("var(--muted)")}">T (K)</text>`;
-    g += `<text x="${P(gx0 - 8)}" y="${P(gTop - 14)}" style="${TXT("var(--muted)")}">n${SUB("i")} (cm⁻³)</text>`;
+    math(gx1, gBot + 35, "T\\;(\\mathrm K)", "var(--muted)", "end");
+    math(gx0 - 8, gTop - 14, "n_i\\;(\\mathrm{cm^{-3}})", "var(--muted)");
 
     // T nå
     const xT = TX(T);

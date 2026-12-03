@@ -31,7 +31,6 @@ const HALO = "paint-order:stroke;stroke:var(--canvas-bg);stroke-width:4px;stroke
 const P = (x) => x.toFixed(1);
 const fmt = (x, n) => x.toFixed(n).replace(".", ",");
 const TXT = (size = "var(--text-sm)") => `font-family:var(--font-mono);font-size:${size};fill:var(--fg);${HALO}`;
-const SUB = (t) => `<tspan dy="4" style="font-size:75%">${t}</tspan>`;
 const RAD = Math.PI / 180;
 
 /** Gitterpunktene (m₁, m₂) med |G| ≤ gmax, i krystallens egne akser. */
@@ -48,7 +47,9 @@ function points(gmax) {
   return out;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { mode: "en", phi: 0, lam: 1.54, run: false };
   const PTS = points(2.2 * ((2 * Math.PI) / LMIN));
 
@@ -74,9 +75,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   }
 
   // ── kontrollene ──────────────────────────────────────────────────────
-  const mkSlider = (text, aria, min, max, step, value) => {
+  const mkSlider = (html, aria, min, max, step, value) => {
     const label = document.createElement("label");
-    label.append(text);
+    const name = document.createElement("span");
+    name.innerHTML = html;
+    label.append(name, " ");
     const out = document.createElement("output");
     const input = document.createElement("input");
     input.type = "range";
@@ -88,8 +91,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     label.append(out, input);
     return { label, out, input };
   };
-  const rot = mkSlider("Dreiing ", "Dreiingen av krystallen, i grader", 0, 180, 0.1, state.phi);
-  const lam = mkSlider("Bølgelengde λ ", "Bølgelengden, i ångström", LMIN, LMAX, 0.01, state.lam);
+  const rot = mkSlider("Dreiing", "Dreiingen av krystallen, i grader", 0, 180, 0.1, state.phi);
+  const lam = mkSlider(`Bølgelengde ${tex("\\lambda")}`, "Bølgelengden, i ångström", LMIN, LMAX, 0.01, state.lam);
   const runBtn = document.createElement("button");
   runBtn.type = "button";
   runBtn.className = "sim-btn";
@@ -193,6 +196,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 80 || h < 80) return;
+    mathLabels.clear();
+    const math = (x, y, src, anchor = "middle") => mathLabels.add(x, y, src, { anchor, size: 15, halo: true });
     const kmax = (2 * Math.PI) / LMIN;
     const u = Math.min((w - 46) / (2 * kmax), (h / 2 - 16) / kmax); // px per Å⁻¹
     const Ox = Math.min(w - 26, w / 2 + kmax * u);
@@ -262,7 +267,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     g += `<circle cx="${P(C[0])}" cy="${P(C[1])}" r="${P(k * u)}" style="fill:none;stroke:var(--accent);stroke-width:2"/>`;
     g += `<circle cx="${P(C[0])}" cy="${P(C[1])}" r="3" style="fill:var(--fg)"/>`;
     g += arrow(C, [Ox, Oy], "var(--fg)", 2.4);
-    g += `<text x="${P((C[0] + Ox) / 2)}" y="${P(Oy + 20)}" text-anchor="middle" style="${TXT()}">k${SUB("i")}</text>`;
+    math((C[0] + Ox) / 2, Oy + 16, "\\vec k_i");
 
     // Refleksene: k_f fra sentrum, og 2θ for den sterkeste.
     if (!many) {
@@ -287,19 +292,19 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         const mid = ang / 2;
         const lx = C[0] + (R + 16) * Math.cos(mid);
         const ly = C[1] - (R + 16) * Math.sin(mid) + 5;
-        g += `<text x="${P(lx)}" y="${P(ly)}" text-anchor="middle" style="${TXT()}">2θ</text>`;
+        math(lx, ly - 5, "2\\theta");
         const kmid = [(C[0] + T[0]) / 2, (C[1] + T[1]) / 2];
         const nx = -(T[1] - C[1]);
         const ny = T[0] - C[0];
         const nl = Math.hypot(nx, ny) || 1;
         const side = ny / nl > 0 ? -1 : 1;
-        g += `<text x="${P(kmid[0] + side * (nx / nl) * 14)}" y="${P(kmid[1] + side * (ny / nl) * 14 + 5)}" text-anchor="middle" style="${TXT()}">k${SUB("f")}</text>`;
+        math(kmid[0] + side * (nx / nl) * 16, kmid[1] + side * (ny / nl) * 16, "\\vec k_f");
       }
     }
 
     // O.
     g += `<circle cx="${P(Ox)}" cy="${P(Oy)}" r="4.2" style="fill:var(--fg)"/>`;
-    g += `<text x="${P(Ox + 8)}" y="${P(Oy - 9)}" style="${TXT()}">O</text>`;
+    math(Ox + 8, Oy - 14, "O", "start");
 
     const nlit = lit.filter((L) => L.w8 >= 0.25).length;
     const label = powder

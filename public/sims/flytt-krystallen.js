@@ -57,7 +57,9 @@ const LAYERS = {
   },
 };
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = {
     layer: "kobber",
     shift: null, // [dx, dy] i Å, den siste forskyvningen
@@ -187,6 +189,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    const math = (x, y, src, color = "var(--fg)", anchor = "middle", size = 14) =>
+      mathLabels.add(x, y, src, { color, anchor, size, halo: true });
     layout();
     const L = view.L;
     let s = "";
@@ -262,14 +267,14 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const [Ox, Oy] = toPx(0, 0);
     if (state.showLattice) {
       for (const [vec, name] of [
-        [L.a1, "a₁"],
-        [L.a2, "a₂"],
+        [L.a1, "\\vec a_1"],
+        [L.a2, "\\vec a_2"],
       ]) {
         const [x2, y2] = toPx(...vec);
         s += arrow(Ox, Oy, x2, y2, "var(--accent)", 2);
         const nx = (x2 - Ox) / Math.hypot(x2 - Ox, y2 - Oy);
         const ny = (y2 - Oy) / Math.hypot(x2 - Ox, y2 - Oy);
-        s += text((Ox + x2) / 2 + ny * 12, (Oy + y2) / 2 - nx * 12 + 4, name, "var(--accent)");
+        math((Ox + x2) / 2 + ny * 14, (Oy + y2) / 2 - nx * 14, name, "var(--accent)");
       }
     }
 
@@ -285,18 +290,18 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
           const lbl = combo(Math.round(c1), Math.round(c2));
           const ux = (x2 - Ox) / Math.hypot(x2 - Ox, y2 - Oy);
           const uy = (y2 - Oy) / Math.hypot(x2 - Ox, y2 - Oy);
-          // Hold merket inne på stagen: anslått bredde 7,5 px per tegn.
-          const half = (lbl.length * 7.5) / 2;
-          const lx = Math.min(w - half - 4, Math.max(half + 4, x2 + ux * 16));
-          const ly = Math.min(h - 6, Math.max(16, y2 + uy * 16 + 4));
-          s += text(lx, ly, lbl, "var(--fg)");
+          // Hold merket inne på stagen.
+          const half = mathLabels.width(lbl, 14) / 2;
+          const lx = Math.min(w - half - 4, Math.max(half + 4, x2 + ux * 18));
+          const ly = Math.min(h - 12, Math.max(12, y2 + uy * 18));
+          math(lx, ly, lbl);
         }
       }
     }
 
     // O.
     s += `<circle cx="${P(Ox)}" cy="${P(Oy)}" r="3" style="fill:var(--fg)"/>`;
-    s += `<text x="${P(Ox - 11)}" y="${P(Oy - 8)}" text-anchor="middle" style="font-size:var(--text-sm);font-style:italic;fill:var(--fg);${halo}">O</text>`;
+    math(Ox - 11, Oy - 13, "O");
 
     // Hvilket slag som er hvilket, nederst til venstre.
     let lx = 10;
@@ -314,11 +319,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function combo(n1, n2) {
     const term = (n, v, first) => {
       if (n === 0) return "";
-      const sign = n < 0 ? (first ? "−" : " − ") : first ? "" : " + ";
+      const sign = n < 0 ? "-" : first ? "" : " + ";
       const m = Math.abs(n) === 1 ? "" : String(Math.abs(n));
       return `${sign}${m}${v}`;
     };
-    const s = term(n1, "a₁", true) + term(n2, "a₂", n1 === 0);
+    const s = term(n1, "\\vec a_1", true) + term(n2, "\\vec a_2", n1 === 0);
     return s || "0";
   }
 

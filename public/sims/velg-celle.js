@@ -22,7 +22,9 @@ const B2 = [0.34, 0.86];
 const A0 = Math.abs(B1[0] * B2[1] - B1[1] * B2[0]);
 const START = { a1: [1, 0], a2: [1, 1] }; // i heltall (n₁, n₂) langs b₁, b₂
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { a1: START.a1.slice(), a2: START.a2.slice(), ws: false };
 
   const wsBtn = document.createElement("button");
@@ -50,7 +52,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   row.append(wsBtn, resetBtn);
   const readout = document.createElement("p");
   readout.className = "sim-readout";
-  readout.textContent = "Dra spissen av a₁ eller a₂ til et annet gitterpunkt.";
+  readout.innerHTML = `Dra spissen av ${tex("\\vec a_1")} eller ${tex("\\vec a_2")} til et annet gitterpunkt.`;
   controls.append(row, readout);
   const sync = () => wsBtn.setAttribute("aria-pressed", String(state.ws));
 
@@ -62,6 +64,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    const math = (x, y, src, anchor = "middle") => mathLabels.add(x, y, src, { anchor, size: 15, halo: true });
     const u = Math.min(w / 4.6, h / 3.6);
     const ox = w * 0.38;
     const oy = h * 0.66;
@@ -152,7 +156,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     };
     const label = (x, y, t, anchor = "middle") =>
       `<text x="${P(x)}" y="${P(y)}" text-anchor="${anchor}" style="font-family:var(--font-mono);font-size:var(--text-sm);fill:var(--fg);${HALO}">${t}</text>`;
-    for (const [v, name, key] of [[v1, "a₁", "a1"], [v2, "a₂", "a2"]]) {
+    for (const [v, name, key] of [[v1, "\\vec a_1", "a1"], [v2, "\\vec a_2", "a2"]]) {
       const [x2, y2] = toPx(v);
       s += arrow(x2, y2);
       const L = Math.hypot(x2 - Ox, y2 - Oy) || 1;
@@ -164,14 +168,27 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         nx = -nx;
         ny = -ny;
       }
-      s += label((Ox + x2) / 2 + nx * 14, (Oy + y2) / 2 + ny * 14 + 4, name);
+      math((Ox + x2) / 2 + nx * 16, (Oy + y2) / 2 + ny * 16, name);
       s += `<circle cx="${P(x2)}" cy="${P(y2)}" r="10" style="fill:none;stroke:var(--fg);stroke-width:1.8"/>`;
       s += `<circle data-handle="${key}" cx="${P(x2)}" cy="${P(y2)}" r="20" style="fill:transparent;cursor:grab;touch-action:none"/>`;
     }
-    s += `<text x="${P(Ox - 11)}" y="${P(Oy + 18)}" text-anchor="middle" style="font-size:var(--text-sm);font-style:italic;fill:var(--fg);${HALO}">O</text>`;
+    math(Ox - 11, Oy + 14, "O");
 
     const txt = Math.abs(det) < 1e-9 ? "a₁ og a₂ er parallelle" : `${nPts} ${nPts === 1 ? "gitterpunkt" : "gitterpunkter"} per celle`;
-    s += label(12, h - 12, txt, "start");
+    if (Math.abs(det) < 1e-9) {
+      // Ordene i SVG og vektorene i KaTeX etter hverandre; IBM Plex Mono går 0,6 em per tegn.
+      const ch = 0.6 * 0.84 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
+      let x = 12;
+      for (const part of ["\\vec a_1", " og ", "\\vec a_2", " er parallelle"]) {
+        if (part.startsWith("\\")) {
+          math(x, h - 17, part, "start");
+          x += mathLabels.width(part, 15);
+        } else {
+          s += label(x, h - 12, part.replace(/ /g, " "), "start");
+          x += part.length * ch;
+        }
+      }
+    } else s += label(12, h - 12, txt, "start");
 
     stage.innerHTML =
       `<svg width="100%" height="100%" viewBox="0 0 ${P(w)} ${P(h)}" role="img" ` +

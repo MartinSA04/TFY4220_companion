@@ -40,6 +40,9 @@ for (let i = -N; i <= N; i++)
     }
 const SHELLS = [...new Set(IONS.map((x) => x.r2))].filter((r2) => r2 <= 9).sort((a, b) => a - b); // 1 2 3 4 5 6 8 9
 const ROOT = { 1: "R", 2: "√2 R", 3: "√3 R", 4: "2R", 5: "√5 R", 6: "√6 R", 8: "√8 R", 9: "3R" };
+const ROOT_TEX = { 1: "R", 2: "\\sqrt2\\,R", 3: "\\sqrt3\\,R", 4: "2R", 5: "\\sqrt5\\,R", 6: "\\sqrt6\\,R", 8: "\\sqrt8\\,R", 9: "3R" };
+/** Tall med desimalkomma i TeX. */
+const fmtTex = (x, n) => x.toFixed(n).replace(".", "{,}");
 
 /** Vekten til et ion i kuben med halv kant n: 1 inni, ½ på en flate, ¼ på en kant, ⅛ i et hjørne. */
 function weight(p, n) {
@@ -63,7 +66,9 @@ function cubeSum(n) {
 const SHELL_SUMS = SHELLS.map((_, i) => shellSum(i + 1));
 const CUBE_SUMS = [1, 2, 3].map(cubeSum);
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { mode: "kube", step: 1 };
   const view = createView({ stage, signal, yaw: 0.55, pitch: 0.34, onRotate: () => render() });
 
@@ -108,6 +113,8 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 120 || h < 160) return;
+    mathLabels.clear();
+    const math = (x, y, src, color = "var(--fg)", anchor = "middle", size = 14) => mathLabels.add(x, y, src, { color, anchor, size, halo: true });
     const wide = w > 620;
     const cw = wide ? w * 0.5 : w;
     const ch = wide ? h : h * 0.54;
@@ -125,15 +132,16 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const items = [];
     if (kube) for (const e of cubeEdges(view, [-n, -n, -n], 2 * n))
       items.push({ kind: "line", a: e.a, b: e.b, stroke: "var(--muted)", sw: 1, op: e.back ? 0.4 : 0.7, dash: e.back ? "3 3" : "" });
+    // Overskriften som ord (SVG) og symboler ({ m: TeX }) etter hverandre.
     let head;
     let newest = 0;
-    if (kube) head = n === 1 ? "kube med kant 2R: én enhetscelle" : `kube med kant ${2 * n}R`;
+    if (kube) head = n === 1 ? ["kube med kant ", { m: "2R" }, ": én enhetscelle"] : ["kube med kant ", { m: `${2 * n}R` }];
     else {
       const r2 = SHELLS[n - 1];
       const ions = IONS.filter((x) => x.r2 === r2);
       newest = r2;
       const opp = ions[0].sgn > 0;
-      head = `naboskall ${n}: ${ions.length} ${opp ? "Na⁺" : "Cl⁻"} i avstand ${ROOT[r2]}`;
+      head = [`naboskall ${n}: ${ions.length} ${opp ? "Na⁺" : "Cl⁻"} i avstand `, { m: ROOT_TEX[r2] }];
     }
     for (const x of IONS) {
       const wgt = kube ? weight(x.p, n) : x.r2 <= SHELLS[n - 1] ? 1 : 0;
@@ -163,15 +171,28 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         const m = [i, j, k].filter((c) => c !== 0).length;
         if (m === 1) faces.push([i, j, k]); else if (m === 2) edges.push([i, j, k]); else if (m === 3) corners.push([i, j, k]);
       }
-      for (const [p, txt] of [[facing(faces), "½"], [facing(edges), "¼"], [facing(corners), "⅛"]]) {
+      for (const [p, src] of [[facing(faces), "\\tfrac12"], [facing(edges), "\\tfrac14"], [facing(corners), "\\tfrac18"]]) {
         const [x, y] = view.project(p);
         const dx = x - c0[0], dy = y - c0[1];
         const L = Math.hypot(dx, dy) || 1;
-        items.push({ kind: "text", p, txt, dx: (dx / L) * 26, dy: (dy / L) * 26 + 5 });
+        math(x + (dx / L) * 28, y + (dy / L) * 28, src, "var(--fg)", "middle", 16);
       }
     }
     let body = paint(view, items);
-    body += halo(10, 18, head, kube ? "var(--accent)" : "var(--orange)", "start", "var(--text-xs)");
+    {
+      const color = kube ? "var(--accent)" : "var(--orange)";
+      const ch = 0.6 * 0.72 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16); // IBM Plex Mono: 0,6 em per tegn
+      let x = 10;
+      for (const part of head) {
+        if (typeof part === "string") {
+          body += halo(x, 18, part.replace(/ /g, " "), color, "start", "var(--text-xs)");
+          x += (part.endsWith(" ") ? part.trimEnd().length + 0.5 : part.length) * ch;
+        } else {
+          math(x, 14, part.m, color, "start", 13);
+          x += mathLabels.width(part.m, 13);
+        }
+      }
+    }
 
     // ── grafen: delsummen ──
     const vals = kube ? CUBE_SUMS : SHELL_SUMS;
@@ -194,7 +215,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     for (let i = 0; i < cnt; i++) {
       g += `<text x="${P(X(i))}" y="${P(gy1 + 16)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">${i + 1}</text>`;
     }
-    g += `<text x="${P(gx0 + 6)}" y="${P(gy0 + 12)}" style="${TXT()};fill:var(--muted)">α</text>`;
+    math(gx0 + 6, gy0 + 8, "\\alpha", "var(--muted)", "start");
     let d = "";
     for (let i = 0; i < n; i++) d += `${i ? "L" : "M"}${P(X(i))} ${P(Y(vals[i]))}`;
     const col = kube ? "var(--accent)" : "var(--orange)";
@@ -204,7 +225,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const v = vals[n - 1];
     const lx = X(n - 1);
     const above = kube || v > ALPHA;
-    g += `<text x="${P(lx + (n === cnt ? -8 : 8))}" y="${P(Y(v) + (above ? -10 : 18))}" text-anchor="${n === cnt ? "end" : "start"}" style="${TXT()};fill:${col}">α = ${fmt(v, 3)}</text>`;
+    math(lx + (n === cnt ? -8 : 8), Y(v) + (above ? -14 : 14), `\\alpha = ${fmtTex(v, 3)}`, col, n === cnt ? "end" : "start");
 
     stage.innerHTML = svg(w, h, body + g,
       `NaCl rundt ett Cl⁻-ion. ${kube ? `Den nøytrale kuben med kant ${2 * n}R` : `De ${n} nærmeste skallene`} gir delsummen ${fmt(v, 3)}; hele krystallen gir 1,748.`);

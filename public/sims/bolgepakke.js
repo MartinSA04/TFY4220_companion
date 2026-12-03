@@ -36,7 +36,9 @@ function kText(k) {
   return `${r < 0 ? "−" : ""}${s === "1" ? "" : s}π/a`;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { k0: 0.3 * PI };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduceMotion;
@@ -87,6 +89,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 200 || h < 240) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger 4 px over.
+    const math = (x, y, src, color, anchor = "middle", size = 12) => mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
     const n = w < 480 ? 72 : 110;
     if (n !== N) build(n);
     const k0 = state.k0;
@@ -177,10 +182,10 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     for (const m of [-1, -0.5, 0, 0.5, 1]) {
       const xk = X(m * PI);
       g += `<line x1="${P(xk)}" y1="${P(gBot)}" x2="${P(xk)}" y2="${P(gBot + 4)}" style="stroke:var(--muted);stroke-width:1"/>`;
-      const lab = m === 0 ? "0" : Math.abs(m) === 1 ? `${m < 0 ? "−" : ""}π/a` : "";
-      if (lab) g += `<text x="${P(xk)}" y="${P(gBot + 16)}" text-anchor="${m === -1 ? "start" : m === 1 ? "end" : "middle"}" style="${TXT()};fill:var(--muted)">${lab}</text>`;
+      if (m === 0) g += `<text x="${P(xk)}" y="${P(gBot + 16)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">0</text>`;
+      else if (Math.abs(m) === 1) math(xk, gBot + 16, `${m < 0 ? "-" : ""}\\pi/a`, "var(--muted)", m === -1 ? "start" : "end");
     }
-    g += `<text x="${P(X(0) + 6)}" y="${P(gTop + 13)}" style="${TXT()};fill:var(--muted)">ω</text>`;
+    math(X(0) + 6, gTop + 13, "\\omega", "var(--muted)", "start");
     let d = "";
     for (let i = 0; i <= 300; i++) {
       const k = -PI + (2 * PI * i) / 300;
@@ -201,14 +206,14 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       let s = `<line x1="${P(X(ka))}" y1="${P(Y(oa))}" x2="${P(X(kb))}" y2="${P(Y(ob))}" style="stroke:${color};stroke-width:1.6${dash ? ";stroke-dasharray:5 4" : ""}"/>`;
       if (!label) return s;
       const [kl, ol] = anchorAt(pts);
-      s += `<text x="${P(X(kl))}" y="${P(Y(ol) - 6)}" text-anchor="middle" style="${TXT()};fill:${color}">${label}</text>`;
+      math(X(kl), Y(ol) - 6, label, color);
       return s;
     };
     if (Math.abs(k0) > 1e-6) {
       g += clipLine(0, 0, w0 / k0, "var(--muted)", true, "", () => [0, 0]);
       // ω/k under linja, 40 % av veien fra origo til merket, der det er tomt mellom linja og k-aksen.
       const kl = 0.4 * k0;
-      g += `<text x="${P(X(kl) + (k0 > 0 ? 8 : -8))}" y="${P(Y(0.4 * w0) + 15)}" text-anchor="${k0 > 0 ? "start" : "end"}" style="${TXT()};fill:var(--muted)">ω/k</text>`;
+      math(X(kl) + (k0 > 0 ? 8 : -8), Y(0.4 * w0) + 15, "\\omega/k", "var(--muted)", k0 > 0 ? "start" : "end");
     }
     g += `<path d="${d}" style="fill:none;stroke:var(--fg);stroke-width:2"/>`;
     const tang = Math.abs(k0) < 1e-6 ? 1 : DW(k0);
@@ -222,7 +227,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const inner = k0 > 0 ? kA : kB;
     const tx = Math.abs(outer - k0) >= 0.5 ? outer : inner;
     const ta = X(tx) > gx1 - 30 ? "end" : X(tx) < gx0 + 30 ? "start" : "middle";
-    g += `<text x="${P(X(tx))}" y="${P(Y(w0 + tang * (tx - k0)) - 8)}" text-anchor="${ta}" style="${TXT()};fill:var(--orange)">dω/dk</text>`;
+    math(X(tx), Y(w0 + tang * (tx - k0)) - 8, "\\mathrm d\\omega/\\mathrm dk", "var(--orange)", ta);
     g += `<circle cx="${P(X(k0))}" cy="${P(Y(w0))}" r="7.5" style="fill:var(--accent);stroke:var(--canvas-bg);stroke-width:2"/>`;
     if (!dragged) g += `<text x="${P(gx1 - 4)}" y="${P(gTop + 13)}" text-anchor="end" style="${TXT()};fill:var(--muted)">dra merket</text>`;
     g += `<rect x="0" y="${P(gTop - 10)}" width="${P(w)}" height="${P(h - gTop + 10)}" style="fill:transparent;cursor:ew-resize;touch-action:pan-y"/>`;

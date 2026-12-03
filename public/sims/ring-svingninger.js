@@ -63,7 +63,9 @@ function allowedM(N) {
   return out;
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { N: 6, two: false, m: 1, br: "ak" };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduceMotion;
@@ -72,7 +74,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
 
   // ── kontroller ──
   const label = document.createElement("label");
-  label.append("N ");
+  const name = document.createElement("span");
+  name.innerHTML = tex("N");
+  label.append(name, " ");
   const out = document.createElement("output");
   const input = document.createElement("input");
   input.type = "range";
@@ -129,6 +133,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     const h = wide ? hProp : NARROW_H;
     if (stage.style.height !== h + "px") stage.style.height = h + "px";
     if (w < 200 || h < 300) return;
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinja til en SVG-tekst på samme sted, så midten ligger 4 px over.
+    const math = (x, y, src, color, anchor = "middle", size = 12) => mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
     const { N, two } = state;
     const k = (2 * PI * state.m) / N;
     const br = two ? state.br : "ak";
@@ -200,13 +207,14 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
         const j = two ? 2 * cell : cell;
         const a = ang(j);
         const rr = R - rAt - 11;
-        g += `<text x="${P(cx + rr * Math.cos(a))}" y="${P(cy + rr * Math.sin(a) + 4)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">${text}</text>`;
+        if (text === "N") math(cx + rr * Math.cos(a), cy + rr * Math.sin(a) + 4, "N", "var(--muted)");
+        else g += `<text x="${P(cx + rr * Math.cos(a))}" y="${P(cy + rr * Math.sin(a) + 4)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">${text}</text>`;
       };
       lab(0, "1");
       if (N >= 3) lab(1, "2");
       lab(N - 1, "N");
     }
-    g += `<text x="${P(cx)}" y="${P(cy + 4)}" text-anchor="middle" style="${TXT("var(--text-sm)")};fill:var(--muted)">N = ${N}</text>`;
+    math(cx, cy + 4, `N = ${N}`, "var(--muted)", "middle", 13.5);
     g += `<text x="10" y="${P(cy - Rw + 4)}" style="${TXT()};fill:var(--muted)">utsvinget</text>`;
 
     // ── dispersjonsrelasjonen og tilstandstettheten ──
@@ -230,12 +238,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     // Akser.
     g += `<line x1="${P(gx0)}" y1="${P(gBot)}" x2="${P(gx1)}" y2="${P(gBot)}" style="stroke:var(--muted);stroke-width:1"/>`;
     g += `<line x1="${P(X(0))}" y1="${P(gTop)}" x2="${P(X(0))}" y2="${P(gBot)}" style="stroke:var(--muted);stroke-width:1"/>`;
-    for (const [kk, lab] of [[-PI, "−π/a"], [0, "0"], [PI, "π/a"]]) {
+    for (const [kk, lab] of [[-PI, "-\\pi/a"], [0, "0"], [PI, "\\pi/a"]]) {
       g += `<line x1="${P(X(kk))}" y1="${P(gBot)}" x2="${P(X(kk))}" y2="${P(gBot + 4)}" style="stroke:var(--muted);stroke-width:1"/>`;
-      g += `<text x="${P(X(kk))}" y="${P(gBot + 16)}" text-anchor="${kk < 0 ? "start" : kk > 0 ? "end" : "middle"}" style="${TXT()};fill:var(--muted)">${lab}</text>`;
+      if (kk === 0) g += `<text x="${P(X(kk))}" y="${P(gBot + 16)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">0</text>`;
+      else math(X(kk), gBot + 16, lab, "var(--muted)", kk < 0 ? "start" : "end");
     }
-    g += `<text x="${P(X(0) + 6)}" y="${P(gTop + 10)}" style="${TXT()};fill:var(--muted)">ω</text>`;
-    g += `<text x="${P(X(PI / 2))}" y="${P(gBot + 16)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">k</text>`;
+    math(X(0) + 6, gTop + 10, "\\omega", "var(--muted)", "start");
+    math(X(PI / 2), gBot + 16, "k", "var(--muted)");
     // Grenene, tynne.
     const brs = two ? ["ak", "op"] : ["ak"];
     for (const b of brs) {
@@ -248,7 +257,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     }
     // Histogrammet: ω-aksen og bakgrunn.
     g += `<line x1="${P(hx0)}" y1="${P(gTop)}" x2="${P(hx0)}" y2="${P(gBot)}" style="stroke:var(--muted);stroke-width:1"/>`;
-    g += `<text x="${P(hx0 + 4)}" y="${P(gTop + 10)}" style="${TXT()};fill:var(--muted)">D(ω)</text>`;
+    math(hx0 + 4, gTop + 10, "D(\\omega)", "var(--muted)", "start");
     // De tillatte svingningene.
     const ms = allowedM(N);
     const modes = [];

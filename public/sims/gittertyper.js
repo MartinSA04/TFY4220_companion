@@ -23,12 +23,14 @@ const EPS = 1e-6;
 // Spissen av a₂ i enheter av |a₁|, innenfor dette området.
 const BOX = { x0: -0.72, x1: 0.72, y0: 0.4, y1: 1.45 };
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels, tex }) {
   const state = { a2: [0.32, 1.12] };
 
   const readout = document.createElement("p");
   readout.className = "sim-readout";
-  readout.textContent = "Dra spissen av a₂, eller trykk der den skal stå.";
+  readout.innerHTML = `Dra spissen av ${tex("\\vec a_2")}, eller trykk der den skal stå.`;
   controls.append(readout);
 
   // ── gitterregning ───────────────────────────────────────────────────────
@@ -146,6 +148,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 60 || h < 60) return;
+    mathLabels.clear();
+    const math = (x, y, src, color = "var(--fg)", anchor = "middle", size = 15) =>
+      mathLabels.add(x, y, src, { color, anchor, size, halo: true });
     const u = Math.min(w / 4.4, h / 3.3); // px per |a₁|
     const ox = w / 2 - u * 0.5;
     const oy = h * 0.62;
@@ -225,17 +230,17 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     s += arrow(Ox, Oy, X2, Y2, "var(--fg)");
     const label = (x, y, t, color = "var(--fg)", anchor = "middle", size = "var(--text-sm)") =>
       `<text x="${P(x)}" y="${P(y)}" text-anchor="${anchor}" style="font-family:var(--font-mono);font-size:${size};fill:${color};${HALO}">${t}</text>`;
-    s += label((Ox + X1) / 2, Oy + 20, "a₁");
+    math((Ox + X1) / 2, Oy + 16, "\\vec a_1");
     {
       const L = Math.hypot(X2 - Ox, Y2 - Oy);
       const nx = -(Y2 - Oy) / L;
       const ny = (X2 - Ox) / L;
-      s += label((Ox + X2) / 2 - nx * 14 * Math.sign(a2[0] || 1), (Oy + Y2) / 2 - ny * 14 * Math.sign(a2[0] || 1) + 4, "a₂");
+      math((Ox + X2) / 2 - nx * 16 * Math.sign(a2[0] || 1), (Oy + Y2) / 2 - ny * 16 * Math.sign(a2[0] || 1), "\\vec a_2");
     }
     // Håndtaket på spissen av a₂.
     s += `<circle cx="${P(X2)}" cy="${P(Y2)}" r="9" style="fill:var(--canvas-bg);fill-opacity:0.6;stroke:var(--fg);stroke-width:1.8"/>`;
     s += `<circle data-handle="1" cx="${P(X2)}" cy="${P(Y2)}" r="20" style="fill:transparent;cursor:grab;touch-action:none"/>`;
-    s += `<text x="${P(Ox - 10)}" y="${P(Oy + 18)}" text-anchor="middle" style="font-size:var(--text-sm);font-style:italic;fill:var(--fg);${HALO}">O</text>`;
+    math(Ox - 10, Oy + 14, "O");
 
     // Navnet på gittertypen.
     const name = cls.type.charAt(0).toUpperCase() + cls.type.slice(1);

@@ -33,7 +33,6 @@ const M_LIM = 2.2; // m*/m-aksen går fra −M_LIM til M_LIM
 const HALO = "paint-order:stroke;stroke:var(--canvas-bg);stroke-width:4px;stroke-linejoin:round";
 const P = (x) => x.toFixed(1);
 const TXT = (fill = "var(--fg)") => `font-family:var(--font-mono);font-size:var(--text-xs);fill:${fill};${HALO}`;
-const SUB = (s) => `<tspan baseline-shift="sub" font-size="75%">${s}</tspan>`;
 
 const BANDS = { bredt: 4, smalt: 1 };
 const eps = (k, W) => (W / 2) * (1 - Math.cos(k * A_LAT));
@@ -45,7 +44,9 @@ const wrapK = (k) => {
   return q - KB;
 };
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const state = { band: "bredt", k: 0, x: 0.2, push: 0, pushDir: 0 };
   let playing = !reduceMotion;
@@ -139,6 +140,11 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     if (w < 200 || h < 300) return;
     const W = BANDS[state.band];
     let g = "";
+    mathLabels.clear();
+    // KaTeX-etiketter; y er grunnlinjen en SVG-tekst ville hatt, midten av etiketten ligger 4 px over.
+    const math = (x, y, src, color = "var(--fg)", anchor = "start", size = 12) =>
+      mathLabels.add(x, y - 4, src, { color, anchor, size, halo: true });
+    const texNum = (s) => s.replace(",", "{,}").replace("−", "-");
 
     // ── oppsett ──
     let bx0, bx1, eTop, eBot, mTop, mBot, cx0, cx1, cy;
@@ -175,7 +181,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${P(bx0 - 4)}" y1="${P(EY(e))}" x2="${P(bx0)}" y2="${P(EY(e))}" style="stroke:var(--border-strong);stroke-width:1"/>`;
       g += `<text x="${P(bx0 - 7)}" y="${P(EY(e) + 4)}" text-anchor="end" style="${TXT("var(--muted)")}">${e}</text>`;
     }
-    g += `<text x="${P(bx0 - 7)}" y="${P(eTop - 8)}" text-anchor="end" style="${TXT("var(--muted)")}">ε (eV)</text>`;
+    math(bx0 - 7, eTop - 9, "\\varepsilon\\;(\\mathrm{eV})", "var(--muted)", "end");
     // akser for m*(k)
     const y0 = MY(0);
     g += `<line x1="${P(bx0)}" y1="${P(y0)}" x2="${P(bx1)}" y2="${P(y0)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
@@ -185,20 +191,21 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<text x="${P(bx0 - 7)}" y="${P(MY(m) + 4)}" text-anchor="end" style="${TXT("var(--muted)")}">${m < 0 ? "−" + -m : m}</text>`;
     }
     g += `<text x="${P(bx0 - 7)}" y="${P(y0 + 4)}" text-anchor="end" style="${TXT("var(--muted)")}">0</text>`;
-    g += `<text x="${P(bx0 - 7)}" y="${P(mTop - 8)}" text-anchor="end" style="${TXT("var(--muted)")}">m*/m</text>`;
+    // Inne i grafen, oppe til venstre der den er tom: utenfor kolliderer den med k-merkene over.
+    math(bx0 + 6, mTop + 8, "m^*/m", "var(--muted)");
     // k-merker på begge
-    for (const [q, tx] of [[-1, "−π/a"], [-0.5, "−π/2a"], [0, "0"], [0.5, "π/2a"], [1, "π/a"]]) {
+    for (const [q, tx] of [[-1, "-\\pi/a"], [-0.5, "-\\pi/2a"], [0, "0"], [0.5, "\\pi/2a"], [1, "\\pi/a"]]) {
       const x = KX(q * KB);
       g += `<line x1="${P(x)}" y1="${P(eBot)}" x2="${P(x)}" y2="${P(eBot + 4)}" style="stroke:var(--border-strong);stroke-width:1"/>`;
-      if (Math.abs(q) === 1 || q === 0) g += `<text x="${P(x)}" y="${P(eBot + 16)}" text-anchor="middle" style="${TXT("var(--muted)")}">${tx}</text>`;
+      if (Math.abs(q) === 1 || q === 0) math(Math.min(w - 2 - mathLabels.width(tx, 12) / 2, x), eBot + 17, tx, "var(--muted)", "middle");
       if (Math.abs(q) === 0.5) {
         // der båndet skifter krumning er m* uendelig
         g += `<line x1="${P(x)}" y1="${P(mTop)}" x2="${P(x)}" y2="${P(mBot)}" style="stroke:var(--border);stroke-width:1;stroke-dasharray:3 4"/>`;
         g += `<line x1="${P(x)}" y1="${P(eTop + 10)}" x2="${P(x)}" y2="${P(eBot)}" style="stroke:var(--border);stroke-width:1;stroke-dasharray:3 4"/>`;
       }
-      if (Math.abs(q) === 1 || q === 0) g += `<text x="${P(x)}" y="${P(mBot + 16)}" text-anchor="middle" style="${TXT("var(--muted)")}">${tx}</text>`;
+      if (Math.abs(q) === 1 || q === 0) math(Math.min(w - 2 - mathLabels.width(tx, 12) / 2, x), mBot + 17, tx, "var(--muted)", "middle");
     }
-    g += `<text x="${P(bx1)}" y="${P(mBot + 30)}" text-anchor="end" style="${TXT("var(--muted)")}">k</text>`;
+    math(bx1, mBot + 32, "k", "var(--muted)", "end");
 
     // båndet, det andre båndet svakt
     for (const [name, Wb] of Object.entries(BANDS)) {
@@ -244,14 +251,14 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     if (!Number.isFinite(mNow) || Math.abs(mNow) > M_LIM) {
       const yEdge = mNow > 0 ? mTop + 6 : mBot - 6;
       g += `<path d="M${P(xm)} ${P(yEdge + (mNow > 0 ? 8 : -8))}V${P(yEdge)}m-4 ${mNow > 0 ? 6 : -6}l4 ${mNow > 0 ? -6 : 6}l4 ${mNow > 0 ? 6 : -6}" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>`;
-      mLab = `m* ${mNow > 0 ? "&gt; " + fmt(M_LIM, 1) : "&lt; −" + fmt(M_LIM, 1)} m`;
-      g += `<text x="${P(xm + (state.k > 0 ? -10 : 10))}" y="${P(mNow > 0 ? mTop + 12 : mBot - 4)}" text-anchor="${state.k > 0 ? "end" : "start"}" style="${TXT("var(--accent)")}">${mLab}</text>`;
+      mLab = `m^* ${mNow > 0 ? "> " + texNum(fmt(M_LIM, 1)) : "< -" + texNum(fmt(M_LIM, 1))}\\,m`;
+      math(xm + (state.k > 0 ? -10 : 10), mNow > 0 ? mTop + 12 : mBot - 4, mLab, "var(--accent)", state.k > 0 ? "end" : "start");
     } else {
       const ym = MY(mNow);
       g += `<circle cx="${P(xm)}" cy="${P(ym)}" r="5.5" style="fill:var(--accent);stroke:var(--canvas-bg);stroke-width:1.5"/>`;
-      mLab = `m* = ${fmt(mNow, 2)} m`;
+      mLab = `m^* = ${texNum(fmt(mNow, 2).replace("−0,00", "0,00"))}\\,m`;
       const right = state.k <= 0.25 * KB;
-      g += `<text x="${P(xm + (right ? 10 : -10))}" y="${P(ym + (mNow >= 0 ? -10 : 18))}" text-anchor="${right ? "start" : "end"}" style="${TXT("var(--accent)")}">${mLab.replace("−0,00", "0,00")}</text>`;
+      math(xm + (right ? 10 : -10), ym + (mNow >= 0 ? -10 : 18), mLab, "var(--accent)", right ? "start" : "end");
     }
 
     // ── krystallen ──
@@ -278,16 +285,16 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       const s = Math.sign(Lv);
       const yv = ye - 26;
       g += `<path d="M${P(xe)} ${P(yv)}H${P(xe + Lv)}M${P(xe + Lv)} ${P(yv)}l${P(-6 * s)} -4M${P(xe + Lv)} ${P(yv)}l${P(-6 * s)} 4" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round"/>`;
-      g += `<text x="${P(xe + Lv + s * 8)}" y="${P(yv + 4)}" text-anchor="${s > 0 ? "start" : "end"}" style="${TXT("var(--accent)")}">v</text>`;
+      math(xe + Lv + s * 8, yv + 4, "v", "var(--accent)", s > 0 ? "start" : "end");
     } else {
-      g += `<text x="${P(xe)}" y="${P(ye - 20)}" text-anchor="middle" style="${TXT("var(--muted)")}">v = 0</text>`;
+      math(xe, ye - 20, "v = 0", "var(--muted)", "middle");
     }
     // kraften
     if (state.push > 0) {
       const s = state.pushDir;
       const yf = cy + 30;
       g += `<path d="M${P(xe)} ${P(yf)}H${P(xe + s * 46)}M${P(xe + s * 46)} ${P(yf)}l${P(-8 * s)} -5M${P(xe + s * 46)} ${P(yf)}l${P(-8 * s)} 5" style="fill:none;stroke:var(--fg);stroke-width:2.5;stroke-linecap:round"/>`;
-      g += `<text x="${P(xe + s * 54)}" y="${P(yf + 4)}" text-anchor="${s > 0 ? "start" : "end"}" style="${TXT()}">F</text>`;
+      math(xe + s * 54, yf + 4, "F", "var(--fg)", s > 0 ? "start" : "end");
     }
     g += `<text x="${P((cx0 + cx1) / 2)}" y="${P(cy + 62)}" text-anchor="middle" style="${TXT("var(--muted)")}">krystallen</text>`;
 

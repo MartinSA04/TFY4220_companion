@@ -45,7 +45,7 @@ for (let i = -2; i <= 2; i++)
       ATOMS.push({ p: [i / Math.SQRT2, j / Math.SQRT2, k / Math.SQRT2], n });
       if (n <= NSHELL) COUNT[n]++;
     }
-const ROOT = ["", "R", "√2 R", "√3 R", "2R"];
+const ROOT_TEX = ["", "R", "\\sqrt2\\,R", "\\sqrt3\\,R", "2R"];
 const HALF = Math.SQRT2; // halv kubekant
 
 /** Gittersummene A₁₂ og A₆ for de første m skallene (m > NSHELL: hele krystallen). */
@@ -60,7 +60,9 @@ function sums(m) {
   return [a12, a6];
 }
 
-export default function init({ stage, controls, getSize, onResize, signal }) {
+export const usesMath = true;
+
+export default function init({ stage, controls, getSize, onResize, signal, mathLabels }) {
   const state = { m: 1 };
   const view = createView({ stage, signal, yaw: 0.5, pitch: 0.32, onRotate: () => render() });
 
@@ -90,6 +92,9 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
   function render() {
     const { w, h } = getSize();
     if (w < 120 || h < 160) return;
+    mathLabels.clear();
+    const math = (x, y, src, color = "var(--fg)", anchor = "middle", size = 14) => mathLabels.add(x, y, src, { color, anchor, size, halo: true });
+    const chW = 0.6 * 0.72 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16); // IBM Plex Mono: 0,6 em per tegn
     const wide = w > 620;
     // Krystallpanelet og grafpanelet.
     const cw = wide ? w * 0.48 : w;
@@ -120,10 +125,13 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     }
     items.push({ kind: "atom", p: [0, 0, 0], r: 0.24, fill: "var(--fg)" });
     let body = paint(view, items);
-    const head = state.m > NSHELL
-      ? "hele krystallen"
-      : `skall ${state.m}: ${COUNT[state.m]} atomer i avstand ${ROOT[state.m]}`;
-    body += halo(10, 18, head, state.m > NSHELL ? "var(--accent)" : "var(--orange)", "start", "var(--text-xs)");
+    if (state.m > NSHELL) body += halo(10, 18, "hele krystallen", "var(--accent)", "start", "var(--text-xs)");
+    else {
+      // Ordene i SVG, avstanden i KaTeX rett etter.
+      const words = `skall ${state.m}: ${COUNT[state.m]} atomer i avstand`;
+      body += halo(10, 18, words, "var(--orange)", "start", "var(--text-xs)");
+      math(10 + (words.length + 0.5) * chW, 14, ROOT_TEX[state.m], "var(--orange)", "start", 13);
+    }
 
     // ── grafen ──
     const X = (R) => gx0 + ((R - R_LO) / (R_HI - R_LO)) * (gx1 - gx0);
@@ -160,8 +168,12 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
       g += `<line x1="${P(X(R))}" y1="${P(gy1)}" x2="${P(X(R))}" y2="${P(gy1 + 4)}" style="stroke:var(--muted);stroke-width:1"/>`;
       g += `<text x="${P(X(R))}" y="${P(gy1 + 16)}" text-anchor="middle" style="${TXT()};fill:var(--muted)">${R}</text>`;
     }
-    g += `<text x="${P(gx1)}" y="${P(gy1 + 16)}" text-anchor="end" style="${TXT()};fill:var(--muted)">R (Å)</text>`;
-    g += `<text x="${P(gx1)}" y="${P(gy0 + 12)}" text-anchor="end" style="${TXT()};fill:var(--muted)">U per atom (meV)</text>`;
+    math(gx1, gy1 + 12, "R\\ (\\text{\\AA})", "var(--muted)", "end", 13);
+    {
+      const words = "per atom (meV)";
+      g += `<text x="${P(gx1)}" y="${P(gy0 + 12)}" text-anchor="end" style="${TXT()};fill:var(--muted)">${words}</text>`;
+      math(gx1 - (words.length + 0.5) * chW, gy0 + 8, "U", "var(--muted)", "end", 13);
+    }
 
     // Paret alene og krystallen.
     g += `<path d="${curve(pair)}" style="fill:none;stroke:var(--fg);stroke-width:1.4;stroke-dasharray:2 3;opacity:0.8"/>`;
@@ -178,7 +190,7 @@ export default function init({ stage, controls, getSize, onResize, signal }) {
     g += `<line x1="${P(gx0)}" y1="${P(yb)}" x2="${P(x0)}" y2="${P(yb)}" style="stroke:var(--accent);stroke-width:1;stroke-dasharray:2 3"/>`;
     g += `<circle cx="${P(x0)}" cy="${P(yb)}" r="5" style="fill:var(--accent);stroke:var(--canvas-bg);stroke-width:2"/>`;
     g += `<text x="${P(gx0 + 6)}" y="${P(yb - 6)}" style="${TXT()};fill:var(--accent)">${fmt(u0, 0)} meV</text>`;
-    g += `<text x="${P(x0 + 6)}" y="${P(gy1 - 6)}" style="${TXT()};fill:var(--accent)">R₀ = ${fmt(R0, 2)} Å</text>`;
+    math(x0 + 6, gy1 - 11, `R_0 = ${R0.toFixed(2).replace(".", "{,}")}\\ \\text{\\AA}`, "var(--accent)", "start", 13);
 
     const who = state.m > NSHELL ? "hele krystallen" : `de ${state.m} nærmeste naboskallene`;
     stage.innerHTML = svg(w, h, body + g,
