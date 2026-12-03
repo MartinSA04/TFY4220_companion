@@ -1,0 +1,495 @@
+---
+order: 11
+title: "Diamagnetisme og paramagnetisme"
+summary: "Hvorfor de fleste stoffer så vidt merker et magnetfelt: momentene i atomene retter seg bare litt inn, fordi varmebevegelsen holder dem igjen (Curies lov), ledningselektronene kan snu spinnet bare nær Fermi-energien (Pauli), og feltet gir hvert atom et moment mot feltet (Langevin). Hvorfor kobber er diamagnetisk."
+importance: core
+tag: "Uke 45 · Kittel kap. 11"
+part: "Del IV: Noen avsluttende emner"
+updated: 2026-12-03
+---
+
+<LearningGoals>
+
+- Bruke magnetiseringen $M$ og susceptibiliteten $\chi$, og si hva fortegnet til $\chi$ forteller om stoffet.
+- Forklare hvorfor momentene i et paramagnetisk stoff bare så vidt retter seg inn ved romtemperatur, og finne Curies lov ${\chi = C/T}$ fra Boltzmann-fordelingen.
+- Finne $S$, $L$ og $J$ for et ion med Hunds regler, og regne ut $g$ og det effektive magnetontallet $p$.
+- Forklare hvorfor et felt gir hvert atom et moment mot feltet, og hvorfor bidraget vokser med ${Z\langle r^2\rangle}$.
+- Forklare hvorfor ledningselektronene gir en liten paramagnetisme som ikke avhenger av temperaturen, og hvorfor banene deres klassisk ikke gir noen diamagnetisme.
+- Avgjøre fortegn og størrelse på de fire bidragene i et stoff, og forklare hvorfor kobber er diamagnetisk.
+
+</LearningGoals>
+
+<ExamText>
+
+Et felt $H$ gir et stoff magnetiseringen ${M = \chi H}$, det magnetiske momentet per volum. I kobber i 1 T er $M$ hundre tusen ganger mindre enn om alle momentene til ledningselektronene pekte langs feltet, og $M$ peker mot feltet.
+
+</ExamText>
+
+Kobber har ${n = 8{,}5 \cdot 10^{22}}$ ledningselektroner per cm³, og hvert av dem er en liten
+magnet med momentet $\mu_B$, ett Bohr-magneton. Hvis alle momentene pekte langs et påtrykt
+felt, ville kobberet fått magnetiseringen, det magnetiske momentet per volum,
+${n\mu_B = 7{,}9 \cdot 10^5}$ A/m. Det er nesten halvparten av magnetiseringen til jern med alle
+momentene samme vei. I et felt på 1 T er magnetiseringen til kobber ${-7{,}6}$ A/m. Den er hundre
+tusen ganger mindre enn $n\mu_B$, og den peker mot feltet.
+
+Et salt av gadoliniumioner oppfører seg annerledes. Ved romtemperatur og 1 T er
+magnetiseringen under én prosent av den største den kan få, med alle momentene langs feltet.
+Ved 1,3 K og 5 T er den over 99,5 % av denne verdien.
+
+## Magnetisering og susceptibilitet
+
+<ExamText>
+
+Positiv $\chi$ kommer av momenter som finnes fra før og får lavest energi langs feltet. Negativ $\chi$ kommer av at feltet endrer bevegelsen til elektronene, og etter Lenz' lov gir endringen et moment mot feltet. Det negative bidraget finnes i alle stoffer.
+
+</ExamText>
+
+Et påtrykt felt $H$ gir stoffet en <Term name="Magnetisering">magnetisering</Term> $M$, det
+magnetiske momentet per volum. Den magnetiske flukstettheten er da
+
+$$
+B = \mu_0(H + M).
+$$
+
+I de fleste stoffer er $M$ proporsjonal med $H$:
+
+<Formula tex={"M = \\chi H, \\qquad \\chi = \\frac{\\partial M}{\\partial H}"} caption={"Den magnetiske susceptibiliteten $\\chi$ er dimensjonsløs. Med ${\\chi > 0}$ peker $M$ langs feltet, og stoffet er paramagnetisk. Med ${\\chi < 0}$ peker $M$ mot feltet, og stoffet er diamagnetisk."} />
+
+Tallet $\chi$ er den <Term name="Magnetisk susceptibilitet">magnetiske susceptibiliteten</Term>.
+Et stoff med ${\chi > 0}$ er <Term name="Paramagnetisme">paramagnetisk</Term>, og et stoff med
+${\chi < 0}$ er <Term name="Diamagnetisme">diamagnetisk</Term>. Kobber er diamagnetisk med
+${\chi = -9{,}6 \cdot 10^{-6}}$. I disse stoffene er $|\chi|$ så liten at $B$ nesten er
+${\mu_0 H}$, og feltet oppgis som ${\mu_0 H}$ i tesla. I Hall-effekten heter dette feltet $B$.
+
+Et stoff svarer på feltet på to måter. Et moment som finnes fra før, et uparet spinn eller
+en bane som går rundt, får lavest energi når det peker langs feltet. Det retter seg inn så
+langt varmebevegelsen eller Pauli-prinsippet tillater, og gir et positivt bidrag til $\chi$.
+Feltet endrer også bevegelsen til elektronene, og etter Lenz' lov gir endringen et moment som
+peker mot feltet. Det gir et negativt bidrag. Begge deler skjer med elektronene som er bundet i
+atomene, og med ledningselektronene i et metall:
+
+<Table
+  columns={["", "Momentet finnes fra før", "Feltet endrer bevegelsen"]}
+  rows={[
+    ["Elektroner i atomene", "Curie, ${\\chi > 0}$", "Langevin, ${\\chi < 0}$"],
+    ["Ledningselektroner", "Pauli, ${\\chi > 0}$", "Landau, ${\\chi < 0}$"],
+  ]}
+  caption={"De fire bidragene til $\\chi$."}
+/>
+
+## Atomer med et magnetisk moment
+
+<ExamText>
+
+Et ion med dreieimpuls $J$ har ${2J + 1}$ nivåer ${E = g\mu_B\mu_0H\,m_J}$, fylt etter Boltzmann-fordelingen. Når ${x = g\mu_B\mu_0HJ/k_BT}$ er liten, får hvert nivå et overskudd eller underskudd som er proporsjonalt med energien det har, og ${\langle m_J\rangle = -g\mu_B\mu_0H\,\langle m_J^2\rangle/k_BT}$ med ${\langle m_J^2\rangle = J(J+1)/3}$. Det gir Curies lov. For ett spinn er ${M = n\mu_B\tanh(\mu_B\mu_0H/k_BT)}$.
+
+</ExamText>
+
+Det minste tilfellet er ett uparet elektron. Spinnet gir elektronet momentet $\mu_B$, ett
+<Term name="Bohr-magneton">Bohr-magneton</Term>, ${\mu_B = e\hbar/2m = 9{,}27 \cdot 10^{-24}}$ J/T,
+og i et felt langs $z$ peker momentet enten langs feltet eller mot det. Energien er
+${-\mu_0\mu_zH}$, så tilstanden med momentet langs feltet har energien ${-\mu_B\mu_0 H}$, og
+tilstanden med momentet mot feltet ${+\mu_B\mu_0 H}$. Et ion med et slikt elektron bytter energi med
+gitteret hele tiden, og i likevekt er tilstandene fylt etter Boltzmann-fordelingen. Med
+${x = \mu_B\mu_0H/k_BT}$ er andelene
+
+$$
+\frac{N_1}{N} = \frac{e^{x}}{e^{x} + e^{-x}}, \qquad \frac{N_2}{N} = \frac{e^{-x}}{e^{x} + e^{-x}},
+$$
+
+og magnetiseringen er ${M = (N_1 - N_2)\mu_B/V = n\mu_B\tanh x}$, med $n$ ioner per volum.
+I 1 T er ${\mu_B\mu_0 H = 0{,}058}$ meV, mens ${k_BT = 26}$ meV ved romtemperatur. Da er
+${x = 0{,}0022}$, og overskuddet langs feltet er bare 0,22 % av alle momentene.
+
+<Simulation
+  src="/sims/momenter-i-felt.js"
+  host="dom"
+  height={420}
+  title="Momenter i et magnetfelt"
+  caption={"64 ioner med et magnetisk moment. Pilen gjennom hvert ion er komponenten $\\mu_z$ langs feltet, og en pil oppover er et moment langs feltet. $\\mathrm{Fe}^{3+}$ har ${J = \\tfrac52}$ og $\\mathrm{Gd}^{3+}$ ${J = \\tfrac72}$, begge med ${g = 2}$. Grafen viser magnetiseringen som andel av den største, mot ${\\mu_0H/T}$, for ett spinn, $\\mathrm{Fe}^{3+}$ og $\\mathrm{Gd}^{3+}$, med Curies lov stiplet for ionet du har valgt."}
+/>
+
+Start med «Ett spinn» ved 300 K og 1 T. Omtrent halvparten av pilene peker langs feltet og
+halvparten mot, og de skifter hele tiden. Prikken i grafen ligger i origo, fordi 0,22 % er for
+lite til å se. Velg $\mathrm{Gd}^{3+}$, sett feltet til 5 T og senk temperaturen til 1,3 K. Nå
+peker nesten alle pilene langs feltet med full lengde, og prikken ligger på 1. Grafen har
+${\mu_0H/T}$ langs aksen, fordi det bare er forholdet mellom feltet og temperaturen som teller:
+1 T ved 2 K gir samme punkt som 5 T ved 10 K. Kurvene for $\mathrm{Fe}^{3+}$ og
+$\mathrm{Gd}^{3+}$ stiger brattere enn kurven for ett spinn, fordi $x$ er proporsjonal med $J$.
+
+Med flere elektroner i det ufylte skallet har ionet en samlet dreieimpuls
+${\vec J = \vec L + \vec S}$ fra banene og spinnene, og den gir ionet et magnetisk moment:
+
+<Formula tex={"\\vec\\mu = -\\frac{e}{2m}\\,g\\vec J, \\qquad \\mu_z = -g\\mu_B m_J"} caption={"Det magnetiske momentet til et ion med dreieimpuls $\\vec J$. Komponenten langs feltet har verdiene ${m_J = -J, -J+1, \\dots, J}$, med Landé-faktoren $g$ og Bohr-magnetonet ${\\mu_B = e\\hbar/2m}$."} />
+
+Minustegnet kommer av ladningen ${-e}$: momentet peker motsatt av dreieimpulsen. Tallet $g$ er
+<Term name="Landé-faktor">Landé-faktoren</Term>, 1 for en ren bane og 2 for et rent spinn. For
+ett spinn er ${m_J = \pm\tfrac12}$, og ${\mu_z = \mp\mu_B}$ som over. Energien ${-\mu_0\mu_zH}$
+gir nivåene
+
+<Formula tex={"E = g\\mu_B\\mu_0 H\\,m_J"} caption={"Energinivåene til et ion i feltet $H$. De ${2J + 1}$ nivåene ligger like langt fra hverandre, og det laveste, ${m_J = -J}$, har momentet langs feltet."} />
+
+og middelverdien av $\mu_z$ over dem gir
+
+<Formula tex={"M = ng\\mu_BJ\\,B_J(x), \\qquad x = \\frac{g\\mu_B\\mu_0HJ}{k_BT}"} caption={"Magnetiseringen av $n$ ioner per volum med dreieimpuls $J$. Brillouin-funksjonen $B_J$ går fra 0 ved ${x = 0}$ til 1 når ${x \\gg 1}$. For ${J = \\tfrac12}$ er ${B_J(x) = \\tanh x}$."} />
+
+<Term name="Brillouin-funksjon">Brillouin-funksjonen</Term> $B_J(x)$ er andelen av den største
+mulige magnetiseringen ${ng\mu_BJ}$. Når $J$ blir svært stor, kan momentet peke nesten hvor som
+helst, og $B_J$ går over i det klassiske resultatet for en pil som kan dreie fritt.
+
+<Derivation title="Brillouin-funksjonen">
+
+Sannsynligheten for nivå $m_J$ er proporsjonal med ${e^{-E(m_J)/k_BT}}$, og
+${E(m_J)/k_BT = x\,m_J/J}$. Middelverdien er
+
+$$
+\langle\mu_z\rangle = -g\mu_B\,\frac{\sum_{m_J} m_J\,e^{-x m_J/J}}{\sum_{m_J}e^{-x m_J/J}} = g\mu_B J\,\frac{\sum_{m_J}(-m_J/J)\,e^{-x m_J/J}}{\sum_{m_J}e^{-x m_J/J}} = g\mu_BJ\,B_J(x).
+$$
+
+Summen i nevneren er en geometrisk rekke, og telleren er den deriverte av den med hensyn på $x$,
+så $B_J$ er den deriverte av logaritmen til nevneren. Det gir
+
+$$
+B_J(x) = \frac{2J + 1}{2J}\coth\!\left(\frac{(2J + 1)x}{2J}\right) - \frac{1}{2J}\coth\!\left(\frac{x}{2J}\right).
+$$
+
+For ${J = \tfrac12}$ er ${B_{1/2}(x) = 2\coth 2x - \coth x = \tanh x}$, og når ${J \to \infty}$ går
+$B_J$ mot ${\coth x - 1/x}$, det klassiske resultatet.
+
+</Derivation>
+
+Ved romtemperatur er $x$ liten. Da er ${e^{-E/k_BT} \approx 1 - E/k_BT}$, og hvert nivå får et
+overskudd eller underskudd som er proporsjonalt med energien det har. Middelverdien blir
+${\langle m_J\rangle = -g\mu_B\mu_0H\,\langle m_J^2\rangle/k_BT}$, der ${\langle m_J^2\rangle = J(J+1)/3}$ er
+middelverdien av $m_J^2$ over de ${2J + 1}$ nivåene uten felt. Med ${M = -ng\mu_B\langle m_J\rangle}$
+følger Curies lov:
+
+<Statement kind="law" name="Curies lov" id="curies-lov">
+Når ${g\mu_B\mu_0HJ \ll k_BT}$, er susceptibiliteten til $n$ ioner per volum med dreieimpuls $J$
+
+$$
+\chi = \frac{\mu_0 n\,p^2\mu_B^2}{3k_BT} = \frac{C}{T}, \qquad p = g\sqrt{J(J+1)}.
+$$
+
+$C$ er Curie-konstanten, og $p$ er det effektive magnetontallet.
+</Statement>
+
+For ett spinn er ${p^2 = 3}$, og Curies lov blir ${\chi = \mu_0 n\mu_B^2/k_BT}$, det samme som
+${n\mu_B\tanh x}$ gir for liten $x$. Velg «Ett spinn» i simuleringen, sett temperaturen til 2 K
+og dra feltet opp fra null. Prikken følger den stiplede linja, Curies lov, til omtrent 1 T, der
+${x = 0{,}34}$, og bøyer så av under den. Ved romtemperatur og 1 T er $x$ 150 ganger mindre, og
+Curies lov holder godt.
+
+Med ett uparet spinn per atom og kobbers tetthet, ${n = 8{,}5 \cdot 10^{22}}$ cm⁻³,
+er ${\chi = 2{,}2 \cdot 10^{-3}}$ ved 300 K. Paramagnetiske salter har $\chi$ fra omtrent
+$10^{-4}$ til $10^{-2}$ ved romtemperatur, etter hvor tett ionene sitter og hvor stor $p$ er, og
+$\chi$ dobles når temperaturen halveres.
+
+<Callout title="Bare så vidt inn ved romtemperatur">
+Ved romtemperatur er energien et moment får i feltet, flere hundre ganger mindre enn $k_BT$, så alle nivåene er nesten like fulle. Først ved noen kelvin og noen tesla peker nesten alle momentene langs feltet.
+</Callout>
+
+## Hunds regler
+
+<ExamText>
+
+Et fullt skall har hver $m_l$ med to motsatte spinn, så ${S = L = 0}$, og bare det ufylte skallet gir et moment. Reglene gir $S$, $L$ og $J$ for grunntilstanden, Landé-formelen gir $g$, og ${p = g\sqrt{J(J+1)}}$ stemmer med målte Curie-konstanter for de fleste ionene av de sjeldne jordartene.
+
+</ExamText>
+
+Curie-konstanten kan måles, og den gir $p$. For å regne ut $p$ trenger du $J$, $L$ og $S$ for
+ionet i grunntilstanden. Et fullt skall har hver $m_l$ med to elektroner med motsatt spinn, så
+både ${\sum m_l}$ og ${\sum m_s}$ er null, og bare det ufylte skallet teller.
+
+Ionene av de sjeldne jordartene har et ufylt 4f-skall, med ${l = 3}$ og ${m_l = -3, \dots, 3}$.
+Ta $\mathrm{Nd}^{3+}$, som har tre elektroner der. I grunntilstanden har de tre samme spinn, så
+${S = \tfrac32}$, og de sitter i ${m_l = 3, 2, 1}$, så ${L = 6}$. Spinnet står motsatt av banen,
+og ${J = |L - S| = \tfrac92}$. <Term name="Hunds regler">Hunds regler</Term> sier hvordan
+elektronene fyller et skall:
+
+<Steps>
+<Step title="Størst mulig $S$">
+Elektronene tar så mange like spinn som Pauli-prinsippet tillater, ett i hver $m_l$. To elektroner med samme spinn kan ikke være på samme sted, så de holder seg lenger fra hverandre og frastøter hverandre mindre.
+</Step>
+<Step title="Størst mulig $L$">
+Med denne $S$ tar elektronene de høyeste $m_l$ som er ledige, så ${L = |\sum m_l|}$ blir størst mulig.
+</Step>
+<Step title="$J$ fra spinn–bane-koblingen">
+${J = |L - S|}$ når skallet er mindre enn halvfullt, og ${J = L + S}$ når det er mer enn halvfullt. Spinn–bane-koblingen gir ett elektron lavest energi med spinnet motsatt av banen. Under halvfullt har alle elektronene samme spinn, så $\vec S$ står motsatt av $\vec L$. Over halvfullt gir den fulle halvdelen ${L = 0}$, og $\vec L$ kommer bare fra elektronene med det andre spinnet. Banen deres står motsatt av spinnet deres, og spinnet deres står motsatt av $\vec S$, så $\vec L$ står langs $\vec S$. I et halvfullt skall har hver $m_l$ ett elektron, alle med samme spinn, så ${L = 0}$ og ${J = S}$.
+</Step>
+</Steps>
+
+Med $J$, $L$ og $S$ gir Landé-formelen $g$:
+
+<Formula tex={"g = \\frac{3J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}"} caption={"Landé-faktoren. Med ${S = 0}$ er ${J = L}$ og ${g = 1}$, og med ${L = 0}$ er ${J = S}$ og ${g = 2}$."} />
+
+For $\mathrm{Nd}^{3+}$ gir den ${g = \tfrac{8}{11}}$ og ${p = 3{,}62}$, og målt er 3,5.
+
+<Simulation
+  src="/sims/hunds-regler.js"
+  host="dom"
+  height={380}
+  title="Hunds regler i 4f-skallet"
+  caption={"4f-skallet i de treverdige ionene av de sjeldne jordartene, fylt etter Hunds regler. Hver rute er én verdi av $m_l$, og pilene er spinnene til elektronene, opp for ${m_s = +\\tfrac12}$. Grafen viser $p$ regnet ut for hvert antall 4f-elektroner."}
+/>
+
+Simuleringen starter på $\mathrm{Nd}^{3+}$. Sett «Antall 4f-elektroner» til 1: $\mathrm{Ce}^{3+}$
+har ${p = 2{,}54}$, og målt er 2,4. Sett det til 7: skallet er halvfullt, alle spinnene peker
+samme vei og ${L = 0}$, så $\mathrm{Gd}^{3+}$ har ${J = S = \tfrac72}$ og ${g = 2}$, med
+${p = 7{,}94}$ mot 8,0 målt. $\mathrm{Fe}^{3+}$ har fem elektroner i 3d-skallet, også halvfullt,
+og ${J = S = \tfrac52}$ på samme måte.
+
+Grafen har to pukler, og den andre er nesten tre ganger så høy. I den første halvdelen av
+skallet er ${J = L - S}$, og spinnet og banen trekker fra hverandre. I den andre er
+${J = L + S}$, og de legges sammen. Sett antallet til 9: $\mathrm{Dy}^{3+}$ har ${p = 10{,}65}$,
+blant de største momentene i serien.
+
+<Quiz
+  question={"Ionet $\\mathrm{Co}^{2+}$ har sju elektroner i 3d-skallet ($l = 2$). Hva er $J$ i grunntilstanden?"}
+  options={["$J = \\tfrac92$", "$J = \\tfrac32$", "$J = 3$", "$J = \\tfrac52$"]}
+  answer={0}
+  explanation={"Fem elektroner går inn med spinn opp, ett i hver $m_l$, og summen av $m_l$ er null. De to siste går inn med spinn ned i $m_l = 2$ og $1$. Da er $S = \\tfrac52 - 1 = \\tfrac32$ og $L = 3$. Skallet er mer enn halvfullt, så $J = L + S = \\tfrac92$. $J = \\tfrac32 = |L - S|$ gjelder bare under halvfullt, $J = 3$ er bare $L$, og $\\tfrac52$ er spinnet til de fem første elektronene alene: de to siste har motsatt spinn og trekker $S$ ned."}
+/>
+
+## Indusert moment i atomene
+
+<ExamText>
+
+Mens feltet bygges opp, gir Faradays lov et elektrisk felt rundt hver bane, og det skyver alle elektronene samme vei rundt. Vinkelfarten endres med ${e\mu_0H/2m}$, og endringen holder seg så lenge feltet står på, fordi ingenting i atomet bremser elektronene. Hvert elektron får momentet ${e^2\mu_0H\rho^2/4m}$ mot feltet, der $\rho$ er avstanden fra aksen gjennom kjernen, og med ${\langle\rho^2\rangle = \tfrac23\langle r^2\rangle}$ gir $Z$ elektroner Langevins resultat. Ingenting retter seg inn, så bidraget avhenger ikke av $T$.
+
+</ExamText>
+
+Et atom med bare fylte skall, som et edelgassatom eller ionet $\mathrm{Na}^{+}$, har ikke noe
+moment. I et felt får atomet likevel et moment, og momentet peker mot feltet.
+
+<Simulation
+  src="/sims/indusert-moment.js"
+  host="dom"
+  height={400}
+  title="Indusert moment i et atom"
+  caption={"Ett atom med én bane, sett skrått ovenfra, med to elektroner som går rundt kjernen hver sin vei. De tynne pilene ved kjernen er momentene til de to banene, og den oransje pilen er summen av dem. De fiolette buene langs banen er det elektriske feltet $\\vec E$ mens feltet $\\mu_0H$ endrer seg. Endringen i farten er sterkt forstørret."}
+/>
+
+Simuleringen viser to elektroner som går rundt kjernen hver sin vei, slik de gjør i et fylt
+skall. Ved null felt går de like fort, momentene til de to banene er like store og motsatte, og
+atomet har ikke noe moment. Dra feltet opp. Mens feltet øker, gir Faradays lov et elektrisk
+felt $\vec E$ langs banen, med klokka sett ovenfra. Elektronet er negativt, så kraften
+${-e\vec E}$ skyver begge elektronene mot klokka. Elektronet som går mot klokka, går fortere, og
+det andre går saktere. Banen som går mot klokka, er en strøm med klokka, og momentet til den
+peker mot feltet. Det momentet vokser, det andre minker, og summen
+peker mot feltet. Slipp glideren. Det elektriske feltet forsvinner, men farten holder seg, fordi
+ingenting i atomet bremser elektronene. Det induserte momentet varer så lenge feltet står på.
+
+Størrelsen følger av Faradays lov. Rundt en bane med radius $\rho$ vinkelrett på feltet er
+${|\vec E| \cdot 2\pi\rho = \pi\rho^2\,\mathrm dB/\mathrm dt}$, og kraften ${e|\vec E|}$ endrer farten
+med ${\mathrm dv = (e\rho/2m)\,\mathrm dB}$. Når feltet har vokst til $B$, er vinkelfarten endret
+med ${eB/2m}$, uansett hvor stor banen er og hvor fort elektronet gikk. Den ekstra
+vinkelfarten er en strøm ${e \cdot (eB/2m)/2\pi}$ rundt arealet ${\pi\rho^2}$, og fordi
+elektronet er negativt, peker momentet ${e^2B\rho^2/4m}$ mot feltet. Sett radien så stor den kan
+bli. Ved samme felt blir den oransje pilen fire ganger så lang som ved den minste radien, som er
+halvparten så stor.
+
+Regningen antar at banen beholder radien. Radien endrer seg nesten ikke, fordi endringen i
+vinkelfarten er liten: ved 1 T er
+${eB/2m = 9 \cdot 10^{10}}$ s⁻¹, mens et elektron i et atom går rundt kjernen med en vinkelfart
+rundt $10^{16}$ s⁻¹. Et atom har $Z$ elektroner, og for en kuleformet elektronsky er
+middelverdien av $\rho^2$ lik ${\tfrac23\langle r^2\rangle}$, fordi $\rho^2$ tar med to av de tre retningene. Med $n$ atomer per volum og
+${B = \mu_0 H}$ blir susceptibiliteten
+
+<Formula tex={"\\chi = -\\frac{\\mu_0 n Z e^2\\langle r^2\\rangle}{6m}"} caption={"Langevin-diamagnetismen fra $n$ atomer per volum med $Z$ elektroner hver. $\\langle r^2\\rangle$ er middelverdien av kvadratet av avstanden fra kjernen."} />
+
+<Term name="Langevin-diamagnetisme">Langevin-diamagnetismen</Term> er omtrent ${-10^{-5}}$ i et
+fast stoff. Den avhenger ikke av temperaturen: momentet kommer av at feltet endrer banene, ikke
+av at noe retter seg inn, så varmebevegelsen har ingenting å forstyrre.
+
+<Derivation title="Langevin-diamagnetismen med kvantemekanikk">
+
+Et elektron i et felt med vektorpotensial $\vec A$ har Hamilton-operatoren
+${\mathcal H = (\vec p + e\vec A)^2/2m}$ pluss potensialet fra kjernen. Med feltet langs $z$ kan du
+velge ${\vec A = \tfrac12\mu_0H(-y, x, 0)}$, som har ${\nabla \times \vec A = \mu_0 H\hat z}$ og
+${\nabla \cdot \vec A = 0}$. Da er ${\vec p \cdot \vec A = \vec A \cdot \vec p}$, og
+
+$$
+\mathcal H - \mathcal H_0 = \frac{e\mu_0 H}{2m}L_z + \frac{e^2\mu_0^2H^2}{8m}\left(x^2 + y^2\right).
+$$
+
+Det første leddet er ${-\mu_0\mu_zH}$ for banemomentet ${\vec\mu = -(e/2m)\vec L}$. Det er det
+paramagnetiske bidraget, og det er null for et atom med bare fylte skall. Det andre leddet gir
+med førsteordens perturbasjonsteori energien
+
+$$
+\Delta E = \frac{e^2\mu_0^2H^2}{8m}\sum_{i=1}^{Z}\langle x_i^2 + y_i^2\rangle = \frac{e^2\mu_0^2H^2}{12m}\,Z\langle r^2\rangle
+$$
+
+for en kuleformet elektronsky. Momentet er ${\mu = -\partial\,\Delta E/\partial(\mu_0 H) = -e^2\mu_0HZ\langle r^2\rangle/6m}$,
+og ${M = n\mu}$ gir Langevins resultat.
+
+</Derivation>
+
+<Callout title="Alle atomer">
+Langevin-diamagnetismen finnes i alle atomer, også i atomer med bare fylte skall, der den er det eneste bidraget. Den er omtrent ${-10^{-5}}$.
+</Callout>
+
+## Spinnet til ledningselektronene
+
+<ExamText>
+
+Et ledningselektron som snur spinnet, må gå over i en ledig tilstand med det andre spinnet, og under $\varepsilon_F$ er nesten alle slike tilstander opptatt. Bare elektronene i et lag med tykkelsen ${\mu_B\mu_0H}$ under $\varepsilon_F$ snur spinnet, ${\tfrac12 D(\varepsilon_F)\mu_B\mu_0H}$ elektroner. Varmekapasiteten til elektrongassen er liten av samme grunn. Ved ${T > 0}$ blir kanten ved $\varepsilon_F$ uskarp likt for begge spinnretningene, så laget endres ikke så lenge ${k_BT \ll \varepsilon_F}$.
+
+</ExamText>
+
+Hvert ledningselektron har spinn ½ og momentet $\mu_B$. Etter Curies lov skulle
+ledningselektronene i kobber, med tettheten ${8{,}5 \cdot 10^{22}}$ cm⁻³, gitt
+${\chi = 2{,}2 \cdot 10^{-3}}$ ved 300 K, og ti ganger mer ved 30 K. Målt er bidraget fra
+ledningselektronene i metaller rundt $10^{-5}$, og nesten det samme ved alle temperaturer.
+
+Curies lov forutsetter at hvert moment kan snu seg fritt. Et ledningselektron som snur
+spinnet, må gå over i en tilstand med det andre spinnet, og under $\varepsilon_F$ er nesten alle
+slike tilstander opptatt.
+
+<Simulation
+  src="/sims/spinnbaand.js"
+  host="dom"
+  height={420}
+  title="Spinnbåndene i et felt"
+  caption={"Tilstandstettheten for hver spinnretning, ${\\tfrac12 D(\\varepsilon)}$, for frie elektroner, med elektronene med momentet langs feltet på den ene siden og elektronene med momentet mot feltet på den andre. Elektroner som har snudd spinnet, er oransje. Feltet er sterkt forstørret: 1 T flytter båndene 0,06 meV, mens ${\\varepsilon_F = 7}$ eV i kobber."}
+/>
+
+Simuleringen tegner tilstandstettheten for hver spinnretning, ${\tfrac12 D(\varepsilon)}$, med
+energien oppover. Uten felt er de to spinnretningene like og fylt opp til $\varepsilon_F$. Øk
+feltet. Energien til elektronene med momentet langs feltet synker med ${\mu_B\mu_0H}$, og
+energien til dem med momentet mot feltet stiger like mye. De øverste elektronene med momentet
+mot feltet ligger da over $\varepsilon_F$. De snur spinnet og går over til de ledige
+tilstandene med momentet langs feltet, rett under $\varepsilon_F$. Alle elektronene lenger nede
+blir der de er, fordi tilstandene med det andre spinnet ved deres energi er opptatt. Antallet
+oransje elektroner er proporsjonalt med feltet.
+
+Elektronene som har snudd spinnet, ligger i et lag med tykkelsen ${\mu_B\mu_0H}$ rett under
+$\varepsilon_F$. Det er ${\tfrac12 D(\varepsilon_F)\,\mu_B\mu_0H}$ elektroner, og hvert av dem
+endrer forskjellen mellom de to spinnretningene med to. Magnetiseringen blir
+${M = \mu_B \cdot 2 \cdot \tfrac12 D(\varepsilon_F)\mu_B\mu_0H/V}$, og med
+${D(\varepsilon_F) = 3N/2\varepsilon_F}$ for frie elektroner:
+
+<Formula tex={"\\chi_\\text{Pauli} = \\frac{\\mu_0\\mu_B^2D(\\varepsilon_F)}{V} = \\frac{3\\mu_0\\mu_B^2 n}{2\\varepsilon_F}"} caption={"Pauli-paramagnetismen til ledningselektronene, med $n$ elektroner per volum. ${D(\\varepsilon)}$ er tilstandstettheten med begge spinnretningene."} />
+
+For kobber, med ${\varepsilon_F = 7{,}0}$ eV, er ${\chi_\text{Pauli} = 12 \cdot 10^{-6}}$.
+Forholdet til det Curies lov gir, er ${\chi_\text{Pauli}/\chi_\text{Curie} = 3T/2T_F}$, 0,0055 i
+kobber ved 300 K.
+
+Omtrent ${NT/T_F}$ elektroner ligger nærmere $\varepsilon_F$ enn $k_BT$. Etter Curies lov har de
+et overskudd ${\mu_B\mu_0H/k_BT}$ langs feltet. Til sammen er overskuddet omtrent
+${N\mu_B\mu_0H/k_BT_F = N\mu_B\mu_0H/\varepsilon_F}$ elektroner, omtrent like mange som i laget.
+Varmekapasiteten til elektrongassen er liten av samme grunn: bare elektronene nær
+$\varepsilon_F$ har ledige tilstander å gå over i.
+
+Ved ${T > 0}$ blir kanten ved $\varepsilon_F$ uskarp over noen $k_BT$, likt for begge
+spinnretningene, og laget er det samme så lenge ${k_BT \ll \varepsilon_F}$. Derfor avhenger
+<Term name="Pauli-paramagnetisme">Pauli-paramagnetismen</Term> nesten ikke av temperaturen.
+
+<Quiz
+  question={"Et metall har dobbelt så mange frie elektroner per volum som et annet. Hvor mange ganger større er Pauli-susceptibiliteten?"}
+  options={["$2^{1/3} \\approx 1{,}26$", "$2$", "$1$", "$2^{-1/3} \\approx 0{,}79$"]}
+  answer={0}
+  explanation={"$\\chi_\\text{Pauli} = 3\\mu_0\\mu_B^2 n/2\\varepsilon_F$, og $\\varepsilon_F \\propto n^{2/3}$ for frie elektroner. Da er $\\chi_\\text{Pauli} \\propto n/n^{2/3} = n^{1/3}$, og dobbel $n$ gir $2^{1/3} = 1{,}26$ ganger større $\\chi_\\text{Pauli}$. Svaret 2 glemmer at $\\varepsilon_F$ også vokser: det er flere elektroner per volum, men tilstandstettheten per volum ved $\\varepsilon_F$ vokser bare som $n^{1/3}$."}
+/>
+
+<Callout title="Pauli-paramagnetisme">
+Bare ledningselektronene nær $\varepsilon_F$ kan snu spinnet, så ${\chi_\text{Pauli} = \mu_0\mu_B^2D(\varepsilon_F)/V}$ er omtrent ${T/T_F}$ av det Curies lov gir for de samme elektronene, og avhenger ikke av temperaturen.
+</Callout>
+
+## Banene til ledningselektronene
+
+<ExamText>
+
+Klassisk opphever strømmen langs kanten av prøven momentet fra sirklene inne i den, og frie elektroner har ingen magnetisering. Kvantemekanisk kan banene bare ha energiene ${\tfrac12\hbar\omega_c}$, ${\tfrac32\hbar\omega_c}$, ${\tfrac52\hbar\omega_c}$, …, med syklotronfrekvensen ${\omega_c = e\mu_0H/m}$, og opphevingen blir ikke fullstendig. Ledningselektronene er likevel paramagnetiske til sammen.
+
+</ExamText>
+
+Feltet bøyer også banene til ledningselektronene. Et fritt elektron i feltet går rundt i en
+sirkel med syklotronfrekvensen ${\omega_c = eB/m}$, og som i atomene er sirkelen en strøm med et
+moment mot feltet. Klassisk gir likevel frie elektroner ingen diamagnetisme. Figur 1 viser
+hvorfor.
+
+<Figure
+  src="/figures/frie-elektroner-i-felt.svg"
+  alt="Et rektangel med blågrønne sirkler i tre rader inne i det, alle med pil mot klokka. Langs alle fire veggene går oransje buer som spretter langs veggen, med piler som går med klokka rundt rektangelet."
+  width={660}
+  height={380}
+  caption="Frie elektroner i en prøve med feltet ut av planet. Inne i prøven går elektronene rundt i sirkler mot klokka, og hver sirkel har et moment mot feltet. Ved veggene treffer sirklene veggen, og elektronene spretter videre langs den, med klokka rundt prøven."
+  number={1}
+/>
+
+Inne i prøven går elektronene rundt i hele sirkler, alle samme vei. Ved kanten treffer
+sirklene veggen, og elektronene spretter videre langs den i buer. De går rundt prøven motsatt
+vei av sirklene, og strømmen langs kanten gir et moment langs feltet. Det er få elektroner ved
+kanten, men strømmen deres går rundt hele prøven og omslutter et stort areal. Klassisk regnet
+opphever de to hverandre nøyaktig, og frie elektroner har ingen magnetisering.
+
+Kvantemekanisk kan sirklene bare ha energiene ${\tfrac12\hbar\omega_c}$, ${\tfrac32\hbar\omega_c}$,
+${\tfrac52\hbar\omega_c}$ og så videre, og opphevingen blir ikke fullstendig. Landau regnet ut det som blir igjen
+for frie elektroner:
+
+<Formula tex={"\\chi_\\text{Landau} = -\\tfrac13\\chi_\\text{Pauli}"} caption={"Landau-diamagnetismen til frie elektroner."} />
+
+Med <Term name="Landau-diamagnetisme">Landau-diamagnetismen</Term> gir ledningselektronene til
+sammen ${\chi_\text{Pauli} + \chi_\text{Landau} = \tfrac23\chi_\text{Pauli}}$, så frie elektroner er
+paramagnetiske.
+
+## De fire bidragene
+
+<ExamText>
+
+Curie-bidraget er minst ti ganger større enn de andre, så et stoff med ioner med ufylt skall er paramagnetisk. Uten ufylte skall avgjør de tre små bidragene fortegnet. I kobber har ionet $\mathrm{Cu}^{+}$ bare fylte skall, og de 28 elektronene i ionet, med det fulle 3d-skallet ytterst, gir et negativt Langevin-bidrag som er større enn det positive bidraget fra ledningselektronene.
+
+</ExamText>
+
+Tabellen samler bidragene ved romtemperatur.
+
+<Table
+  columns={["Bidrag", "Opphav", "Fortegn", "Størrelse", "Temperatur"]}
+  rowHeader={false}
+  rows={[
+    ["Curie", "momentene i ufylte skall retter seg inn", "${\\chi > 0}$", "$10^{-4}$ til $10^{-2}$", "${\\chi \\propto 1/T}$"],
+    ["Pauli", "ledningselektroner nær $\\varepsilon_F$ snur spinnet", "${\\chi > 0}$", "$10^{-5}$", "nesten uavhengig"],
+    ["Langevin", "feltet endrer banene i atomene", "${\\chi < 0}$", "$10^{-5}$", "uavhengig"],
+    ["Landau", "feltet endrer banene til ledningselektronene", "${\\chi < 0}$", "${\\tfrac13}$ av Pauli", "nesten uavhengig"],
+  ]}
+  caption="De fire bidragene til susceptibiliteten ved romtemperatur."
+/>
+
+Et stoff med ioner som har et ufylt skall, er paramagnetisk, fordi Curie-bidraget er minst ti
+ganger større enn de andre. Uten ufylte skall avgjør de tre små bidragene fortegnet.
+
+Kobber har elektronkonfigurasjonen ${[\mathrm{Ar}]\,3d^{10}4s^1}$. I metallet er 4s-elektronet
+et ledningselektron, og ionet $\mathrm{Cu}^{+}$ har bare fylte skall. Det gir ikke noe
+Curie-bidrag. For frie elektroner gir ledningselektronene
+${\chi_\text{Pauli} + \chi_\text{Landau} = \tfrac23 \cdot 12 \cdot 10^{-6} = +8 \cdot 10^{-6}}$.
+Målt er ${\chi = -9{,}6 \cdot 10^{-6}}$, så ionene må gi omtrent ${-18 \cdot 10^{-6}}$. Hvert ion har
+28 elektroner, og det fulle 3d-skallet ligger ytterst, så ${Z\langle r^2\rangle}$ er stor. Kobber
+er diamagnetisk fordi Langevin-bidraget fra ionene er større enn det ledningselektronene gir.
+
+Gadoliniumionet $\mathrm{Gd}^{3+}$ har derimot sju elektroner i 4f-skallet, alle med samme
+spinn, og ${p = 7{,}94}$. I saltet er nesten hele susceptibiliteten Curie-bidraget, og ved 1,3 K
+og 5 T er ${x = 18}$, langt inne i området der momentene peker langs feltet.
+
+<Example label="Eksamensoppgave" title="Kobber er diamagnetisk">
+<ExamRef id="2016-mai" task="2.10" />
+
+<Quiz
+  question={"Copper is diamagnetic because"}
+  options={["free electrons dominate magnetic properties", "3d electrons in filled bands (closed shells) dominate magnetic properties", "unpaired spin from the free electrons dominate magnetic properties", "wrong - copper is not diamagnetic, but paramagnetic because of the free electrons"]}
+  answer={1}
+  explanation={"Ionet $\\mathrm{Cu}^{+}$ har bare fylte skall, også 3d-skallet, så det er ikke noe Curie-bidrag. Ledningselektronene gir $\\chi_\\text{Pauli} + \\chi_\\text{Landau} = +8 \\cdot 10^{-6}$, et positivt bidrag. Kobber er likevel diamagnetisk, fordi Langevin-bidraget fra de fylte skallene, der 3d-skallet ligger ytterst, er større. De frie elektronene gir paramagnetisme, og den er for liten til å bestemme fortegnet."}
+/>
+</Example>
+
+<KeyTakeaways>
+
+- ${M = \chi H}$. Momenter som finnes fra før, gir ${\chi > 0}$ (paramagnetisme). Feltet endrer bevegelsen til elektronene og gir ${\chi < 0}$ (diamagnetisme) i alle stoffer.
+- Et ion med dreieimpuls $J$ har nivåene ${E = g\mu_B\mu_0Hm_J}$ og ${M = ng\mu_BJ\,B_J(x)}$. Når ${x = g\mu_B\mu_0HJ/k_BT \ll 1}$, gjelder Curies lov ${\chi = C/T}$ med ${C = \mu_0np^2\mu_B^2/3k_B}$ og ${p = g\sqrt{J(J+1)}}$.
+- Hunds regler: størst mulig $S$, så størst mulig $L$, og ${J = |L - S|}$ under halvfullt, ${J = L + S}$ over. Landé-faktoren gir $g$.
+- Et felt endrer vinkelfarten til alle elektronene i et atom med ${e\mu_0H/2m}$ og gir Langevin-diamagnetismen ${\chi = -\mu_0nZe^2\langle r^2\rangle/6m}$, uavhengig av temperaturen.
+- Bare ledningselektronene nær $\varepsilon_F$ kan snu spinnet: ${\chi_\text{Pauli} = \mu_0\mu_B^2D(\varepsilon_F)/V = 3\mu_0\mu_B^2n/2\varepsilon_F}$, uavhengig av temperaturen. Banene til frie elektroner gir ${\chi_\text{Landau} = -\tfrac13\chi_\text{Pauli}}$.
+- Kobber er diamagnetisk fordi ionene har bare fylte skall, og Langevin-bidraget fra dem er større enn det ledningselektronene gir.
+
+</KeyTakeaways>

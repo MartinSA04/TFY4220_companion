@@ -402,6 +402,43 @@ formulas:
     tex: "k_F = \\frac{2\\pi}{a}\\sqrt{\\frac{\\nu}{2\\pi}}"
     label: "Radien i Fermi-sirkelen for frie elektroner i et kvadratisk gitter med gitterkonstant $a$ og $\\nu$ elektroner per primitiv celle, fra $2\\pi k_F^2N/(2\\pi/a)^2 = N\\nu$: to elektroner per tillatt $\\vec k$, og hver $\\vec k$ tar arealet $(2\\pi/a)^2/N$. Sirkelen har $\\nu/2$ ganger arealet av første Brillouin-sone."
 
+  # ── Diamagnetisme og paramagnetisme ──
+  - id: susceptibilitet
+    section: Diamagnetisme og paramagnetisme
+    tex: "B = \\mu_0(H + M), \\qquad M = \\chi H"
+    label: "Magnetiseringen $M$ er det magnetiske momentet per volum, og den magnetiske susceptibiliteten $\\chi = \\partial M/\\partial H$ er dimensjonsløs. Med $\\chi > 0$ er stoffet paramagnetisk, med $\\chi < 0$ diamagnetisk."
+  - id: magnetisk-moment-ion
+    section: Diamagnetisme og paramagnetisme
+    tex: "\\vec\\mu = -\\frac{e}{2m}\\,g\\vec J, \\qquad \\mu_z = -g\\mu_B m_J"
+    label: "Det magnetiske momentet til et ion med dreieimpuls $\\vec J$, med Landé-faktoren $g$ og Bohr-magnetonet $\\mu_B = e\\hbar/2m = 9{,}27 \\cdot 10^{-24}$ J/T. Momentet peker motsatt av dreieimpulsen fordi elektronet er negativt."
+  - id: zeeman-nivaaer
+    section: Diamagnetisme og paramagnetisme
+    tex: "E = g\\mu_B\\mu_0H\\,m_J, \\qquad m_J = -J, -J+1, \\dots, J"
+    label: "Energinivåene til et ion i feltet $H$. Det laveste nivået, $m_J = -J$, har momentet langs feltet."
+  - id: lande-faktor
+    section: Diamagnetisme og paramagnetisme
+    tex: "g = \\frac{3J(J+1) + S(S+1) - L(L+1)}{2J(J+1)}"
+    label: "Landé-faktoren for et ion med kvantetallene $J$, $L$ og $S$: $g = 1$ for en ren bane ($S = 0$) og $g = 2$ for et rent spinn ($L = 0$)."
+  - id: brillouin
+    section: Diamagnetisme og paramagnetisme
+    tex: "M = ng\\mu_BJ\\,B_J(x), \\qquad x = \\frac{g\\mu_B\\mu_0HJ}{k_BT}"
+    label: "Magnetiseringen av $n$ ioner per volum i termisk likevekt. Brillouin-funksjonen $B_J$ går fra 0 ved $x = 0$ til 1 når $x \\gg 1$. For ett spinn er $M = n\\mu_B\\tanh(\\mu_B\\mu_0H/k_BT)$."
+  - id: curie
+    section: Diamagnetisme og paramagnetisme
+    tex: "\\chi = \\frac{\\mu_0 n\\,p^2\\mu_B^2}{3k_BT} = \\frac{C}{T}, \\qquad p = g\\sqrt{J(J+1)}"
+    label: "Curies lov, når $g\\mu_B\\mu_0HJ \\ll k_BT$. $C$ er Curie-konstanten og $p$ det effektive magnetontallet. For ett spinn er $p^2 = 3$."
+  - id: langevin
+    section: Diamagnetisme og paramagnetisme
+    tex: "\\chi = -\\frac{\\mu_0 n Z e^2\\langle r^2\\rangle}{6m}"
+    label: "Langevin-diamagnetismen fra $n$ atomer per volum med $Z$ elektroner hver. $\\langle r^2\\rangle$ er middelverdien av kvadratet av avstanden fra kjernen. Uavhengig av temperaturen."
+  - id: pauli
+    section: Diamagnetisme og paramagnetisme
+    tex: "\\chi_\\text{Pauli} = \\frac{\\mu_0\\mu_B^2D(\\varepsilon_F)}{V} = \\frac{3\\mu_0\\mu_B^2 n}{2\\varepsilon_F}"
+    label: "Pauli-paramagnetismen til ledningselektronene, med $n$ elektroner per volum og tilstandstettheten $D(\\varepsilon_F)$ med begge spinnretningene. Bare elektronene nær $\\varepsilon_F$ kan snu spinnet, så $\\chi_\\text{Pauli}$ avhenger ikke av temperaturen."
+  - id: landau
+    section: Diamagnetisme og paramagnetisme
+    tex: "\\chi_\\text{Landau} = -\\tfrac13\\chi_\\text{Pauli}"
+    label: "Landau-diamagnetismen til frie elektroner. Ledningselektronene gir til sammen $\\tfrac23\\chi_\\text{Pauli}$."
   # ── Laboratorieøvingene ──
   - id: fotonenergi
     section: Røntgendiffraksjon i laben
@@ -807,6 +844,47 @@ glossary:
     section: Fermi-flater
     definition: "En måte å tegne Fermi-flaten til frie elektroner i periodisk soneskjema på: tegn en kule, i to dimensjoner en sirkel, med radius $k_F$ om hvert resiprokt gitterpunkt. Et punkt som ligger inne i minst $n$ kuler, er fylt i bånd $n$, fordi minst $n$ planbølger $\\vec k - \\vec G$ da har energi under $\\varepsilon_F$."
 
+
+  # ── Diamagnetisme og paramagnetisme ──
+  - term: Magnetisering
+    section: Diamagnetisme og paramagnetisme
+    definition: "Det magnetiske momentet per volum, $M$, i A/m. I et svakt felt er $M = \\chi H$."
+  - term: Magnetisk susceptibilitet
+    section: Diamagnetisme og paramagnetisme
+    definition: "$\\chi = \\partial M/\\partial H$, dimensjonsløs. Positiv i et paramagnetisk stoff og negativ i et diamagnetisk. I paramagnetiske og diamagnetiske stoffer er $|\\chi|$ fra omtrent $10^{-5}$ til $10^{-2}$."
+  - term: Paramagnetisme
+    section: Diamagnetisme og paramagnetisme
+    definition: "$\\chi > 0$: magnetiseringen peker langs feltet. Den kommer av momenter som finnes fra før og retter seg inn: ioner med ufylte skall (Curie) og spinnet til ledningselektronene (Pauli)."
+  - term: Diamagnetisme
+    section: Diamagnetisme og paramagnetisme
+    definition: "$\\chi < 0$: magnetiseringen peker mot feltet. Feltet endrer bevegelsen til elektronene, og etter Lenz' lov gir endringen et moment mot feltet. Alle stoffer har den, fra elektronene i atomene (Langevin) og fra banene til ledningselektronene (Landau)."
+  - term: Bohr-magneton
+    section: Diamagnetisme og paramagnetisme
+    definition: "$\\mu_B = e\\hbar/2m = 9{,}27 \\cdot 10^{-24}$ J/T, nesten nøyaktig det magnetiske momentet til spinnet til ett elektron."
+  - term: Landé-faktor
+    section: Diamagnetisme og paramagnetisme
+    definition: "Tallet $g$ i $\\vec\\mu = -(e/2m)\\,g\\vec J$, gitt ved $J$, $L$ og $S$: $g = [3J(J+1) + S(S+1) - L(L+1)]/2J(J+1)$. Det er 1 for en ren bane og 2 for et rent spinn."
+  - term: Brillouin-funksjon
+    section: Diamagnetisme og paramagnetisme
+    definition: "$B_J(x)$, magnetiseringen av ioner med dreieimpuls $J$ i likevekt som andel av den største, $ng\\mu_BJ$, med $x = g\\mu_B\\mu_0HJ/k_BT$. Den er proporsjonal med $x$ når $x$ er liten, som gir Curies lov, og går mot 1 når $x \\gg 1$. For $J = \\tfrac12$ er den $\\tanh x$."
+  - term: Curies lov
+    section: Diamagnetisme og paramagnetisme
+    definition: "$\\chi = C/T$ for ioner med et moment som finnes fra før, når $g\\mu_B\\mu_0HJ \\ll k_BT$. Curie-konstanten er $C = \\mu_0np^2\\mu_B^2/3k_B$. Momentene retter seg bare så vidt inn, og overskuddet langs feltet er proporsjonalt med $H/T$."
+  - term: Effektivt magnetontall
+    section: Diamagnetisme og paramagnetisme
+    definition: "$p = g\\sqrt{J(J+1)}$, tallet som bestemmer Curie-konstanten. For ionene av de sjeldne jordartene stemmer verdien fra Hunds regler godt med målinger: 2,54 mot 2,4 for $\\mathrm{Ce}^{3+}$."
+  - term: Hunds regler
+    section: Diamagnetisme og paramagnetisme
+    definition: "Grunntilstanden til et ufylt skall: størst mulig $S$, så størst mulig $L$ med denne $S$, og $J = |L - S|$ når skallet er mindre enn halvfullt, $J = L + S$ når det er mer enn halvfullt. Fulle skall har $S = L = 0$."
+  - term: Langevin-diamagnetisme
+    section: Diamagnetisme og paramagnetisme
+    definition: "Diamagnetismen fra elektronene i atomene: et felt endrer vinkelfarten til alle elektronene med $eB/2m$, og det gir $\\chi = -\\mu_0nZe^2\\langle r^2\\rangle/6m$, omtrent $-10^{-5}$ og uavhengig av temperaturen."
+  - term: Pauli-paramagnetisme
+    section: Diamagnetisme og paramagnetisme
+    definition: "Paramagnetismen fra spinnet til ledningselektronene. Bare elektronene nær $\\varepsilon_F$ har ledige tilstander med det andre spinnet, så $\\chi_\\text{Pauli} = 3\\mu_0\\mu_B^2n/2\\varepsilon_F$, omtrent $10^{-5}$ og uavhengig av temperaturen."
+  - term: Landau-diamagnetisme
+    section: Diamagnetisme og paramagnetisme
+    definition: "Diamagnetismen fra banene til ledningselektronene, $\\chi_\\text{Landau} = -\\tfrac13\\chi_\\text{Pauli}$ for frie elektroner. Klassisk er den null, fordi elektronene som spretter langs kanten av prøven, går motsatt vei av sirklene inne i den."
   # ── Laboratorieøvingene ──
   - term: Karakteristisk røntgenstråling
     section: Røntgendiffraksjon i laben
@@ -1008,7 +1086,7 @@ symbols:
   - { tex: "L", meaning: "Lengden av kjeden eller kanten av krystallen", unit: "m", section: "Fononer og varmekapasitet", formula: tillatte-k, note: "$L = Na$ for en kjede av $N$ atomer. Ikke Lorenz-tallet $L$." }
   - { tex: "\\vec k_1,\\ \\vec k_2,\\ \\vec k_3", meaning: "Bølgevektorene når to fononer blir til ett", unit: "m⁻¹", section: "Fononer og varmekapasitet", term: "Umklapp-prosess", formula: umklapp, note: "$\\vec k_3 = \\vec k_1 + \\vec k_2 - \\vec G$ ligger i første Brillouin-sone." }
   # ── Frie elektroner ──
-  - { tex: "n", meaning: "Elektrontettheten, $N/V$", unit: "m⁻³", section: "Frie elektroner", formula: fermi-bolgevektor, id: n, note: "$8{,}45 \\cdot 10^{28}$ m⁻³ i kobber, ett ledningselektron per atom. Ikke refleksjonsordenen $n$ i Braggs lov." }
+  - { tex: "n", meaning: "Elektrontettheten, $N/V$", unit: "m⁻³", section: "Frie elektroner", formula: fermi-bolgevektor, id: n, note: "$8{,}45 \\cdot 10^{28}$ m⁻³ i kobber, ett ledningselektron per atom. I magnetismen er $n$ også antall ioner eller atomer per volum. Ikke refleksjonsordenen $n$ i Braggs lov." }
   - { tex: "\\tau", meaning: "Relaksasjonstiden, middeltiden mellom to kollisjoner", unit: "s", section: "Frie elektroner", term: "Relaksasjonstid", formula: drude-ledningsevne, id: tau, note: "$2{,}5 \\cdot 10^{-14}$ s i kobber ved romtemperatur. $\\tau_L$ og $\\tau_i$ er tidene mellom kollisjoner med fononer og med urenheter." }
   - { tex: "\\vec E", meaning: "Elektrisk felt", unit: "V/m", section: "Frie elektroner", formula: drude-ledningsevne, note: "$E_y$ er Hall-feltet. Ikke energien $E$ til et foton eller en svingning, eller $E$ for energien i eksamensoppgavene." }
   - { tex: "v_d", meaning: "Drifthastigheten, $-eE\\tau/m$", unit: "m/s", section: "Frie elektroner", formula: drude-ledningsevne, id: vd, note: "0,07 mm/s for 1 A gjennom 1 mm² kobber." }
@@ -1066,6 +1144,23 @@ symbols:
   # ── Fermi-flater ──
   - { tex: "\\nu", meaning: "Antall valenselektroner per primitiv celle", section: "Fermi-flater", term: "Fermi-flate", formula: fermi-bolgevektor-2d, id: nu-elektroner, note: "Ikke frekvensen $\\nu$." }
   - { tex: "\\mathrm X,\\ \\mathrm M", meaning: "Punkter med navn på overflaten av første Brillouin-sone; i et kvadratisk gitter midten av en side og hjørnet", section: "Fermi-flater", term: "Brillouin-sone", id: x-m-punkter, note: "I et kvadratisk gitter $\\pi/a$ og $\\sqrt2\\,\\pi/a$ fra $\\Gamma$. Ikke massen $M$." }
+  # ── Magnetisme ──
+  - { tex: "H", meaning: "Feltstyrken, det påtrykte magnetfeltet", unit: "A/m", section: "Magnetisme", formula: susceptibilitet, id: h-felt, note: "Oppgis som $\\mu_0H$ i tesla. I Hall-effekten heter feltet $B$." }
+  - { tex: "M", meaning: "Magnetiseringen, det magnetiske momentet per volum", unit: "A/m", section: "Magnetisme", term: "Magnetisering", formula: susceptibilitet, id: m-magnetisering, note: "Ikke massen $M$ til et atom." }
+  - { tex: "B", meaning: "Den magnetiske flukstettheten, $\\mu_0(H + M)$", unit: "T", section: "Magnetisme", formula: susceptibilitet, id: b-felt, note: "Nesten $\\mu_0H$ når $|\\chi| \\ll 1$." }
+  - { tex: "\\chi", meaning: "Den magnetiske susceptibiliteten, $\\partial M/\\partial H$", section: "Magnetisme", term: "Magnetisk susceptibilitet", formula: susceptibilitet, id: chi, note: "Dimensjonsløs. $\\chi_\\text{Pauli}$ og $\\chi_\\text{Landau}$ er bidragene fra ledningselektronene." }
+  - { tex: "\\mu_0", meaning: "Permeabiliteten i vakuum", unit: "T m/A", section: "Magnetisme", formula: susceptibilitet, id: mu-0, note: "$4\\pi \\cdot 10^{-7}$ T m/A." }
+  - { tex: "\\mu_B", meaning: "Bohr-magnetonet, $e\\hbar/2m$", unit: "J/T", section: "Magnetisme", term: "Bohr-magneton", formula: magnetisk-moment-ion, id: mu-b, note: "$9{,}27 \\cdot 10^{-24}$ J/T, og $\\mu_B \\cdot 1\\ \\text{T} = 0{,}058$ meV." }
+  - { tex: "\\vec\\mu,\\ \\mu_z", meaning: "Det magnetiske momentet til et ion eller et elektron, og komponenten langs feltet", unit: "J/T", section: "Magnetisme", formula: magnetisk-moment-ion, id: mu-moment, note: "Ikke det kjemiske potensialet $\\mu$ eller mobilitetene $\\mu_e$ og $\\mu_h$." }
+  - { tex: "g", meaning: "Landé-faktoren", section: "Magnetisme", term: "Landé-faktor", formula: lande-faktor, id: g-faktor, note: "1 for en ren bane, 2 for et rent spinn. Ikke $g = 2\\pi/a$ i energibåndene eller koeffisienten $g$ i det kubiske leddet $-gx^3$." }
+  - { tex: "J,\\ L,\\ S", meaning: "Kvantetallene til den samlede dreieimpulsen $\\vec J$, banedreieimpulsen $\\vec L$ og spinnet $\\vec S$ til et ion", section: "Magnetisme", term: "Hunds regler", formula: lande-faktor, id: j-l-s, note: "Ikke Lorenz-tallet $L$ eller strukturfaktoren $S_{hkl}$." }
+  - { tex: "m_J", meaning: "Komponenten av $\\vec J$ langs feltet, i enheter av $\\hbar$", section: "Magnetisme", formula: zeeman-nivaaer, id: m-j, note: "$-J, -J+1, \\dots, J$." }
+  - { tex: "x", meaning: "Forholdet $g\\mu_B\\mu_0HJ/k_BT$ mellom energien i feltet og den termiske energien", section: "Magnetisme", formula: brillouin, id: x-brillouin, note: "Ikke koordinaten $x$." }
+  - { tex: "B_J(x)", meaning: "Brillouin-funksjonen", section: "Magnetisme", term: "Brillouin-funksjon", formula: brillouin, id: bj }
+  - { tex: "C", meaning: "Curie-konstanten", unit: "K", section: "Magnetisme", term: "Curies lov", formula: curie, id: c-curie, note: "Ikke kraftkonstanten $C$ eller varmekapasiteten." }
+  - { tex: "p", meaning: "Det effektive magnetontallet, $g\\sqrt{J(J+1)}$", section: "Magnetisme", term: "Effektivt magnetontall", formula: curie, id: p-magneton, note: "Ikke hulltettheten $p$." }
+  - { tex: "Z", meaning: "Antall elektroner i atomet", section: "Magnetisme", formula: langevin, id: z-elektroner, note: "Ikke koordinasjonstallet $z$ eller koordinaten $z$ langs feltet." }
+  - { tex: "\\langle r^2\\rangle", meaning: "Middelverdien av kvadratet av avstanden fra kjernen til elektronene", unit: "Å²", section: "Magnetisme", formula: langevin, id: r2-middel }
   # ── Laboratorieøvingene ──
   - { tex: "E", meaning: "Energien til et røntgenfoton, $hc/\\lambda$", unit: "keV", section: "Laboratorieøvingene", formula: fotonenergi, note: "Ikke det elektriske feltet $\\vec E$." }
   - { tex: "t", meaning: "Krystallittstørrelsen i Scherrer-formelen", unit: "Å", section: "Laboratorieøvingene", formula: scherrer }
