@@ -1,0 +1,360 @@
+---
+order: 14
+title: "Bose-Einstein-kondensasjon"
+summary: "Hvorfor en gass av bosoner samler mange av atomene i én tilstand under en kritisk temperatur: hvilke atomer som er bosoner, den termiske bølgelengden, hvor mange atomer de eksiterte tilstandene har plass til, kjøling til nanokelvin og superfluid helium."
+importance: core
+tag: "Uke 46"
+part: "Del IV: Noen avsluttende emner"
+updated: 2026-12-03
+---
+
+<LearningGoals>
+
+- Avgjøre om et atom er et boson eller et fermion, og forklare hvorfor bare bosoner kondenserer.
+- Regne ut den termiske bølgelengden og sammenligne den med avstanden mellom atomene.
+- Forklare hvorfor de eksiterte tilstandene har plass til et begrenset antall atomer, og regne ut $T_c$ og hvor mange atomer som er i kondensatet.
+- Forklare hvordan en gass av atomer kjøles ned til nanokelvin.
+- Forklare hvordan superfluid helium-4 og helium-3 henger sammen med Bose-Einstein-kondensasjon.
+
+</LearningGoals>
+
+<ExamText>
+
+Under en kritisk temperatur $T_c$ samler en gass av bosoner en stor del av atomene i den laveste tilstanden, et Bose-Einstein-kondensat. Kondensatet finnes bare i en gass av bosoner, og $T_c$ er bestemt av hvor tett atomene ligger og hvor tunge de er.
+
+</ExamText>
+
+Den 5. juni 1995 tok Eric Cornell og Carl Wieman ved JILA i Boulder et bilde av en sky av
+rubidium-87-atomer, holdt fast av et magnetfelt og kjølt ned til 170 nK, 170 milliarddels kelvin. Skyen var det
+kaldeste stedet man visste om i universet. Bakgrunnsstrålingen i verdensrommet har 2,7 K. Midt i skyen var
+det en skarp topp av rundt 2000 atomer i den samme tilstanden. Gassen var omtrent en million ganger tynnere
+enn lufta.
+
+Toppen er et Bose-Einstein-kondensat. Einstein forutsa det i 1925, ut fra statistikken Bose hadde funnet for
+fotoner året før. Kondensatet finnes bare i en gass av bosoner, og bare under en kritisk temperatur $T_c$ som er
+bestemt av hvor tett atomene ligger og hvor tunge de er.
+
+## Bosoner og fermioner
+
+<ExamText>
+
+Et atom er bygd av protoner, nøytroner og elektroner, som alle er fermioner. Når du bytter om to like atomer, bytter du om alle partiklene deres, og hvert bytte av to fermioner skifter fortegnet på bølgefunksjonen. Fermioner fyller tilstandene én og én, som elektronene i et metall, mens bosoner kan være så mange som helst i den samme tilstanden. Fononer er også bosoner, men kondenserer ikke, fordi et kondensat trenger et fast antall partikler.
+
+</ExamText>
+
+To like fermioner kan ikke være i den samme tilstanden. Ved 0 K fyller derfor elektronene i et metall
+tilstandene én og én opp til Fermi-energien. Bosoner har ingen slik grense, og ved 0 K er alle i den laveste
+tilstanden. Fononer er også bosoner, men antallet fononer er ikke fast. Ved 0 K er det ingen. Et kondensat
+trenger et fast antall partikler, som atomene i en gass.
+
+Et atom er bygd av protoner, nøytroner og elektroner, og alle tre er fermioner. Bytter du om to like atomer,
+bytter du om hvert av protonene, nøytronene og elektronene deres. Hvert bytte av to like fermioner skifter
+fortegnet på bølgefunksjonen. Har atomet et partall fermioner til sammen, skifter fortegnet et partall ganger,
+og bølgefunksjonen er den samme etter byttet: atomet er et <Term name="Boson">boson</Term>. Et oddetall gir et
+<Term name="Fermion">fermion</Term>.
+
+<Table
+  columns={["Atom", "Protoner", "Nøytroner", "Elektroner", "Til sammen", "Atomet er"]}
+  rows={[
+    ["rubidium-87", "37", "50", "37", "124", "boson"],
+    ["natrium-23", "11", "12", "11", "34", "boson"],
+    ["helium-4", "2", "2", "2", "6", "boson"],
+    ["helium-3", "2", "1", "2", "5", "fermion"],
+  ]}
+  caption="Fermionene i noen nøytrale atomer."
+/>
+
+Elektronene i en superleder er fermioner, men et Cooper-par har to av dem og er et boson. Derfor kan alle
+parene være i den samme tilstanden.
+
+<Callout title="Bosoner">
+
+Et atom med et partall protoner, nøytroner og elektroner til sammen er et boson. Bare bosoner kan samle seg i
+den laveste tilstanden.
+
+</Callout>
+
+<Quiz
+  question={"Litium har to stabile isotoper: litium-6 med 3 protoner og 3 nøytroner, og litium-7 med 3 protoner og 4 nøytroner. Hvilke av de nøytrale atomene er bosoner?"}
+  options={["Bare litium-6", "Bare litium-7", "Begge", "Ingen av dem"]}
+  answer={1}
+  explanation={"Tell elektronene også. Litium-6 har ${3 + 3 + 3 = 9}$ fermioner og er et fermion. Litium-7 har ${3 + 4 + 3 = 10}$ og er et boson. «Bare litium-6» får du hvis du teller bare kjernepartiklene: massetallet 6 er et partall, men de tre elektronene gjør summen odde."}
+/>
+
+## Atomene som bølger
+
+<ExamText>
+
+Et atom ved temperaturen $T$ er en bølgepakke som er om lag like stor som den termiske bølgelengden ${\lambda_\text{th} = h/\sqrt{2\pi mk_BT}}$, fordi spredningen i impuls er like stor som impulsen selv. $\lambda_\text{th}$ vokser som $T^{-1/2}$ når gassen kjøles, mens avstanden ${d = n^{-1/3}}$ mellom atomene er den samme. Når bølgepakkene overlapper, betyr det noe at atomene er bosoner.
+
+</ExamText>
+
+En partikkel med impulsen $p$ er en bølge med bølgelengden ${\lambda = h/p}$. I en gass ved temperaturen $T$
+har et atom en kinetisk energi ${p^2/2m}$ på om lag $k_BT$, så $p$ er om lag $\sqrt{2mk_BT}$. Impulsen til ett
+atom er spredt like mye som impulsene i hele gassen, over et område like stort som impulsen selv. Atomet er
+derfor en bølgepakke av bølger med svært ulike bølgelengder, og de kommer ut av takt med hverandre etter om lag
+én bølgelengde. Bølgepakken er ikke lengre enn det. Lengden kalles den
+<Term name="Termisk bølgelengde">termiske bølgelengden</Term>. Den er definert med en ekstra faktor $\pi$
+under rottegnet, fordi faktoren gjør tellingen av tilstander enklest:
+
+<Formula tex={"\\lambda_\\text{th} = \\frac{h}{\\sqrt{2\\pi mk_BT}}"} caption={"Den termiske bølgelengden til et atom med masse $m$ ved temperaturen $T$, om lag størrelsen på bølgepakken."} />
+
+For rubidium-87 ved romtemperatur er ${\lambda_\text{th} = 0{,}01}$ nm, mye mindre enn atomet selv. Atomene er
+små kuler som farer rundt og støter mot hverandre, som biljardkuler. Ved 170 nK er ${\lambda_\text{th} = 0{,}45}$ µm.
+
+I en gass med $n$ atomer per volum er avstanden mellom atomene om lag ${d = n^{-1/3}}$. Rubidiumgassen i
+simuleringen har ${n = 10^{19}}$ m⁻³, og der er ${d = 0{,}46}$ µm.
+
+<Simulation
+  src="/sims/bolgepakker.js"
+  host="dom"
+  height={400}
+  title="Atomene som bølgepakker"
+  caption="Et snitt gjennom en gass av rubidium-87-atomer i en boks. Hvert atom i en eksitert tilstand er en oransje bølgepakke med diameter $\lambda_\text{th}$, og den blågrønne skyggen er atomene i den laveste tilstanden, én bølge over hele boksen. Strekene viser $\lambda_\text{th}$ og avstanden $d$ mellom atomene i samme skala som boksen. Under $T_c$ er bølgepakkene som blir igjen, valgt tilfeldig, fordi like atomer ikke kan skilles fra hverandre. Boksen er bare noen mikrometer stor; en virkelig sky er mye større."
+/>
+
+Ved 5 µK er bølgepakkene små prikker langt fra hverandre. Senk temperaturen. Bølgepakkene vokser, men atomene
+står der de stod, fordi tettheten er den samme. Rundt 165 nK er strekene for $\lambda_\text{th}$ og $d$ like
+lange, og bølgepakkene begynner å overlappe. Under ${T_c = 86}$ nK er en del av atomene i én bølge over hele boksen.
+Den bølgen er den laveste tilstanden i boksen, uten noen nullpunkter. Jo lavere temperaturen er, desto flere
+atomer er i den, og ved 5 nK er nesten alle der.
+
+Så lenge bølgepakkene ikke overlapper, er atomene små kuler, og det spiller ingen rolle at de er bosoner. Når
+bølgepakkene overlapper, kan du ikke lenger si hvilket atom som er hvor. Da betyr det noe at atomene er
+bosoner, fordi bosoner kan samle seg i den samme tilstanden.
+
+Øk tettheten til ${10^{20}}$ m⁻³. Atomene ligger tettere, så bølgepakkene når hverandre ved en høyere
+temperatur, og ${T_c}$ er rundt 400 nK.
+
+<Callout title="Når kondensasjonen begynner">
+
+Kondensasjonen begynner når den termiske bølgelengden har vokst til om lag avstanden mellom atomene,
+${\lambda_\text{th} \approx d}$.
+
+</Callout>
+
+## Den kritiske temperaturen
+
+<ExamText>
+
+Middelantallet atomer i én tilstand følger Bose-Einstein-fordelingen. Det kjemiske potensialet $\mu$ må ligge under den laveste tilstanden, ellers blir middelantallet der negativt, og de eksiterte tilstandene har flest atomer når $\mu$ nærmer seg null. Antallet de da har plass til, $N_\text{maks}$, minker som $T^{3/2}$ fordi $\lambda_\text{th}$ vokser. $T_c$ er der ${N_\text{maks} = N}$, altså ${n\lambda_\text{th}^3 = 2{,}612}$, og der er ${\lambda_\text{th} = 1{,}38\,d}$. Over $T_c$ ligger $\mu$ så langt under null at nesten ingen atomer er i den laveste tilstanden.
+
+</ExamText>
+
+Betingelsen ${\lambda_\text{th} \approx d}$ gir bare omtrent temperaturen der kondensasjonen begynner. Den nøyaktige
+$T_c$ avhenger av hvor mange atomer de eksiterte tilstandene, tilstandene over den laveste, har plass til.
+
+Det kjemiske potensialet $\mu$ er energien det koster å legge til ett atom. Middelantallet bosoner i én tilstand er
+det samme som i Planck-fordelingen for fononer, med energien målt fra $\mu$:
+
+<Formula tex={"f(\\varepsilon) = \\frac{1}{e^{(\\varepsilon - \\mu)/k_BT} - 1}"} caption={"Bose-Einstein-fordelingen: middelantallet bosoner i en tilstand med energien $\\varepsilon$, med det kjemiske potensialet $\\mu$. Fermi-Dirac-fordelingen har $+1$ i nevneren. Med ${\\mu = 0}$ er den Planck-fordelingen for fononer."} />
+
+Fordelingen er <Term name="Bose-Einstein-fordelingen">Bose-Einstein-fordelingen</Term>. For fononer er
+${\mu = 0}$, fordi antallet fononer ikke er fast. I en gass er antallet atomer $N$ fast. Da er $\mu$ det som
+gjør at summen av $f(\varepsilon)$ over alle tilstandene blir $N$, som for elektronene i et metall.
+
+Sett energien til den laveste tilstanden til null. Der er ${f(0) = 1/(e^{-\mu/k_BT} - 1)}$. Et middelantall kan
+ikke være negativt, så $\mu$ må være negativ. Jo nærmere null $\mu$ kommer, desto flere atomer er i den laveste
+tilstanden. Når $\mu$ ligger like under null, kan antallet bli så stort som helst.
+
+Hver av de eksiterte tilstandene har heller ingen grense for hvor mange atomer den kan ha. Men middelantallet i den
+er begrenset. Siden $\mu$ ligger under null, er middelantallet i en eksitert tilstand med energien $\varepsilon$
+mindre enn verdien ${1/(e^{\varepsilon/k_BT} - 1)}$ det ville hatt med ${\mu = 0}$. Til sammen har de eksiterte tilstandene
+derfor plass til høyst
+
+<Formula tex={"N_\\text{maks} = 2{,}612\\,\\frac{V}{\\lambda_\\text{th}^3}"} caption={"Det største antallet atomer de eksiterte tilstandene i en gass med volumet $V$ har plass til ved temperaturen $T$. Det svarer til tettheten $2{,}612/\\lambda_\\text{th}^3$."} />
+
+Antallet er endelig fordi det er få tilstander med lav energi, og tilstandene langt over $k_BT$ er nesten tomme.
+Tellingen gjelder atomer som alle er i den samme spinntilstanden.
+
+<Derivation title="Hvor mange atomer de eksiterte tilstandene har plass til">
+
+Tilstandstettheten for et atom i en boks med volumet $V$ er den samme som for et elektron, men uten faktoren 2
+for spinnet, fordi alle atomene er i den samme spinntilstanden:
+
+$$
+D(\varepsilon) = \frac{V}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{\varepsilon}
+$$
+
+Den er null ved ${\varepsilon = 0}$, så et integral over $D(\varepsilon)$ teller ikke atomene i den laveste
+tilstanden, bare dem i de eksiterte. Med ${\mu = 0}$ og ${x = \varepsilon/k_BT}$ er
+
+$$
+N_\text{maks} = \int_0^\infty \frac{D(\varepsilon)\,\mathrm d\varepsilon}{e^{\varepsilon/k_BT} - 1}
+\allowbreak = \frac{V}{4\pi^2}\left(\frac{2mk_BT}{\hbar^2}\right)^{3/2}\int_0^\infty \frac{\sqrt{x}\,\mathrm dx}{e^x - 1}
+$$
+
+Skriv ${1/(e^x - 1) = \sum_{j=1}^\infty e^{-jx}}$. Hvert ledd gir
+${\int_0^\infty \sqrt{x}\,e^{-jx}\,\mathrm dx = \tfrac{\sqrt\pi}{2}\,j^{-3/2}}$, og summen
+${\sum_{j=1}^\infty j^{-3/2}}$ er Riemanns zetafunksjon ${\zeta(3/2) = 2{,}612}$. Integralet er altså
+${\tfrac{\sqrt\pi}{2} \cdot 2{,}612}$. Sammen med $\tfrac{\sqrt\pi}{2}$ fra integralet blir tallene foran
+${\tfrac{1}{4\pi^2} \cdot 2^{3/2} \cdot \tfrac{\sqrt\pi}{2} = (2\pi)^{-3/2}}$. Da er
+${N_\text{maks} = 2{,}612\,V\,(mk_BT/2\pi\hbar^2)^{3/2}}$, og ${(mk_BT/2\pi\hbar^2)^{3/2} = 1/\lambda_\text{th}^3}$,
+fordi ${h = 2\pi\hbar}$. Dermed er ${N_\text{maks} = 2{,}612\,V/\lambda_\text{th}^3}$.
+
+</Derivation>
+
+$N_\text{maks}$ avhenger bare av temperaturen og volumet. Når gassen kjøles, blir $\lambda_\text{th}$ lengre og
+$N_\text{maks}$ mindre, som $T^{3/2}$. Ved høy temperatur er ${N_\text{maks} > N}$. Da ligger $\mu$ akkurat så
+langt under null at de eksiterte tilstandene har alle de $N$ atomene, og den laveste tilstanden har bare noen få.
+Når gassen kjøles, kommer $N_\text{maks}$ ned til $N$ ved den kritiske temperaturen $T_c$. Under $T_c$ har de eksiterte tilstandene plass til færre enn $N$. Resten,
+${N_0 = N - N_\text{maks}}$, er i den laveste tilstanden, og atomene der er
+<Term name="Bose-Einstein-kondensasjon">kondensatet</Term>.
+
+<Simulation
+  src="/sims/kondensat.js"
+  host="dom"
+  height={400}
+  title="Skyen og tellingen"
+  caption="En gass av $N$ atomer i en boks. Bildet viser gassen ovenfra etter at boksen er åpnet og atomene har fløyet fritt en stund, så avstanden fra midten viser farten. Oransje er atomene i eksiterte tilstander og blågrønt atomene i den laveste tilstanden, og ringene går gjennom steder med lik tetthet. Grafen viser $N_\text{maks}$ og hvor mange atomer som er i hver slags tilstand. Toppen er tegnet mye bredere enn den er."
+/>
+
+Bildet viser gassen etter at boksen er åpnet og atomene har fløyet fritt en stund. Hvert atom har flyttet seg
+et stykke som er proporsjonalt med farten, så bildet viser hvor fort atomene gikk. Start ved ${T = 2T_c}$.
+Skyen er stor og rund. Alle atomene er i eksiterte tilstander. Senk temperaturen. Skyen krymper, fordi
+atomene går saktere. Ved $T_c$ møter kurven $N_\text{maks}$ linjen $N$. Like under $T_c$ dukker en skarp
+blågrønn topp opp midt i skyen. Atomene i den laveste tilstanden er én bølge over hele boksen, med en bølgelengde på
+om lag bredden av boksen. Impulsen deres, $h$ delt på bølgelengden, er da nesten null, så de havner i midten. Ved ${T = 0{,}5\,T_c}$ er
+om lag to tredjedeler av atomene i kondensatet, og toppen er det sterkeste i bildet. Nær ${T = 0}$ er bare
+toppen igjen.
+
+Med ${n = N/V}$ er ${N_\text{maks} = N}$ det samme som ${n\lambda_\text{th}^3 = 2{,}612}$. Løst for
+temperaturen:
+
+<Formula tex={"T_c = \\frac{h^2}{2\\pi mk_B}\\left(\\frac{n}{2{,}612}\\right)^{2/3} \\allowbreak \\approx 3{,}31\\,\\frac{\\hbar^2n^{2/3}}{mk_B}"} caption={"Den kritiske temperaturen for en gass av bosoner med masse $m$ og $n$ atomer per volum, alle i den samme spinntilstanden. Med atomer fordelt likt på $g$ spinntilstander står $g\\,\\zeta(3/2) = g \\cdot 2{,}612$ i stedet for 2,612 i den første formen."} />
+
+For rubidium-87 med ${n = 10^{19}}$ m⁻³ gir formelen 86 nK. Ved $T_c$ er
+${\lambda_\text{th} = 2{,}612^{1/3}\,d = 1{,}38\,d}$: bølgepakkene er litt større enn avstanden mellom atomene,
+som i simuleringen «Atomene som bølgepakker».
+
+Siden $N_\text{maks}$ går som $T^{3/2}$ og er lik $N$ ved $T_c$, har de eksiterte tilstandene
+${N(T/T_c)^{3/2}}$ atomer under $T_c$. Andelen i den laveste tilstanden er derfor
+
+<Formula tex={"\\frac{N_0}{N} = 1 - \\left(\\frac{T}{T_c}\\right)^{3/2}, \\qquad T < T_c"} caption={"Andelen av atomene som er i den laveste tilstanden, kondensatet. Over $T_c$ er den null."} />
+
+Andelen er null ved $T_c$ og 1 ved ${T = 0}$, der alle atomene er i den laveste tilstanden.
+
+<Callout title="Kondensatet under $T_c$">
+
+Under $T_c$ har de eksiterte tilstandene bare plass til ${N(T/T_c)^{3/2}}$ atomer, og resten må være i den
+laveste tilstanden.
+
+</Callout>
+
+<Quiz
+  question={"En gass av rubidium-87 har ${T_c = 86}$ nK. Gassen presses sammen til en åttendedel av volumet, uten at noen atomer forsvinner. Hva blir $T_c$?"}
+  options={["43 nK", "170 nK", "340 nK", "690 nK"]}
+  answer={2}
+  explanation={"Tettheten blir 8 ganger så stor, og $T_c \\propto n^{2/3}$, så $T_c$ blir ${8^{2/3} = 4}$ ganger så høy, rundt 340 nK. Avstanden $d$ blir halvparten, så $\\lambda_\\text{th}$ må bli halvparten, og $\\lambda_\\text{th} \\propto T^{-1/2}$ krever en fire ganger så høy temperatur. 170 nK får du hvis du lar $T_c$ følge $1/d$, og 690 nK hvis du lar den følge $n$. 43 nK får du hvis du tror en tettere gass må kjøles mer."}
+/>
+
+## Kjøling til nanokelvin
+
+<ExamText>
+
+Med laserkjøling kommer en gass ned til rundt en mikrokelvin, mer enn ti ganger $T_c$ for en tynn gass. En vegg ville varmet atomene opp, så de holdes i en magnetfelle, et magnetfelt som er svakest i midten. Der kjøles de videre ved fordampning. De kalde atomene samler seg i midten av fella, så tettheten der øker også. I 1995 ga laserkjøling og fordampningskjøling et kondensat av rubidium-87 ved 170 nK, og noen måneder senere et av natrium-23.
+
+</ExamText>
+
+En gass av rubidium-87 med ${n = 10^{19}}$ m⁻³ må ned under 86 nK. Laserkjøling, utviklet på 1970- og
+1980-tallet, bremser atomene med lys og kjøler gassen ned til rundt en mikrokelvin. Det er fortsatt mer enn ti ganger for varmt.
+
+Gassen kan ikke holdes i en beholder. Et atom som treffer en vegg, får veggens temperatur, og ingen vegg kan
+holdes på noen nanokelvin. Atomene holdes i stedet av et magnetfelt. Et rubidiumatom har et magnetisk moment, og
+når momentet peker motsatt av feltet, øker energien med feltstyrken. I et felt som er svakest i midten, ligger atomene da i en
+energigrop, som kuler i en bolle. Et slikt felt kalles en magnetfelle.
+
+Så slipper du ut atomene med mest energi over kanten av fella, som i figur 1. De som blir igjen, støter mot
+hverandre og deler energien på nytt. De som forsvant, tok med seg mer enn sin andel av energien, så de som er
+igjen, har en lavere temperatur. En kopp kaffe kjøles på samme måte: molekylene som slipper ut som damp, er de
+raskeste. Kanten senkes litt etter litt, og gassen blir kaldere for hvert steg. Denne kjølingen kalles
+<Term name="Fordampningskjøling">fordampningskjøling</Term>. De kalde atomene samler seg i midten av fella, der
+energien er lavest, og der øker tettheten. De fleste atomene går tapt underveis.
+
+<Figure
+  src="/figures/bec-fordampning.svg"
+  alt="En parabelformet grop for den potensielle energien til atomene i en magnetfelle, med oransje prikker for atomene i høyden som er energien deres. Gropen har en kant på hver side. Noen prikker over kanten har piler som peker ut av gropen."
+  width={640}
+  height={360}
+  caption="Atomer i en magnetfelle. Hvert atom er tegnet i en høyde som svarer til energien til atomet. Gropen er den potensielle energien, og den stiplede fortsettelsen av veggene er gropen før kanten ble senket. Atomene over kanten slipper ut."
+  number={1}
+/>
+
+Slik kom Cornell og Wieman ned til 170 nK i 1995. Gassen deres kondenserte allerede der, fordi den var tettere enn
+${10^{19}}$ m⁻³. Ved 170 nK er ${\lambda_\text{th} = 0{,}45}$ µm, og ${n\lambda_\text{th}^3 = 2{,}612}$ gir rundt
+${3 \cdot 10^{19}}$ atomer per m³. Gassen må ha vært så tett i midten av fella, der den er tettest. Bildene deres ble tatt etter at fella var slått av og skyen
+hadde fløyet fra hverandre en kort stund, som i simuleringen «Skyen og tellingen». Over $T_c$ var skyen rund,
+like under $T_c$ kom toppen midt i den, og godt under $T_c$ var bare toppen igjen. Wolfgang Ketterle ved MIT
+fikk et kondensat av natrium-23 noen måneder senere.
+
+<Callout title="Fordampningskjøling">
+
+Atomene med mest energi slipper ut over kanten av fella. De som blir igjen, har mindre energi per atom og blir
+kaldere.
+
+</Callout>
+
+## Superfluid helium
+
+<ExamText>
+
+Superfluid helium-4 strømmer uten friksjon, og formelen for $T_c$ gir nesten temperaturen der væsken blir superfluid. Atomene i væsken ligger tett og frastøter hverandre, så under 10 % av dem er i den laveste tilstanden selv ved 0 K. Bogoljubov viste i 1947 at et kondensat der atomene frastøter hverandre, strømmer uten friksjon. I flytende helium-3 danner atomene par under 3 mK, slik elektronene gjør i en superleder, og parene er bosoner.
+
+</ExamText>
+
+Flytende helium-4 under 2,17 K strømmer uten friksjon, også gjennom kanaler så trange at en vanlig væske
+nesten ikke kommer gjennom. Tilstanden kalles <Term name="Superfluiditet">superfluiditet</Term> og ble oppdaget i
+1938. Helium-4 er et boson, og formelen for $T_c$ treffer nesten.
+
+<Example title="Den kritiske temperaturen for helium-4">
+
+Flytende helium-4 har massetettheten 0,145 g/cm³. Massen til et atom er ${6{,}646 \cdot 10^{-27}}$ kg. Hva gir
+formelen for $T_c$?
+
+<Solution>
+
+Tettheten av atomer er
+
+$$
+n = \frac{145\ \text{kg/m}^3}{6{,}646 \cdot 10^{-27}\ \text{kg}} = 2{,}18 \cdot 10^{28}\ \text{m}^{-3}
+$$
+
+og ${n^{2/3} = 7{,}80 \cdot 10^{18}}$ m⁻². Sett inn i ${T_c = 3{,}31\,\hbar^2n^{2/3}/mk_B}$:
+
+$$
+T_c = \frac{3{,}31 \cdot (1{,}055 \cdot 10^{-34}\ \text{J s})^2 \cdot 7{,}80 \cdot 10^{18}\ \text{m}^{-2}}{6{,}646 \cdot 10^{-27}\ \text{kg} \cdot 1{,}381 \cdot 10^{-23}\ \text{J/K}} = 3{,}1\ \text{K}
+$$
+
+<Answer>${T_c \approx 3{,}1}$ K</Answer>
+
+</Solution>
+
+</Example>
+
+Den målte verdien er 2,17 K. Formelen gjelder atomer som ikke virker på hverandre, men i væsken ligger atomene
+tett og frastøter hverandre. I en tynn gass er alle atomene i den laveste tilstanden ved 0 K. I væsken skyver
+frastøtningen de fleste ut av den, og under 10 % er igjen der. Superfluid helium er altså ikke helt det samme som et kondensat i en tynn gass. Nikolaj Bogoljubov viste i
+1947 at et kondensat der atomene frastøter hverandre, strømmer uten friksjon. En gass uten frastøtning gjør det
+ikke.
+
+Helium-3 er et fermion og kan ikke kondensere alene. I 1972 ble det funnet at også helium-3 blir superfluid,
+men først under 3 mK, rundt tusen ganger kaldere. Der danner atomene par, slik elektronene gjør i en
+superleder. Et par av to helium-3-atomer har ti fermioner og er et boson. Alle parene samler seg i den samme tilstanden.
+Bindingen i parene er svak, så parene holder bare sammen ved så lave temperaturer.
+
+<Callout title="Helium-4 og helium-3">
+
+Helium-4 er et boson og blir superfluid under 2,17 K. Helium-3 er et fermion og må danne par før det kan bli
+superfluid.
+
+</Callout>
+
+<KeyTakeaways>
+
+- Et atom med et partall protoner, nøytroner og elektroner til sammen er et boson, og bare bosoner kan samle seg i den laveste tilstanden.
+- Et atom er en bølgepakke som er om lag like stor som ${\lambda_\text{th} = h/\sqrt{2\pi mk_BT}}$. Kondensasjonen begynner når $\lambda_\text{th}$ er om lag avstanden ${d = n^{-1/3}}$ mellom atomene.
+- De eksiterte tilstandene har plass til høyst ${N_\text{maks} = 2{,}612\,V/\lambda_\text{th}^3}$ atomer. $T_c$ er der ${n\lambda_\text{th}^3 = 2{,}612}$, og under $T_c$ er andelen ${1 - (T/T_c)^{3/2}}$ i den laveste tilstanden.
+- En tynn gass har en lav $T_c$: 86 nK for rubidium-87 med ${10^{19}}$ atomer per m³. Laserkjøling og fordampningskjøling i en magnetfelle når dit.
+- Helium-4 blir superfluid under 2,17 K, nær $T_c$ for væsken. Helium-3 må danne par først, som elektronene i en superleder.
+
+</KeyTakeaways>

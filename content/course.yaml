@@ -537,6 +537,28 @@ formulas:
     section: Superledning
     tex: "I = I_c\\sin(\\varphi_2 - \\varphi_1), \\qquad f = \\frac{2eV}{h}"
     label: "Josephson-effekten i en kontakt av to superledere med et tynt isolerende lag imellom. Uten spenning bestemmer faseforskjellen strømmen, opp til den kritiske strømmen $I_c$. Med spenningen $V$ øker faseforskjellen med $2eV/\\hbar$ per sekund, og strømmen svinger med frekvensen $f$: 483,6 MHz per mikrovolt."
+  # ── Bose-Einstein-kondensasjon ──
+  - id: bose-einstein-fordeling
+    section: Bose-Einstein-kondensasjon
+    tex: "f(\\varepsilon) = \\dfrac{1}{e^{(\\varepsilon - \\mu)/k_BT} - 1}"
+    label: "Bose-Einstein-fordelingen: middelantallet bosoner i en tilstand med energien $\\varepsilon$. Det kjemiske potensialet $\\mu$ må ligge under den laveste tilstanden, ellers blir middelantallet der negativt. Med $\\mu = 0$ er den Planck-fordelingen for fononer."
+  - id: termisk-bolgelengde
+    section: Bose-Einstein-kondensasjon
+    tex: "\\lambda_\\text{th} = \\dfrac{h}{\\sqrt{2\\pi mk_BT}}"
+    label: "Den termiske bølgelengden, om lag størrelsen på bølgepakken til et atom med masse $m$ ved temperaturen $T$. 0,01 nm for rubidium-87 ved romtemperatur og 0,45 µm ved 170 nK."
+  - id: n-maks
+    section: Bose-Einstein-kondensasjon
+    tex: "N_\\text{maks} = 2{,}612\\,\\dfrac{V}{\\lambda_\\text{th}^3}"
+    label: "Det største antallet atomer de eksiterte tilstandene i volumet $V$ har plass til, med $\\mu = 0$. Det minker som $T^{3/2}$ når gassen kjøles."
+  - id: bec-tc
+    section: Bose-Einstein-kondensasjon
+    tex: "T_c = \\dfrac{h^2}{2\\pi mk_B}\\left(\\dfrac{n}{2{,}612}\\right)^{2/3} \\allowbreak \\approx 3{,}31\\,\\dfrac{\\hbar^2n^{2/3}}{mk_B}"
+    label: "Den kritiske temperaturen for en gass av bosoner med $n$ atomer per volum, alle i samme spinntilstand, er temperaturen der $n\\lambda_\\text{th}^3 = 2{,}612$. 86 nK for rubidium-87 med $n = 10^{19}$ m⁻³, 3,1 K for flytende helium-4."
+  - id: kondensatandel
+    section: Bose-Einstein-kondensasjon
+    tex: "\\dfrac{N_0}{N} = 1 - \\left(\\dfrac{T}{T_c}\\right)^{3/2}"
+    label: "Andelen av atomene i den laveste tilstanden under $T_c$. De eksiterte tilstandene har bare plass til $N(T/T_c)^{3/2}$, og resten er i den laveste."
+
   # ── Laboratorieøvingene ──
   - id: fotonenergi
     section: Røntgendiffraksjon i laben
@@ -1081,6 +1103,29 @@ glossary:
   - term: Høytemperatur-superleder
     section: Superledning
     definition: "En superleder med $T_c$ langt over de 23 K som var rekorden før 1986, særlig kobberoksidene, som $\\mathrm{YBa_2Cu_3O_7}$ med 93 K. Elektronene er paret, men hva som binder parene, er ikke fullt forstått."
+  # ── Bose-Einstein-kondensasjon ──
+  - term: Boson
+    section: Bose-Einstein-kondensasjon
+    definition: "En partikkel som kan være i den samme tilstanden som så mange andre like partikler som helst. Fononer er bosoner, og et atom med et partall protoner, nøytroner og elektroner til sammen er et boson, som rubidium-87 og helium-4."
+  - term: Fermion
+    section: Bose-Einstein-kondensasjon
+    definition: "En partikkel som ikke kan være i den samme tilstanden som en annen lik partikkel. Elektroner, protoner og nøytroner er fermioner, og et atom med et oddetall av dem til sammen er et fermion, som helium-3."
+  - term: Bose-Einstein-fordelingen
+    section: Bose-Einstein-kondensasjon
+    definition: "Middelantallet bosoner i en tilstand med energien $\\varepsilon$, $f(\\varepsilon) = 1/(e^{(\\varepsilon - \\mu)/k_BT} - 1)$. Med et fast antall atomer må $\\mu$ ligge under den laveste tilstanden, ellers blir middelantallet der negativt. Med $\\mu = 0$ er den Planck-fordelingen."
+  - term: Termisk bølgelengde
+    section: Bose-Einstein-kondensasjon
+    definition: "$\\lambda_\\text{th} = h/\\sqrt{2\\pi mk_BT}$, om lag størrelsen på bølgepakken til et atom med masse $m$ ved temperaturen $T$. Den vokser som $T^{-1/2}$ når gassen kjøles."
+  - term: Bose-Einstein-kondensasjon
+    section: Bose-Einstein-kondensasjon
+    definition: "At en stor del av atomene i en gass av bosoner er i den laveste tilstanden. Det skjer under den kritiske temperaturen $T_c$, der $n\\lambda_\\text{th}^3 = 2{,}612$. Under $T_c$ har de eksiterte tilstandene ikke plass til alle atomene. Atomene i den laveste tilstanden er kondensatet."
+  - term: Fordampningskjøling
+    section: Bose-Einstein-kondensasjon
+    definition: "Kjøling av atomer i en magnetfelle ved at atomene med mest energi slipper ut over kanten av fella. De som blir igjen, har mindre energi per atom og blir kaldere."
+  - term: Superfluiditet
+    section: Bose-Einstein-kondensasjon
+    definition: "At en væske strømmer uten friksjon. Flytende helium-4 er superfluid under 2,17 K. Helium-3 er det under 3 mK, der atomene danner par som er bosoner."
+
   # ── Laboratorieøvingene ──
   - term: Karakteristisk røntgenstråling
     section: Røntgendiffraksjon i laben
@@ -1228,11 +1273,11 @@ symbols:
   - { tex: "\\vec R", meaning: "Gittervektoren, $n_1\\vec a_1 + n_2\\vec a_2 + n_3\\vec a_3$ med heltallige $n_i$", unit: "Å", section: "Gitter og struktur", term: "Bravais-gitter", formula: gittervektor, note: "Ikke naboavstanden $R$ i krystallbindingen eller gasskonstanten $R$." }
   - { tex: "\\vec a_1,\\ \\vec a_2,\\ \\vec a_3", meaning: "De primitive gittervektorene", unit: "Å", section: "Gitter og struktur", term: "Primitive gittervektorer", formula: primitiv-celle-volum, note: "Valget er ikke entydig, men alle valg gir samme cellevolum." }
   - { tex: "a", meaning: "Gitterkonstanten, kantlengden i den konvensjonelle cellen", unit: "Å", section: "Gitter og struktur", term: "Gitterkonstant", formula: planavstand-kubisk, id: a, note: "I et sc-gitter med ett atom i basisen er den også naboavstanden. I atomkjeden er $a$ avstanden mellom like atomer." }
-  - { tex: "N", meaning: "Antall atomer, i cellen eller i hele krystallen", section: "Gitter og struktur", note: "Formelen sier hva som telles: ionpar i $U_\\text{tot}$ for en ionekrystall, primitive celler i Debye-modellen og ledningselektroner i elektrongassen." }
+  - { tex: "N", meaning: "Antall atomer, i cellen eller i hele krystallen", section: "Gitter og struktur", note: "Formelen sier hva som telles: ionpar i $U_\\text{tot}$ for en ionekrystall, primitive celler i Debye-modellen, ledningselektroner i elektrongassen og atomer i en gass av bosoner." }
   - { tex: "f", meaning: "Pakningsgraden, andelen av cellevolumet som fylles av harde kuler", section: "Gitter og struktur", term: "Pakningsgrad", formula: pakningsgrad, note: "$0{,}52$ (sc), $0{,}68$ (bcc) og $0{,}74$ (fcc). Ikke atomformfaktoren $f_j$." }
   - { tex: "n", meaning: "Tallet i en $n$-tallig rotasjonsakse, som dreier $360^\\circ/n$", section: "Gitter og struktur", term: "Rotasjonssymmetri", note: "Bare $n = 1, 2, 3, 4$ og $6$ er mulig i et gitter." }
   - { tex: "(hkl)", meaning: "Miller-indeksene til en planfamilie", section: "Gitter og struktur", term: "Miller-indekser", id: hkl, note: "$\\{hkl\\}$ er familiene symmetrien gjør likeverdige, og $[uvw]$ er en retning. Indeksen $k$ er et heltall, ikke bølgevektoren." }
-  - { tex: "d_{hkl}", meaning: "Avstanden mellom naboplan i familien $(hkl)$", unit: "Å", section: "Gitter og struktur", term: "Planavstand", formula: planavstand-G, id: dhkl, note: "$a/\\sqrt{h^2+k^2+l^2}$ i kubiske gitter. I Braggs lov skrives den $d$." }
+  - { tex: "d_{hkl}", meaning: "Avstanden mellom naboplan i familien $(hkl)$", unit: "Å", section: "Gitter og struktur", term: "Planavstand", formula: planavstand-G, id: dhkl, note: "$a/\\sqrt{h^2+k^2+l^2}$ i kubiske gitter. I Braggs lov skrives den $d$. Ikke avstanden $d$ mellom atomene i en gass." }
   # ── Diffraksjon ──
   - { tex: "\\lambda", meaning: "Bølgelengden", unit: "Å", section: "Diffraksjon", formula: bragg, id: lambda, note: "$1{,}54$ Å fra et røntgenrør med kobberanode. Ikke parameteren $\\lambda$ i frastøtningen mellom ioner, middelfeltkonstanten $\\lambda$ eller inntrengningsdybden $\\lambda$." }
   - { tex: "\\theta", meaning: "Bragg-vinkelen, mellom strålen og planet", unit: "°", section: "Diffraksjon", term: "Braggs lov", formula: bragg, id: theta, note: "Spredningsvinkelen mellom innfallende og spredt stråle er $2\\theta$. Ikke Debye-temperaturen $\\theta_D$." }
@@ -1282,7 +1327,7 @@ symbols:
   - { tex: "L", meaning: "Lengden av kjeden eller kanten av krystallen", unit: "m", section: "Fononer og varmekapasitet", formula: tillatte-k, note: "$L = Na$ for en kjede av $N$ atomer. Ikke Lorenz-tallet $L$." }
   - { tex: "\\vec k_1,\\ \\vec k_2,\\ \\vec k_3", meaning: "Bølgevektorene når to fononer blir til ett", unit: "m⁻¹", section: "Fononer og varmekapasitet", term: "Umklapp-prosess", formula: umklapp, note: "$\\vec k_3 = \\vec k_1 + \\vec k_2 - \\vec G$ ligger i første Brillouin-sone." }
   # ── Frie elektroner ──
-  - { tex: "n", meaning: "Elektrontettheten, $N/V$", unit: "m⁻³", section: "Frie elektroner", formula: fermi-bolgevektor, id: n, note: "$8{,}45 \\cdot 10^{28}$ m⁻³ i kobber, ett ledningselektron per atom. I magnetismen er $n$ også antall ioner eller atomer per volum. Ikke refleksjonsordenen $n$ i Braggs lov eller antall omdreininger $n$ rundt en superledende ring." }
+  - { tex: "n", meaning: "Elektrontettheten, $N/V$", unit: "m⁻³", section: "Frie elektroner", formula: fermi-bolgevektor, id: n, note: "$8{,}45 \\cdot 10^{28}$ m⁻³ i kobber, ett ledningselektron per atom. I magnetismen og i Bose-Einstein-kondensasjon er $n$ antall ioner eller atomer per volum. Ikke refleksjonsordenen $n$ i Braggs lov eller antall omdreininger $n$ rundt en superledende ring." }
   - { tex: "\\tau", meaning: "Relaksasjonstiden, middeltiden mellom to kollisjoner", unit: "s", section: "Frie elektroner", term: "Relaksasjonstid", formula: drude-ledningsevne, id: tau, note: "$2{,}5 \\cdot 10^{-14}$ s i kobber ved romtemperatur. $\\tau_L$ og $\\tau_i$ er tidene mellom kollisjoner med fononer og med urenheter." }
   - { tex: "\\vec E", meaning: "Elektrisk felt", unit: "V/m", section: "Frie elektroner", formula: drude-ledningsevne, note: "$E_y$ er Hall-feltet. Ikke energien $E$ til et foton eller en svingning, eller $E$ for energien i eksamensoppgavene." }
   - { tex: "v_d", meaning: "Drifthastigheten, $-eE\\tau/m$", unit: "m/s", section: "Frie elektroner", formula: drude-ledningsevne, id: vd, note: "0,07 mm/s for 1 A gjennom 1 mm² kobber." }
@@ -1294,8 +1339,8 @@ symbols:
   - { tex: "L", meaning: "Lorenz-tallet, $K/\\sigma T$", unit: "W Ω/K²", section: "Frie elektroner", term: "Wiedemann-Franz’ lov", formula: wiedemann-franz, note: "$2{,}44 \\cdot 10^{-8}$ W Ω/K² fra fri-elektronmodellen. Ikke sidekanten $L$ av krystallen." }
   - { tex: "\\ell", meaning: "Den frie veilengden, strekningen mellom to kollisjoner", unit: "m", section: "Frie elektroner", term: "Fri veilengde", formula: fermi-kula-forskyvning, note: "$v_F\\tau = 39$ nm i kobber ved romtemperatur. For fononene teller bare kollisjonene som bremser varmestrømmen." }
   - { tex: "\\varepsilon", meaning: "Energien til en elektrontilstand", unit: "eV", section: "Frie elektroner", formula: elektron-tilstandstetthet, note: "$\\hbar^2k^2/2m$ for frie elektroner. Eksamensoppgavene skriver ofte $E$. Ikke dybden $\\varepsilon$ av brønnen i Lennard-Jones-potensialet." }
-  - { tex: "f(\\varepsilon)", meaning: "Fermi-Dirac-fordelingen, sannsynligheten for at en tilstand er besatt", section: "Frie elektroner", term: "Fermi-Dirac-fordelingen", formula: fermi-dirac }
-  - { tex: "\\mu", meaning: "Det kjemiske potensialet, energien det koster å legge til ett elektron", unit: "eV", section: "Frie elektroner", formula: fermi-dirac, id: mu-kjemisk, note: "Lik $\\varepsilon_F$ ved $T = 0$ og nesten like stort ved alle temperaturer et metall kan ha. I en halvleder ligger den i gapet. Ikke mobilitetene $\\mu_e$ og $\\mu_h$ eller den reduserte massen $\\mu$ i laben." }
+  - { tex: "f(\\varepsilon)", meaning: "Fermi-Dirac-fordelingen, sannsynligheten for at en tilstand er besatt", section: "Frie elektroner", term: "Fermi-Dirac-fordelingen", formula: fermi-dirac, note: "Ikke Bose-Einstein-fordelingen $f(\\varepsilon)$, som er et middelantall." }
+  - { tex: "\\mu", meaning: "Det kjemiske potensialet, energien det koster å legge til én partikkel", unit: "eV", section: "Frie elektroner", formula: fermi-dirac, id: mu-kjemisk, note: "Lik $\\varepsilon_F$ ved $T = 0$ og nesten like stort ved alle temperaturer et metall kan ha. I en halvleder ligger den i gapet, og i en gass av bosoner under den laveste tilstanden. Ikke mobilitetene $\\mu_e$ og $\\mu_h$ eller den reduserte massen $\\mu$ i laben." }
   - { tex: "\\varepsilon_F", meaning: "Fermi-energien", unit: "eV", section: "Frie elektroner", term: "Fermi-energi", formula: fermi-energi, id: ef, note: "$7{,}0$ eV i kobber. Skrives også $E_F$." }
   - { tex: "k_F", meaning: "Fermi-bølgevektoren, radien i Fermi-kula", unit: "m⁻¹", section: "Frie elektroner", term: "Fermi-kule", formula: fermi-bolgevektor, id: kf, note: "$1{,}36$ Å⁻¹ i kobber." }
   - { tex: "v_F", meaning: "Fermi-hastigheten, $\\hbar k_F/m$", unit: "m/s", section: "Frie elektroner", formula: fermi-hastighet, note: "$1{,}57 \\cdot 10^6$ m/s i kobber." }
@@ -1317,7 +1362,7 @@ symbols:
   - { tex: "E_g", meaning: "Båndgapet", unit: "eV", section: "Energibånd", term: "Båndgap", formula: baandgap, id: eg, note: "1,1 eV i silisium og 5,4 eV i diamant. Ikke det elektriske feltet $\\vec E$." }
   - { tex: "\\psi_\\pm", meaning: "De to stående bølgene ved sonegrensen, $2\\cos(\\pi x/a)$ og $2i\\sin(\\pi x/a)$", section: "Energibånd", term: "Båndgap", formula: baandgap, id: psi-pluss-minus, note: "$\\psi_+$ har elektronet på ionene og $\\psi_-$ mellom dem." }
   - { tex: "P", meaning: "Styrken til barrierene i Kronig-Penney-modellen", section: "Energibånd", term: "Kronig-Penney-modellen", formula: kronig-penney, id: p-kronig, note: "Uten enhet, $P = Q^2ba/2$ med $U_b - \\varepsilon = \\hbar^2Q^2/2m$, der $U_b$ er høyden og $b$ bredden av barrieren. $P = 0$ gir frie elektroner. Ikke trykket $p$." }
-  - { tex: "f(\\varepsilon)", meaning: "Venstresiden $(P/Ka)\\sin Ka + \\cos Ka$ i Kronig-Penney-modellen", section: "Energibånd", term: "Kronig-Penney-modellen", formula: kronig-penney, id: f-kronig, note: "Energien har en tilstand bare når $-1 \\le f(\\varepsilon) \\le 1$. Ikke Fermi-Dirac-fordelingen $f(\\varepsilon)$." }
+  - { tex: "f(\\varepsilon)", meaning: "Venstresiden $(P/Ka)\\sin Ka + \\cos Ka$ i Kronig-Penney-modellen", section: "Energibånd", term: "Kronig-Penney-modellen", formula: kronig-penney, id: f-kronig, note: "Energien har en tilstand bare når $-1 \\le f(\\varepsilon) \\le 1$. Ikke Fermi-Dirac-fordelingen eller Bose-Einstein-fordelingen $f(\\varepsilon)$." }
   - { tex: "K", meaning: "Bølgetallet til elektronet mellom barrierene i Kronig-Penney-modellen", unit: "m⁻¹", section: "Energibånd", term: "Kronig-Penney-modellen", formula: kronig-penney, id: k-kronig, note: "$\\varepsilon = \\hbar^2K^2/2m$. Ikke varmeledningsevnen $K$ eller bølgevektoren $k$ i Blochs teorem." }
   - { tex: "v", meaning: "Farten til et elektron i et bånd, $(1/\\hbar)\\,\\mathrm d\\varepsilon/\\mathrm dk$", unit: "m/s", section: "Energibånd", formula: baand-fart, id: v-baand, note: "Null der båndet er vannrett. Ikke lydhastigheten $v$." }
   # ── Halvledere ──
@@ -1361,12 +1406,12 @@ symbols:
   - { tex: "\\vec S_i", meaning: "Spinnet på plass $i$ i gitteret, i enheter av $\\hbar$", section: "Magnetisme", formula: heisenberg, id: s-spinn, note: "$S$ er spinnkvantetallet, ½ for ett elektron." }
   - { tex: "\\mathcal H", meaning: "Hamilton-operatoren, energien til spinnene", unit: "eV", section: "Magnetisme", term: "Heisenberg-modellen", formula: heisenberg, id: hamilton, note: "Ikke feltstyrken $H$." }
   - { tex: "\\lambda", meaning: "Middelfeltkonstanten: naboene virker som feltet $\\lambda M$", section: "Magnetisme", term: "Middelfeltteori", formula: middelfelt, id: lambda-middelfelt, note: "Dimensjonsløs. Ikke bølgelengden $\\lambda$, parameteren $\\lambda$ i frastøtningen mellom ioner eller inntrengningsdybden $\\lambda$." }
-  - { tex: "T_c", meaning: "Curie-temperaturen", unit: "K", section: "Magnetisme", term: "Curie-temperatur", formula: curie-weiss, id: tc-curie, note: "1043 K i jern. Det samme symbolet som den kritiske temperaturen til en superleder." }
+  - { tex: "T_c", meaning: "Curie-temperaturen", unit: "K", section: "Magnetisme", term: "Curie-temperatur", formula: curie-weiss, id: tc-curie, note: "1043 K i jern. Det samme symbolet som den kritiske temperaturen til en superleder og til en gass av bosoner." }
   - { tex: "T_N", meaning: "Néel-temperaturen", unit: "K", section: "Magnetisme", term: "Néel-temperatur", formula: vekslende-magnetisering, id: tn-neel, note: "525 K i NiO." }
   - { tex: "B", meaning: "Konstanten i Blochs $T^{3/2}$-lov", unit: "K$^{-3/2}$", section: "Magnetisme", formula: bloch, id: b-bloch, note: "$3{,}4 \\cdot 10^{-6}$ K$^{-3/2}$ i jern. Ikke flukstettheten $B$." }
   - { tex: "N_s", meaning: "Den vekslende magnetiseringen i en antiferromagnet", section: "Magnetisme", term: "Vekslende magnetisering", formula: vekslende-magnetisering, id: ns-vekslende, note: "Ikke tettheten $n_s$ av superledende partikler." }
   # ── Superledning ──
-  - { tex: "T_c", meaning: "Den kritiske temperaturen, der et stoff blir superledende", unit: "K", section: "Superledning", term: "Superledning", formula: bcs, id: tc-superleder, note: "4,2 K for kvikksølv, 1,14 K for aluminium og 7,2 K for bly. Det samme symbolet som Curie-temperaturen." }
+  - { tex: "T_c", meaning: "Den kritiske temperaturen, der et stoff blir superledende", unit: "K", section: "Superledning", term: "Superledning", formula: bcs, id: tc-superleder, note: "4,2 K for kvikksølv, 1,14 K for aluminium og 7,2 K for bly. Det samme symbolet som Curie-temperaturen og den kritiske temperaturen til en gass av bosoner." }
   - { tex: "B_a", meaning: "Det ytre feltet", unit: "T", section: "Superledning", formula: london-dybde, id: b-ytre, note: "Det samme som $\\mu_0H$ i magnetismen." }
   - { tex: "B_c", meaning: "Det kritiske feltet, der en type I-superleder blir normal", unit: "T", section: "Superledning", term: "Kritisk felt", formula: kritisk-felt, id: b-kritisk, note: "0,080 T for bly ved 0 K." }
   - { tex: "B_{c1},\\ B_{c2}", meaning: "Det nedre og det øvre kritiske feltet i en type II-superleder", unit: "T", section: "Superledning", term: "Type II-superleder", formula: bc2, id: b-c1-c2, note: "Flukslinjene kommer inn ved $B_{c1}$, og ved $B_{c2}$ blir stoffet normalt." }
@@ -1384,6 +1429,13 @@ symbols:
   - { tex: "\\Phi_0", meaning: "Flukskvantet, $h/2e$", unit: "Wb", section: "Superledning", term: "Flukskvant", formula: flukskvant, id: phi0, note: "$2{,}07 \\cdot 10^{-15}$ Wb." }
   - { tex: "I_c", meaning: "Den kritiske strømmen, den største strømmen en Josephson-kontakt fører uten spenning", unit: "A", section: "Superledning", term: "Josephson-effekten", formula: josephson, id: ic-josephson }
   - { tex: "V", meaning: "Spenningen over en Josephson-kontakt", unit: "V", section: "Superledning", term: "Josephson-effekten", formula: josephson, id: v-josephson, note: "Ikke styrken $V$ på tiltrekningen i BCS-teorien." }
+  # ── Bose-Einstein-kondensasjon ──
+  - { tex: "T_c", meaning: "Den kritiske temperaturen, der en gass av bosoner begynner å kondensere", unit: "K", section: "Bose-Einstein-kondensasjon", term: "Bose-Einstein-kondensasjon", formula: bec-tc, id: tc-bec, note: "86 nK for rubidium-87 med $n = 10^{19}$ m⁻³. Det samme symbolet som Curie-temperaturen og den kritiske temperaturen til en superleder." }
+  - { tex: "\\lambda_\\text{th}", meaning: "Den termiske bølgelengden", unit: "µm", section: "Bose-Einstein-kondensasjon", term: "Termisk bølgelengde", formula: termisk-bolgelengde, id: lambda-th, note: "0,45 µm for rubidium-87 ved 170 nK." }
+  - { tex: "d", meaning: "Avstanden mellom atomene i en gass, $n^{-1/3}$", unit: "µm", section: "Bose-Einstein-kondensasjon", id: d-atomer, note: "0,46 µm med $n = 10^{19}$ m⁻³. Ikke planavstanden $d$ i Braggs lov." }
+  - { tex: "f(\\varepsilon)", meaning: "Bose-Einstein-fordelingen, middelantallet bosoner i en tilstand", section: "Bose-Einstein-kondensasjon", term: "Bose-Einstein-fordelingen", formula: bose-einstein-fordeling, id: f-bose, note: "Kan være større enn 1. For fononer skrives den $\\langle n \\rangle$. Ikke sannsynligheten $f(\\varepsilon)$ i Fermi-Dirac-fordelingen." }
+  - { tex: "N_0,\\ N_\\text{maks}", meaning: "Antall atomer i den laveste tilstanden, og det største antallet de eksiterte tilstandene har plass til", section: "Bose-Einstein-kondensasjon", term: "Bose-Einstein-kondensasjon", formula: kondensatandel, id: n0-nmaks, note: "Under $T_c$ er $N_0 = N - N_\\text{maks}$." }
+
   # ── Laboratorieøvingene ──
   - { tex: "E", meaning: "Energien til et røntgenfoton, $hc/\\lambda$", unit: "keV", section: "Laboratorieøvingene", formula: fotonenergi, note: "Ikke det elektriske feltet $\\vec E$." }
   - { tex: "t", meaning: "Krystallittstørrelsen i Scherrer-formelen", unit: "Å", section: "Laboratorieøvingene", formula: scherrer }
@@ -1402,6 +1454,6 @@ symbols:
   - { tex: "k_B", meaning: "Boltzmanns konstant", unit: "J/K", section: "Konstanter", id: kb, note: "$k_BT = 26$ meV ved romtemperatur. Ikke bølgevektoren $k$." }
   - { tex: "\\hbar", meaning: "Redusert Plancks konstant, $h/2\\pi$", unit: "J·s", section: "Konstanter", note: "$1{,}05 \\cdot 10^{-34}$ J·s." }
   - { tex: "e", meaning: "Elementærladningen", unit: "C", section: "Konstanter", note: "$1{,}60 \\cdot 10^{-19}$ C. Elektronet har ladning $-e$." }
-  - { tex: "m", meaning: "Elektronmassen", unit: "kg", section: "Konstanter", note: "$9{,}11 \\cdot 10^{-31}$ kg. I $k = 2\\pi m/L$, $2\\cos\\theta = m$, Laue-ligningene og $\\vec Q = m\\vec G$ er $m$ et heltall, og i $E = h^2/2m\\lambda^2$ er $m$ massen til elektronet eller nøytronet." }
+  - { tex: "m", meaning: "Elektronmassen", unit: "kg", section: "Konstanter", note: "$9{,}11 \\cdot 10^{-31}$ kg. I $k = 2\\pi m/L$, $2\\cos\\theta = m$, Laue-ligningene og $\\vec Q = m\\vec G$ er $m$ et heltall, og i $E = h^2/2m\\lambda^2$ er $m$ massen til elektronet eller nøytronet. I Bose-Einstein-kondensasjon er $m$ massen til et atom." }
   - { tex: "m_n", meaning: "Massen til nøytronet", unit: "kg", section: "Konstanter", formula: noytronspredning, id: mn, note: "$1{,}675 \\cdot 10^{-27}$ kg." }
   - { tex: "R", meaning: "Gasskonstanten, $N_Ak_B$", unit: "J/(mol·K)", section: "Konstanter", note: "$8{,}31$ J/(mol·K). Ikke naboavstanden $R$." }
