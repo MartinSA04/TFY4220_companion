@@ -8,3 +8,6 @@ exports/
 # Local reference material (exams, lecture slides, textbooks) — fetched for
 # authoring/verification, never committed.
 course_content/
+
+# Old lecture/syllabus exports, kept locally
+old_export_files/

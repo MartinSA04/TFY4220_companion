@@ -1186,34 +1186,41 @@ glossary:
     definition: "Den heksagonale varianten av sinkblendestrukturen. De tettpakkede dobbeltlagene av de to atomtypene er stablet ABAB i stedet for ABCABC, slik hcp forholder seg til fcc."
 
 # ── Tidligere eksamener → Eksamen-siden ──────────────────────────────────────
-# Lenker rett til PDF-ene hos NTNU; guiden hoster dem ikke selv. Datoene er lest
+# Lenker rett til PDF-ene hos NTNU. Unntaket er sett der NTNU bare har én PDF med
+# oppgaver og løsning i ett (EL_…, …_solution): der er `url` en oppgavekopi uten
+# fasit i public/exams/ (avkrysningene fjernet / løsningsdelen skilt ut), og
+# `solutionUrl` er NTNU-originalen. Datoene er lest
 # av forsiden på hvert sett, ikke gjettet fra filnavnet — IFY navngir flere av
 # filene etter semesteret (…_251200) og ikke etter eksamensdagen.
 # Et utvalg, nyeste først; resten ligger i arkivet som lenkes nederst.
 exams:
   - {
-      label: "Ordinær eksamen, mai 2025 (med løsningsforslag)",
+      label: "Ordinær eksamen, mai 2025",
       id: "2025-mai",
       date: 2025-05-15,
-      url: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_250500.pdf/38020341-7c35-450f-076d-dbaa1bd399b8",
+      url: "/exams/2025-mai-oppgaver.pdf",
+      solutionUrl: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_250500.pdf/38020341-7c35-450f-076d-dbaa1bd399b8",
     }
   - {
-      label: "Ordinær eksamen, mai 2024 (med løsningsforslag)",
+      label: "Ordinær eksamen, mai 2024",
       id: "2024-mai",
       date: 2024-05-13,
-      url: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_240513.pdf/5c4094c3-f0ce-43fe-1985-31e4ad3b9bfb",
+      url: "/exams/2024-mai-oppgaver.pdf",
+      solutionUrl: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_240513.pdf/5c4094c3-f0ce-43fe-1985-31e4ad3b9bfb",
     }
   - {
-      label: "Ordinær eksamen, mai 2023 (med løsningsforslag)",
+      label: "Ordinær eksamen, mai 2023",
       id: "2023-mai",
       date: 2023-05-20,
-      url: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_230520.pdf/f7e5d65d-564c-84d8-95f9-2d636113b30b",
+      url: "/exams/2023-mai-oppgaver.pdf",
+      solutionUrl: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_230520.pdf/f7e5d65d-564c-84d8-95f9-2d636113b30b",
     }
   - {
-      label: "Ordinær eksamen, mai 2022 (med løsningsforslag)",
+      label: "Ordinær eksamen, mai 2022",
       id: "2022-mai",
       date: 2022-05-28,
-      url: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_220528.pdf/673dd43e-cbaf-cf8f-92b6-94eca9750457",
+      url: "/exams/2022-mai-oppgaver.pdf",
+      solutionUrl: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_220528.pdf/673dd43e-cbaf-cf8f-92b6-94eca9750457",
     }
   - {
       label: "Ordinær eksamen, juni 2021",
@@ -1223,20 +1230,22 @@ exams:
       solutionUrl: "https://www.ntnu.no/documents/10422/1376330177/L_TFY4220_210603.pdf/b9bc9faf-4182-dd38-1595-94c42bcd7d01",
     }
   - {
-      label: "Ordinær eksamen, juni 2020 (med løsningsforslag)",
+      label: "Ordinær eksamen, juni 2020",
       id: "2020-jun",
       date: 2020-06-03,
-      url: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_200603.pdf/1a689e2e-088c-f544-8573-40e69a43e999",
+      url: "/exams/2020-jun-oppgaver.pdf",
+      solutionUrl: "https://www.ntnu.no/documents/10422/1376330177/EL_TFY4220_200603.pdf/1a689e2e-088c-f544-8573-40e69a43e999",
     }
 
   # Tre eldre sett er med fordi modulene siterer oppgaver fra dem: de nyere
   # settene har ingen oppgaver om krystallbinding eller om diamant- og
   # steinsaltstrukturen.
   - {
-      label: "Ordinær eksamen, mai 2018 (med løsningsforslag)",
+      label: "Ordinær eksamen, mai 2018",
       id: "2018-mai",
       date: 2018-05-31,
-      url: "https://www.ntnu.no/documents/10422/1270653991/TFY4220-310518_solution.pdf/1010310d-4c97-49eb-92f4-2cb2f2300a3d",
+      url: "/exams/2018-mai-oppgaver.pdf",
+      solutionUrl: "https://www.ntnu.no/documents/10422/1270653991/TFY4220-310518_solution.pdf/1010310d-4c97-49eb-92f4-2cb2f2300a3d",
     }
   - {
       label: "Ordinær eksamen, mai 2016",
