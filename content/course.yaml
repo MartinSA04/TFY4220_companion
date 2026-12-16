@@ -1194,8 +1194,17 @@ glossary:
 # ikke L_-gjennomgangen av alle de randomiserte variantene). Datoene er lest
 # av forsiden på hvert sett, ikke gjettet fra filnavnet — IFY navngir flere av
 # filene etter semesteret (…_251200) og ikke etter eksamensdagen.
+# Mai 2026 er ennå ikke i arkivet: oppgavene er eksporten fra Inspera, og
+# løsningen er en egen gjennomgang (engelsk), ikke IFYs løsningsforslag.
 # Et utvalg, nyeste først; resten ligger i arkivet som lenkes nederst.
 exams:
+  - {
+      label: "Ordinær eksamen, mai 2026",
+      id: "2026-mai",
+      date: 2026-05-13,
+      url: "/exams/2026-mai-oppgaver.pdf",
+      solutionUrl: "/exams/2026-mai-losning.pdf",
+    }
   - {
       label: "Ordinær eksamen, mai 2025",
       id: "2025-mai",
